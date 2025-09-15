@@ -1,0 +1,31 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 0": {
+                    "abort_check": "on", 
+                    "disable_swbp": "off", 
+                    "endianness": "little", 
+                    "fast_dl": "off"
+                }, 
+                "global": {
+                    "etm_arch_version": "1.1", 
+                    "jrst_pulse": "300 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "3.3", 
+                    "power_detect": "on", 
+                    "rst_pulse": "300 ms", 
+                    "rst_settle": "300 ms", 
+                    "target": "arm7tdmi", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "normal"
+                }
+            }
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

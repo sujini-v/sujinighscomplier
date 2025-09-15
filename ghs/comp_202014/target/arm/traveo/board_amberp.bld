@@ -1,0 +1,5 @@
+#!build
+default:
+	options_file
+	:defines=__ghs_traveo_amberp
+	:fputype=hard

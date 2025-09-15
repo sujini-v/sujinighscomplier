@@ -1,0 +1,39 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 0": {
+                    "use_max_reset": "off"
+                }, 
+                "core 1": {
+                    "catch_abort": "off", 
+                    "catch_fiq": "off", 
+                    "catch_irq": "off", 
+                    "catch_prefetch": "off", 
+                    "catch_swi": "off", 
+                    "catch_undef": "off", 
+                    "endianness": "little", 
+                    "es2_boot_workaround": "on"
+                }, 
+                "global": {
+                    "checker": "on", 
+                    "etm_arch_version": "3.3", 
+                    "jrst_pulse": "300 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "3.3", 
+                    "power_detect": "off", 
+                    "rst_pulse": "300 ms", 
+                    "rst_settle": "300 ms", 
+                    "target": "icepick(3:omap3)", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "normal"
+                }
+            }
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

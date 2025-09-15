@@ -1,0 +1,40 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 0": {
+                    "catch_abort": "off", 
+                    "catch_fiq": "off", 
+                    "catch_irq": "off", 
+                    "catch_por": "off", 
+                    "catch_prefetch": "off", 
+                    "catch_reset": "off", 
+                    "catch_swi": "off", 
+                    "catch_undef": "off", 
+                    "endianness": "little", 
+                    "etm_version": "0x3"
+                }, 
+                "core 1": {
+                    "associated_core": "0x0", 
+                    "endianness": "little"
+                }, 
+                "global": {
+                    "jrst_pulse": "300 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "3.3", 
+                    "power_detect": "on", 
+                    "rst_pulse": "300 ms", 
+                    "rst_settle": "500 ms", 
+                    "target": "arm1176jzfs armetb", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "normal"
+                }
+            }
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

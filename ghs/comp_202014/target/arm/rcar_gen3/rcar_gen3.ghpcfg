@@ -1,0 +1,217 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "adapter" : [
+        "hsst"
+      ],
+      "options" : {
+        "global" : {
+          "hsst_rx_lanes" : "1"
+        }
+      }
+    },
+    {
+      "options" : { 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "75 MHz", 
+          "use_rtck" : "off", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "1.8", 
+          "target" : "csdap(a57*4 a53*4 r7 stm cstf*4 etf*4 tpiu*4 cti*5)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "verify_download" : "sparse", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 0" : { 
+          "coresight_timeout" : "1 ms", 
+          "ignore_csyspwrupack" : "off"
+        }, 
+        "core 1" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80410000", 
+          "etm_base" : "0x80440000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar_gen3", 
+          "table_base" : "0xe6320000"
+        }, 
+        "core 2" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80510000", 
+          "etm_base" : "0x80540000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar_gen3", 
+          "table_base" : "0xe6320000"
+        }, 
+        "core 3" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80610000", 
+          "etm_base" : "0x80640000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar_gen3", 
+          "table_base" : "0xe6320000"
+        }, 
+        "core 4" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80710000", 
+          "etm_base" : "0x80740000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar_gen3", 
+          "table_base" : "0xe6320000"
+        }, 
+        "core 5" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80c10000", 
+          "etm_base" : "0x80c40000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi",
+          "reset_detection" : "rcar_gen3",
+          "table_base" : "0xe6320000"
+        }, 
+        "core 6" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80d10000", 
+          "etm_base" : "0x80d40000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi",
+          "reset_detection" : "rcar_gen3",
+          "table_base" : "0xe6320000"
+        }, 
+        "core 7" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80e10000", 
+          "etm_base" : "0x80e40000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi",
+          "reset_detection" : "rcar_gen3",
+          "table_base" : "0xe6320000"
+        }, 
+        "core 8" : { 
+          "apb_index" : "0x1", 
+          "debug_base" : "0x80f10000", 
+          "etm_base" : "0x80f40000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi",
+          "reset_detection" : "rcar_gen3",
+          "table_base" : "0xe6320000"
+        }, 
+        "core 9" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x80910000", 
+          "cti_addr" : "0x80918000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x8091c000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar_gen3", 
+          "vfp_type" : "vfp_d16"
+        }, 
+        "core 10" : { 
+          "address" : "0x80010000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 11" : { 
+          "address" : "0x80020000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 12" : { 
+          "address" : "0x80240000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 13" : { 
+          "address" : "0x80840000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 14" : { 
+          "address" : "0x80a40000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 15" : { 
+          "address" : "0x80030000", 
+          "ap_index" : "0x1", 
+          "rsz" : "auto"
+        }, 
+        "core 16" : { 
+          "address" : "0x80210000", 
+          "ap_index" : "0x1", 
+          "rsz" : "auto"
+        }, 
+        "core 17" : { 
+          "address" : "0x80810000", 
+          "ap_index" : "0x1", 
+          "rsz" : "0xffff"
+        }, 
+        "core 18" : { 
+          "address" : "0x80a10000", 
+          "ap_index" : "0x1", 
+          "rsz" : "auto"
+        }, 
+        "core 19" : { 
+          "address" : "0x80040000", 
+          "ap_index" : "0x1", 
+          "tpiu_type" : "full"
+        }, 
+        "core 20" : { 
+          "address" : "0x80230000", 
+          "ap_index" : "0x1", 
+          "tpiu_type" : "full"
+        }, 
+        "core 21" : { 
+          "address" : "0x80830000", 
+          "ap_index" : "0x1", 
+          "tpiu_type" : "full"
+        }, 
+        "core 22" : { 
+          "address" : "0x80a30000", 
+          "ap_index" : "0x1", 
+          "tpiu_type" : "full"
+        }, 
+        "core 23" : { 
+          "address" : "0x80080000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 24" : { 
+          "address" : "0x80090000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 25" : { 
+          "address" : "0x80220000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 26" : { 
+          "address" : "0x80820000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 27" : { 
+          "address" : "0x80a20000", 
+          "ap_index" : "0x1"
+        }
+      }
+    }
+  ]
+}
+

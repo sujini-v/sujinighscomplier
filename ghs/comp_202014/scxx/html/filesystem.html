@@ -1,0 +1,2653 @@
+<HTML><HEAD><TITLE>&lt;filesystem&gt;</TITLE></HEAD><BODY>
+
+<H1><A NAME="&lt;filesystem&gt;"><CODE>&lt;filesystem&gt;</CODE></A></H1>
+
+<P>[added with C++14]</P><HR>
+
+<P><B><A HREF="#hosts">Host Operating Systems</A>
+&#183; <A HREF="#ec">Function parameter <CODE>error_code ec</CODE></A>
+&#183; <A HREF="#Source">Template parameter <CODE>Source</CODE></A>
+</B></P>
+
+<P><B><CODE><A HREF="#copy_options">copy_options</A>
+&#183; <A HREF="#directory_entry">directory_entry</A>
+&#183; <A HREF="#directory_iterator">directory_iterator</A>
+&#183; <A HREF="#directory_options">directory_options</A>
+&#183; <A HREF="#filesystem_error">filesystem_error</A>
+&#183; <A HREF="#file_status">file_status</A>
+&#183; <A HREF="#file_time_type">file_time_type</A>
+&#183; <A HREF="#file_type">file_type</A>
+&#183; <A HREF="#path">path</A>
+&#183; <A HREF="#perms">perms</A>
+&#183; <A HREF="#recursive_directory_iterator">recursive_directory_iterator</A>
+&#183; <A HREF="#space_info">space_info</A>
+</CODE></B></P>
+
+<P><B><CODE><A HREF="#operator_ne">operator!=</A>
+&#183; <A HREF="#operator_eq">operator==</A>
+&#183; <A HREF="#operator_lt">operator&lt;</A>
+&#183; <A HREF="#operator_le">operator&lt;=</A>
+&#183; <A HREF="#operator_lsh">operator&lt;&lt;</A>
+&#183; <A HREF="#operator_gt">operator&gt;</A>
+&#183; <A HREF="#operator_ge">operator&gt;=</A>
+&#183; <A HREF="#operator_rsh">operator&gt;&gt;</A>
+&#183; <A HREF="#operator_sl">operator/</A>
+</CODE></B></P>
+
+<P><B><CODE><A HREF="#absolute">absolute</A>
+&#183; <A HREF="#begin">begin</A>
+&#183; <A HREF="#canonical">canonical</A>
+&#183; <A HREF="#copy">copy</A>
+&#183; <A HREF="#copy_file">copy_file</A>
+&#183; <A HREF="#copy_symlink">copy_symlink</A>
+&#183; <A HREF="#create_directories">create_directories</A>
+&#183; <A HREF="#create_directory">create_directory</A>
+&#183; <A HREF="#create_directory_symlink">create_directory_symlink</A>
+&#183; <A HREF="#create_hard_link">create_hard_link</A>
+&#183; <A HREF="#create_symlink">create_symlink</A>
+&#183; <A HREF="#current_path">current_path</A>
+&#183; <A HREF="#end">end</A>
+&#183; <A HREF="#equivalent">equivalent</A>
+&#183; <A HREF="#exists">exists</A>
+&#183; <A HREF="#file_size">file_size</A>
+&#183; <A HREF="#hard_link_count">hard_link_count</A>
+&#183; <A HREF="#hash_value">hash_value</A>
+&#183; <A HREF="#is_block_file">is_block_file</A>
+&#183; <A HREF="#is_character_file">is_character_file</A>
+&#183; <A HREF="#is_directory">is_directory</A>
+&#183; <A HREF="#is_empty">is_empty</A>
+&#183; <A HREF="#is_fifo">is_fifo</A>
+&#183; <A HREF="#is_other">is_other</A>
+&#183; <A HREF="#is_regular_file">is_regular_file</A>
+&#183; <A HREF="#is_socket">is_socket</A>
+&#183; <A HREF="#is_symlink">is_symlink</A>
+&#183; <A HREF="#last_write_time">last_write_time</A>
+&#183; <A HREF="#permissions">permissions</A>
+&#183; <A HREF="#read_symlink">read_symlink</A>
+&#183; <A HREF="#remove">remove</A>
+&#183; <A HREF="#remove_all">remove_all</A>
+&#183; <A HREF="#rename">rename</A>
+&#183; <A HREF="#resize_file">resize_file</A>
+&#183; <A HREF="#space">space</A>
+&#183; <A HREF="#status">status</A>
+&#183; <A HREF="#status_known">status_known</A>
+&#183; <A HREF="#swap">swap</A>
+&#183; <A HREF="#symlink_status">symlink_status</A>
+&#183; <A HREF="#system_complete">system_complete</A>
+&#183; <A HREF="#temp_directory_path">temp_directory_path</A>
+&#183; <A HREF="#u8path">u8path</A>
+</CODE></B></P>
+<HR>
+
+<PRE>namespace std {
+    namespace tr2 {
+        namespace sys {
+#define STD std::    // for ambiguous type references
+#define PFX STD tr2::sys::
+
+    // TYPES
+enum class <B><A HREF="#copy_options">copy_options</A></B>;
+enum class <B><A HREF="#directory_options">directory_options</A></B>;
+enum class <B><A HREF="#file_type">file_type</A></B>;
+enum class <B><A HREF="#perms">perms</A></B>;
+
+typedef chrono::time_point&lt<I>unspecified-clock</I>&gt; <B><A HREF="#file_time_type">file_time_type</A></B>;
+
+class <B><A HREF="#directory_entry">directory_entry</A></B>;
+class <B><A HREF="#directory_iterator">directory_iterator</A></B>;
+class <B><A HREF="#filesystem_error">filesystem_error</A></B>;
+class <B><A HREF="#file_status">file_status</A></B>;
+class <B><A HREF="#path">path</A></B>;
+class <B><A HREF="#space_info">space_info</A></B>;
+class <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>;
+
+    // OPERATORS
+bool <B><A HREF="#operator_ne">operator!=</A></B>(const path&amp; left, const path&amp; right) noexcept;
+bool <B><A HREF="#operator_eq">operator==</A></B>(const path&amp; left, const path&amp; right) noexcept;
+bool <B><A HREF="#operator_lt">operator&lt;</A></B>(const path&amp; left, const path&amp; right) noexcept;
+bool <B><A HREF="#operator_le">operator&lt;=</A></B>(const path&amp; left, const path&amp; right) noexcept;
+bool <B><A HREF="#operator_gt">operator&gt;</A></B>(const path&amp; left, const path&amp; right) noexcept;
+bool <B><A HREF="#operator_ge">operator&gt;=</A></B>(const path&amp; left, const path&amp; right) noexcept;
+
+path <B><A HREF="#operator_sl">operator/</A></B>(const path&amp; left, const path&amp; right);
+
+template&lt;class Elem, class Traits&gt;
+    basic_ostream&lt;Elem, Traits&gt;&amp;
+    <B><A HREF="#operator_lsh">operator&lt;&lt;</A></B>(basic_ostream&lt;Elem, Traits&gt;&amp; os, const path&amp; pval);
+template&lt;class Elem, class Traits&gt;
+    basic_istream&lt;Elem, Traits&gt;&amp;
+    <B><A HREF="#operator_rsh">operator&lt;&lt;</A></B>(basic_istream&lt;Elem, Traits&gt;&amp; is, const path&amp; pval);
+
+    // FUNCTIONS
+path <B><A HREF="#absolute">absolute</A></B>(const path&amp; pval, const path&amp; base = current_path());
+
+const directory_iterator&amp; <B><A HREF="#begin">begin</A></B>(const directory_iterator&amp; iter) noexcept;
+const recursive_directory_iterator&amp; 
+   <B><A HREF="#begin">begin</A></B>(const recursive_directory_iterator&amp; iter) noexcept;
+
+path <B><A HREF="#canonical">canonical</A></B>(const path&amp; pval, const path&amp; base = current_path());
+path <B><A HREF="#canonical">canonical</A></B>(const path&amp; pval,
+    error_code&amp; ec);
+path <B><A HREF="#canonical">canonical</A></B>(const path&amp; pval, const path&amp; base,
+    error_code&amp; ec);
+
+void <B><A HREF="#copy">copy</A></B>(const path&amp; from, const path&amp; to);
+void <B><A HREF="#copy">copy</A></B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;
+void <B><A HREF="#copy">copy</A></B>(const path&amp; from, const path&amp; to, copy_options opts);
+void <B><A HREF="#copy">copy</A></B>(const path&amp; from, const path&amp; to, copy_options opts,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#copy_file">copy_file</A></B>(const path&amp; from, const path&amp; to);
+bool <B><A HREF="#copy_file">copy_file</A></B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;
+bool <B><A HREF="#copy_file">copy_file</A></B>(const path&amp; from, const path&amp; to, copy_options opts);
+bool <B><A HREF="#copy_file">copy_file</A></B>(const path&amp; from, const path&amp; to, copy_options opts,
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#copy_symlink">copy_symlink</A></B>(const path&amp; from, const path&amp; to);
+void <B><A HREF="#copy_symlink">copy_symlink</A></B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#create_directories">create_directories</A></B>(const path&amp; pval);
+bool <B><A HREF="#create_directories">create_directories</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#create_directory">create_directory</A></B>(const path&amp; pval);
+bool <B><A HREF="#create_directory">create_directory</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+bool <B><A HREF="#create_directory">create_directory</A></B>(const path&amp; pval, const path&amp; attr);
+bool <B><A HREF="#create_directory">create_directory</A></B>(const path&amp; pval, const path&amp; attr,
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#create_directory_symlink">create_directory_symlink</A></B>(const path&amp; to, const path&amp; link);
+void <B><A HREF="#create_directory_symlink">create_directory_symlink</A></B>(const path&amp; to, const path&amp; link),
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#create_hard_link">create_hard_link</A></B>(const path&amp; to, const path&amp; link);
+void <B><A HREF="#create_hard_link">create_hard_link</A></B>(const path&amp; to, const path&amp; link),
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#create_symlink">create_symlink</A></B>(const path&amp; to, const path&amp; link);
+void <B><A HREF="#create_symlink">create_symlink</A></B>(const path&amp; to, const path&amp; link),
+    error_code&amp; ec) noexcept;
+
+path <B><A HREF="#current_path">current_path</A></B>();
+path <B><A HREF="#current_path">current_path</A></B>(
+    error_code&amp; ec);
+void <B><A HREF="#current_path">current_path</A></B>(const path&amp; pval);
+void <B><A HREF="#current_path">current_path</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+directory_iterator&amp; <B><A HREF="#end">end</A></B>(const directory_iterator&amp; iter) noexcept;
+recursive_directory_iterator&amp;
+    <B><A HREF="#end">end</A></B>(const recursive_directory_iterator&amp; iter) noexcept;
+
+bool <B><A HREF="#equivalent">equivalent</A></B>(const path&amp; left, const path&amp; right);
+bool <B><A HREF="#equivalent">equivalent</A></B>(const path&amp; left, const path&amp; right,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#exists">exists</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#exists">exists</A></B>(const path&amp; pval);
+bool <B><A HREF="#exists">exists</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+uintmax_t <B><A HREF="#file_size">file_size</A></B>(const path&amp; pval);
+uintmax_t <B><A HREF="#file_size">file_size</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+uintmax_t <B><A HREF="#hard_link_count">hard_link_count</A></B>(const path&amp; pval);
+uintmax_t <B><A HREF="#hard_link_count">hard_link_count</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+size_t <B><A HREF="#hash_value">hash_value</A></B>(const path&amp; pval) noexcept;
+
+bool <B><A HREF="#is_block_file">is_block_file</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_block_file">is_block_file</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_block_file">is_block_file</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_character_file">is_character_file</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_character_file">is_character_file</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_character_file">is_character_file</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_directory">is_directory</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_directory">is_directory</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_directory">is_directory</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_empty">is_empty</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_empty">is_empty</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_empty">is_empty</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_fifo">is_fifo</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_fifo">is_fifo</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_fifo">is_fifo</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_other">is_other</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_other">is_other</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_other">is_other</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_regular_file">is_regular_file</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_regular_file">is_regular_file</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_regular_file">is_regular_file</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_socket">is_socket</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_socket">is_socket</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_socket">is_socket</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#is_symlink">is_symlink</A></B>(file_status stat) noexcept;
+bool <B><A HREF="#is_symlink">is_symlink</A></B>(const path&amp; pval);
+bool <B><A HREF="#is_symlink">is_symlink</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+file_time_type <B><A HREF="#last_write_time">last_write_time</A></B>(const path&amp; pval);
+file_time_type <B><A HREF="#last_write_time">last_write_time</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+void <B><A HREF="#last_write_time">last_write_time</A></B>(const path&amp; pval, file_time_type new_time);
+void <B><A HREF="#last_write_time">last_write_time</A></B>(const path&amp; pval, file_time_type new_time,
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#permissions">permissions</A></B>(const path&amp; pval, perms mask);
+void <B><A HREF="#permissions">permissions</A></B>(const path&amp; pval, perms mask,
+    error_code&amp; ec) noexcept;
+
+path <B><A HREF="#read_symlink">read_symlink</A></B>(const path&amp; pval);
+path <B><A HREF="#read_symlink">read_symlink</A></B>(const path&amp; pval.
+    error_code&amp; ec);
+
+bool <B><A HREF="#remove">remove</A></B>(const path&amp; pval);
+bool <B><A HREF="#remove">remove</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+uintmax_t <B><A HREF="#remove_all">remove_all</A></B>(const path&amp; pval);
+uintmax_t <B><A HREF="#remove_all">remove_all</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#rename">rename</A></B>(const path&amp; from, const path&amp; to);
+void <B><A HREF="#rename">rename</A></B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;
+
+void <B><A HREF="#resize_file">resize_file</A></B>(const path&amp; pval, uintmax_t size);
+void <B><A HREF="#resize_file">resize_file</A></B>(const path&amp; pval, uintmax_t size,
+    error_code&amp; ec) noexcept;
+
+space_info <B><A HREF="#space">space</A></B>(const path&amp; pval);
+space_info <B><A HREF="#space">space</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+file_status <B><A HREF="#status">status</A></B>(const path&amp; pval);
+file_status <B><A HREF="#status">status</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+bool <B><A HREF="#status_known">status_known</A></B>(file_status stat) noexcept;
+
+void <B><A HREF="#swap">swap</A></B>(path&amp; left, path&amp; right) noexcept;
+
+file_status <B><A HREF="#symlink_status">symlink_status</A></B>(const path&amp; pval);
+file_status <B><A HREF="#symlink_status">symlink_status</A></B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+
+path <B><A HREF="#system_complete">system_complete</A></B>(const path&amp; pval);
+path <B><A HREF="#system_complete">system_complete</A></B>(const path&amp; pval,
+    error_code&amp; ec);
+
+path <B><A HREF="#temp_directory_path">temp_directory_path</A></B>();
+path <B><A HREF="#temp_directory_path">temp_directory_path</A></B>(
+    error_code&amp; ec);
+
+template&lt;class Source&gt;
+    path <B><A HREF="#u8path">u8path</A></B>(const Source&amp; source);
+template&lt;class InIt&gt;
+    path <B><A HREF="#u8path">u8path</A></B>(InIt first, InIt last);
+        }  // namespace sys
+    }  // namespace tr2
+}  // namespace std</PRE>
+
+<P>Include the
+C++14
+header <B><CODE>&lt;filesystem&gt;</CODE></B> to define
+several classes and functions useful for manipulating
+a coherent collection of named storage devices, files, and directories
+called a <I>filesystem</I>.
+It is based on the concept of a
+<B><A NAME="pathname">pathname</A></B>, stored as an object
+of class <CODE><A HREF="#path">path</A></CODE>, which uniquely
+names every entity accessible within the filesystem.</P>
+
+<H2><A NAME="hosts">Host Operating Systems</A></H2>
+
+<P>This header supports filesystems for one of two broad classes of host
+operating systems:</P>
+
+<UL>
+<LI>Microsoft Windows</LI>
+
+<LI>Posix</LI>
+</UL>
+
+<P>While most functionality is common to both operating systems,
+this document identifies where differences occur. For example:</P>
+
+<UL>
+<LI>Windows supports multiple <B><A NAME="root name">root names</A></B>,
+such as <CODE>c:</CODE> or <CODE>\\network_name</CODE>.
+So a filesystem consists of a forest of trees, each with its own
+<B><A HREF="#root directory">root directory</A></B>,
+such as <CODE>c:\</CODE> or <CODE>\\network_name\</CODE>,
+and each with its own
+<B><A NAME="current directory">current directory</A></B>,
+for completing a
+<B><A NAME="relative pathname">relative pathname</A></B>
+(one that is not an
+<B><A NAME="absolute pathname">absolute pathname</A></B>).
+</LI>
+
+<LI>Posix supports a single tree, with no root name, the single
+root directory <CODE>/</CODE>, and a single current directory.</LI>
+</UL>
+
+<P>Another significant difference is the native representation of
+pathnames:</P>
+
+<UL>
+<LI>Windows uses a nul-terminated sequence of <CODE>wchar_t</CODE>,
+encoded as UTF-16 (one or two elements for each character).</LI>
+
+<LI>Posix uses a nul-terminated sequence of <CODE>char</CODE>,
+encoded as UTF-8 (one or more elements for each character).</LI>
+</UL>
+
+<P>An object of class <CODE>path</CODE> stores the pathname in native
+form, but supports easy conversion between this stored form and several
+external forms:</P>
+
+<UL>
+<LI>A nul-terminated sequence of <CODE>char</CODE>,
+encoded as favored by the operating system.</LI>
+
+<LI>A nul-terminated sequence of <CODE>char</CODE>,
+encoded as UTF-8.</LI>
+
+<LI>A nul-terminated sequence of <CODE>wchar_t</CODE>,
+encoded as favored by the operating system.</LI>
+
+<LI>A nul-terminated sequence of <CODE>char16_t</CODE>,
+encoded as UTF-16.</LI>
+
+<LI>A nul-terminated sequence of <CODE>char32_t</CODE>,
+encoded as UTF-32.</LI>
+</UL>
+
+<P>Interconversions between these representations are
+mediated, as needed, by the use of one or more <CODE>codecvt</CODE> facets.
+If a specific <CODE>locale</CODE> object is not designated,
+these facets are obtained from the global locale.</P>
+
+<P>Another difference is the detail with which each operating
+system lets you specify file or directory access
+<A NAME="permissions">permissions</A>:</P>
+
+<UL>
+<LI>Windows records whether a file is <I>read only</I>
+or writable, an attribute that has no meaning for directories.</LI>
+
+<LI>Posix records whether a file can be read, written, or executed
+(scanned if a directory), by the owner, by the owner's group, or by
+everybody, plus a few other permissions.</LI>
+</UL>
+
+<P>Common to both systems is the structure imposed on a pathname
+once you get past the root name.
+For the pathname <CODE>c:/abc/xyz/def.ext</CODE>:</P>
+
+<UL>
+<LI>The <B><A NAME="root name">root name</A></B> is
+<CODE>c:</CODE>.</LI>
+
+<LI>The <B><A NAME="root directory">root directory</A></B> is
+<CODE>/</CODE>.</LI>
+
+<LI>The <B><A NAME="root path">root path</A></B> is
+<CODE>c:/</CODE>.</LI>
+
+<LI>The <B><A NAME="relative path">relative path</A></B> is
+<CODE>abc/xyz/def.ext</CODE>.</LI>
+
+<LI>The <B><A NAME="parent path">parent path</A></B> is
+<CODE>c:/abc/xyz</CODE>.</LI>
+
+<LI>The <B><A NAME="filename">filename</A></B> is
+<CODE>def.ext</CODE>.</LI>
+
+<LI>The <B><A NAME="stem">stem</A></B> is
+<CODE>def</CODE>.</LI>
+
+<LI>The <B><A NAME="extension">extension</A></B> is
+<CODE>.ext</CODE>.</LI>
+</UL>
+
+<P>A minor difference is the
+<B><A NAME="preferred separator">preferred separator</A></B>,
+between the sequence of directories in a pathname. Both operating
+systems let you write a forward slash <CODE>/</CODE>, but in some
+contexts Windows prefers a backslash <CODE>\</CODE>.</P>
+
+<P>Finally, an important feature of <CODE>path</CODE> objects
+is that you can use them wherever an argument called
+<CODE>filename</CODE> is required in
+the classes defined in the header <CODE>&lt;fstream&gt;</CODE>.</P>
+
+<H2><A NAME="ec">Function parameter <CODE>error_code ec</CODE></A></H2>
+
+<P>In the descriptions that follow, you will find many sets of functions
+that include an overload with the trailing argument
+<CODE>error_code&amp; ec</CODE>, usually labeled <CODE>noexcept</CODE>.
+These overloads unconditionally store a value in <CODE>ec</CODE>,
+which is not equal to <CODE>error_code()</CODE> if an error occurs.
+The companion version without this trailing argument reports an error
+by throwing an exception.
+Thus, the header <CODE>&lt;filesystem&gt;</CODE> supports
+two distinct styles of programming, both with adequate opportunities for
+error checking.</P>
+
+<H2><A NAME="Source">Template parameter <CODE>Source</CODE></A></H2>
+
+<P>In the descriptions that follow, the template declaration:</P>
+
+<PRE>template&lt;class Source&gt;
+    <I>return-type</I> <I>function</I>(const Source&amp; source<I>, etc.</I>);</PRE>
+
+<P>is shorthand for any of:</P>
+
+<PRE>template&lt;class Elem,
+    class _Traits,
+    class Alloc&gt;
+    <I>return-type</I> <I>function</I>(const basic_string&lt;Elem, Traits, Alloc&gt;&amp; str<I>, etc.</I>);</PRE>
+
+<P>where the operand has the effective range
+<CODE>[str.begin(), str.end())</CODE>; or</P>
+
+<PRE>template&lt;class InIt&gt;
+    <I>return-type</I> <I>function</I>(InIt first<I>, etc.</I>);</PRE>
+
+<P>where <CODE>InIt</CODE> is an input iterator and the operand
+has the effective range beginning at <CODE>*first</CODE> and
+ending just before the first subsequent element that compares equal to
+<CODE>iterator_traits&lt;InIt&gt;::value_type()</CODE>
+(a nul-terminated character string designated by an iterator,
+in other words); or</P>
+
+<PRE>template&lt;Elem&gt;
+    <I>return-type</I> <I>function</I>(Elem *first<I>, etc.</I>);</PRE>
+
+<P>where <CODE>Elem</CODE> is an encoded character type and the operand
+has the effective range beginning at <CODE>*first</CODE> and
+ending just before the first subsequent element that compares equal to
+<CODE>Elem(0)</CODE>
+(a nul-terminated character string designated by a pointer,
+in other words).</P>
+
+<P>Usually accompanying the <CODE>Source</CODE> shorthand declaration is
+the more conventional:</P>
+
+<PRE>template&lt;class InIt&gt;
+    <I>return-type</I> <I>function</I>(InIt first, InIt last<I>, etc.</I>);</PRE>
+
+<P>where <CODE>InIt</CODE> is an input iterator and the operand
+has the effective range <CODE>[first, last)</CODE>
+(an iterator range, in other words).</P>
+
+<H2><A NAME="absolute"><CODE>absolute</CODE></A></H2>
+
+<PRE>path <B>absolute</B>(const path&amp; pval, const path&amp; base = current_path());</PRE>
+
+<P>The function returns the <A HREF="#absolute pathname">absolute pathname</A>
+corresponding to <CODE>pval</CODE> relative to the pathname <CODE>base</CODE>:</P>
+
+<UL>
+<LI>If <CODE>pval.has_root_name() &amp;&amp;
+pval.has_root_directory()</CODE> the function returns <CODE>pval</CODE>.</LI>
+
+<LI>If <CODE>pval.has_root_name() &amp;&amp;
+!pval.has_root_directory()</CODE> the function returns
+<CODE>pval.root_name() / absolute(base).root_directory()
+/ absolute(base).relative_path() / pval.relative_path()</CODE>.</LI>
+
+<LI>If <CODE>!pval.has_root_name() &amp;&amp;
+pval.has_root_directory()</CODE> the function returns
+<CODE>absolute(base).root_name() / pval</CODE>.</LI>
+
+<LI>If <CODE>!pval.has_root_name() &amp;&amp;
+!pval.has_root_directory()</CODE> the function returns
+<CODE>absolute(base) / pval</CODE>.</LI>
+</UL>
+
+<H2><A NAME="begin"><CODE>begin</CODE></A></H2>
+
+<PRE>const directory_iterator&amp; <B>begin</B>(const directory_iterator&amp; iter) noexcept;
+const recursive_directory_iterator&amp;
+    <B>begin</B>(const recursive_directory_iterator&amp; iter) noexcept;</PRE>
+
+<P>Both functions return <CODE>iter</CODE>.</P>
+
+<H2><A NAME="canonical"><CODE>canonical</CODE></A></H2>
+
+<PRE>path <B>canonical</B>(const path&amp; pval, const path&amp; base = current_path());
+path <B>canonical</B>(const path&amp; pval,
+    error_code&amp; ec);
+path <B>canonical</B>(const path&amp; pval, const path&amp; base,
+    error_code&amp; ec);</PRE>
+
+<P>The functions all form an <A HREF="#absolute pathname">absolute pathname</A>
+<CODE>pabs = absolute(pval, base)</CODE> (or <CODE>pabs = absolute(pval)</CODE>
+for the overload with no <CODE>base</CODE> parameter), then reduce it to
+a canonical form in the following sequence of steps:</P>
+
+<UL>
+<LI>Every path component <CODE>X</CODE> for which
+<CODE>is_symlink(X)</CODE> is true is replaced
+by <CODE>read_symlink(X)</CODE>.</LI>
+
+<LI>Every path component <CODE>.</CODE> (dot is the current
+directory established by previous path components) is removed.</LI>
+
+<LI>Every pair of path components <CODE>X/..</CODE>
+(dot-dot is the parent directory established by previous
+path components) is removed.</LI>
+</UL>
+
+<P>The function then returns <CODE>pabs</CODE>.</P>
+
+<H2><A NAME="copy"><CODE>copy</CODE></A></H2>
+
+<PRE>void <B>copy</B>(const path&amp; from, const path&amp; to);
+void <B>copy</B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;
+void <B>copy</B>(const path&amp; from, const path&amp; to, copy_options opts);
+void <B>copy</B>(const path&amp; from, const path&amp; to, copy_options opts,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions all possibly copy or link one or more files at
+<CODE>from</CODE> to <CODE>to</CODE> under control of <CODE>opts</CODE>,
+which is taken as <CODE>copy_options::none</CODE> for the overloads with no
+<CODE>opts</CODE> parameter. <CODE>opts</CODE> shall contain
+at most one of:</P>
+
+<UL>
+<LI><CODE>skip_existing</CODE>, <CODE>overwrite_existing</CODE>,
+or <CODE>update_existing</CODE></LI>
+
+<LI><CODE>copy_symlinks</CODE> or <CODE>skip_symlinks</CODE></LI>
+
+<LI><CODE>directories_only</CODE>, <CODE>create_symlinks</CODE>,
+or <CODE>create_hard_links</CODE></LI>
+</UL>
+
+<P>The functions first determine the <CODE>file_status</CODE> values
+<CODE>f</CODE> for <CODE>from</CODE> and <CODE>t</CODE> for <CODE>to</CODE>:</P>
+
+<UL>
+<LI>if <CODE>opts &amp; (copy_options::create_symlinks
+| copy_options::skip_symlinks)</CODE>, by calling <CODE>symlink_status</CODE></LI>
+
+<LI>otherwise, by calling <CODE>status</CODE></LI>
+</UL>
+
+<P>If <CODE>!exists(f)
+|| equivalent(f, t) || is_other(f) || is_other(t) || is_directory(f)
+&amp;&amp; is_regular_file(t)</CODE>, they then report an error
+(and do nothing else).</P>
+
+<P>Otherwise, if <CODE>is_symlink(f)</CODE> then:</P>
+
+<UL>
+<LI>If <CODE>options &amp; copy_options::skip_symlinks</CODE>
+then do nothing.</LI>
+
+<LI>Otherwise, if <CODE>!exists(t)
+&amp;&amp; options &amp; copy_options::copy_symlinks</CODE> then
+<CODE>copy_symlink(from, to, opts)</CODE>.</LI>
+
+<LI>Otherwise report an error.</LI>
+</UL>
+
+<P>Otherwise, if <CODE>is_regular_file(f)</CODE> then:</P>
+
+<UL>
+<LI>If <CODE>opts &amp; copy_options::directories_only</CODE>
+then do nothing.</LI>
+
+<LI>Otherwise, if <CODE>opts &amp; copy_options::create_symlinks</CODE>
+then <CODE>create_symlink(to, from)</CODE>.</LI>
+
+<LI>Otherwise, if <CODE>opts &amp; copy_options::create_hard_links</CODE>
+then <CODE>create_hard_link(to, from)</CODE>.</LI>
+
+<LI>Otherwise, if <CODE>is_directory(f)</CODE>
+then <CODE>copy_file(from, to / from.filename(), opts)</CODE>.</LI>
+
+<LI>Otherwise, <CODE>copy_file(from, to, opts)</CODE>.</LI>
+</UL>
+
+<P>Otherwise, if <CODE>is_directory(f) &amp;&amp;
+(opts &amp; copy_options::recursive || !opts)</CODE>
+then:</P>
+
+<PRE>
+if (!exists(t))
+    {  // copy directory contents recursively
+    create_directory(to, from, ec);
+    for (directory_iterator next(from), end;
+        ec == error_code() &amp;&amp; next != end; ++next)
+        copy(next-&gt;path(),
+            to / next-&gt;path().filename(), opts, ec);
+    }</PRE>
+
+<P>Otherwise, do nothing.</P>
+
+<H2><A NAME="copy_file"><CODE>copy_file</CODE></A></H2>
+
+<PRE>bool <B>copy_file</B>(const path&amp; from, const path&amp; to);
+bool <B>copy_file</B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;
+bool <B>copy_file</B>(const path&amp; from, const path&amp; to, copy_options opts);
+bool <B>copy_file</B>(const path&amp; from, const path&amp; to, copy_options opts,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions all possibly copy the file at <CODE>from</CODE>
+to <CODE>to</CODE> under control of <CODE>opts</CODE>,
+which is taken as <CODE>copy_options::none</CODE> for the overloads with no
+<CODE>opts</CODE> parameter. <CODE>opts</CODE> shall contain
+at most one of <CODE>skip_existing</CODE>, <CODE>overwrite_existing</CODE>,
+or <CODE>update_existing</CODE>.</P>
+
+<P>If <CODE>exists(to) &amp;&amp; !(opts &amp;
+(copy_options::skip_existing
+| copy_options::overwrite_existing | copy_options::update_existing))</CODE>
+then report as an error that the file already exists.</P>
+
+<P>Otherwise, if <CODE>!exists(to)
+|| opts &amp; copy_options::overwrite_existing
+|| opts &amp; copy_options::update_existing
+&amp;&amp; last_write_time(to) &lt; last_write_time(from)
+|| !(opts &amp; (copy_options::skip_existing | copy_options::overwrite_existing
+| copy_options:update_existing))</CODE>
+then attempt to copy the contents and attributes of the file <CODE>from</CODE>
+to the file <CODE>to</CODE>.
+Report as an error if the copy attempt fails.</P>
+
+<P>The functions return <CODE>true</CODE> if the copy is attempted
+and succeeds, otherwise <CODE>false</CODE>.</P>
+
+<H2><A NAME="copy_options"><CODE>copy_options</CODE></A></H2>
+
+<PRE>enum class <B>copy_options</B> {
+    <B>none</B> = 0, <B>skip_existing</B> = 01,
+    <B>overwrite_existing</B> = 02, <B>update_existing</B> = 04,
+    <B>recursive</B> = 010,
+    <B>copy_symlinks</B> = 020, <B>skip_symlinks</B> = 040,
+    <B>directories_only</B> = 0100, <B>create_symlinks</B> = 0200,
+    <B>create_hard_links</B> = 0400
+    };</PRE>
+
+<P>The enumeration is a <A HREF="lib_cpp.html#bitmask type">bitmask type</A>
+used to convey options to
+<CODE><A HREF="#copy">copy</A></CODE> and
+<CODE><A HREF="#copy_file">copy_file</A></CODE>.</P>
+
+<H2><A NAME="copy_symlink"><CODE>copy_symlink</CODE></A></H2>
+
+<PRE>void <B>copy_symlink</B>(const path&amp; from, const path&amp; to);
+void <B>copy_symlink</B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>If <CODE>is_directory(from)</CODE> the function calls
+<CODE>create_directory_symlink(from, to)</CODE>.
+Otherwise, it calls <CODE>create_symlink(from, to)</CODE>.</P>
+
+<H2><A NAME="create_directories"><CODE>create_directories</CODE></A></H2>
+
+<PRE>bool <B>create_directories</B>(const path&amp; pval);
+bool <B>create_directories</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>For a pathname such as <CODE>a/b/c</CODE> the function
+creates directories <CODE>a</CODE> and <CODE>a/b</CODE>
+as needed so that it can create the directory <CODE>a/b/c</CODE> as needed.
+It returns <CODE>true</CODE> only if it actually creates
+the directory <CODE>pval</CODE>.</P>
+
+<H2><A NAME="create_directory"><CODE>create_directory</CODE></A></H2>
+
+<PRE>bool <B>create_directory</B>(const path&amp; pval);
+bool <B>create_directory</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+bool <B>create_directory</B>(const path&amp; pval, const path&amp; attr);
+bool <B>create_directory</B>(const path&amp; pval, const path&amp; attr,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function creates the directory <CODE>pval</CODE> as needed.
+It returns <CODE>true</CODE> only if it actually creates
+the directory <CODE>pval</CODE>,
+in which case it copies permissions from the existing file
+<CODE>attr</CODE>, or uses <CODE>perms::all</CODE> for the
+overloads with no <CODE>attr</CODE> parameter.</P>
+
+<H2><A NAME="create_directory_symlink"><CODE>create_directory_symlink</CODE></A></H2>
+
+<PRE>void <B>create_directory_symlink</B>(const path&amp; to, const path&amp; link);
+void <B>create_directory_symlink</B>(const path&amp; to, const path&amp; link),
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function creates <CODE>link</CODE> as a symlink to the
+directory <CODE>to</CODE>.</P>
+
+<H2><A NAME="create_hard_link"><CODE>create_hard_link</CODE></A></H2>
+
+<PRE>void <B>create_hard_link</B>(const path&amp; to, const path&amp; link);
+void <B>create_hard_link</B>(const path&amp; to, const path&amp; link),
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function creates <CODE>link</CODE> as a hard link to the
+directory or file <CODE>to</CODE>.</P>
+
+<H2><A NAME="create_symlink"><CODE>create_symlink</CODE></A></H2>
+
+<PRE>void <B>create_symlink</B>(const path&amp; to, const path&amp; link);
+void <B>create_symlink</B>(const path&amp; to, const path&amp; link),
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function creates <CODE>link</CODE> as a symlink to the
+file <CODE>to</CODE>.</P>
+
+<H2><A NAME="current_path"><CODE>current_path</CODE></A></H2>
+
+<PRE>path <B>current_path</B>();
+path <B>current_path</B>(
+    error_code&amp; ec);
+void <B>current_path</B>(const path&amp; pval);
+void <B>current_path</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions with no parameter <CODE>pval</CODE>
+return the pathname for the
+<A HREF="#current directory">current directory</A>.
+The remaining functions set the current directory to <CODE>pval</CODE>.</P>
+
+<H2><A NAME="directory_entry"><CODE>directory_entry</CODE></A></H2>
+
+<PRE>class <B>directory_entry</B>
+    {  // describes a directory entry
+public:
+    <B><A HREF="#directory_entry::directory_entry">directory_entry</A></B>() = default;
+    <B><A HREF="#directory_entry::directory_entry">directory_entry</A></B>(const directory_entry&amp;) = default;
+    <B><A HREF="#directory_entry::directory_entry">directory_entry</A></B>(directory_entry&amp;&amp;) noexcept = default;
+    explicit <B><A HREF="#directory_entry::directory_entry">directory_entry</A></B>(const PFX path&amp; pval,
+        file_status stat_arg = file_status(),
+        file_status symstat_arg = file_status());
+    <B>~directory_entry</B>() = default;
+
+    directory_entry&amp; <B><A HREF="#directory_entry::operator_as">operator=</A></B>(const directory_entry&amp;) = default;
+    directory_entry&amp; <B><A HREF="#directory_entry::operator_as">operator=</A></B>(directory_entry&amp;&amp;) noexcept = default;
+    void <B><A HREF="#directory_entry::assign">assign</A></B>(const PFX path&amp; pval,
+        file_status stat_arg = file_status(),
+        file_status symstat_arg = file_status());
+    void <B><A HREF="#directory_entry::replace_filename">replace_filename</A></B>(const PFX path&amp; pval,
+        file_status stat_arg = file_status(),
+        file_status symstat_arg = file_status());
+
+    const PFX path&amp; <B><A HREF="#directory_entry::path">path</A></B>() const noexcept;
+    file_status <B><A HREF="#directory_entry::status">status</A></B>() const;
+    file_status <B><A HREF="#directory_entry::status">status</A></B>(
+        error_code&amp; ec) const noexcept;
+    file_status <B><A HREF="#directory_entry::symlink_status">symlink_status</A></B>() const;
+    file_status <B><A HREF="#directory_entry::symlink_status">symlink_status</A></B>(
+        error_code&amp; ec) const noexcept;
+
+    bool <B><A HREF="#directory_entry::operator_eq">operator==</A></B>(const directory_entry&amp; right) const noexcept;
+    bool <B><A HREF="#directory_entry::operator_ne">operator!=</A></B>(const directory_entry&amp; right) const noexcept;
+    bool <B><A HREF="#directory_entry::operator_lt">operator&lt;</A></B>(const directory_entry&amp; right) const noexcept;
+    bool <B><A HREF="#directory_entry::operator_gt">operator&gt;</A></B>(const directory_entry&amp; right) const noexcept;
+    bool <B><A HREF="#directory_entry::operator_le">operator&lt;=</A></B>(const directory_entry&amp; right) const noexcept;
+    bool <B><A HREF="#directory_entry::operator_ge">operator&gt;=</A></B>(const directory_entry&amp; right) const noexcept;
+
+    <B>operator const path&amp;</B>() const; // retained
+
+private:
+    PFX path mypath;    <I>exposition only</I>
+    mutable file_status mystat;    <I>exposition only</I>
+    mutable file_status mysymstat;    <I>exposition only</I>
+    };</PRE>
+
+<P>The class describes an object returned by <CODE>*X</CODE>,
+where <CODE>X</CODE> is an object of class
+<CODE><A HREF="#directory_iterator">directory_iterator</A></CODE> or
+<CODE><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></CODE>.</P>
+
+<P>The template class stores an object of type <CODE>path</CODE>,
+called <CODE>mypath</CODE> here for the purposes of exposition,
+which represents a pathname in a directory.
+It also stores two <CODE>file_type</CODE> objects:
+<CODE>mystat</CODE>, which represents what is known about the
+<A HREF="#pathname status">status</A>
+of the pathname, and
+<CODE>mysymstat</CODE>, which represents what is known about the
+<A HREF="#pathname symlink status">symlink status</A>
+of the pathname.</P>
+
+<H3><A NAME="directory_entry::assign"><CODE>assign</CODE></A></H3>
+
+<PRE>void <B>assign</B>(const PFX path&amp; pval,
+    file_status stat_arg = file_status(),
+    file_status symstat_arg = file_status());</PRE>
+
+<P>The member function assigns
+<CODE>pval</CODE> to <CODE>mypath</CODE>,
+<CODE>stat</CODE> to <CODE>mystat</CODE>, and
+<CODE>symstat</CODE> to <CODE>mysymstat</CODE>.</P>
+
+<H3><A NAME="directory_entry::directory_entry"><CODE>directory_entry</CODE></A></H3>
+
+<PRE><B>directory_entry</B>() = default;
+<B>directory_entry</B>(const directory_entry&amp;) = default;
+<B>directory_entry</B>(directory_entry&amp;&amp;) noexcept = default;
+explicit <B>directory_entry</B>(const PFX path&amp; pval,
+    file_status stat_arg = file_status(),
+    file_status symstat_arg = file_status());</PRE>
+
+<P>The defaulted constructors behave as expected.
+The fourth constructor initializes <CODE>mypath</CODE> to <CODE>pval</CODE>,
+<CODE>mystat</CODE> to <CODE>stat_arg</CODE>, and
+<CODE>mysymstat</CODE> to <CODE>symstat_arg</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator_ne"><CODE>operator!=</CODE></A></H3>
+
+<PRE>bool <B>operator!=</B>(const directory_entry&amp; right) const noexcept;</PRE>
+
+<P>The member function returns <CODE>!(*this == right)</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator_as"><CODE>operator=</CODE></A></H3>
+
+<PRE>directory_entry&amp; <B>operator=</B>(const directory_entry&amp;) = default;
+directory_entry&amp; <B>operator=</B>(directory_entry&amp;&amp;) noexcept = default;</PRE>
+
+<P>The defaulted member assignment operators behave as expected.</P>
+
+<H3><A NAME="directory_entry::operator_eq"><CODE>operator==</CODE></A></H3>
+
+<PRE>bool <B>operator==</B>(const directory_entry&amp; right) const noexcept;</PRE>
+
+<P>The member function returns <CODE>mypath == right.mypath</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator_lt"><CODE>operator&lt;</CODE></A></H3>
+
+<PRE>bool <B>operator&lt;</B>(const directory_entry&amp; right) const noexcept;</PRE>
+
+<P>The member function returns <CODE>mypath &lt; right.mypath</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator_le"><CODE>operator&lt;=</CODE></A></H3>
+
+<PRE>bool <B>operator&lt;=</B>(const directory_entry&amp; right) const noexcept;</PRE>
+
+<P>The member function returns <CODE>!(right &lt; *this)</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator_gt"><CODE>operator&gt;</CODE></A></H3>
+
+<PRE>bool <B>operator&gt;</B>(const directory_entry&amp; right) const noexcept;</PRE>
+
+<P>The member function returns <CODE>right &lt; *this</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator_ge"><CODE>operator&gt;=</CODE></A></H3>
+
+<PRE>bool <B>operator&gt;=</B>(const directory_entry&amp; right) const noexcept;</PRE>
+
+<P>The member function returns <CODE>!(*this &lt; right)</CODE>.</P>
+
+<H3><A NAME="directory_entry::operator const path_type"><CODE>operator const path_type&amp;</CODE></A></H3>
+
+<PRE><B>operator const path&amp;</B>() const; // retained</PRE>
+
+<P>The member operator returns <CODE>mypath</CODE>.</P>
+
+<H3><A NAME="directory_entry::path"><CODE>path</CODE></A></H3>
+
+<PRE>const PFX path&amp; <B>path</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>mypath</CODE>.</P>
+
+<H3><A NAME="directory_entry::replace_filename"><CODE>replace_filename</CODE></A></H3>
+
+<PRE>void <B>replace_filename</B>(const PFX path&amp; pval,
+    file_status stat_arg = file_status(),
+    file_status symstat_arg = file_status());</PRE>
+
+<P>The member function replaces <CODE>mypath</CODE> with
+<CODE>mypath.parent_path() / pval</CODE>,
+<CODE>mystat</CODE> with <CODE>stat_arg</CODE>,
+and <CODE>mysymstat</CODE> with <CODE>symstat_arg</CODE></P>
+
+<H3><A NAME="directory_entry::status"><CODE>status</CODE></A></H3>
+
+<PRE>file_status <B>status</B>() const;
+file_status <B>status</B>(
+    error_code&amp; ec) const noexcept;</PRE>
+
+<P>Both member functions return <CODE>mystat</CODE>
+possibly first altered as follows:</P>
+
+<UL>
+<LI>If <CODE>status_known(mystat)</CODE> then do nothing.</LI>
+
+<LI>Otherwise, if <CODE>!status_known(mysymstat) &amp;&amp;
+!is_symlink(mysymstat)</CODE> then <CODE>mystat = mysymstat</CODE>.</LI>
+
+<LI>Otherwise, <CODE>mystat = status(mypval)</CODE>.</LI>
+</UL>
+
+<H3><A NAME="directory_entry::symlink_status"><CODE>symlink_status</CODE></A></H3>
+
+<PRE>file_status <B>symlink_status</B>() const;
+file_status <B>symlink_status</B>(
+    error_code&amp; ec) const noexcept;</PRE>
+
+<P>Both member functions return <CODE>mysymstat</CODE>
+possibly first altered as follows:</P>
+
+<UL>
+<LI>If <CODE>status_known(mysymstat)</CODE> then do nothing.</LI>
+
+<LI>Otherwise, <CODE>mysymstat = symlink_status(mypval)</CODE>.</LI>
+</UL>
+
+<H2><A NAME="directory_iterator"><CODE>directory_iterator</CODE></A></H2>
+
+<PRE>class <B>directory_iterator</B>
+    {  // walks a directory
+public:
+    typedef input_iterator_tag <B>iterator_category</B>;
+    typedef directory_entry <B>value_type</B>;
+    typedef ptrdiff_t <B>difference_type</B>;
+    typedef const value_type *<B>pointer</B>;
+    typedef const value_type& <B>reference</B>;
+
+    <B><A HREF="#directory_iterator::directory_iterator">directory_iterator</A></B>() noexcept;
+    explicit <B><A HREF="#directory_iterator::directory_iterator">directory_iterator</A></B>(const path&amp; pval);
+    <B><A HREF="#directory_iterator::directory_iterator">directory_iterator</A></B>(const path&amp; pval,
+        error_code&amp; ec) noexcept;
+    <B><A HREF="#directory_iterator::directory_iterator">directory_iterator</A></B>(const directory_iterator&amp;) = default;
+    <B><A HREF="#directory_iterator::directory_iterator">directory_iterator</A></B>(directory_iterator&amp;&amp;) noexcept = default;
+    <B>~directory_iterator</B>() = default;
+
+    directory_iterator&amp; <B><A HREF="#directory_iterator::operator_as">operator=</A></B>(const directory_iterator&amp;) = default;
+    directory_iterator&amp; <B><A HREF="#directory_iterator::operator_as">operator=</A></B>(directory_iterator&amp;&amp;) noexcept = default;
+
+    const directory_entry&amp; <B><A HREF="#directory_iterator::operator_st">operator*</A></B>() const;
+    const directory_entry* <B><A HREF="#directory_iterator::operator_ptr">operator-&gt;</A></B>() const;
+    directory_iterator&amp; <B><A HREF="#directory_iterator::operator_inc">operator++</A></B>();
+    directory_iterator&amp; <B><A HREF="#directory_iterator::operator_inc">operator++</A></B>(int);
+    directory_iterator&amp; <B><A HREF="#directory_iterator::increment">increment</A></B>(
+        error_code&amp; ec) noexcept;
+    bool <B><A HREF="#directory_iterator::operator_eq">operator==</A></B>(const directory_iterator&amp; right) const;
+    bool <B><A HREF="#directory_iterator::operator_ne">operator!=</A></B>(const directory_iterator&amp; right) const;
+
+private:
+    path mydir;    <I>exposition only</I>
+    directory_entry myentry;  <I>exposition only</I>
+    };</PRE>
+
+<P>The class describes an input iterator that sequences through
+the filenames in a directory. For an iterator <CODE>X</CODE>,
+the expression <CODE>*X</CODE> evaluates to an object of class
+<CODE><A HREF="#directory_entry">directory_entry</A></CODE>
+that wraps the filename and anything known about its status.</P>
+
+<P>The template class stores an object of type <CODE>path</CODE>,
+called <CODE>mydir</CODE> here for the purposes of exposition,
+which represents the name of the directory to be sequenced,
+and an object of type <CODE>directory_entry</CODE>
+called <CODE>myentry</CODE> here,
+which represents the current filename in the directory sequence.
+A default constructed object of type <CODE>directory_entry</CODE>
+has an empty <CODE>mydir</CODE> pathname
+and represents the end-of-sequence iterator.</P>
+
+<P>For example, given the directory <CODE>abc</CODE>
+with entries <CODE>def</CODE> and <CODE>ghi</CODE>,
+the code:</P>
+
+<PRE>for (directory_iterator next(path("abc")), end; next != end; ++next)
+    visit(next-&gt;path());</PRE>
+
+<P>will call <CODE>visit</CODE> with the arguments
+<CODE>path("abc/def")</CODE> and <CODE>path("abc/ghi")</CODE>.</P>
+
+<H3><A NAME="directory_iterator::directory_iterator"><CODE>directory_iterator::directory_iterator</CODE></A></H3>
+
+<PRE><B>directory_iterator</B>() noexcept;
+explicit <B>directory_iterator</B>(const path&amp; pval);
+<B>directory_iterator</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+<B>directory_iterator</B>(const directory_iterator&amp;) = default;
+<B>directory_iterator</B>(directory_iterator&amp;&amp;) noexcept = default;</PRE>
+
+<P>The first constructor produces an end-of-sequence iterator.
+The second and third constructors store <CODE>pval</CODE>
+in <CODE>mydir</CODE>, then attempt to open and read
+<CODE>mydir</CODE> as a directory. If successful, they store
+the first filename in the directory in <CODE>myentry</CODE>;
+otherwise they produce an end-of-sequence iterator.</P>
+
+<P>The defaulted construtors behave as expected.</P>
+
+<H3><A NAME="directory_iterator::increment"><CODE>directory_iterator::increment</CODE></A></H3>
+
+<PRE>directory_iterator&amp; <B>increment</B>(
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function attempts to advance to the next filename in the
+directory. If successful, it stores that filename in <CODE>myentry</CODE>;
+otherwise it produces an end-of-sequence iterator.</P>
+
+<H3><A NAME="directory_iterator::operator_ne"><CODE>directory_iterator::operator!=</CODE></A></H3>
+
+<PRE>bool <B>operator!=</B>(const directory_iterator&amp; right) const;</PRE>
+
+<P>The member operator returns <CODE>!(*this == right)</CODE>.</P>
+
+<H3><A NAME="directory_iterator::operator_as"><CODE>directory_iterator::operator=</CODE></A></H3>
+
+<PRE>directory_iterator&amp; <B>operator=</B>(const directory_iterator&amp;) = default;
+directory_iterator&amp; <B>operator=</B>(directory_iterator&amp;&amp;) noexcept = default;</PRE>
+
+<P>The defaulted member assignment operators behave as expected.</P>
+
+<H3><A NAME="directory_iterator::operator_eq"><CODE>directory_iterator::operator==</CODE></A></H3>
+
+<PRE>bool <B>operator==</B>(const directory_iterator&amp; right) const;</PRE>
+
+<P>The member operator returns true only if both <CODE>*this</CODE>
+and <CODE>right</CODE> are end-of-sequence iterators or both are not
+end-of-sequence-iterators.</P>
+
+<H3><A NAME="directory_iterator::operator_st"><CODE>directory_iterator::operator*</CODE></A></H3>
+
+<PRE>const directory_entry&amp; <B>operator*</B>() const;</PRE>
+
+<P>The member operator returns <CODE>myentry</CODE>.</P>
+
+<H3><A NAME="directory_iterator::operator_ptr"><CODE>directory_iterator::operator-&gt;</CODE></A></H3>
+
+<PRE>const directory_entry *<B>operator-&gt;</B>() const;</PRE>
+
+<P>The member function returns <CODE>&**this</CODE>.</P>
+
+<H3><A NAME="directory_iterator::operator_inc"><CODE>directory_iterator::operator++</CODE></A></H3>
+
+<PRE>directory_iterator&amp; <B>operator++</B>();
+directory_iterator&amp; <B>operator++</B>(int);</PRE>
+
+<P>The first member function calls <CODE>increment()</CODE>,
+then returns <CODE>*this</CODE>.
+The second member function makes a copy of the object,
+calls <CODE>increment()</CODE>, then returns the copy.</P>
+
+<H2><A NAME="directory_options"><CODE>directory_options</CODE></A></H2>
+
+<PRE>enum class <B>directory_options</B> {
+    <B>none</B> = 0, <B>follow_directory_symlink</B>
+    };</PRE>
+
+<P>The enumeration is used to convey options to the constructors for
+<CODE><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></CODE>.</P>
+
+<H2><A NAME="end"><CODE>end</CODE></A></H2>
+
+<PRE>directory_iterator&amp; <B>end</B>(const directory_iterator&amp; iter) noexcept;
+recursive_directory_iterator&amp;
+    <B>end</B>(const recursive_directory_iterator&amp; iter) noexcept;</PRE>
+
+<P>The first function returns <CODE>directory_iterator()</CODE>
+and the second function returns <CODE>recursive_directory_iterator()</CODE></P>
+
+<H2><A NAME="equivalent"><CODE>equivalent</CODE></A></H2>
+
+<PRE>bool <B>equivalent</B>(const path&amp; left, const path&amp; right);
+bool <B>equivalent</B>(const path&amp; left, const path&amp; right,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions return <CODE>true</CODE> only if
+<CODE>left</CODE> and <CODE>right</CODE> designate the same
+filesystem entity.</P>
+
+<H2><A NAME="exists"><CODE>exists</CODE></A></H2>
+
+<PRE>bool <B>exists</B>(file_status stat) noexcept;
+bool <B>exists</B>(const path&amp; pval);
+bool <B>exists</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns
+<CODE>status_known &amp;&amp;
+stat.type() != file_not_found</CODE>.
+The second and third functions return <CODE>exists(status(pval))</CODE>.</P>
+
+<H2><A NAME="file_size"><CODE>file_size</CODE></A></H2>
+
+<PRE>uintmax_t <B>file_size</B>(const path&amp; pval);
+uintmax_t <B>file_size</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions return the size in bytes of the file designated by
+<CODE>pval</CODE>, if <CODE>exists(pval) &amp;&amp; is_regular_file(pval)</CODE>
+and the file size can be determined. Otherwise they report an error and
+return <CODE>uintmax_t(-1)</CODE>.</P>
+
+<H2><A NAME="file_status"><CODE>file_status</CODE></A></H2>
+
+<PRE>class <B>file_status</B>
+    { // stores file type and permissions
+public:
+    explicit <B><A HREF="#file_status::file_status">file_status</A></B>(file_type ftype = file_type::none,
+        perms mask = perms::unknown) noexcept;
+    <B><A HREF="#file_status::file_status">file_status</A></B>(const file_status&amp;) noexcept = default;
+    <B><A HREF="#file_status::file_status">file_status</A></B>(file_status&amp;&amp;) noexcept = default;
+    <B>~file_status</B> = default;
+
+    file_status&amp; <B><A HREF="#file_status::operator_as">operator=</A></B>(const file_status&amp;) noexcept = default;
+    file_status&amp; <B><A HREF="#file_status::operator_as">operator=</A></B>(file_status&amp;&amp;) nexcept = default;
+
+    file_type <B><A HREF="#file_status::type">type</A></B>() const noexcept;
+    perms <B><A HREF="#file_status::permissions">permissions</A></B>() const noexcept;
+
+private:
+    file_type mytype;    <I>exposition only</I>
+    perms mymask;    <I>exposition only</I>
+    };</PRE>
+
+<P>The class wraps an object of type <CODE>file_type</CODE>,
+called <CODE>mytype</CODE> here for the purposes of exposition,
+which describes the type of a file, and an object of type
+<CODE>perms</CODE>, called <CODE>mymask</CODE>,
+which describes the access permissions mask for a file.</P>
+
+<H3><A NAME="file_status::file_status"><CODE>file_status::file_status</CODE></A></H3>
+
+<PRE>explicit <B>file_status</B>(file_type ftype = file_type::none,
+    perms mask = perms::unknown) noexcept;
+<B>file_status</B>(const file_status&amp;) noexcept = default;
+<B>file_status</B>(file_status&amp;&amp;) noexcept = default;</PRE>
+
+<P>The first constructor stores <CODE>ftype</CODE> in <CODE>mytype</CODE>
+and <CODE>mask</CODE> in <CODE>mymask</CODE>. The defaulted constructors
+behave as expected.</P>
+
+<H3><A NAME="file_status::operator_as"><CODE>file_status::operator=</CODE></A></H3>
+
+<PRE>file_status&amp; <B>operator=</B>(const file_status&amp;) noexcept = default;
+file_status&amp; <B>operator=</B>(file_status&amp;&amp;) nexcept = default;</PRE>
+
+<P>The defaulted member assignment operators behave as expected.</P>
+
+<H3><A NAME="file_status::permissions"><CODE>file_status::permissions</CODE></A></H3>
+
+<PRE>perms <B>permissions</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>mymask</CODE>.</P>
+
+<H3><A NAME="file_status::type"><CODE>file_status::type</CODE></A></H3>
+
+<PRE>file_type <B>type</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>mytype</CODE>.</P>
+
+<H2><A NAME="file_time_type"><CODE>file_time_type</CODE></A></H2>
+
+<PRE>typedef chrono::time_point&lt<I>unspecified-clock</I>&gt; <B>file_time_type</B>;</PRE>
+
+<P>The type definition defines the type of the return value for
+<CODE><A HREF="#last_write_time">last_write_time</A></CODE>.</P>
+
+<H2><A NAME="file_type"><CODE>file_type</CODE></A></H2>
+
+<PRE>enum class <B>file_type</B> {
+    <B>not_found</B> = -1, <B>none</B>, <B>regular</B>,
+    <B>directory</B>, <B>symlink</B>, <B>block</B>,
+    <B>character</B>, <B>fifo</B>, <B>socket</B>,
+    <B>unknown</B>
+    };</PRE>
+
+<P>The enumeration is used to describe the type of a file, as returned
+by the <CODE>type</CODE> member function in <CODE>file_status</CODE>.</P>
+
+<H2><A NAME="filesystem_error"><CODE>filesystem_error</CODE></A></H2>
+
+<PRE>class filesystem_error
+    : public system_error
+    {  // describes a filesystem error
+    <B><A HREF="#filesystem_error::filesystem_error">filesystem_error</A></B>(const string&amp; what_arg, error_code ec);
+    <B><A HREF="#filesystem_error::filesystem_error">filesystem_error</A></B>(const string&amp; what_arg,
+        const path&amp; pval1, error_code ec);
+    <B><A HREF="#filesystem_error::filesystem_error">filesystem_error</A></B>(const string&amp; what_arg,
+        const path&amp; pval1, const path&amp; pval2, error_code ec);
+
+    const path&amp; <B><A HREF="#filesystem_error::path1">path1</A></B>() const noexcept;
+    const path&amp; <B><A HREF="#filesystem_error::path2">path2</A></B>() const noexcept;
+    const char *<B><A HREF="#filesystem_error::what">what</A></B>() const noexcept;
+
+private:
+	string mymesg;    <I>exposition only</I>
+    path mypval1;    <I>exposition only</I>
+	path mypval2;    <I>exposition only</I>
+
+    };</PRE>
+
+<P>The class serves as the base class for all exceptions thrown
+to report an error in <CODE>&lt;filesystem&gt;</CODE> functions.
+It stores an object of type <CODE>string</CODE>,
+called <CODE>mymesg</CODE> here for the purposes of exposition.
+It also stores two objects of type <CODE>path</CODE>,
+called <CODE>mypval1</CODE> and <CODE>mypval2</CODE>.</P>
+
+<H3><A NAME="filesystem_error::filesystem_error"><CODE>filesystem_error::filesystem_error</CODE></A></H3>
+
+<PRE><B>filesystem_error</B>(const string&amp; what_arg, error_code ec);
+<B>filesystem_error</B>(const string&amp; what_arg,
+    const path&amp; pval1, error_code ec);
+<B>filesystem_error</B>(const string&amp; what_arg,
+    const path&amp; pval1, const path&amp; pval2, error_code ec);</PRE>
+
+<P>The first constructor constructs its message from <CODE>what_arg</CODE>
+and <CODE>ec</CODE>. The second constructor also constructs its message
+from <CODE>pval1</CODE>, which it stores in <CODE>mypval1</CODE>.
+The third constructor also constructs its message from <CODE>pval1</CODE>,
+which it stores in <CODE>mypval1</CODE>, and from <CODE>pval2</CODE>,
+which it stores in <CODE>mypval2</CODE>.</P>
+
+<H3><A NAME="filesystem_error::path1"><CODE>filesystem_error::path1</CODE></A></H3>
+
+<PRE>const path&amp; <B>path1</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>mypval1</CODE></P>
+
+<H3><A NAME="filesystem_error::path2"><CODE>filesystem_error::path2</CODE></A></H3>
+
+<PRE>const path&amp; <B>path2</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>mypval2</CODE></P>
+
+<H3><A NAME="filesystem_error::what"><CODE>filesystem_error::what</CODE></A></H3>
+
+<PRE>const char *<B>what</B>() const noexcept;</PRE>
+
+<P>The member function returns a pointer to an NTBS, preferably composed from
+<CODE>runtime_error::what()</CODE>,
+<CODE>system_error::what()</CODE>,
+<CODE>mymesg</CODE>,
+<CODE>mypval1.native_string()</CODE>,
+and <CODE>mypval2.native_string()</CODE>.</P>
+
+<H2><A NAME="hard_link_count"><CODE>hard_link_count</CODE></A></H2>
+
+<PRE>uintmax_t <B>hard_link_count</B>(const path&amp; pval);
+uintmax_t <B>hard_link_count</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function returns the number of hard links for <CODE>pval</CODE>,
+or <CODE>-1</CODE> if an error occurs.</P>
+
+<H2><A NAME="hash_value"><CODE>hash_value</CODE></A></H2>
+
+<PRE>size_t <B>hash_value</B>(const path&amp; pval) noexcept;</PRE>
+
+<P>The function returns a hash value for <CODE>pval.native()</CODE>.</P>
+
+<H2><A NAME="is_block_file"><CODE>is_block_file</CODE></A></H2>
+
+<PRE>bool <B>is_block_file</B>(file_status stat) noexcept;
+bool <B>is_block_file</B>(const path&amp; pval);
+bool <B>is_block_file</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::block</CODE>.
+The remaining functions return <CODE>is_block_file(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_character_file"><CODE>is_character_file</CODE></A></H2>
+
+<PRE>bool <B>is_character_file</B>(file_status stat) noexcept;
+bool <B>is_character_file</B>(const path&amp; pval);
+bool <B>is_character_file</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::character</CODE>.
+The remaining functions return <CODE>is_character_file(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_directory"><CODE>is_directory</CODE></A></H2>
+
+<PRE>bool <B>is_directory</B>(file_status stat) noexcept;
+bool <B>is_directory</B>(const path&amp; pval);
+bool <B>is_directory</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::directory</CODE>.
+The remaining functions return <CODE>is_directory_file(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_empty"><CODE>is_empty</CODE></A></H2>
+
+<PRE>bool <B>is_empty</B>(file_status stat) noexcept;
+bool <B>is_empty</B>(const path&amp; pval);
+bool <B>is_empty</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>If <CODE>is_directory(pval)</CODE> then the function returns
+<CODE>directory_iterator(pval) == directory_iterator()</CODE>;
+otherwise it returns <CODE>file_size(pval) == 0</CODE>.</P>
+
+<H2><A NAME="is_fifo"><CODE>is_fifo</CODE></A></H2>
+
+<PRE>bool <B>is_fifo</B>(file_status stat) noexcept;
+bool <B>is_fifo</B>(const path&amp; pval);
+bool <B>is_fifo</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::fifo</CODE>.
+The remaining functions return <CODE>is_fifo(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_other"><CODE>is_other</CODE></A></H2>
+
+<PRE>bool <B>is_other</B>(file_status stat) noexcept;
+bool <B>is_other</B>(const path&amp; pval);
+bool <B>is_other</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::other</CODE>.
+The remaining functions return <CODE>is_other(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_regular_file"><CODE>is_regular_file</CODE></A></H2>
+
+<PRE>bool <B>is_regular_file</B>(file_status stat) noexcept;
+bool <B>is_regular_file</B>(const path&amp; pval);
+bool <B>is_regular_file</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::regular</CODE>.
+The remaining functions return <CODE>is_regular_file(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_socket"><CODE>is_socket</CODE></A></H2>
+
+<PRE>bool <B>is_socket</B>(file_status stat) noexcept;
+bool <B>is_socket</B>(const path&amp; pval);
+bool <B>is_socket</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::socket</CODE>.
+The remaining functions return <CODE>is_socket(status(pval))</CODE>.</P>
+
+<H2><A NAME="is_symlink"><CODE>is_symlink</CODE></A></H2>
+
+<PRE>bool <B>is_symlink</B>(file_status stat) noexcept;
+bool <B>is_symlink</B>(const path&amp; pval);
+bool <B>is_symlink</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first function returns <CODE>stat.type() == file_type::symlink</CODE>.
+The remaining functions return <CODE>is_symlink(status(pval))</CODE>.</P>
+
+<H2><A NAME="last_write_time"><CODE>last_write_time</CODE></A></H2>
+
+<PRE>file_time_type <B>last_write_time</B>(const path&amp; pval);
+file_time_type <B>last_write_time</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+void <B>last_write_time</B>(const path&amp; pval, file_time_type new_time);
+void <B>last_write_time</B>(const path&amp; pval, file_time_type new_time,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The first two functions return the time of last data modification
+for <CODE>pval</CODE>, or <CODE>file_time_type(-1)</CODE> if an error occurs.
+The last two functions set the time of last data modification for
+<CODE>pval</CODE> to <CODE>new_time</CODE>.</P>
+
+<H2><A NAME="operator_ne"><CODE>operator!=</CODE></A></H2>
+
+<PRE>bool <B>operator!=</B>(const path&amp; left, const path&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>!(left == right)</CODE>.</P>
+
+<H2><A NAME="operator_eq"><CODE>operator==</CODE></A></H2>
+
+<PRE>bool <B>operator==</B>(const path&amp; left, const path&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>left.native() == right.native()</CODE>.</P>
+
+<H2><A NAME="operator_lt"><CODE>operator&lt;</CODE></A></H2>
+
+<PRE>bool <B>operator&lt;</B>(const path&amp; left, const path&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>left.native() &lt; right.native()</CODE>.</P>
+
+<H2><A NAME="operator_le"><CODE>operator&lt;=</CODE></A></H2>
+
+<PRE>bool <B>operator&lt;=</B>(const path&amp; left, const path&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>!(right &lt; left)</CODE>.</P>
+
+<H2><A NAME="operator_lsh"><CODE>operator&lt;&lt;</CODE></A></H2>
+
+<PRE>template&lt;class Elem, class Traits&gt;
+    basic_ostream&lt;Elem, Traits&gt;&amp;
+    <B>operator&lt;&lt;</B>(basic_ostream&lt;Elem, Traits&gt;&amp; os, const path&amp; pval);</PRE>
+
+<P>The function returns <CODE>os &lt;&lt; pval.string&lt;Elem, Traits&gt;()</CODE>.</P>
+
+<H2><A NAME="operator_gt"><CODE>operator&gt;</CODE></A></H2>
+
+<PRE>bool <B>operator&gt;</B>(const path&amp; left, const path&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>right &lt; left</CODE>.</P>
+
+<H2><A NAME="operator_ge"><CODE>operator&gt;=</CODE></A></H2>
+
+<PRE>bool <B>operator&gt;=</B>(const path&amp; left, const path&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>!(left &lt; right)</CODE>.</P>
+
+<H2><A NAME="operator_rsh"><CODE>operator&gt;&gt;</CODE></A></H2>
+
+<PRE>template&lt;class Elem, class Traits&gt;
+    basic_istream&lt;Elem, Traits&gt;&amp;
+    <B>operator&lt;&lt;</B>(basic_istream&lt;Elem, Traits&gt;&amp; is, const path&amp; pval);</PRE>
+
+<P>The function executes:</P>
+
+<PRE>basic_string&lt;Elem, Traits&gt; str;
+is &gt;&gt; str;
+pval = str;
+return (is);</PRE>
+
+<H2><A NAME="operator_sl"><CODE>operator/</CODE></A></H2>
+
+<PRE>path <B>operator/</B>(const path&amp; left, const path&amp; right);</PRE>
+
+<P>The function executes:</P>
+
+<PRE>basic_string&lt;Elem, Traits&gt; str;
+path ans = left;
+return (ans /= right);</PRE>
+
+<H2><A NAME="path"><CODE>path</CODE></A></H2>
+
+<HR>
+<P><B><CODE><A HREF="#path::append">append</A>
+&#183; <A HREF="#path::assign">assign</A>
+&#183; <A HREF="#path::begin">begin</A>
+&#183; <A HREF="#path::c_str">c_str</A>
+&#183; <A HREF="#path::clear">clear</A>
+&#183; <A HREF="#path::compare">compare</A>
+&#183; <A HREF="#path::concat">concat</A>
+&#183; <A HREF="#path::const_iterator">const_iterator</A>
+&#183; <A HREF="#path::empty">empty</A>
+&#183; <A HREF="#path::end">end</A>
+&#183; <A HREF="#path::extension">extension</A>
+&#183; <A HREF="#path::filename">filename</A>
+&#183; <A HREF="#path::generic_string">generic_string</A>
+&#183; <A HREF="#path::generic_u16string">generic_u16string</A>
+&#183; <A HREF="#path::generic_u32string">generic_u32string</A>
+&#183; <A HREF="#path::generic_u8string">generic_u8string</A>
+&#183; <A HREF="#path::generic_wstring">generic_wstring</A>
+&#183; <A HREF="#path::has_extension">has_extension</A>
+&#183; <A HREF="#path::has_filename">has_filename</A>
+&#183; <A HREF="#path::has_parent_path">has_parent_path</A>
+&#183; <A HREF="#path::has_relative_path">has_relative_path</A>
+&#183; <A HREF="#path::has_root_directory">has_root_directory</A>
+&#183; <A HREF="#path::has_root_name">has_root_name</A>
+&#183; <A HREF="#path::has_root_path">has_root_path</A>
+&#183; <A HREF="#path::has_stem">has_stem</A>
+&#183; <A HREF="#path::is_absolute">is_absolute</A>
+&#183; <A HREF="#path::is_relative">is_relative</A>
+&#183; <A HREF="#path::iterator">iterator</A>
+&#183; <A HREF="#path::make_preferred">make_preferred</A>
+&#183; <A HREF="#path::native">native</A>
+&#183; <A HREF="#path::operator_string_type">operator string_type</A>
+&#183; <A HREF="#path::operator_pas">operator+=</A>
+&#183; <A HREF="#path::operator_sleq">operator/=</A>
+&#183; <A HREF="#path::operator_as">operator=</A>
+&#183; <A HREF="#path::parent_path">parent_path</A>
+&#183; <A HREF="#path::path">path</A>
+&#183; <A HREF="#path::preferred_separator">preferred_separator</A>
+&#183; <A HREF="#path::relative_path">relative_path</A>
+&#183; <A HREF="#path::remove_filename">remove_filename</A>
+&#183; <A HREF="#path::replace_extension">replace_extension</A>
+&#183; <A HREF="#path::replace_filename">replace_filename</A>
+&#183; <A HREF="#path::root_directory">root_directory</A>
+&#183; <A HREF="#path::root_name">root_name</A>
+&#183; <A HREF="#path::root_path">root_path</A>
+&#183; <A HREF="#path::stem">stem</A>
+&#183; <A HREF="#path::string">string</A>
+&#183; <A HREF="#path::string_type">string_type</A>
+&#183; <A HREF="#path::swap">swap</A>
+&#183; <A HREF="#path::u16string">u16string</A>
+&#183; <A HREF="#path::u32string">u32string</A>
+&#183; <A HREF="#path::u8string">u8string</A>
+&#183; <A HREF="#path::value_type">value_type</A>
+&#183; <A HREF="#path::wstring">wstring</A>
+</CODE></B></P>
+<HR>
+
+<PRE>class path
+    {  // stores a path name
+public:
+#if <B>_WIN32_C_LIB</B>
+    typedef wchar_t <B><A HREF="#path::value_type">value_type</A></B>;
+    static constexpr value_type <B><A HREF="#path::preferred_separator">preferred_separator</A></B> == L'\\';
+#else <B>// assume Posix</B>
+    typedef char <B><A HREF="#path::value_type">value_type</A></B>;
+    static constexpr value_type <B><A HREF="#path::preferred_separator">preferred_separator</A></B> == '/';
+#endif <B>// filesystem model now defined</B>
+    typedef basic_string&lt;value_type&gt; <B><A HREF="#path::string_type">string_type</A></B>;
+
+    <B><A HREF="#path::path">path</A></B>();
+    <B><A HREF="#path::path">path</A></B>(const path&amp; right);
+    <B><A HREF="#path::path">path</A></B>(path&amp;&amp; right) noexcept;
+    template&lt;class Source&gt;
+        <B><A HREF="#path::path">path</A></B>(const Source&amp; source);
+    template&lt;class Source&gt;
+        <B><A HREF="#path::path">path</A></B>(const Source&amp; source, const locale&amp; loc);
+    template&lt;class InIt&gt;
+        <B><A HREF="#path::path">path</A></B>(InIt first, InIt last);
+    template&lt;class InIt&gt;
+        <B><A HREF="#path::path">path</A></B>(InIt first, InIt last, const locale&amp; loc);
+    <B>~path</B>();
+
+    path&amp; <B><A HREF="#path::operator_as">operator=</A></B>(const path&amp; right);
+    path&amp; <B><A HREF="#path::operator_as">operator=</A></B>(path&amp;&amp; right) noexcept;
+    template&lt;class Source&gt;
+        path&amp; <B><A HREF="#path::operator_as">operator=</A></B>(const Source&amp; source);
+    template&lt;class Source&gt;
+        path&amp; <B><A HREF="#path::assign">assign</A></B>(const Source&amp; source);
+    template&lt;class InIt&gt;
+        path&amp <B><A HREF="#path::assign">assign</A></B>(InIt first, InIt last);
+
+    path&amp; <B><A HREF="#path::operator_sleq">operator/=</A></B>(const path&amp; right);
+    template&lt;class Source&gt;
+        path&amp; <B><A HREF="#path::operator_sleq">operator/=</A></B>(const Source&amp; source);
+    template&lt;class Source&gt;
+        path&amp; <B><A HREF="#path::append">append</A></B>(const Source&amp; source);
+    template&lt;class InIt&gt;
+        path&amp <B><A HREF="#path::append">append</A></B>(InIt first, InIt last);
+
+    path&amp; <B><A HREF="#path::operator_pas">operator+=</A></B>(const path&amp; right);
+    path&amp; <B><A HREF="#path::operator_pas">operator+=</A></B>(const string_type&amp; str);
+    path&amp; <B><A HREF="#path::operator_pas">operator+=</A></B>(const value_type *ptr);
+    path&amp; <B><A HREF="#path::operator_pas">operator+=</A></B>(value_type elem);
+    template&lt;class Source&gt;
+        path&amp; <B><A HREF="#path::operator_pas">operator+=</A></B>(const Source&amp; source);
+    template&lt;class Elem&gt;
+        path&amp; <B><A HREF="#path::operator_pas">operator+=</A></B>(Elem elem);
+    template&lt;class Source&gt;
+        path&amp; <B><A HREF="#path::concat">concat</A></B>(const Source&amp; source);
+    template&lt;class InIt&gt;
+        path&amp <B><A HREF="#path::concat">concat</A></B>(InIt first, InIt last);
+
+    void <B><A HREF="#path::clear">clear</A></B>() noexcept;
+    path&amp; <B><A HREF="#path::make_preferred">make_preferred</A></B>();
+    path&amp; <B><A HREF="#path::remove_filename">remove_filename</A></B>();
+    path&amp; <B><A HREF="#path::replace_filename">replace_filename</A></B>(const path&amp; pval);
+    path&amp; <B><A HREF="#path::replace_extension">replace_extension</A></B>(const path&amp; newext = path());
+    void <B><A HREF="#path::swap">swap</A></B>(path &amp; right) noexcept;
+
+    const string_type&amp; <B><A HREF="#path::native">native</A></B>() const noexcept;
+    const value_type&amp; *<B><A HREF="#path::c_str">c_str</A></B>() const noexcept;
+    <B><A HREF="#path::operator_string_type">operator string_type</A></B>() const;
+
+    template&lt;class Elem,
+        class Traits = char_traits&lt;Elem&gt;,
+        class Alloc = allocator&lt;Elem&gt;&gt;
+        basic_string&lt;Elem, Traits, Alloc&gt;
+            <B><A HREF="#path::string">string</A></B>(const Alloc&amp; al = Alloc()) const;
+    STD string <B><A HREF="#path::string">string</A></B>() const;
+    STD wstring <B><A HREF="#path::wstring">wstring</A></B>() const;
+    STD string <B><A HREF="#path::u8string">u8string</A></B>() const;
+    STD u16string <B><A HREF="#path::u16string">u16string</A></B>() const;
+    STD u32string <B><A HREF="#path::u32string">u32string</A></B>() const;
+
+    template&lt;class Elem,
+        class Traits = char_traits&lt;Elem&gt;,
+        class Alloc = allocator&lt;Elem&gt;&gt;
+        basic_string&lt;Elem, Traits, Alloc&gt;
+            <B><A HREF="#path::generic_string">generic_string</A></B>(const Alloc&amp; al = Alloc()) const;
+    STD string <B><A HREF="#path::generic_string">generic_string</A></B>() const;
+    STD wstring <B><A HREF="#path::generic_wstring">generic_wstring</A></B>() const;
+    STD string <B><A HREF="#path::generic_u8string">generic_u8string</A></B>() const;
+    STD u16string <B><A HREF="#path::generic_u16string">generic_u16string</A></B>() const;
+    STD u32string <B><A HREF="#path::generic_u32string">generic_u32string</A></B>() const;
+
+    int <B><A HREF="#path::compare">compare</A></B>(const path&amp; pval) const noexcept;
+    int <B><A HREF="#path::compare">compare</A></B>(const string_type&amp; str) const;
+    int <B><A HREF="#path::compare">compare</A></B>(const value_type *ptr) const;
+
+    path <B><A HREF="#path::root_name">root_name</A></B>() const;
+    path <B><A HREF="#path::root_directory">root_directory</A></B>() const;
+    path <B><A HREF="#path::root_path">root_path</A></B>() const;
+    path <B><A HREF="#path::relative_path">relative_path</A></B>() const;
+    path <B><A HREF="#path::parent_path">parent_path</A></B>() const;
+    path <B><A HREF="#path::filename">filename</A></B>() const;
+    path <B><A HREF="#path::stem">stem</A></B>() const;
+    path <B><A HREF="#path::extension">extension</A></B>() const;
+
+    bool <B><A HREF="#path::empty">empty</A></B>() const noexcept;
+    bool <B><A HREF="#path::has_root_name">has_root_name</A></B>() const;
+    bool <B><A HREF="#path::has_root_directory">has_root_directory</A></B>() const;
+    bool <B><A HREF="#path::has_root_path">has_root_path</A></B>() const;
+    bool <B><A HREF="#path::has_relative_path">has_relative_path</A></B>() const;
+    bool <B><A HREF="#path::has_parent_path">has_parent_path</A></B>() const;
+    bool <B><A HREF="#path::has_filename">has_filename</A></B>() const;
+    bool <B><A HREF="#path::has_stem">has_stem</A></B>() const;
+    bool <B><A HREF="#path::has_extension">has_extension</A></B>() const;
+    bool <B><A HREF="#path::is_absolute">is_absolute</A></B>() const;
+    bool <B><A HREF="#path::is_relative">is_relative</A></B>() const;
+
+    class <B><A HREF="#path::iterator">iterator</A></B>;
+    typedef iterator <B><A HREF="#path::const_iterator">const_iterator</A></B>;
+    iterator <B><A HREF="#path::begin">begin</A></B>() const;
+    iterator <B><A HREF="#path::end">end</A></B>() const;
+
+private:
+    string_type myname;    <I>exposition only</I>
+    };</PRE>
+
+<P>The class stores an object of type <CODE>string_type</CODE>,
+called <CODE>myname</CODE> here for the purposes of exposition,
+suitable for use as a <A HREF="#pathname">pathname</A>.
+<CODE>string_type</CODE> is a
+synonym for <CODE>basic_string&lt;value_type&gt;</CODE>,
+where <CODE>value_type</CODE> is a synonym for <CODE>char</CODE>
+under Windows or <CODE>wchar_t</CODE> under Posix.</P>
+
+<H3><A NAME="path::append"><CODE>path::append</CODE></A></H3>
+
+<PRE>template&lt;class Source&gt;
+    path&amp; <B>append</B>(const Source&amp; source);
+template&lt;class InIt&gt;
+    path&amp <B>append</B>(InIt first, InIt last);</PRE>
+
+<P>The member functions append the specified sequence
+to <CODE>mypath</CODE>, converted and inserting a
+<CODE>preferred_separator</CODE> as needed.</P>
+
+<H3><A NAME="path::assign"><CODE>path::assign</CODE></A></H3>
+
+<PRE>template&lt;class Source&gt;
+    path&amp; <B>assign</B>(const Source&amp; source);
+template&lt;class InIt&gt;
+    path&amp <B>assign</B>(InIt first, InIt last);</PRE>
+
+<P>The member functions replace <CODE>mypath</CODE> with the
+specified sequence, converted as needed.</P>
+
+<H3><A NAME="path::begin"><CODE>path::begin</CODE></A></H3>
+
+<PRE>iterator <B>begin</B>() const;</PRE>
+
+<P>The member function returns a <CODE>path::iterator</CODE> designating
+the first path element in the pathname, if present.</P>
+
+<H3><A NAME="path::c_str"><CODE>path::c_str</CODE></A></H3>
+
+<PRE>const value_type&amp; *<B>c_str</B>() const noexcept;</PRE>
+
+<P>The member function returns a pointer to the first character in
+<CODE>mypath</CODE>.</P>
+
+<H3><A NAME="path::clear"><CODE>path::clear</CODE></A></H3>
+
+<PRE>void <B>clear</B>() noexcept;</PRE>
+
+<P>The member function executes <CODE>mypath.clear()</CODE>.</P>
+
+<H3><A NAME="path::compare"><CODE>path::compare</CODE></A></H3>
+
+<PRE>int <B>compare</B>(const path&amp; pval) const noexcept;
+int <B>compare</B>(const string_type&amp; str) const;
+int <B>compare</B>(const value_type *ptr) const;</PRE>
+
+<P>The first function returns <CODE>mypath.compare(pval.native())</CODE>.
+The second function returns <CODE>mypath.compare(str)</CODE>.
+The third function returns <CODE>mypath.compare(ptr)</CODE>.</P>
+
+<H3><A NAME="path::concat"><CODE>path::concat</CODE></A></H3>
+
+<PRE>template&lt;class Source&gt;
+    path&amp; <B>concat</B>(const Source&amp; source);
+template&lt;class InIt&gt;
+    path&amp <B>concat</B>(InIt first, InIt last);</PRE>
+
+<P>The member functions append the specified sequence
+to <CODE>mypath</CODE>, converted
+(but <I>not</I> inserting a separator) as needed.</P>
+
+<H3><A NAME="path::const_iterator"><CODE>path::const_iterator</CODE></A></H3>
+
+<PRE>typedef iterator <B>const_iterator</B>;</PRE>
+
+<P>The type is a synonym for <CODE>iterator</CODE>.</P>
+
+<H3><A NAME="path::empty"><CODE>path::empty</CODE></A></H3>
+
+<PRE>bool <B>empty</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>mypath.empty()</CODE>.</P>
+
+<H3><A NAME="path::end"><CODE>path::end</CODE></A></H3>
+
+<PRE>iterator <B>end</B>() const;</PRE>
+
+<P>The member function returns an end-of-sequence iterator of type
+<CODE>iterator</CODE>.</P>
+
+<H3><A NAME="path::extension"><CODE>path::extension</CODE></A></H3>
+
+<PRE>path <B>extension</B>() const;</PRE>
+
+<P>The member function returns the suffix of <CODE>filename()</CODE>
+<CODE>X</CODE> such that:</P>
+
+<UL>
+<LI>If <CODE>X == path(".") || X == path("..")</CODE>
+or if <CODE>X</CODE> contains no dot, the suffix is empty.</LI>
+
+<LI>Otherwise, the suffix begins with (and includes) the
+rightmost dot.</LI>
+</UL>
+
+<H3><A NAME="path::filename"><CODE>path::filename</CODE></A></H3>
+
+<PRE>path <B>filename</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#root directory">root directory</A> component
+of <CODE>myname</CODE>, specifically
+<CODE>empty() ? path() : *--end()</CODE>.
+The component may be empty.</P>
+
+<H3><A NAME="path::generic_string"><CODE>path::generic_string</CODE></A></H3>
+
+<PRE>template&lt;class Elem,
+    class Traits = char_traits&lt;Elem&gt;,
+    class Alloc = allocator&lt;Elem&gt;&gt;
+    basic_string&lt;Elem, Traits, Alloc&gt;
+        <B>generic_string</B>(const Alloc&amp; al = Alloc()) const;
+STD string <B>generic_string</B>() const;</PRE>
+
+<P>The member function returns
+<CODE>this-&gt;string&lt;Elem, Traits, Alloc&gt;(_Al)</CODE>
+with (under Windows) any backslash converted to a forward slash.</P>
+
+<H3><A NAME="path::generic_u16string"><CODE>path::generic_u16string</CODE></A></H3>
+
+<PRE>STD u16string <B>generic_u16string</B>() const;</PRE>
+
+<P>The member function returns <CODE>u16string()</CODE>
+with (under Windows) any backslash converted to a forward slash.</P>
+
+<H3><A NAME="path::generic_u32string"><CODE>path::generic_u32string</CODE></A></H3>
+
+<PRE>STD u32string <B>generic_u32string</B>() const;</PRE>
+
+<P>The member function returns <CODE>u32string()</CODE>
+with (under Windows) any backslash converted to a forward slash.</P>
+
+<H3><A NAME="path::generic_u8string"><CODE>path::generic_u8string</CODE></A></H3>
+
+<PRE>STD string <B>generic_u8string</B>() const;</PRE>
+
+<P>The member function returns <CODE>u8string()</CODE>
+with (under Windows) any backslash converted to a forward slash.</P>
+
+<H3><A NAME="path::generic_wstring"><CODE>path::generic_wstring</CODE></A></H3>
+
+<PRE>STD wstring <B>generic_wstring</B>() const;</PRE>
+
+<P>The member function returns <CODE>wstring()</CODE>
+with (under Windows) any backslash converted to a forward slash.</P>
+
+<H3><A NAME="path::has_extension"><CODE>path::has_extension</CODE></A></H3>
+
+<PRE>bool <B>has_extension</B>() const;</PRE>
+
+<P>The member function returns <CODE>!extension().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_filename"><CODE>path::has_filename</CODE></A></H3>
+
+<PRE>bool <B>has_filename</B>() const;</PRE>
+
+<P>The member function returns <CODE>!filename().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_parent_path"><CODE>path::has_parent_path</CODE></A></H3>
+
+<PRE>bool <B>has_parent_path</B>() const;</PRE>
+
+<P>The member function returns <CODE>!parent_path().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_relative_path"><CODE>path::has_relative_path</CODE></A></H3>
+
+<PRE>bool <B>has_relative_path</B>() const;</PRE>
+
+<P>The member function returns <CODE>!relative_path().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_root_directory"><CODE>path::has_root_directory</CODE></A></H3>
+
+<PRE>bool <B>has_root_directory</B>() const;</PRE>
+
+<P>The member function returns <CODE>!root_directory().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_root_name"><CODE>path::has_root_name</CODE></A></H3>
+
+<PRE>bool <B>has_root_name</B>() const;</PRE>
+
+<P>The member function returns <CODE>!root_name().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_root_path"><CODE>path::has_root_path</CODE></A></H3>
+
+<PRE>bool <B>has_root_path</B>() const;</PRE>
+
+<P>The member function returns <CODE>!root_path().empty()</CODE>.</P>
+
+<H3><A NAME="path::has_stem"><CODE>path::has_stem</CODE></A></H3>
+
+<PRE>bool <B>has_stem</B>() const;</PRE>
+
+<P>The member function returns <CODE>!stem().empty()</CODE>.</P>
+
+<H3><A NAME="path::is_absolute"><CODE>path::is_absolute</CODE></A></H3>
+
+<PRE>bool <B>is_absolute</B>() const;</PRE>
+
+<P>For Windows, the function returns
+<CODE>has_root_name() &amp;&amp; has_root_directory()</CODE>.
+For Posix, the function returns <CODE>has_root_directory()</CODE>.</P>
+
+<H3><A NAME="path::is_relative"><CODE>path::is_relative</CODE></A></H3>
+
+<PRE>bool <B>is_relative</B>() const;</PRE>
+
+<P>The member function returns <CODE>!is_absolute()</CODE>.</P>
+
+<H3><A NAME="path::iterator"><CODE>path::iterator</CODE></A></H3>
+
+<PRE>class <B>iterator</B>
+    {	// bidirectional iterator for path
+    typedef bidirectional_iterator_tag <B>iterator_category</B>;
+    typedef path_type <B>value_type</B>;
+    typedef ptrdiff_t <B>difference_type</B>;
+    typedef const value_type *<B>pointer</B>;
+    typedef const value_type& <B>reference</B>;
+    .....
+    };</PRE>
+
+<P>The class describes a bidirectional constant iterator that designates the
+<B><A NAME="path component">path components</A></B> of <CODE>myname</CODE>
+in the sequence:</P>
+
+<UL>
+<LI>the <A HREF="#root name">root name</A>, if present</LI>
+
+<LI>the <A HREF="#root directory">root directory</A>, if present</LI>
+
+<LI>the remaining directory elements of the
+<A HREF="#parent path">parent path</A>, if present, ending with</LI>
+
+<LI>the <A HREF="#filename">filename</A>, if present</LI>
+</UL>
+
+<P>For <CODE>pval</CODE> an object of type <CODE>path</CODE>:</P>
+
+<UL>
+<LI><CODE>path::iterator X = pval.begin()</CODE> designates the
+first path element in the pathname, if present.</LI>
+
+<LI><CODE>X == pval.end()</CODE> is <CODE>true</CODE>
+when <CODE>X</CODE> points just past the end of the sequence of components.</LI>
+
+<LI><CODE>*X</CODE> returns a string that matches
+the current component</LI>
+
+<LI><CODE>++X</CODE> designates the next component in the sequence,
+if present.</LI>
+
+<LI><CODE>--X</CODE> designates the preceding component in the sequence,
+if present.</LI>
+</UL>
+
+<P>Altering <CODE>myname</CODE> invalidates all iterators
+designating elements in <CODE>myname</CODE>.</P>
+
+<H3><A NAME="path::make_preferred"><CODE>path::make_preferred</CODE></A></H3>
+
+<PRE>path&amp; <B>make_preferred</B>();</PRE>
+
+<P>The member function converts each separator to a
+<CODE>preferred_separator</CODE> as needed.</P>
+
+<H3><A NAME="path::native"><CODE>path::native</CODE></A></H3>
+
+<PRE>const string_type&amp; <B>native</B>() const noexcept;</PRE>
+
+<P>The member function returns <CODE>myname</CODE>.</P>
+
+<H3><A NAME="path::operator_as"><CODE>path::operator=</CODE></A></H3>
+
+<PRE>path&amp; <B>operator=</B>(const path&amp; right);
+path&amp; <B>operator=</B>(path&amp;&amp; right) noexcept;
+template&lt;class Source&gt;
+    path&amp; <B>operator=</B>(const Source&amp; source);</PRE>
+
+<P>The first member operator copies <CODE>right.myname</CODE>
+to <CODE>myname</CODE>. The second member operator moves
+<CODE>right.myname</CODE> to <CODE>myname</CODE>. The third
+member operator behaves the same as <CODE>*this = path(source)</CODE>.</P>
+
+<H3><A NAME="path::operator_pas"><CODE>path::operator+=</CODE></A></H3>
+
+<PRE>path&amp; <B>operator+=</B>(const path&amp; right);
+path&amp; <B>operator+=</B>(const string_type&amp; str);
+path&amp; <B>operator+=</B>(const value_type *ptr);
+path&amp; <B>operator+=</B>(value_type elem);
+template&lt;class Source&gt;
+    path&amp; <B>operator+=</B>(const Source&amp; source);
+template&lt;class Elem&gt;
+    path&amp; <B>operator+=</B>(Elem elem);</PRE>
+
+<P>The member functions behave the same as the following
+corresponding expressions:</P>
+
+<PRE>concat(right);
+concat(path(str));
+concat(ptr);
+concat(string_type(1, elem));
+concat(source);
+concat(path(basic_string&lt;Elem&gt;(1, elem)));</PRE>
+
+<H3><A NAME="path::operator_sleq"><CODE>path::operator/=</CODE></A></H3>
+
+<PRE>path&amp; <B>operator/=</B>(const path&amp; right);
+template&lt;class Source&gt;
+    path&amp; <B>operator/=</B>(const Source&amp; source);</PRE>
+
+<P>The member functions behave the same as the following
+corresponding expressions:</P>
+
+<PRE>append(right);
+append(source);</PRE>
+
+<H3><A NAME="path::operator_string_type"><CODE>path::operator string_type</CODE></A></H3>
+
+<PRE><B>operator string_type</B>() const;</PRE>
+
+<P>The member operator returns <CODE>myname</CODE>.</P>
+
+<H3><A NAME="path::parent_path"><CODE>path::parent_path</CODE></A></H3>
+
+<PRE>path <B>parent_path</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#parent path">parent path</A> component
+of <CODE>myname</CODE>, specifically the prefix of
+<CODE>myname</CODE> after removing <CODE>filename().native()</CODE>
+and any immediately preceding directory separators.
+(Equally, if <CODE>begin() != end()</CODE>, it is the combining of
+all elements in the range <CODE>[begin(), --end())</CODE> by
+successively applying <CODE>operator/=</CODE>.)
+The component may be empty.</P>
+
+<H3><A NAME="path::path"><CODE>path::path</CODE></A></H3>
+
+<PRE><B>path</B>();
+<B>path</B>(const path&amp; right);
+<B>path</B>(path&amp;&amp; right) noexcept;
+template&lt;class Source&gt;
+    <B>path</B>(const Source&amp; source);
+template&lt;class Source&gt;
+    <B>path</B>(const Source&amp; source, const locale&amp; loc);
+template&lt;class InIt&gt;
+    <B>path</B>(InIt first, InIt last);
+template&lt;class InIt&gt;
+    <B>path</B>(InIt first, InIt last, const locale&amp; loc);</PRE>
+
+<P>The constructors all construct <CODE>myname</CODE> in various ways:</P>
+
+<UL>
+<LI>For <CODE>path()</CODE>
+it is <CODE>myname()</CODE>.</LI>
+
+<LI>For <CODE>path(const path&amp; right)</CODE>
+it is <CODE>myname(right.myname)</CODE>.</LI>
+
+<LI>For <CODE>path(path&amp;&amp; right)</CODE>
+it is <CODE>myname(right.myname)</CODE>.</LI>
+
+<LI>For <CODE>template&lt;class Source&gt;
+path(const Source&amp; source)</CODE>
+it is <CODE>myname(source)</CODE>.</LI>
+
+<LI>For <CODE>template&lt;class Source&gt;
+path(const Source&amp; source, const locale&amp; loc)</CODE>
+it is <CODE>myname(source)</CODE>,
+obtaining any needed <CODE>codecvt</CODE> facets from <CODE>loc</CODE>.</LI>
+
+<LI>For <CODE>template&lt;class InIt&gt;
+path(InIt first, InIt last)</CODE>
+it is <CODE>myname(first, last)</CODE>.</LI>
+
+<LI>For <CODE>template&lt;class InIt&gt;
+path(InIt first, InIt last, const locale&amp; loc)</CODE>
+it is <CODE>myname(first, last)</CODE>,
+obtaining any needed <CODE>codecvt</CODE> facets from <CODE>loc</CODE>.</LI>
+</UL>
+
+<H3><A NAME="path::preferred_separator"><CODE>path::preferred_separator</CODE></A></H3>
+
+<PRE>#if <B>_WIN32_C_LIB</B>
+static constexpr value_type <B>preferred_separator</B> == L'\\';
+#else <B>// assume Posix</B>
+static constexpr value_type <B>preferred_separator</B> == '/';
+#endif <B>// filesystem model now defined</B></PRE>
+
+<P>The constant object gives the preferred character for separating
+path components, depending on the host operating system.
+Note that it is equally permissible in most contexts under Windows
+to use <CODE>L'/'</CODE> in its place.</P>
+
+<H3><A NAME="path::relative_path"><CODE>path::relative_path</CODE></A></H3>
+
+<PRE>path <B>relative_path</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#relative path">relative path</A> component
+of <CODE>myname</CODE>, specifically the suffix of
+<CODE>myname</CODE> after removing <CODE>root_path().native()</CODE>
+and any immediately subsequent redundant directory separators.
+The component may be empty.</P>
+
+<H3><A NAME="path::remove_filename"><CODE>path::remove_filename</CODE></A></H3>
+
+<PRE>path&amp; <B>remove_filename</B>();</PRE>
+
+<P>The member function returns a path containing the prefix of
+<CODE>myname</CODE> after removing <CODE>filename().native()</CODE>
+and any immediately previous directory separators.</P>
+
+<H3><A NAME="path::replace_extension"><CODE>path::replace_extension</CODE></A></H3>
+
+<PRE>path&amp; <B>replace_extension</B>(const path&amp; newext = path());</PRE>
+
+<P>The member function first removes the suffix
+<CODE>extension().native()</CODE> from <CODE>myname</CODE>.
+Then if <CODE>!newext.empty() &amp;&amp; newext[0] != dot</CODE>
+(where <CODE>dot</CODE> is <CODE>*path(".").c_str()</CODE>),
+then <CODE>dot</CODE> is appended to <CODE>myname</CODE>.
+Then <CODE>newext</CODE> is appended to <CODE>myname</CODE>.</P>
+
+<H3><A NAME="path::replace_filename"><CODE>path::replace_filename</CODE></A></H3>
+
+<PRE>path&amp; <B>replace_filename</B>(const path&amp; pval);</PRE>
+
+<P>The member function executes:</P>
+
+<PRE>remove_filename();
+*this /= pval;
+return (*this);</PRE>
+
+<H3><A NAME="path::root_directory"><CODE>path::root_directory</CODE></A></H3>
+
+<PRE>path <B>root_directory</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#root directory">root directory</A> component
+of <CODE>myname</CODE>. The component may be empty.</P>
+
+<H3><A NAME="path::root_name"><CODE>path::root_name</CODE></A></H3>
+
+<PRE>path <B>root_name</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#root name">root name</A> component
+of <CODE>myname</CODE>. The component may be empty.</P>
+
+<H3><A NAME="path::root_path"><CODE>path::root_path</CODE></A></H3>
+
+<PRE>path <B>root_path</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#root path">root path</A> component
+of <CODE>myname</CODE>, specifically <CODE>root_name() / root_directory</CODE>.
+The component may be empty.</P>
+
+<H3><A NAME="path::stem"><CODE>path::stem</CODE></A></H3>
+
+<PRE>path <B>stem</B>() const;</PRE>
+
+<P>The member function returns the
+<A HREF="#stem">stem</A> component
+of <CODE>myname</CODE>, specifically <CODE>filename().native()</CODE>
+with any trailing <CODE>extension().native()</CODE> removed.
+The component may be empty.</P>
+
+<H3><A NAME="path::string"><CODE>path::string</CODE></A></H3>
+
+<PRE>template&lt;class Elem,
+    class Traits = char_traits&lt;Elem&gt;,
+    class Alloc = allocator&lt;Elem&gt;&gt;
+    basic_string&lt;Elem, Traits, Alloc&gt;
+        <B>string</B>(const Alloc&amp; al = Alloc()) const;
+STD string <B>string</B>() const;</PRE>
+
+<P>The first (template) member function converts the sequence
+stored in <CODE>mypath</CODE> the same way as:</P>
+
+<UL>
+<LI><CODE><A HREF="#path::string">string</A>()</CODE> for
+<CODE>string&lt;char, Traits, Alloc&gt;</CODE>()</LI>
+
+<LI><CODE><A HREF="#path::wstring">wstring</A>()</CODE> for
+<CODE>string&lt;wchar_t, Traits, Alloc&gt;</CODE>()</LI>
+
+<LI><CODE><A HREF="#path::u16string">u16string</A>()</CODE> for
+<CODE>string&lt;char16_t, Traits, Alloc&gt;</CODE>()</LI>
+
+<LI><CODE><A HREF="#path::u32string">u32string</A>()</CODE> for
+<CODE>string&lt;char32_t, Traits, Alloc&gt;</CODE>()</LI>
+</UL>
+
+<P>The second member function converts the sequence stored in <CODE>mypath</CODE>
+to the encoding favored by the host system for a <CODE>char</CODE>
+sequence and returns it stored in an object of type <CODE>string</CODE>.</P>
+
+<H3><A NAME="path::string_type"><CODE>path::string_type</CODE></A></H3>
+
+<PRE>typedef basic_string&lt;value_type&gt; <B>string_type</B>;</PRE>
+
+<P>The type is a synonym for <CODE>basic_string&lt;value_type&gt;</CODE>.</P>
+
+<H3><A NAME="path::swap"><CODE>path::swap</CODE></A></H3>
+
+<PRE>void <B>swap</B>(path &amp; right) noexcept;</PRE>
+
+<P>Executes <CODE>swap(mypath, right.mypath)</CODE>.</P>
+
+<H3><A NAME="path::u16string"><CODE>path::u16string</CODE></A></H3>
+
+<PRE>STD u16string <B>u16string</B>() const;</PRE>
+
+<P>The member function converts the sequence stored in <CODE>mypath</CODE>
+to UTF-16 and returns it stored in an object of type <CODE>u16string</CODE>.</P>
+
+<H3><A NAME="path::u32string"><CODE>path::u32string</CODE></A></H3>
+
+<PRE>STD u32string <B>u32string</B>() const;</PRE>
+
+<P>The member function converts the sequence stored in <CODE>mypath</CODE>
+to UTF-32 and returns it stored in an object of type <CODE>u32string</CODE>.</P>
+
+<H3><A NAME="path::u8string"><CODE>path::u8string</CODE></A></H3>
+
+<PRE>STD string <B>u8string</B>() const;</PRE>
+
+<P>The member function converts the sequence stored in <CODE>mypath</CODE>
+to UTF-8 and returns it stored in an object of type <CODE>u8string</CODE>.</P>
+
+<H3><A NAME="path::value_type"><CODE>path::value_type</CODE></A></H3>
+
+<PRE>#if _WIN32_C_LIB
+typedef wchar_t <B>value_type</B>;
+#else // assume Posix
+typedef char <B>value_type</B>;
+#endif // filesystem model now defined</PRE>
+
+<P>The type describes the path elements favored by the host operating
+system.</P>
+
+<H3><A NAME="path::wstring"><CODE>path::wstring</CODE></A></H3>
+
+<PRE>STD wstring <B>wstring</B>() const;</PRE>
+
+<P>The member function converts the sequence stored in <CODE>mypath</CODE>
+to the encoding favored by the host system for a <CODE>wchar_t</CODE>
+sequence and returns it stored in an object of type <CODE>wstring</CODE>.</P>
+
+<H2><A NAME="permissions"><CODE>permissions</CODE></A></H2>
+
+<PRE>void <B>permissions</B>(const path&amp; pval, perms mask);
+void <B>permissions</B>(const path&amp; pval, perms mask,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions set the permissions for the pathname designated
+by <CODE>pval</CODE> to <CODE>mask &amp; perms::mask</CODE> under control of
+<CODE>perms &amp; (perms::add_perms | perms::remove_perms)</CODE>.
+<CODE>mask</CODE> shall contain at most one of
+<CODE>perms::add_perms</CODE> and <CODE>perms::remove_perms</CODE>.</P>
+
+<P>If <CODE>mask &amp; perms::add_perms</CODE> the functions set the
+permissions to <CODE>status(pval).permissions() | mask &amp; perms::mask</CODE>.
+Otherwise, if <CODE>mask &amp; perms::remove_perms</CODE> the functions set the
+permissions to <CODE>status(pval).permissions() &amp
+~(mask &amp; perms::mask)</CODE>.
+Otherwise, the functions set the permissions to <CODE>mask &amp; perms::mask</CODE>.</P>
+
+<H2><A NAME="perms"><CODE>perms</CODE></A></H2>
+
+<PRE>enum class <B>perms</B> {
+    <B>none</B> = 0,
+    <B>owner_read</B> = 0400, <B>owner_write</B> = 0200,
+    <B>owner_exec</B> = 0100, <B>owner_all</B> = 0700,
+    <B>group_read</B> = 040, <B>group_write</B> = 020,
+    <B>group_exec</B> = 010, <B>group_all</B> = 070,
+    <B>others_read</B> = 04, <B>others_write</B> = 02,
+    <B>others_exec</B> = 01, <B>others_all</B> = 07,
+    <B>all</B> = 0777,
+    <B>set_uid</B> = 04000, <B>set_gid</B> = 02000,
+    <B>sticky_bit</B> = 01000,
+    <B>mask</B> = 07777, <B>unknown</B> = 0xffff,
+    <B>add_perms</B> = 0x10000, <B>remove_perms</B> = 0x2000,
+    <B>resolve_symlinks</B> = 0x40000
+    };</PRE>
+
+<P>The enumeration is a <A HREF="lib_cpp.html#bitmask type">bitmask type</A>
+used to convey permissions and options to
+<CODE><A HREF="#permissions">permissions</A></CODE>.</P>
+
+<H2><A NAME="read_symlink"><CODE>read_symlink</CODE></A></H2>
+
+<PRE>path <B>read_symlink</B>(const path&amp; pval);
+path <B>read_symlink</B>(const path&amp; pval.
+    error_code&amp; ec);</PRE>
+
+<P>The functions report an error and return <CODE>path()</CODE> if <CODE>!is_symlink(pval)</CODE>. Otherwise, the functions return
+an object of type <CODE>path</CODE> containing the symbolic link.</P>
+
+<H2><A NAME="recursive_directory_iterator"><CODE>recursive_directory_iterator</CODE></A></H2>
+
+<PRE>class <B>recursive_directory_iterator</B>
+    {  // walks a directory tree
+public:
+    typedef input_iterator_tag <B>iterator_category</B>;
+    typedef directory_entry <B>value_type</B>;
+    typedef ptrdiff_t <B>difference_type</B>;
+    typedef const value_type *<B>pointer</B>;
+    typedef const value_type& <B>reference</B>;
+
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>() noexcept;
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(
+        const <A HREF="#recursive_directory_iterator">recursive_directory_iterator</A>&amp;) = default;
+    explicit <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(const path&amp; pval,
+        directory_options opts = directory_options::none);
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(const path&amp; pval,
+        directory_options opts,
+        error_code&amp; ec) noexcept;
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(const path&amp; pval,
+        error_code&amp; ec) noexcept;
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(const path&amp; pval,
+        directory_options opts);
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(const path&amp; pval,
+        directory_options opts,
+        error_code&amp; ec) noexcept;
+    <B><A HREF="#recursive_directory_iterator">recursive_directory_iterator</A></B>(
+        <A HREF="#recursive_directory_iterator">recursive_directory_iterator</A>&amp;&amp;) noexcept = default;
+    <B>~recursive_directory_iterator</B>() = default;
+
+    recursive_directory_iterator&amp; <B><A HREF="#recursive_directory_iterator::operator_as">operator=</A></B>(const recursive_directory_iterator&amp;) = default;
+    recursive_directory_iterator&amp; <B><A HREF="#recursive_directory_iterator::operator_as">operator=</A></B>(recursive_directory_iterator&amp;&amp;) noexcept = default;
+
+    directory_options <B><A HREF="#recursive_directory_iterator::options">options</A></B>() const;
+    int <B><A HREF="#recursive_directory_iterator::depth">depth</A></B>() const;
+    bool <B><A HREF="#recursive_directory_iterator::recursion_pending">recursion_pending</A></B>() const;
+
+    void <B><A HREF="#recursive_directory_iterator::pop">pop</A></B>();
+    void <B><A HREF="#recursive_directory_iterator::disable_recursion_pending">disable_recursion_pending</A></B>();
+
+    const directory_entry&amp; <B><A HREF="#recursive_directory_iterator::operator_st">operator*</A></B>() const;
+    const directory_entry* <B><A HREF="#recursive_directory_iterator::operator_ptr">operator-&gt;</A></B>() const;
+    recursive_directory_iterator&amp; <B><A HREF="#recursive_directory_iterator::operator_inc">operator++</A></B>();
+    recursive_directory_iterator&amp; <B><A HREF="#recursive_directory_iterator::operator_inc">operator++</A></B>(int);
+    recursive_directory_iterator&amp; <B><A HREF="#recursive_directory_iterator::increment">increment</A></B>(
+        error_code&amp; ec) noexcept;
+    bool <B><A HREF="#recursive_directory_iterator::operator_eq">operator==</A></B>(const recursive_directory_iterator&amp; right) const;
+    bool <B><A HREF="#recursive_directory_iterator::operator_ne">operator!=</A></B>(const recursive_directory_iterator&amp; right) const;
+
+private:
+    stack&lt;pair&lt;directory_iterator, path&gt;&gt; mystack;    <I>exposition only</I>
+	directory_entry myentry;    <I>exposition only</I>
+	bool no_push;    <I>exposition only</I>
+	directory_options myoptions;    <I>exposition only</I>
+    };</PRE>
+
+<P>The class describes an input iterator that sequences through
+the filenames in a directory, possibly descending into subdirectories
+recursively. For an iterator <CODE>X</CODE>,
+the expression <CODE>*X</CODE> evaluates to an object of class
+<CODE><A HREF="#directory_entry">directory_entry</A></CODE>
+that wraps the filename and anything known about its status.</P>
+
+<P>The template class stores:</P>
+
+<UL>
+<LI>an object of type
+<CODE>stack&lt;pair&lt;directory_iterator, path&gt;&gt;</CODE>,
+called <CODE>mystack</CODE> here for the purposes of exposition,
+which represents the nest of directories to be sequenced</LI>
+
+<LI>an object of type <CODE>directory_entry</CODE>
+called <CODE>myentry</CODE> here,
+which represents the current filename in the directory sequence</LI>
+
+<LI>an object of type <CODE>bool</CODE>,
+called <CODE>no_push</CODE> here, which records whether recursive descent
+into subdirectories is disabled</LI>
+
+<LI>an object of type <CODE>directory_options</CODE>,
+called <CODE>myoptions</CODE> here,
+which records the options established at construction</LI>
+</UL>
+
+<P>A default constructed object of type <CODE>recursive_directory_entry</CODE>
+has an end-of-sequence iterator at <CODE>mystack.top().first</CODE>
+and represents the end-of-sequence iterator.</P>
+
+<P>For example, given the directory <CODE>abc</CODE>
+with entries <CODE>def</CODE> (a directory),
+<CODE>def/ghi</CODE>, and <CODE>jkl</CODE>,
+the code:</P>
+
+<PRE>for (recursive_directory_iterator next(path("abc")), end; next != end; ++next)
+    visit(next-&gt;path());</PRE>
+
+<P>will call <CODE>visit</CODE> with the arguments
+<CODE>path("abc/def/ghi")</CODE> and <CODE>path("abc/jkl")</CODE>.</P>
+
+<P>You can qualify sequencing through a directory subtree in two ways:</P>
+
+<UL>
+<LI>
+A directory symlink will be scanned only if
+you construct a <CODE>recursive_directory_iterator</CODE> with
+a <CODE>directory_options</CODE> argument whose value is
+<CODE>directory_options::follow_directory_symlink</CODE>.</LI>
+
+<LI>If you call <CODE>disable_recursion_pending</CODE> then a subsequent
+directory encountered during an increment will not be recursively scanned.</LI>
+</UL>
+
+<H3><A NAME="recursive_directory_iterator::depth"><CODE>recursive_directory_iterator::depth</CODE></A></H3>
+
+<PRE>int <B>depth</B>() const;</PRE>
+
+<P>The member function returns <CODE>mystack.size() - 1</CODE>,
+so <CODE>pval</CODE> is at depth zero.</P>
+
+<H3><A NAME="recursive_directory_iterator::disable_recursion_pending"><CODE>recursive_directory_iterator::disable_recursion_pending</CODE></A></H3>
+
+<PRE>void <B>disable_recursion_pending</B>();</PRE>
+
+<P>The member function stores <CODE>true</CODE> in <CODE>no_push</CODE>.</P>
+
+<H3><A NAME="recursive_directory_iterator::operator_ne"><CODE>recursive_directory_iterator::operator!=</CODE></A></H3>
+
+<PRE>bool <B>operator!=</B>(const recursive_directory_iterator&amp; right) const;</PRE>
+
+<P>The member operator returns <CODE>!(*this == right)</CODE>.</P>
+
+<H3><A NAME="recursive_directory_iterator::operator_as"><CODE>recursive_directory_iterator::operator=</CODE></A></H3>
+
+<PRE>recursive_directory_iterator&amp; <B>operator=</B>(const recursive_directory_iterator&amp;) = default;
+recursive_directory_iterator&amp; <B>operator=</B>(recursive_directory_iterator&amp;&amp;) noexcept = default;</PRE>
+
+<P>The defaulted member assignment operators behave as expected.</P>
+
+<H3><A NAME="recursive_directory_iterator::operator_eq"><CODE>recursive_directory_iterator::operator==</CODE></A></H3>
+
+<PRE>bool <B>operator==</B>(const recursive_directory_iterator&amp; right) const;</PRE>
+
+<P>The member operator returns true only if both <CODE>*this</CODE>
+and <CODE>right</CODE> are end-of-sequence iterators or both are not
+end-of-sequence-iterators.</P>
+
+<H3><A NAME="recursive_directory_iterator::operator_st"><CODE>recursive_directory_iterator::operator*</CODE></A></H3>
+
+<PRE>const directory_entry&amp; <B>operator*</B>() const;</PRE>
+
+<P>The member operator returns <CODE>myentry</CODE>.</P>
+
+<H3><A NAME="recursive_directory_iterator::operator_ptr"><CODE>recursive_directory_iterator::operator-&gt;</CODE></A></H3>
+
+<PRE>const directory_entry *<B>operator-&gt;</B>() const;</PRE>
+
+<P>The member function returns <CODE>&**this</CODE>.</P>
+
+<H3><A NAME="recursive_directory_iterator::operator_inc"><CODE>recursive_directory_iterator::operator++</CODE></A></H3>
+
+<PRE>recursive_directory_iterator&amp; <B>operator++</B>();
+recursive_directory_iterator&amp; <B>operator++</B>(int);</PRE>
+
+<P>The first member function calls <CODE>increment()</CODE>,
+then returns <CODE>*this</CODE>.
+The second member function makes a copy of the object,
+calls <CODE>increment()</CODE>, then returns the copy.</P>
+
+<H3><A NAME="recursive_directory_iterator::options"><CODE>recursive_directory_iterator::options</CODE></A></H3>
+
+<PRE>directory_options <B>options</B>() const;</PRE>
+
+<P>The member function returns <CODE>myoptions</CODE>.</P>
+
+<H3><A NAME="recursive_directory_iterator::pop"><CODE>recursive_directory_iterator::pop</CODE></A></H3>
+
+<PRE>void <B>pop</B>();</PRE>
+
+<P>If <CODE>depth() == 0</CODE> the object becomes an end-of-sequence iterator.
+Otherwise, the member function terminates
+scanning of the current (deepest) directory and resumes at the
+next lower depth.</P>
+
+<H3><A NAME="recursive_directory_iterator::recursion_pending"><CODE>recursive_directory_iterator::recursion_pending</CODE></A></H3>
+
+<PRE>bool <B>recursion_pending</B>() const;</PRE>
+
+<P>The member function returns <CODE>!no_push</CODE>.</P>
+
+<H3><A NAME="recursive_directory_iterator::recursive_directory_iterator"><CODE>recursive_directory_iterator::recursive_directory_iterator</CODE></A></H3>
+
+<PRE><B>recursive_directory_iterator</B>() noexcept;
+explicit <B>recursive_directory_iterator</B>(const path&amp; pval);
+<B>recursive_directory_iterator</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;
+<B>recursive_directory_iterator</B>(const path&amp; pval,
+    directory_options opts);
+<B>recursive_directory_iterator</B>(const path&amp; pval,
+    directory_options opts,
+    error_code&amp; ec) noexcept;
+<B>recursive_directory_iterator</B>(const recursive_directory_iterator&amp;) = default;
+<B>recursive_directory_iterator</B>(recursive_directory_iterator&amp;&amp;) noexcept = default;</PRE>
+
+<P>The first constructor produces an end-of-sequence iterator.
+The second and third constructors store
+<CODE>false</CODE> in <CODE>no_push</CODE>
+and <CODE>directory_options::none</CODE> in <CODE>myoptions</CODE>,
+then attempt to open and read
+<CODE>pval</CODE> as a directory. If successful, they initialize
+<CODE>mystack</CODE> and <CODE>myentry</CODE> to designate the first
+non-directory filename in the nested sequence;
+otherwise they produce an end-of-sequence iterator.</P>
+
+<P>The fourth and fifth constructors behave the same as the second and
+third, except that they first store <CODE>opts</CODE> in <CODE>myoptions</CODE>.
+The defaulted construtors behave as expected.</P>
+
+<H3><A NAME="recursive_directory_iterator::increment"><CODE>recursive_directory_iterator::increment</CODE></A></H3>
+
+<PRE>recursive_directory_iterator&amp; <B>increment</B>(
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function attempts to advance to the next filename in the
+nested sequence. If successful, it stores that filename in <CODE>myentry</CODE>;
+otherwise it produces an end-of-sequence iterator.</P>
+
+<H2><A NAME="remove"><CODE>remove</CODE></A></H2>
+
+<PRE>bool <B>remove</B>(const path&amp; pval);
+bool <B>remove</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions return <CODE>true</CODE> only if
+<CODE>exists(symlink_status(pval))</CODE>
+and the file is successfully removed.
+A symlink is itself removed, not the file it designates.</P>
+
+<H2><A NAME="remove_all"><CODE>remove_all</CODE></A></H2>
+
+<PRE>uintmax_t <B>remove_all</B>(const path&amp; pval);
+uintmax_t <B>remove_all</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>If <CODE>pval</CODE> is a directory, the functions
+recursively remove all directory entries, then the entry itself.
+Otherwise, the functions call <CODE>remove</CODE>.
+They return a count of all elements successfully removed.</P>
+
+<H2><A NAME="rename"><CODE>rename</CODE></A></H2>
+
+<PRE>void <B>rename</B>(const path&amp; from, const path&amp; to);
+void <B>rename</B>(const path&amp; from, const path&amp; to,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions rename <CODE>from</CODE> to <CODE>to</CODE>.
+A symlink is itself renamed, not the file it designates.</P>
+
+<H2><A NAME="resize_file"><CODE>resize_file</CODE></A></H2>
+
+<PRE>void <B>resize</B>(const path&amp; pval, uintmax_t size);
+void <B>resize</B>(const path&amp; pval, uintmax_t size,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions alter the size of a file such that
+<CODE>file_size(pval) == size</CODE></P>
+
+<H2><A NAME="space"><CODE>space</CODE></A></H2>
+
+<PRE>space_info <B>space</B>(const path&amp; pval);
+space_info <B>space</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The function returns information about the volume
+designated by <CODE>pval</CODE>, in a structure of type
+<CODE><A HREF="#space_info">space_info</A></CODE>. The
+structure contains <CODE>uintmax_t(-1)</CODE> for any value
+that cannot be determined.</P>
+
+<H2><A NAME="space_info"><CODE>space_info</CODE></A></H2>
+
+<PRE>struct <B>space_info</B> {
+    uintmax_t <B>capacity</B>;
+    uintmax_t <B>free</B>;
+    uintmax_t <B>available</B>;</PRE>
+
+<P>The struct stores the values returned by a call to
+<CODE><A HREF="#space">space</A></CODE>.
+The members are:</P>
+
+<UL>
+<LI><CODE><A NAME="space_info::capacity">capacity</A></CODE>,
+for the total number of bytes the volume can represent.</LI>
+
+<LI><CODE><A NAME="space_info::free">free</A></CODE>,
+for the number of bytes not used to represent data on the volume.</LI>
+
+<LI><CODE><A NAME="space_info::available">available</A></CODE>,
+for the number of bytes available to represent data on the volume.</LI>
+</UL>
+
+<H2><A NAME="status"><CODE>status</CODE></A></H2>
+
+<PRE>file_status <B>status</B>(const path&amp; pval);
+file_status <B>status</B>(const path&amp; pval,
+    error_code&amp; ec) noexcept;</PRE>
+
+<P>The functions return the
+<B><A NAME="pathname status">pathname status</A></B>,
+the file type and permissions,
+associated with <CODE>pval</CODE>.</P>
+
+<P>a symlink is itself not tested, but the file it designates.</P>
+
+<H2><A NAME="status_known"><CODE>status_known</CODE></A></H2>
+
+<PRE>bool <B>status_known</B>(file_status stat) noexcept;</PRE>
+
+<P>The function returns <CODE>stat.type() != file_type::none</CODE></P>
+
+<H2><A NAME="swap"><CODE>swap</CODE></A></H2>
+
+<PRE>void <B>swap</B>(path&amp; left, path&amp; right) noexcept;</PRE>
+
+<P>The function exchanges the contents of <CODE>left</CODE>
+and <CODE>right</CODE>.</P>
+
+<H2><A NAME="symlink_status"><CODE>symlink_status</CODE></A></H2>
+
+<PRE>file_status <B>symlink_status</B>(const path&amp; pval);
+file_status <B>symlink_status</B>(const path&amp; pval,
+    erroxr_code&amp; ec) noexcept;</PRE>
+
+<P>The functions return the
+<B><A NAME="pathname symlink status">pathname symlink status</A></B>,
+the file type and permissions, associated with <CODE>pval</CODE>.
+The functions behave the same as
+<CODE><A HREF="#status">status</A>(pval)</CODE> except that
+a symlink is itself tested, not the file it designates.</P>
+
+<H2><A NAME="system_complete"><CODE>system_complete</CODE></A></H2>
+
+<PRE>path <B>system_complete</B>(const path&amp; pval);
+path <B>system_complete</B>(const path&amp; pval,
+    error_code&amp; ec);</PRE>
+
+<P>The functions return an
+<A NAME="absolute pathname">absolute pathname</A> that takes into account,
+as necessary, the <A NAME="current directory">current directory</A>
+associated with its <A NAME="root name">root name</A>.
+(For Posix, the functions return <CODE>absolute(pval)</CODE>.)</P>
+
+<H2><A NAME="temp_directory_path"><CODE>temp_directory_path</CODE></A></H2>
+
+<PRE>path <B>temp_directory_path</B>();
+path <B>temp_directory_path</B>(
+    error_code&amp; ec);</PRE>
+
+<P>The functions return a pathname for a directory suitable
+for containing temporary files.</P>
+
+<H2><A NAME="u8path"><CODE>u8path</CODE></A></H2>
+
+<PRE>template&lt;class Source&gt;
+    path <B>u8path</B>(const Source&amp; source);
+template&lt;class InIt&gt;
+    path <B>u8path</B>(InIt first, InIt last);</PRE>
+
+<P>The first function behaves the same as <CODE>path(source)</CODE>
+and the second function behaves the same as <CODE>path(first, last)</CODE>
+except that the designated source in each case is taken as a sequence
+of <CODE>char</CODE> elements encoded as UTF-8,
+regardless of the filesystem.</P>
+
+<HR>
+<P>See also the
+<B><A HREF="index.html#Table of Contents">Table of Contents</A></B> and the
+<B><A HREF="_index.html">Index</A></B>.</P>
+
+<P><I>
+<A HREF="crit_pjp.html">Copyright</A> (c) by P.J. Plauger. All rights reserved.</I></P>
+<!--V6.40:0009--></BODY></HTML>

@@ -1,0 +1,22 @@
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt"
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.enabled=true
+%endif
+}
+
+target_connection {
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+%if defined(PRJ_REQUIRES_TRACE)
+    # This board has an ETM.
+    # Enable mpserv for the trace demo.
+    mpserv.disabled_for_current_project=false;
+%endif
+}

@@ -1,0 +1,4 @@
+# Defines which MULTI IDE releases this Compiler release is compatible with.
+# Space separated list of numbers and ranges (e.g. 1 2-3).
+    300 301 302 303 304 305 306-399 400-449
+

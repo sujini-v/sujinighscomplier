@@ -1,0 +1,266 @@
+
+eval $HAS_C6440 = 0; //Set this to 1 and set the target to icepick(0:arm926 1:armetb 3:C64x) to support the DSP
+
+
+/* Don't output any messages during setup. */
+target quiet on
+
+/*
+// This abbreviated script works most of the time, but not all of the time.
+// For now, just run the whole script every time.
+
+if ($_ALREADY_SETUP_ONCE) {
+    // Only run this script once, instead of on every download, because this
+    // script resets and configures all cores.  To override this and force
+    // the script to run, click the Reset button in the debugger, or use
+    // "setup -first /path/to/mpserv_standard.mbs", or disconnect from
+    // mpserv and reconnect.
+    echo Running abbreviated setup script because it has already run once.
+
+    target jr
+    target t 1 th
+    target t 1 rw cpsr 0xd3
+    target t 3 th
+    target quiet off
+    break 
+}
+*/
+
+target set clock 20kHz
+target set use_rtck off
+
+target jr
+
+target tr r
+target t 1 th
+
+/* We're using old school debug server commands here, because they can
+ * actually reach out and touch all cores. */
+
+target t 1 rw cpsr 0xd3
+
+/* This was translated from the GEL file supplied by the board makers. */
+/* setup_pll_on(1, 0, 16, 0, 0) */
+target t 1 clock_source = 0
+target t 1 pll_multiplier = 16
+target t 1 pll_ctl = 0x01C40800 + 0x100
+target t 1 pll_pllm = 0x01C40800 + 0x110
+
+// Clear clock source mode
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFEFF
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Set clock source mode
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | ($clock_source << 8)
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Set PLL to Bypass mode
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFDE
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+wait -time 50
+
+// Reset PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFF7
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Disable PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | 0x00000010
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Power up PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFFD
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Enable PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFEF
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Set PLL multiplier
+target t 1 mw 0x$$pll_pllm 0x$$pll_multiplier
+
+wait -time 50
+
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | 0x00000008
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+wait -time 50
+
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | 0x00000001
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// PLL is setup, so turn on RTCK clocking
+target set use_rtck normal
+if (HAS_C6440) { target t 3 th }
+//target t 3 th
+
+
+//setup_pll_on(2, 0, 27, 13, 2)
+target clock_source = 0
+target pll_multiplier = 27
+target pll_divider1 = 13
+target pll_divider2 = 2
+target pll_ctl = 0x01C40C00 + 0x100
+target pll_pllm = 0x01C40C00 + 0x110
+target pll_div1 = 0x01C40C00 + 0x118
+target pll_div2 = 0x01C40C00 + 0x11C
+target pll_cmd = 0x01C40C00 + 0x138
+
+// Clear clock source mode
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFEFF
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Set clock source mode
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | ($clock_source << 8)
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Set PLL to Bypass mode
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFDE
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+wait -time 50
+
+// Reset PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFF7
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Disable PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | 0x00000010
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Power up PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFFD
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Enable PLL
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp & 0xFFFFFFEF
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+// Set PLL multipler
+target t 1 mw 0x$$pll_pllm 0x$$pll_multiplier
+
+// Set PLL dividers
+target t 1 mw 0x$$pll_div1 0x$$pll_divider1
+target t 1 mw 0x$$pll_div2 0x$$pll_divider2
+
+// Enable PLL dividers
+target t 1 tmp = mr 0x$$pll_div1
+target t 1 tmp = $tmp | 0x00008000
+target t 1 mw 0x$$pll_div1 0x$$tmp
+target t 1 tmp = mr 0x$$pll_div2
+target t 1 tmp = $tmp | 0x00008000
+target t 1 mw 0x$$pll_div2 0x$$tmp
+
+// Set phase alignment
+target t 1 tmp = mr 0x$$pll_cmd
+target t 1 tmp = $tmp | 0x00000001
+target t 1 mw 0x$$pll_cmd 0x$$tmp
+
+wait -time  50
+
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | 0x00000008
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+wait -time  50
+
+target t 1 tmp = mr 0x$$pll_ctl
+target t 1 tmp = $tmp | 0x00000001
+target t 1 mw 0x$$pll_ctl 0x$$tmp
+
+/*setup_psc_on(0, 13)*/
+target t 1 mdctl = 0x01C41A00 + 52
+target t 1 domainbit = 1
+
+// Set next module state to enable
+target t 1 tmp = mr 0x$$mdctl
+target t 1 tmp = $tmp | 0x0003
+target t 1 mw 0x$$mdctl 0x$$tmp
+
+target t 1 tmp = mr 0x01C41200
+target if (tmp & 1) == 0
+    // PSC is off
+    // Turn ON power domain
+    target t 1 tmp = mr 0x01C41304
+    target t 1 tmp = $tmp | 0x0001
+    target t 1 mw 0x01C41304 0x$$tmp
+
+    // Start power state transition
+    target t 1 mw 0x01C41120 0x$$domainbit
+
+    target sleep 1
+
+    // Turn ON external power
+    target t 1 tmp = mr 0x01C41304
+    target t 1 tmp = $tmp | 0x0100
+    target t 1 mw 0x01C41304 0x$$tmp
+target endif
+
+target if (tmp & 1) != 0 
+    // PSC is ON
+    // Start power state transition
+    target t 1 mw 0x01C41120 0x$$domainbit
+target endif
+
+
+wait -time 100
+
+/*STEP3_SETUP_DDR_REGISTERS*/
+target t 1 mw 0x200000E4 0x50006405
+target t 1 mw 0x20000008 0x00008632
+target t 1 mw 0x20000010 0x229229c9
+target t 1 mw 0x20000014 0x0012c722
+target t 1 mw 0x20000008 0x00000632
+target t 1 mw 0x2000000C 0x000003D6
+
+/*STEP4_DDR_PHY_RESET */
+/* Reset DDR2 */
+target t 1 tmp = mr 0x01C41A34
+target t 1 tmp = $tmp & 0xFFFFFFE0
+target t 1 mw 0x01C41A34 0x$$tmp
+target t 1 tmp = mr 0x01C41A34
+target t 1 tmp = $tmp | 0x00000001
+target t 1 mw 0x01C41A34 0x$$tmp
+target t 1 mw 0x01C41120 1
+
+wait -time  50
+
+/* Enable DDR2 */
+target t 1 tmp = mr 0x01C41A34
+target t 1 tmp = $tmp & 0xFFFFFFE0
+target t 1 mw 0x01C41A34 0x$$tmp
+target t 1 tmp = mr 0x01C41A34
+target t 1 tmp = $tmp | 0x00000003
+target t 1 mw 0x01C41A34 0x$$tmp
+target t 1 mw 0x01C41120 1
+
+wait -time  50
+
+/*ASYNC_EMIF_INIT_16BIT*/
+target t 1 mw 0x01C40000 0xC1F
+target t 1 tmp = mr 0x01E00004
+target t 1 mw 0x01E00004 0x$$tmp
+target t 1 mw 0x01E00010 0x3FFFFFFD
+target t 1 mw 0x01E00014 0x3FFFFFFD
+target t 1 mw 0x01E00018 0x3FFFFFFD
+target t 1 mw 0x01E0001C 0x3FFFFFFD
+
+/* Finally Done */
+
+target quiet off

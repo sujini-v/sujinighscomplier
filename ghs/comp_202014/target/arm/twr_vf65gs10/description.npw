@@ -1,0 +1,6 @@
+display_name="Freescale XTWR VF65GS10 (Vybrid)"
+
+sub_tree {
+    "twr_vf65gs10,a5".display_name="Vybrid A5"
+    "twr_vf65gs10,m4".display_name="Vybrid M4"
+}

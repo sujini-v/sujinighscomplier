@@ -1,0 +1,8 @@
+display_name="Spansion Traveo"
+
+sub_tree {
+    "traveo,aries".display_name="S6J311AH Eval Board"
+    "traveo,leo".display_name="S6J311EJA Eval Board"
+    "traveo,amberp".display_name="S6J326CL Eval Board"
+}
+

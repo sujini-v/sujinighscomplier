@@ -1,0 +1,8 @@
+#!build
+default:
+        options_file
+        :dependency=nodepend
+        :target_os=standalone
+        :processor=arm
+	:arm_cputype=arm7tm
+	:buildrevision=c2000

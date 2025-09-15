@@ -1,0 +1,20 @@
+%include "./standalone.npw"
+%include "../threadx.npw"
+
+# Not yet tested on simulator.
+target_connection.simarm.enabled=true
+
+# Not yet tested with GH Probe
+target_connection.mpserv.enabled=true
+
+# Not yet tested with RDI Angel connection
+target_connection.rdiserv_adp.enabled=false
+
+# Will not work with the following:
+target_connection.rtserv.enabled=false
+
+# Not tested on these connections.
+target_connection.rdiserv_armulator.enabled=true
+target_connection.ocdarm.enabled=false
+
+exports.THREADX_DEMO_ILL_FILE="tx_ill.arm"

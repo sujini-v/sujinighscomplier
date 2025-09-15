@@ -1,0 +1,22 @@
+%include "../standalone.npw"
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.enabled=true
+%endif
+}
+
+target_connection {
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+%if defined(PRJ_REQUIRES_TRACE)
+    mpserv.disabled_for_current_project=false
+%endif
+}
+
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"

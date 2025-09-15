@@ -1,0 +1,207 @@
+// The ROM-Copy linker file defines this symbol to point to the version of
+// _start_T that resides in ROM.  If defined, we'll branch to this address
+// at the end of Reset, otherwise, we branch to _start_T.
+.weak __ghs_rom_start_T
+
+.section ".vectors"
+
+// The Cortex-M exception model is compatible with the C ABI.  C functions
+// can be used in this exception table without needing an assembly stub to
+// save and restore registers.  Just be sure bit 0 is set, to indicate that
+// its a Thumb function.
+__ghsalwaysimport.vector_table::
+.word __ghsend_stack
+.word 1+Reset
+.word 1+NMI
+.word 1+HardFault
+.word 1+MemManage
+.word 1+BusFault
+.word 1+UsageFault
+.word 1+Reserved
+.word 1+Reserved
+.word 1+Reserved
+.word 1+Reserved
+.word 1+SVCall
+.word 1+DebugMon
+.word 1+Reserved
+.word 1+PendSV
+.word 1+SysTick
+
+.size __ghsalwaysimport.vector_table, .-__ghsalwaysimport.vector_table
+
+.rodata
+.align 4
+
+setup_program:
+
+#if defined(__ghs_stm3240g_psram)
+////// Use external SRAM, but not trace.
+
+// Turn on pin blocks D-G
+.word 0x40023830, 0x00100078
+
+// Configure pin block D
+.word 0x40020c20, 0x00cc00cc
+.word 0x40020c24, 0xcccccccc
+.word 0x40020c00, 0xaaaa0a0a
+.word 0x40020c08, 0xaaaa0a0a
+.word 0x40020c04, 0x00000000
+.word 0x40020c0c, 0x00000000
+
+// Configure pin block E
+.word 0x40021020, 0xc00cc0cc
+.word 0x40021024, 0xcccccccc
+.word 0x40021000, 0xaaaa828a
+.word 0x40021008, 0xaaaa828a
+.word 0x40021004, 0x00000000
+.word 0x4002100c, 0x00000000
+
+// Configure pin block F
+.word 0x40021420, 0x00cccccc
+.word 0x40021424, 0xcccc0000
+.word 0x40021400, 0xaa000aaa
+.word 0x40021408, 0xaa000aaa
+.word 0x40021404, 0x00000000
+.word 0x4002140c, 0x00000000
+
+// Configure pin block G
+.word 0x40021820, 0x00cccccc
+.word 0x40021824, 0x00000cc0
+.word 0x40021800, 0x00291aaa
+.word 0x40021808, 0x002a2aaa
+.word 0x40021804, 0x00000000
+.word 0x4002180c, 0x00011000
+
+// Turn on FSMC (memory controller) clocks
+.word 0x40023838, 1
+
+// Configure CS1
+.word 0xa0000008, 0x00001015
+.word 0xa000000c, 0x00000505
+#endif
+
+#if defined(__ghs_stm3240g_trace)
+////// Use trace, but not external SRAM
+
+// Enable clocks to pin block E
+.word  0x40023830, 0x00100010
+
+// Set dwt_ctrl to use the cyccnt for syncing
+.word 0xE0001000, 0x401
+
+// Set PE2-PE6 to alternate function
+.word  0x40021000, 0x00002aa0
+// Set PE2-PE6 to push-pull
+.word  0x40021004, 0x00000000
+// Set PE2-PE6 to high-speed
+.word  0x40021008, 0x00003ff0
+// Set PE2-PE6 for no pull-up/pull-down
+.word  0x4002100c, 0x00000000
+// Select AF0 for PE2-PE6
+.word  0x40021020, 0x00000000
+
+// Enable trace, 4 bits
+.word  0xe0042004, 0xe0
+#endif
+
+setup_program_end:
+.size setup_program, setup_program_end-setup_program
+
+.text
+.thumb2
+
+__ghsalwaysimport.__ghs_board_devices_init::
+__ghs_board_devices_init::
+; Point VTOR at our vector table.
+ldr r0, =0xE000ED08
+ldr r1, =__ghsalwaysimport.vector_table
+str r1, [r0]
+ret
+.endf __ghs_board_devices_init
+
+// Place the Reset vector in the ".vectors" section, so it doesn't
+// get copied to RAM in the ROMCOPY configuration.
+.section ".vectors"
+Reset::
+
+; 3 flash wait states
+ldr r0, =0x40023c00
+movs r1, 3
+str r1, [r0]
+
+; Setup the PLL
+ldr r0, =0x40023800
+ldr r1, =0x05403c19
+str r1, [r0, 0x04]
+ldr r1, =0x0101a483
+str r1, [r0, 0x00]
+
+; Wait for the PLL to lock
+ldr r1, =0x02020002
+pll_loop:
+ldr r2, [r0, 0x00]
+and r3, r2, r1
+cmp r1, r3
+bne pll_loop
+
+; Start using it
+ldr r1, =0x0000940a
+str r1, [r0, 0x08]
+
+; The rest of the initialization consists just of a bunch of memory writes with
+; no timing requirement.  For simplicity, its table driven.
+ldr r0, =setup_program
+ldr r1, =setup_program_end
+loop:
+ldmia r0!, {r2, r3}
+str r3, [r2]
+cmp r0, r1
+bne loop
+
+// If __ghs_rom_start_T isn't defined, we'll get a 0 in its place, and we should
+// just branch to _start_T
+ldr r0, =__ghs_rom_start_T+1
+cmp r0, 1
+beq _start_T
+bx r0
+.endf Reset
+
+NMI::
+b .
+.endf NMI
+
+HardFault::
+b .
+.endf HardFault
+
+MemManage::
+b .
+.endf MemManage
+
+BusFault::
+b .
+.endf BusFault
+
+UsageFault::
+b .
+.endf UsageFault
+
+SVCall::
+b . 
+.endf SVCall
+
+DebugMon::
+b .
+.endf DebugMon
+
+PendSV::
+b .
+.endf PendSV
+
+SysTick::
+b .
+.endf SysTick
+
+Reserved::
+b .
+.endf Reserved

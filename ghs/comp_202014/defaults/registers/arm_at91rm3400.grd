@@ -1,0 +1,1212 @@
+#
+# Atmel AT91RM3400 Board Register Definitions
+#
+
+# General information
+general {
+	version = 1;
+}
+
+bitfield {
+    remap_bitfield {
+        "RCB" {desc = "Remap Command Bit\n";
+            desc += "0: No effect.\n";
+            desc += "1: Writing a 1 alternatively cancels and restores the remapping of the page zero memory devices.";
+            sn="RCB";             loc="0..0"; type="binary"}
+    }
+    asr_bitfield {
+        "UNDADD" {desc = "Undefined Address Abort Status\n";
+            desc += "\n";
+            sn="UNDADD";             loc="0..0"; type="binary"}
+        "MISADD" {desc = "Misaligned Address Abort Status\n";
+            desc += "\n";
+            sn="MISADD";             loc="1..1"; type="binary"}
+        "MPU" {desc = "Memory Protection Unit Abort Status\n";
+            desc += "None\n";
+            sn="MPU";             loc="2..2"; type="binary"}
+        "ABTSZ" {desc = "Abort Size Status\n";
+            desc += "None\n";
+            sn="ABTSZA";             loc="8..9"; type="binary"}
+        "ABTTYP" {desc = "Abort Type Status\n";
+            desc += "None\n";
+            sn="ABTTYP";             loc="10..11"; type="binary"}
+        "MST0" {desc = "ARM7TDMI Abort Source\n";
+            desc += "None\n";
+            sn="MST0";             loc="16..16"; type="binary"}
+        "MST1" {desc = "PDC Abort Source\n";
+            desc += "None\n";
+            sn="MST1";             loc="17..17"; type="binary"}
+        "SVMST0" {desc = "Saved ARM7TDMI Abort Source\n";
+            desc += "None\n";
+            sn="MST1";             loc="24..24"; type="binary"}
+        "SVMST1" {desc = "Saved PDC Abort Source\n";
+            desc += "\n";
+            sn="MST1";             loc="25..25"; type="binary"}	    
+    }
+    aasr_bitfield {
+        "ABTADD" {desc = "Abort Address\n";
+            desc += "None\n";
+            sn="ABTADD";             loc="0..31"; type="binary"}
+    }
+   puia0_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "None\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "None\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "None\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia1_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "None\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "None\n";;
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "None\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia2_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "None\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "None\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "None\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia3_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia4_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia5_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia6_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia7_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia8_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia9_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia10_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia11_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia12_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia13_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia14_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    puia15_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+        "SIZE" {desc = "Internal Area Size\n";
+            desc += "\n";
+            sn="SIZE";             loc="4..7"; type="binary"}
+        "BA" {desc = "Internal Area Base Address\n";
+            desc += "\n";
+            sn="BA";             loc="10..21"; type="binary"}
+    }
+    pup_bitfield {
+        "PROT" {desc = "Protection\n";
+            desc += "\n";
+            sn="PROT";             loc="0..1"; type="binary"}
+    }
+    puer_bitfield {
+        "PUEB" {desc = "Protection\n";
+            desc += "\n";
+            sn="PUEB";             loc="0..0"; type="binary"}
+    }
+}
+
+register {
+
+# ========== Register definition for MC peripheral ========== 
+    "Remap" {desc="MC Remap Control Register"; access="memorymapped"; address=0xffffff00; width=32; bit_0_is_msb=false; type="remap_bitfield"}
+    "MC_ASR" {desc="MC Abort Status Register"; access="memorymapped"; address=0xffffff04; width=32; bit_0_is_msb=false; type="asr_bitfield"}
+    "MC_AASR" {desc="MC Abort Address Status Register"; access="memorymapped"; address=0xffffff08; width=32; bit_0_is_msb=false; type="aasr_bitfield"}
+    "MC_PUIA0" {desc="MC Protection Unit Area 0 Register"; access="memorymapped"; address=0xffffff10; width=32; bit_0_is_msb=false; type="puia0_bitfield"}
+    "MC_PUIA1" {desc="MC Protection Unit Area 1 Register"; access="memorymapped"; address=0xffffff14; width=32; bit_0_is_msb=false; type="puia1_bitfield"}
+    "MC_PUIA2" {desc="MC Protection Unit Area 2 Register"; access="memorymapped"; address=0xffffff18; width=32; bit_0_is_msb=false; type="puia2_bitfield"}
+    "MC_PUIA3" {desc="MC Protection Unit Area 3 Register"; access="memorymapped"; address=0xffffff1c; width=32; bit_0_is_msb=false; type="puia3_bitfield"}
+    "MC_PUIA4" {desc="MC Protection Unit Area 4 Register"; access="memorymapped"; address=0xffffff20; width=32; bit_0_is_msb=false; type="puia4_bitfield"}
+    "MC_PUIA5" {desc="MC Protection Unit Area 5 Register"; access="memorymapped"; address=0xffffff24; width=32; bit_0_is_msb=false; type="puia5_bitfield"}
+    "MC_PUIA6" {desc="MC Protection Unit Area 6 Register"; access="memorymapped"; address=0xffffff28; width=32; bit_0_is_msb=false; type="puia6_bitfield"}
+    "MC_PUIA7" {desc="MC Protection Unit Area 7 Register"; access="memorymapped"; address=0xffffff2c; width=32; bit_0_is_msb=false; type="puia7_bitfield"}
+    "MC_PUIA8" {desc="MC Protection Unit Area 8 Register"; access="memorymapped"; address=0xffffff30; width=32; bit_0_is_msb=false; type="puia8_bitfield"}
+    "MC_PUIA9" {desc="MC Protection Unit Area 9 Register"; access="memorymapped"; address=0xffffff34; width=32; bit_0_is_msb=false; type="puia9_bitfield"}		
+    "MC_PUIA10" {desc="MC Protection Unit Area 10 Register"; access="memorymapped"; address=0xffffff38; width=32; bit_0_is_msb=false; type="puia10_bitfield"}	
+    "MC_PUIA11" {desc="MC Protection Unit Area 11 Register"; access="memorymapped"; address=0xffffff3c; width=32; bit_0_is_msb=false; type="puia11_bitfield"}	
+    "MC_PUIA12" {desc="MC Protection Unit Area 12 Register"; access="memorymapped"; address=0xffffff40; width=32; bit_0_is_msb=false; type="puia12_bitfield"}	
+    "MC_PUIA13" {desc="MC Protection Unit Area 13 Register"; access="memorymapped"; address=0xffffff44; width=32; bit_0_is_msb=false; type="puia13_bitfield"}	
+    "MC_PUIA14" {desc="MC Protection Unit Area 14 Register"; access="memorymapped"; address=0xffffff48; width=32; bit_0_is_msb=false; type="puia14_bitfield"}
+    "MC_PUIA15" {desc="MC Protection Unit Area 15 Register"; access="memorymapped"; address=0xffffff4c; width=32; bit_0_is_msb=false; type="puia15_bitfield"}
+    "MC_PUP" {desc="MC Protection Unit Peripherals";access="memorymapped"; address=0xffffff50; width=32; bit_0_is_msb=false; type="pup_bitfield"}   
+    "MC_PUER" {desc="MC Protection Unit Enable Register"; access="memorymapped"; address=0xffffff54; width=32; bit_0_is_msb=false; type="puer_bitfield"}  
+
+# ========== Register definition for AIC peripheral ========== 
+     AIC_SMR0 {desc="Source Mode Register 0"; hk="Source Mode Register 0";
+        access="memorymapped"; address=0xFFFFF000; byte_endian="little"}
+     AIC_SMR1 {desc="Source Mode Register 1"; hk="Source Mode Register 1";
+        access="memorymapped"; address=0xFFFFF004; byte_endian="little"}
+     AIC_SMR31 {desc="Source Mode Register 31"; hk="Source Mode Register 31";
+        access="memorymapped"; address=0xFFFFF07C; byte_endian="little"}
+     AIC_SVR0 {desc="Source Vector Register 0"; hk="Source Vector Register 0";
+        access="memorymapped"; address=0xFFFFF080; byte_endian="little"}
+     AIC_SVR1 {desc="Source Vector Register 1"; hk="Source Vector Register 1";
+        access="memorymapped"; address=0xFFFFF084; byte_endian="little"}
+     AIC_SVR31 {desc="Source Vector Register 31"; hk="Source Vector Register 31";
+        access="memorymapped"; address=0xFFFFF0FC; byte_endian="little"}
+     AIC_IVR {desc="Interrupt Vector Register"; hk="Interrupt Vector Register";
+        access="memorymapped"; address=0xFFFFF100; permission="write/none";
+        byte_endian="little"}
+     AIC_FVR {desc="Fast Interrupt Vector Register"; hk="Fast Interrupt Vector Register";
+        access="memorymapped"; address=0xFFFFF104; permission="write/none";
+        byte_endian="little"}
+     AIC_ISR {desc="Interrupt Status Register";
+        hk="Interrupt Status Register"; access="memorymapped";
+        address=0xFFFFF108; permission="write/none"; byte_endian="little"}
+     AIC_IPR {desc="Interrupt Pending Register";
+        hk="Interrupt Pending Register"; access="memorymapped";
+        address=0xFFFFF10C; permission="write/none"; byte_endian="little"}
+     AIC_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFF110; permission="write/none";
+        byte_endian="little"}
+     AIC_CISR {desc="Core Interrupt Status Register";
+        hk="Core Interrupt Status Register"; access="memorymapped";
+        address=0xFFFFF114; permission="write/none"; byte_endian="little"}
+     AIC_IECR {desc="Interrupt Enable Command Register";
+        hk="Interrupt Enable Command Register"; access="memorymapped";
+        address=0xFFFFF120; byte_endian="little"}
+     AIC_IDCR {desc="Interrupt Disable Command Register";
+        hk="Interrupt Disable Command Register"; access="memorymapped";
+        address=0xFFFFF124; byte_endian="little"}
+     AIC_ICCR {desc="Interrupt Clear Command Register";
+        hk="Interrupt Clear Command Register"; access="memorymapped";
+        address=0xFFFFF128; byte_endian="little"}
+     AIC_ISCR {desc="Interrupt Set Command Register";
+        hk="Interrupt Set Command Register"; access="memorymapped";
+        address=0xFFFFF12C; byte_endian="little"}
+     AIC_EOICR {desc="End of Interrupt Command Register";
+        hk="End of Interrupt Command Register"; access="memorymapped";
+        address=0xFFFFF130; byte_endian="little"}
+     AIC_SPU {desc="Spurious Interrupt Vector Register";
+        hk="Spurious Vector Register"; access="memorymapped";
+	address=0xFFFFF134; byte_endian="little"}	
+     AIC_DCR {desc="Debug Control Register (Protect)";
+        hk="Debug Control Register (Protect)"; access="memorymapped";
+        address=0xFFFFF138; byte_endian="little"}
+     AIC_FFER {desc="Fast Forcing Enable Register";
+        hk="Fast Forcing Enable Register"; access="memorymapped";
+        address=0xFFFFF140; byte_endian="little"}
+     AIC_FFDR {desc="Fast Forcing Disable Register";
+        hk="Fast Forcing Disable Register"; access="memorymapped";
+        address=0xFFFFF144; byte_endian="little"}
+     AIC_FFSR {desc="Fast Forcing Status Register";
+        hk="Fast Forcing Status Register"; access="memorymapped";
+        address=0xFFFFF148; permission="write/none"; byte_endian="little"}
+
+# ========== Register definition for PMC peripheral ========== 
+    PMC_SCER {desc="System Clock Enable Register";
+        hk="System Clock Enable Register"; access="memorymapped";
+        address=0xFFFFFC00; byte_endian="little"}
+    PMC_SCDR {desc="System Clock Disable Register";
+        hk="System Clock Disable Register"; access="memorymapped";
+        address=0xFFFFFC04; byte_endian="little"}	
+    PMC_SCSR {desc="System Clock Status Register";
+        hk="System Clock Status Register"; access="memorymapped";
+        address=0xFFFFFC08; permission="write/none"; byte_endian="little"}
+    PMC_PCER {desc="Peripheral Clock Enable Register";
+        hk="Peripheral Clock Enable Register"; access="memorymapped";
+        address=0xFFFFFC10; byte_endian="little"}
+    PMC_PCDR {desc="Peripheral Clock Disable Register";
+        hk="Peripheral Clock Disable Register"; access="memorymapped";
+        address=0xFFFFFC14; byte_endian="little"}
+    PMC_PCSR {desc="Peripheral Clock Status Register";
+        hk="Peripheral Clock Status Register"; access="memorymapped";
+        address=0xFFFFFC18; permission="write/none"; byte_endian="little"}
+    CKGR_MOR {desc="Main Oscillator Register";
+        hk="Main Oscillator Register"; access="memorymapped";
+        address=0xFFFFFC20; byte_endian="little"}
+    CKGR_MCFR {desc="Main Oscillator Register";
+        hk="Main Clock Frequency Register"; access="memorymapped";
+        address=0xFFFFFC24; byte_endian="little"}
+    CKGR_PLLAR {desc="PLL A Register";
+        hk="Main Oscillator Register"; access="memorymapped";
+        address=0xFFFFFC28; byte_endian="little"}
+    CKGR_PLLBR {desc="PLL B Register";
+        hk="Main Oscillator Register"; access="memorymapped";
+        address=0xFFFFFC2C; byte_endian="little"}
+    PMC_MCKR {desc="Master Clock Register";
+        hk="Master Clock Register"; access="memorymapped";
+        address=0xFFFFFC30; byte_endian="little"}
+    PMC_PCK0 {desc="Programmable Clock 0 Register";
+        hk="Programmable Clock 0 Register"; access="memorymapped";
+        address=0xFFFFFC40; byte_endian="little"}
+    PMC_PCK1 {desc="Programmable Clock 1 Register";
+        hk="Programmable Clock 1 Register"; access="memorymapped";
+        address=0xFFFFFC44; byte_endian="little"}
+    PMC_PCK2 {desc="Programmable Clock 2 Register";
+        hk="Programmable Clock 2 Register"; access="memorymapped";
+        address=0xFFFFFC48; byte_endian="little"}
+    PMC_PCK3 {desc="Programmable Clock 3 Register";
+        hk="Programmable Clock 3 Register"; access="memorymapped";
+        address=0xFFFFFC4C; byte_endian="little"}
+    PMC_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFFFC60; byte_endian="little"}
+    PMC_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFFFC64; byte_endian="little"}
+    PMC_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFF0068; permission="write/none";
+        byte_endian="little"}
+    PMC_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFFC6C; permission="write/none";
+        byte_endian="little"}
+
+# ========== Register definition for ST peripheral ==========
+    ST_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFFFD00;
+        byte_endian="little"}
+    ST_PIMR {desc="Period Interval Mode Register";
+        hk="Period Interval Mode Register"; access="memorymapped";
+        address=0xFFFFFD04; byte_endian="little"}
+    ST_WDMR {desc="Watchdog Mode Register"; hk="Watchdog Mode Register";
+        access="memorymapped"; address=0xFFFFFD08; byte_endian="little"}
+    ST_RTMR {desc="Real-time Mode Register"; hk="Real-time Mode Register";
+        access="memorymapped"; address=0xFFFFFD0C; byte_endian="little"}
+    ST_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFFFD10; permission="write/none";
+        byte_endian="little"}	
+    ST_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFFFD14; byte_endian="little"}
+    ST_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFFFD18; byte_endian="little"}
+    ST_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFFD1C; permission="write/none";
+        byte_endian="little"}
+    ST_RTAR {desc="Real-time Alarm Register";
+        hk="Real-time Alarm Register"; access="memorymapped"; address=0xFFFFFD20;
+        byte_endian="little"}
+    ST_CRTR {desc="Current Real-time Register";
+        hk="Current Real-time Register"; access="memorymapped";
+        address=0xFFFFFD24; permission="write/none"; byte_endian="little"}
+	
+# ========== Register definition for RTC peripheral ========== 
+    RTC_CR {desc="RTC Control Register"; hk="RTC Control Register";
+        access="memorymapped"; address=0xFFFFFE00; width=32; bit_0_is_msb=false; byte_endian="little"}
+    RTC_MR {desc="RTC Mode Register"; hk="RTC Mode Register";
+        access="memorymapped"; address=0xFFFFFE04; width=32; bit_0_is_msb=false; byte_endian="little"}
+    RTC_TIMR {desc="RTC Time Register"; hk="RTC Time Register";
+        access="memorymapped"; address=0xFFFFFE08; width=32; bit_0_is_msb=false; byte_endian="little"}
+    RTC_CALR {desc="RTC Calendar Register"; hk="RTC Calendar Register";
+        access="memorymapped"; address=0xFFFFFE0C; width=32; bit_0_is_msb=false; byte_endian="little"}
+    RTC_TIMALR {desc="RTC Time Alarm Register"; hk="RTC Time Alarm Register";
+        access="memorymapped"; address=0xFFFFFE10; width=32;
+	bit_0_is_msb=false; byte_endian="little"}
+    RTC_CALALR {desc="RTC Calendar Alarm Register";
+        hk="RTC Calendar Alarm Register"; access="memorymapped"; address=0xFFFFFE14;
+        width=32; bit_0_is_msb=false; byte_endian="little"}	
+    RTC_SR {desc="RTC Status Register"; hk="RTC Status Register";
+        access="memorymapped"; address=0xFFFFFE18; width=32;
+	bit_0_is_msb=false; permission="write/none"; byte_endian="little"}
+    RTC_SCCR {desc="RTC Status Clear Command Register";
+        hk="RTC Status Clear Command Register"; access="memorymapped";
+        address=0xFFFFFE1C; width=32; bit_0_is_msb=false; byte_endian="little"}
+    RTC_IER {desc="RTC Interrupt Enable Register";
+        hk="RTC Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFFFE20; width=32;  bit_0_is_msb=false; byte_endian="little"}
+    RTC_IDR {desc="RTC Interrupt Disable Register";
+        hk="RTC Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFFFE24; width=32; bit_0_is_msb=false; byte_endian="little"}
+    RTC_IMR {desc="RTC Interrupt Mask Register"; hk="RTC Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFFE28; width=32; permission="write/none";
+        byte_endian="little"}
+    RTC_VER {desc="RTC Valid Entry Register"; hk="RTC Valid Entry Register";
+        access="memorymapped"; address=0xFFFFFE2C; width=32; bit_0_is_msb=false; permission="write/none";
+        byte_endian="little"}
+
+# ========== Register definition for DBGU peripheral ========== 
+     DBGU_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFFF200; byte_endian="little"}
+     DBGU_MR {desc="Mode Register"; hk="Mode Register";
+        access="memorymapped"; address=0xFFFFF204; byte_endian="little"}
+     DBGU_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFFF208; byte_endian="little"}
+     DBGU_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFFF20C; byte_endian="little"}	
+     DBGU_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFF210; permission="write/none";
+        byte_endian="little"}
+     DBGU_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFFF214; permission="write/none";
+        byte_endian="little"}
+     DBGU_RHR {desc="Receiver Holding Register";
+        hk="Receiver Holding Register"; access="memorymapped";
+        address=0xFFFFF218; permission="write/none"; byte_endian="little"}
+     DBGU_THR {desc="Transmitter Holding Register";
+        hk="Transmitter Holding Register"; access="memorymapped";
+        address=0xFFFFF21C; byte_endian="little"}
+     DBGU_BRGR {desc="Baud Rate Generator Register";
+        hk="Baud Rate Generator Register"; access="memorymapped";
+        address=0xFFFFF220; byte_endian="little"}
+     DBGU_CIDR {desc="Chip ID Register"; hk="Chip ID Register";
+        access="memorymapped"; address=0xFFFFF240; permission="write/none";
+        byte_endian="little"}
+     DBGU_EXID {desc="Chip ID Extension Register"; hk="Chip ID Extension Register";
+        access="memorymapped"; address=0xFFFFF244; permission="write/none";
+        byte_endian="little"}
+     DBGU_FNR {desc="Force NTRST Register"; hk="Force NTRST Register";
+        access="memorymapped"; address=0xFFFFF248; byte_endian="little"}
+	
+# ========== Register definition for PIO Controller A peripheral ========== 
+     PIOA_PER {desc="PIO A Enable Register"; hk="PIO A Enable Register";
+        access="memorymapped"; address=0xFFFFF400; byte_endian="little"}
+     PIOA_PDR {desc="PIO A Disable Register"; hk="PIO A Disable Register";
+        access="memorymapped"; address=0xFFFFF404; byte_endian="little"}
+     PIOA_PSR {desc="PIO A Status Register"; hk="PIO A Status Register";
+        access="memorymapped"; address=0xFFFFF408; permission="write/none";
+        byte_endian="little"}
+     PIOA_OER {desc="PIO A Output Enable Register"; hk="PIO A Output Enable Register";
+        access="memorymapped"; address=0xFFFFF410; byte_endian="little"}
+     PIOA_ODR {desc="PIO A Output Disable Registerr";
+        hk="PIO A Output Disable Registerr"; access="memorymapped"; address=0xFFFFF414;
+        byte_endian="little"}
+     PIOA_OSR {desc="PIO A Output Status Register"; hk="PIO A Output Status Register";
+        access="memorymapped"; address=0xFFFFF418; permission="write/none";
+        byte_endian="little"}
+     PIOA_IFER {desc="PIO A Glitch Input Filter Enable Register";
+        hk="PIO A Glitch Input Filter Enable Register"; access="memorymapped";
+        address=0xFFFFF420; byte_endian="little"}
+     PIOA_IFDR {desc="PIO A Glitch Input Filter Disable Register";
+        hk="PIO A Glitch Input Filter Disable Register"; access="memorymapped";
+        address=0xFFFFF424; byte_endian="little"}
+     PIOA_IFSR {desc="PIO A Glitch Input Filter Status Register";
+        hk="PIO A Glitch Input Filter Status Register"; access="memorymapped";
+        address=0xFFFFF428; permission="write/none"; byte_endian="little"}
+     PIOA_SODR {desc="PIO A Set Output Data Register";
+        hk="PIO A Set Output Data Register"; access="memorymapped"; address=0xFFFFF430;
+        byte_endian="little"}
+     PIOA_CODR {desc="PIO A Clear Output Data Register";
+        hk="PIO A Clear Output Data Register"; access="memorymapped";
+        address=0xFFFFF434; byte_endian="little"}
+     PIOA_ODSR {desc="PIO A Output Data Status Register";
+        hk="PIO A Output Data Status Register"; access="memorymapped";
+        address=0xFFFFF438; permission="write/none"; byte_endian="little"}
+     PIOA_PDSR {desc="PIO A Pin Data Status Register";
+        hk="PIO A Pin Data Status Register"; access="memorymapped"; address=0xFFFFF43C;
+        permission="write/none"; byte_endian="little"}
+     PIOA_IER {desc="PIO A Interrupt Enable Register";
+        hk="PIO A Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFFF440; byte_endian="little"}
+     PIOA_IDR {desc="PIO A Interrupt Disable Register";
+        hk="PIO A Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFFF444; byte_endian="little"}
+     PIOA_IMR {desc="PIO A Interrupt Mask Register"; hk="PIO A Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFF448; permission="write/none";
+        byte_endian="little"}
+     PIOA_ISR {desc="PIO A Interrupt Status Register";
+        hk="PIO A Interrupt Status Register"; access="memorymapped";
+        address=0xFFFFF44C; permission="write/none"; byte_endian="little"}
+     PIOA_MDER {desc="PIO A Multi-driver Enable Register";
+        hk="PIO A Multi-driver Enable Register"; access="memorymapped";
+        address=0xFFFFF450; byte_endian="little"}
+     PIOA_MDDR {desc="PIO A Multi-driver Disable Register";
+        hk="PIO A Multi-driver Disable Register"; access="memorymapped";
+        address=0xFFFFF454; byte_endian="little"}
+     PIOA_MDSR {desc="PIO A Multi-driver Status Register";
+        hk="PIO A Multi-driver Status Register"; access="memorymapped";
+	address=0xFFFFF458; permission="write/none"; byte_endian="little"}
+     PIOA_PUDR {desc="PIO A Pull-up Disable Register";
+        hk="PIO A Pull-up Disable Register"; access="memorymapped";
+	address=0xFFFFF460; byte_endian="little"}
+     PIOA_PUER {desc="PIO A Pull-up Enable Register";
+        hk="PIO A Pull-up Enable Register"; access="memorymapped";
+	address=0xFFFFF464; byte_endian="little"}
+     PIOA_PUSR {desc="PIO A Pad Pull-up Status Register";
+        hk="PIO A Pad Pull-up Status Register"; access="memorymapped";
+        address=0xFFFFF468; permission="write/none"; byte_endian="little"}
+     PIOA_ASR {desc="PIO A Peripheral Select A Register"; hk="PIO A Peripheral Select A Register";
+        access="memorymapped"; address=0xFFFFF470; byte_endian="little"}
+     PIOA_BSR {desc="PIO A Peripheral Select B Register"; hk="PIO A Peripheral Select B Register";
+        access="memorymapped"; address=0xFFFFF474; byte_endian="little"}
+     PIOA_ABSR {desc="PIO AB Select Status Register";
+        hk="PIO AB Select Status Register"; access="memorymapped";
+        address=0xFFFFF478; permission="write/none"; byte_endian="little"}
+     PIOA_OWER {desc="PIO A Output Write Enable Register";
+        hk="PIO A Output Write Enable Register"; access="memorymapped";
+        address=0xFFFFF4A0; byte_endian="little"}
+     PIOA_OWDR {desc="PIO A Output Write Disable Register";
+        hk="PIO A Output Write Disable Register"; access="memorymapped";
+        address=0xFFFFF4A4; byte_endian="little"}
+     PIOA_OWSR {desc="PIO A Output Write Status Register";
+        hk="PIO A Output Write Status Register"; access="memorymapped";
+        address=0xFFFFF4A8; permission="write/none"; byte_endian="little"}
+# ========== Register definition for PIO Controller A peripheral ========== 
+     PIOB_PER {desc="PIO B Enable Register"; hk="PIO B Enable Register";
+        access="memorymapped"; address=0xFFFFF600; byte_endian="little"}
+     PIOB_PDR {desc="PIO B Disable Register"; hk="PIO B Disable Register";
+        access="memorymapped"; address=0xFFFFF604; byte_endian="little"}
+     PIOB_PSR {desc="PIO B Status Register"; hk="PIO B Status Register";
+        access="memorymapped"; address=0xFFFFF608; permission="write/none";
+        byte_endian="little"}
+     PIOB_OER {desc="PIO B Output Enable Register"; hk="PIO B Output Enable Register";
+        access="memorymapped"; address=0xFFFFF610; byte_endian="little"}
+     PIOB_ODR {desc="PIO B Output Disable Registerr";
+        hk="PIO B Output Disable Registerr"; access="memorymapped"; address=0xFFFFF614;
+        byte_endian="little"}
+     PIOB_OSR {desc="PIO B Output Status Register"; hk="PIO B Output Status Register";
+        access="memorymapped"; address=0xFFFFF618; permission="write/none";
+        byte_endian="little"}
+     PIOB_IFER {desc="PIO B Glitch Input Filter Enable Register";
+        hk="PIO B Glitch Input Filter Enable Register"; access="memorymapped";
+        address=0xFFFFF620; byte_endian="little"}
+     PIOB_IFDR {desc="PIO B Glitch Input Filter Disable Register";
+        hk="PIO B Glitch Input Filter Disable Register"; access="memorymapped";
+        address=0xFFFFF624; byte_endian="little"}
+     PIOB_IFSR {desc="PIO B Glitch Input Filter Status Register";
+        hk="PIO B Glitch Input Filter Status Register"; access="memorymapped";
+        address=0xFFFFF628; permission="write/none"; byte_endian="little"}
+     PIOB_SODR {desc="PIO B Set Output Data Register";
+        hk="PIO B Set Output Data Register"; access="memorymapped"; address=0xFFFFF630;
+        byte_endian="little"}
+     PIOB_CODR {desc="PIO B Clear Output Data Register";
+        hk="PIO B Clear Output Data Register"; access="memorymapped";
+        address=0xFFFFF634; byte_endian="little"}
+     PIOB_ODSR {desc="PIO B Output Data Status Register";
+        hk="PIO B Output Data Status Register"; access="memorymapped";
+        address=0xFFFFF638; permission="write/none"; byte_endian="little"}
+     PIOB_PDSR {desc="PIO B Pin Data Status Register";
+        hk="PIO B Pin Data Status Register"; access="memorymapped"; address=0xFFFFF63C;
+        permission="write/none"; byte_endian="little"}
+     PIOB_IER {desc="PIO B Interrupt Enable Register";
+        hk="PIO B Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFFF640; byte_endian="little"}
+     PIOB_IDR {desc="PIO B Interrupt Disable Register";
+        hk="PIO B Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFFF644; byte_endian="little"}
+     PIOB_IMR {desc="PIO B Interrupt Mask Register"; hk="PIO B Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFFF648; permission="write/none";
+        byte_endian="little"}
+     PIOB_ISR {desc="PIO B Interrupt Status Register";
+        hk="PIO B Interrupt Status Register"; access="memorymapped";
+        address=0xFFFFF64C; permission="write/none"; byte_endian="little"}
+     PIOB_MDER {desc="PIO B Multi-driver Enable Register";
+        hk="PIO B Multi-driver Enable Register"; access="memorymapped";
+        address=0xFFFFF650; byte_endian="little"}
+     PIOB_MDDR {desc="PIO B Multi-driver Disable Register";
+        hk="PIO B Multi-driver Disable Register"; access="memorymapped";
+        address=0xFFFFF654; byte_endian="little"}
+     PIOB_MDSR {desc="PIO B Multi-driver Status Register";
+        hk="PIO B Multi-driver Status Register"; access="memorymapped";
+	address=0xFFFFF658; permission="write/none"; byte_endian="little"}
+     PIOB_PUDR {desc="PIO B Pull-up Disable Register";
+        hk="PIO B Pull-up Disable Register"; access="memorymapped";
+	address=0xFFFFF660; byte_endian="little"}
+     PIOB_PUER {desc="PIO B Pull-up Enable Register";
+        hk="PIO B Pull-up Enable Register"; access="memorymapped";
+	address=0xFFFFF664; byte_endian="little"}
+     PIOB_PUSR {desc="PIO B Pad Pull-up Status Register";
+        hk="PIO B Pad Pull-up Status Register"; access="memorymapped";
+        address=0xFFFFF668; permission="write/none"; byte_endian="little"}
+     PIOB_ASR {desc="PIO B Peripheral Select A Register"; hk="PIO B Peripheral Select A Register";
+        access="memorymapped"; address=0xFFFFF670; byte_endian="little"}
+     PIOB_BSR {desc="PIO B Peripheral Select B Register"; hk="PIO B Peripheral Select B Register";
+        access="memorymapped"; address=0xFFFFF674; byte_endian="little"}
+     PIOB_ABSR {desc="PIO AB Select Status Register";
+        hk="PIO B AB Select Status Register"; access="memorymapped";
+        address=0xFFFFF678; permission="write/none"; byte_endian="little"}
+     PIOB_OWER {desc="PIO B Output Write Enable Register";
+        hk="PIO B Output Write Enable Register"; access="memorymapped";
+        address=0xFFFFF6A0; byte_endian="little"}
+     PIOB_OWDR {desc="PIO B Output Write Disable Register";
+        hk="PIO B Output Write Disable Register"; access="memorymapped";
+        address=0xFFFFF6A4; byte_endian="little"}
+     PIOB_OWSR {desc="PIO B Output Write Status Register";
+        hk="PIO B Output Write Status Register"; access="memorymapped";
+        address=0xFFFFF6A8; permission="write/none"; byte_endian="little"}
+
+# ========== Register definition for SPI peripheral ========== 
+     SPI_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFE0000; permission="write/none";
+        byte_endian="little"}
+     SPI_MR {desc="Mode Register"; hk="Mode Register";
+        access="memorymapped"; address=0xFFFE0004; byte_endian="little"}	
+     SPI_RDR {desc="Receive Data Register"; hk="Receive Data Register";
+        access="memorymapped"; address=0xFFFE0008; permission="write/none";
+        byte_endian="little"}
+     SPI_TDR {desc="Transmit Data Register"; hk="Transmit Data Register";
+        access="memorymapped"; address=0xFFFE000C; byte_endian="little"}
+     SPI_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFE0010; permission="write/none";
+        byte_endian="little"}
+     SPI_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFE0014; byte_endian="little"}	
+     SPI_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFE0018; byte_endian="little"}
+     SPI_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFE001C; permission="write/none";
+        byte_endian="little"}
+     SPI_CSR0 {desc="Chip Select Register 0"; hk="Chip Select Register";
+        access="memorymapped"; address=0xFFFE0030; byte_endian="little"}
+     SPI_CSR1 {desc="Chip Select Register 1"; hk="Chip Select Register";
+        access="memorymapped"; address=0xFFFE0034; byte_endian="little"}
+     SPI_CSR2 {desc="Chip Select Register 2"; hk="Chip Select Register";
+        access="memorymapped"; address=0xFFFE0038; byte_endian="little"}
+     SPI_CSR3 {desc="Chip Select Register 3"; hk="Chip Select Register";
+        access="memorymapped"; address=0xFFFE003C; byte_endian="little"}
+
+# ========== Register definition for TWI peripheral ========== 
+     TWI_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFB8000; byte_endian="little"}
+     TWI_MMR {desc="Master Mode Register"; hk="Master Mode Register";
+        access="memorymapped"; address=0xFFFB8004; byte_endian="little"}	
+    TWI_IADR {desc="Internal Address Register";
+        hk="Internal Address Register"; access="memorymapped";
+        address=0xFFFB800C; byte_endian="little"}
+     TWI_CWGR {desc="Clock Waveform Generator Register";
+        hk="Clock Waveform Generator Register"; access="memorymapped";
+        address=0xFFFB8010; byte_endian="little"}
+     TWI_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFB8020; permission="write/none";
+        byte_endian="little"}
+     TWI_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFB8024; byte_endian="little"}	
+     TWI_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFB8028; byte_endian="little"}
+     TWI_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFB802C; permission="write/none";
+        byte_endian="little"}	
+     TWI_RHR {desc="Receive Holding Register";
+        hk="Receive Holding Register"; access="memorymapped"; address=0xFFFB8030;
+        permission="write/none"; byte_endian="little"}
+     TWI_THR {desc="Transmit Holding Register";
+        hk="Transmit Holding Register"; access="memorymapped";
+        address=0xFFFB8034; byte_endian="little"}
+
+# ========== Register definition for Serial Synchronous Controller 0 (SSC0) peripheral ========== 
+     SSC0_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFD0000; byte_endian="little"}
+     SSC0_CMR {desc="Clock Mode Register"; hk="Clock Mode Register";
+        access="memorymapped"; address=0xFFFD0004; byte_endian="little"}
+     SSC0_RCMR {desc="Receive Clock ModeRegister";
+        hk="Receive Clock ModeRegister"; access="memorymapped";
+        address=0xFFFD0010; byte_endian="little"}
+     SSC0_RFMR {desc="Receive Frame Mode Register";
+        hk="Receive Frame Mode Register"; access="memorymapped";
+        address=0xFFFD0014; byte_endian="little"}
+     SSC0_TCMR {desc="Transmit Clock Mode Register";
+        hk="Transmit Clock Mode Register"; access="memorymapped";
+        address=0xFFFD0018; byte_endian="little"}	
+     SSC0_TFMR {desc="Transmit Frame Mode Register";
+        hk="Transmit Frame Mode Register"; access="memorymapped";
+        address=0xFFFD001C; byte_endian="little"}
+     SSC0_RHR {desc="Receive Holding Register";
+        hk="Receive Holding Register"; access="memorymapped";
+	address=0xFFFD0020; permission="write/none"; byte_endian="little"}	
+     SSC0_THR {desc="Transmit Holding Register";
+        hk="Transmit Holding Register"; access="memorymapped";
+        address=0xFFFD0024; byte_endian="little"}
+     SSC0_RSHR {desc="Receive Sync Holding Register";
+        hk="Receive Sync Holding Register"; access="memorymapped";
+        address=0xFFFD0030; permission="write/none"; byte_endian="little"}
+     SSC0_TSHR {desc="Transmit Sync Holding Register";
+        hk="Transmit Sync Holding Register"; access="memorymapped";
+        address=0xFFFD0034; byte_endian="little"}
+     SSC0_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFD0040; permission="write/none";
+        byte_endian="little"}
+     SSC0_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFD0044; byte_endian="little"}
+     SSC0_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFD0048; byte_endian="little"}
+     SSC0_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFD004C; permission="write/none";
+        byte_endian="little"}	
+
+# ========== Register definition for Serial Synchronous Controller 1 (SSC1) peripheral ========== 
+     SSC1_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFD4000; byte_endian="little"}
+     SSC1_CMR {desc="Clock Mode Register"; hk="Clock Mode Register";
+        access="memorymapped"; address=0xFFFD4004; byte_endian="little"}
+     SSC1_RCMR {desc="Receive Clock ModeRegister";
+        hk="Receive Clock ModeRegister"; access="memorymapped";
+        address=0xFFFD4010; byte_endian="little"}
+     SSC1_RFMR {desc="Receive Frame Mode Register";
+        hk="Receive Frame Mode Register"; access="memorymapped";
+        address=0xFFFD4014; byte_endian="little"}
+     SSC1_TCMR {desc="Transmit Clock Mode Register";
+        hk="Transmit Clock Mode Register"; access="memorymapped";
+        address=0xFFFD4018; byte_endian="little"}	
+     SSC1_TFMR {desc="Transmit Frame Mode Register";
+        hk="Transmit Frame Mode Register"; access="memorymapped";
+        address=0xFFFD401C; byte_endian="little"}
+     SSC1_RHR {desc="Receive Holding Register";
+        hk="Receive Holding Register"; access="memorymapped";
+	address=0xFFFD4020; permission="write/none"; byte_endian="little"}	
+     SSC1_THR {desc="Transmit Holding Register";
+        hk="Transmit Holding Register"; access="memorymapped";
+        address=0xFFFD4024; byte_endian="little"}
+     SSC1_RSHR {desc="Receive Sync Holding Register";
+        hk="Receive Sync Holding Register"; access="memorymapped";
+        address=0xFFFD4030; permission="write/none"; byte_endian="little"}
+     SSC1_TSHR {desc="Transmit Sync Holding Register";
+        hk="Transmit Sync Holding Register"; access="memorymapped";
+        address=0xFFFD4034; byte_endian="little"}
+     SSC1_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFD4040; permission="write/none";
+        byte_endian="little"}
+     SSC1_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFD4044; byte_endian="little"}
+     SSC1_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFD4048; byte_endian="little"}
+     SSC1_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFD404C; permission="write/none";
+        byte_endian="little"}
+
+# ========== Register definition for Serial Synchronous Controller 2 (SSC2) peripheral ========== 
+     SSC2_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFD8000; byte_endian="little"}
+     SSC2_CMR {desc="Clock Mode Register"; hk="Clock Mode Register";
+        access="memorymapped"; address=0xFFFD8004; byte_endian="little"}
+     SSC2_RCMR {desc="Receive Clock ModeRegister";
+        hk="Receive Clock ModeRegister"; access="memorymapped";
+        address=0xFFFD8010; byte_endian="little"}
+     SSC2_RFMR {desc="Receive Frame Mode Register";
+        hk="Receive Frame Mode Register"; access="memorymapped";
+        address=0xFFFD8014; byte_endian="little"}
+     SSC2_TCMR {desc="Transmit Clock Mode Register";
+        hk="Transmit Clock Mode Register"; access="memorymapped";
+        address=0xFFFD8018; byte_endian="little"}	
+     SSC2_TFMR {desc="Transmit Frame Mode Register";
+        hk="Transmit Frame Mode Register"; access="memorymapped";
+        address=0xFFFD801C; byte_endian="little"}
+     SSC2_RHR {desc="Receive Holding Register";
+        hk="Receive Holding Register"; access="memorymapped";
+	address=0xFFFD8020; permission="write/none"; byte_endian="little"}	
+     SSC2_THR {desc="Transmit Holding Register";
+        hk="Transmit Holding Register"; access="memorymapped";
+        address=0xFFFD8024; byte_endian="little"}
+     SSC2_RSHR {desc="Receive Sync Holding Register";
+        hk="Receive Sync Holding Register"; access="memorymapped";
+        address=0xFFFD8030; permission="write/none"; byte_endian="little"}
+     SSC2_TSHR {desc="Transmit Sync Holding Register";
+        hk="Transmit Sync Holding Register"; access="memorymapped";
+        address=0xFFFD8034; byte_endian="little"}
+     SSC2_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFD8040; permission="write/none";
+        byte_endian="little"}
+     SSC2_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFD8044; byte_endian="little"}
+     SSC2_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFD8048; byte_endian="little"}
+     SSC2_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFD804C; permission="write/none";
+        byte_endian="little"}
+
+# ========== Register definition for Timer/Counter 0 peripheral ========== 
+     TC0_CCR {desc="Channel Control Register";
+        hk="Channel Control Register"; access="memorymapped"; address=0xFFFA0000;
+        byte_endian="little"}
+     TC0_CMR {desc="Channel Mode Register"; hk="Channel Mode Register";
+        access="memorymapped"; address=0xFFFA0004; byte_endian="little"}
+     TC0_CV {desc="Counter Value"; hk="Counter Value";
+        access="memorymapped"; address=0xFFFA0010; byte_endian="little"}
+     TC0_RA {desc="Register A"; hk="Register A"; access="memorymapped";
+        address=0xFFFA0014; byte_endian="little"}
+     TC0_RB {desc="Register B"; hk="Register B"; access="memorymapped";
+        address=0xFFFA0018; byte_endian="little"}	
+     TC0_RC {desc="Register C"; hk="Register C"; access="memorymapped";
+        address=0xFFFA001C; byte_endian="little"}
+     TC0_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFA0020; permission="write/none";
+        byte_endian="little"}	
+     TC0_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFA0024; byte_endian="little"}
+     TC0_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFA0028; byte_endian="little"}
+     TC0_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFA002C; permission="write/none";
+        byte_endian="little"}
+
+# ========== Register definition for Timer/Counter 3 peripheral ========== 
+     TC3_CCR {desc="Channel Control Register";
+        hk="Channel Control Register"; access="memorymapped"; address=0xFFFA4000;
+        byte_endian="little"}
+     TC3_CMR {desc="Channel Mode Register"; hk="Channel Mode Register";
+        access="memorymapped"; address=0xFFFA4004; byte_endian="little"}
+     TC3_CV {desc="Counter Value"; hk="Counter Value";
+        access="memorymapped"; address=0xFFFA4010; byte_endian="little"}
+     TC3_RA {desc="Register A"; hk="Register A"; access="memorymapped";
+        address=0xFFFA4014; byte_endian="little"}
+     TC3_RB {desc="Register B"; hk="Register B"; access="memorymapped";
+        address=0xFFFA4018; byte_endian="little"}	
+     TC3_RC {desc="Register C"; hk="Register C"; access="memorymapped";
+        address=0xFFFA401C; byte_endian="little"}
+     TC3_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFA4020; permission="write/none";
+        byte_endian="little"}	
+     TC3_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFA4024; byte_endian="little"}
+     TC3_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFA4028; byte_endian="little"}
+     TC3_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFA402C; permission="write/none";
+        byte_endian="little"}
+
+# ========== Register definition for MCI peripheral ========== 
+     MCI_CR {desc="Control Register"; hk="Control Register";
+        access="memorymapped"; address=0xFFFB4000; byte_endian="little"}
+     MCI_MR {desc="Mode Register"; hk="Mode Register";
+        access="memorymapped"; address=0xFFFB4004; byte_endian="little"}
+     MCI_DTOR {desc="MCI Data Timeout Register";
+        hk="Data Timeout Register"; access="memorymapped";
+        address=0xFFFB4008; byte_endian="little"}	
+     MCI_SDCR {desc="SD Card Register"; hk="SD Card Register";
+        access="memorymapped"; address=0xFFFB400C; byte_endian="little"}
+     MCI_ARGR {desc="Argument Register"; hk="Argument Register";
+        access="memorymapped"; address=0xFFFB4010; byte_endian="little"}
+     MCI_CMDR {desc="Command Register"; hk="Command Register";
+        access="memorymapped"; address=0xFFFB4014; byte_endian="little"}	
+     MCI_RSPR {desc="Response Register"; hk="Response Register";
+        access="memorymapped"; address=0xFFFB4020; permission="write/none";
+        byte_endian="little"}
+     MCI_RDR {desc="Receive Data Register";
+        hk="Receive Data Register"; access="memorymapped";
+        address=0xFFFB4030; permission="write/none"; byte_endian="little"}
+     MCI_TDR {desc="MCI Transmit Data Register";
+        hk="MCI Transmit Data Register"; access="memorymapped";
+        address=0xFFFB4034; permission="write/none"; byte_endian="little"}
+     MCI_SR {desc="Status Register"; hk="Status Register";
+        access="memorymapped"; address=0xFFFB4040; permission="write/none";
+        byte_endian="little"}
+     MCI_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFB4044; byte_endian="little"}
+     MCI_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFB4048; byte_endian="little"}
+     MCI_IMR {desc="Interrupt Mask Register";
+        hk="MInterrupt Mask Register"; access="memorymapped";
+        address=0xFFFB404C; permission="write/none"; byte_endian="little"}
+
+# ========== Register definition for USB Device Port peripheral ========== 
+     USB_FRM_NUM {desc="Frame Number Register"; hk="Frame Number Register";
+        access="memorymapped"; address=0xFFFB0000; permission="write/none";
+        byte_endian="little"}
+     USB_GLB_STAT {desc="Global State Register"; hk="Global State Register";
+        access="memorymapped"; address=0xFFFB0004; byte_endian="little"}
+     USB_FADDR {desc="Function Address Register";
+        hk="Function Address Register"; access="memorymapped";
+        address=0xFFFB0008; byte_endian="little"}	
+     USB_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped";
+        address=0xFFFB0010; byte_endian="little"}
+     USB_IDR {desc="Interrupt Disable Register";
+        hk="Interrupt Disable Register"; access="memorymapped";
+        address=0xFFFB0014; byte_endian="little"}
+     USB_IMR {desc="Interrupt Mask Register"; hk="Interrupt Mask Register";
+        access="memorymapped"; address=0xFFFB0018; permission="write/none";
+        byte_endian="little"}		
+     USB_ISR {desc="Interrupt Status Register";
+        hk="Interrupt Status Register"; access="memorymapped";
+        address=0xFFFB001C; permission="write/none"; byte_endian="little"}
+     USB_ICR {desc="Interrupt Clear Register";
+        hk="Interrupt Clear Register"; access="memorymapped"; address=0xFFFB0020;
+        permission="write/none"; byte_endian="little"}
+     USB_RST_EP {desc="Reset Endpoint Register";
+        hk="Reset Endpoint Register"; access="memorymapped"; address=0xFFFB0028;
+        permission="write/none"; byte_endian="little"}
+     USB_CSR0 {desc="Endpoint 0 Control and Status Register";
+        hk="Endpoint 0 Control and Status Register"; access="memorymapped";
+        address=0xFFFB0030; byte_endian="little"}
+     USB_CSR1 {desc="Endpoint 1 Control and Status Register";
+        hk="Endpoint 1 Control and Status Register"; access="memorymapped";
+        address=0xFFFB0034; byte_endian="little"}
+     USB_CSR2 {desc="Endpoint 2 Control and Status Register";
+        hk="Endpoint 2 Control and Status Register"; access="memorymapped";
+        address=0xFFFB0038; byte_endian="little"}
+     USB_CSR3 {desc="Endpoint 3 Control and Status Register";
+        hk="Endpoint 3 Control and Status Register"; access="memorymapped";
+        address=0xFFFB003C; byte_endian="little"}
+     USB_CSR4 {desc="Endpoint 4 Control and Status Register";
+        hk="Endpoint 4 Control and Status Register"; access="memorymapped";
+        address=0xFFFB0040; byte_endian="little"}
+     USB_CSR5 {desc="Endpoint 5 Control and Status Register";
+        hk="Endpoint 5 Control and Status Register"; access="memorymapped";
+        address=0xFFFB0044; byte_endian="little"}
+     USB_CSR6 {desc="Endpoint 6 Control and Status Register";
+        hk="Endpoint 6 Control and Status Register"; access="memorymapped";
+        address=0xFFFB0048; byte_endian="little"}
+     USB_CSR7 {desc="Endpoint 7 Control and Status Register";
+        hk="Endpoint 7 Control and Status Register"; access="memorymapped";
+        address=0xFFFB004C; byte_endian="little"}
+     USB_FDR0 {desc="Endpoint 0 FIFO Data Register";
+        hk="Endpoint 0 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR1 {desc="Endpoint 1 FIFO Data Register";
+        hk="Endpoint 1 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR2 {desc="Endpoint 2 FIFO Data Register";
+        hk="Endpoint 2 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR3 {desc="Endpoint 3 FIFO Data Register";
+        hk="Endpoint 3 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR4 {desc="Endpoint 4 FIFO Data Register";
+        hk="Endpoint 4 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR5 {desc="Endpoint 5 FIFO Data Register";
+        hk="Endpoint 5 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR6 {desc="Endpoint 6 FIFO Data Register";
+        hk="Endpoint 6 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+     USB_FDR7 {desc="Endpoint 7 FIFO Data Register";
+        hk="Endpoint 7 FIFO Data Register"; access="memorymapped";
+        address=0xFFFB0050; byte_endian="little"}
+}
+
+# Group Definitions
+group {
+
+# ========== Group definition for MC peripheral ========== 
+    mem_controller {
+        sn = "MC"
+	ln = "Memory Controller"
+	hk = "Memory Controller"
+        register += {"Remap", "MC_ASR", "MC_AASR", "MC_PUIA0", "MC_PUIA1", "MC_PUIA2", "MC_PUIA3", "MC_PUIA4"}
+	register += {"MC_PUIA5", "MC_PUIA6", "MC_PUIA7", "MC_PUIA8", "MC_PUIA9", "MC_PUIA10", "MC_PUIA11"}
+	register += {"MC_PUIA12", "MC_PUIA13", "MC_PUIA14", "MC_PUIA15", "MC_PUP", "MC_PUER"}
+    }
+ 
+# ========== Group definition for AIC peripheral ========== 
+    AIC {
+        ln = "AIC"
+        desc = "Advanced Interrupt Controller Registers"
+        hk = "Advanced Interrupt Controller Registers"
+        register += {"AIC_SMR0", "AIC_SMR1", "AIC_SMR31", "AIC_SVR0"}
+	register += {"AIC_SVR1", "AIC_SVR31", "AIC_IVR", "AIC_FVR"} 
+        register += {"AIC_ISR", "AIC_IPR", "AIC_IMR", "AIC_CISR"}
+        register += {"AIC_IECR", "AIC_IDCR", "AIC_ICCR", "AIC_ISCR"}
+        register += {"AIC_EOICR", "AIC_SPU", "AIC_DCR", "AIC_FFER"}
+        register += {"AIC_FFDR",  "AIC_FFSR"}
+    }
+# ========== Group definition for PMC peripheral ========== 
+    PMC {
+        ln = "PMC"
+        desc = "Power Management Controller Registers"
+        hk = "Power Management Controller Registers"
+        register += {"PMC_SCER", "PMC_SCDR", "PMC_SCSR", "PMC_PCER"}
+	register += {"PMC_PCDR", "PMC_PCSR", "CKGR_MOR", "CKGR_MCFR"}
+	register += {"CKGR_PLLAR", "CKGR_PLLBR", "PMC_MCKR", "PMC_PCK0"}
+	register += {"PMC_PCK1", "PMC_PCK2", "PMC_PCK3", "PMC_IER"}
+	register += {"PMC_IDR", "PMC_SR", "PMC_IMR"}
+    }
+# ========== Group definition for ST peripheral ========== 
+    ST {
+        ln = "ST"
+        desc = "System Timer Registers"
+        hk = "System Timer Registers"
+        register += {"ST_CR", "ST_PIMR", "ST_WDMR", "ST_RTMR"}
+	register += {"ST_SR", "ST_IER", "ST_IDR", "ST_IMR"}
+	register += {"ST_RTAR", "ST_CRTR"}
+    }
+    
+# ========== Group definition for RTC peripheral ========== 
+    RTC {
+        ln = "RTC"
+        desc = "Real Time Clock Registers"
+        hk = "Real Time Clock Registers"
+        register += {"RTC_CR", "RTC_MR", "RTC_TIMR", "RTC_CALR"}
+        register += {"RTC_TIMALR", "RTC_CALALR", "RTC_SR"}
+	register += {"RTC_SCCR", "RTC_IER", "RTC_IDR", "RTC_IMR"}
+        register += {"RTC_VER"}
+    }    
+# ========== Group definition for DBGU peripheral ========== 
+    DBGU {
+        ln = "DBGU"
+        desc = "Debug Unit Registers"
+        hk = "Debug Unit Registers"
+        register += {"DBGU_CR", "DBGU_MR", "DBGU_IER", "DBGU_IDR"}
+	register += {"DBGU_IMR", "DBGU_SR", "DBGU_RHR", "DBGU_THR"}
+	register += {"DBGU_BRGR", "DBGU_CIDR", "DBGU_EXID", "DBGU_FNR"}
+    }
+# ========== Group definition for PIO peripheral ========== 
+    PIOA {
+        ln = "PIOA"
+        desc = "Parallel Input/Output Controller A Registers"
+        hk = "Parallel Input/Output Controller A Registers"
+        register += {"PIOA_PER", "PIOA_PDR", "PIOA_PSR", "PIOA_OER"}
+	register += {"PIOA_ODR", "PIOA_OSR", "PIOA_IFER", "PIOA_IFDR"}
+	register += {"PIOA_IFSR", "PIOA_SODR", "PIOA_CODR", "PIOA_ODSR"}
+	register += {"PIOA_PDSR", "PIOA_IER", "PIOA_IDR", "PIOA_IMR"}
+	register += {"PIOA_ISR", "PIOA_MDER", "PIOA_MDDR", "PIOA_MDSR"}
+	register += {"PIOA_PUDR", "PIOA_PUER", "PIOA_PUSR", "PIOA_ASR"}
+	register += {"PIOA_BSR", "PIOA_ABSR", "PIOA_OWER", "PIOA_OWDR"}
+	register += {"PIOA_OWSR"}
+    }
+
+# ========== Group definition for PIO peripheral ========== 
+    PIOB {
+        ln = "PIOB"
+        desc = "Parallel Input/Output Controller B Registers"
+        hk = "Parallel Input/Output Controller B Registers"
+        register += {"PIOB_PER", "PIOB_PDR", "PIOB_PSR", "PIOB_OER"}
+	register += {"PIOB_ODR", "PIOB_OSR", "PIOB_IFER", "PIOB_IFDR"}
+	register += {"PIOB_IFSR", "PIOB_SODR", "PIOB_CODR", "PIOB_ODSR"}
+	register += {"PIOB_PDSR", "PIOB_IER", "PIOB_IDR", "PIOB_IMR"}
+	register += {"PIOB_ISR", "PIOB_MDER", "PIOB_MDDR", "PIOB_MDSR"}
+	register += {"PIOB_PUDR", "PIOB_PUER", "PIOB_PUSR", "PIOB_ASR"}
+	register += {"PIOB_BSR", "PIOB_ABSR", "PIOB_OWER", "PIOB_OWDR"}
+	register += {"PIOB_OWSR"}
+    }
+    
+# ========== Group definition for SPI peripheral ========== 
+    SPI {
+        ln = "SPI"
+        desc = "Serial Peripheral Interface Registers"
+        hk = "Serial Peripheral Interface Registers"
+        register += {"SPI_CSR0", "SPI_CSR1", "SPI_CSR2"}
+	register += {"SPI_CSR3", "SPI_IDR", "SPI_SR"}
+        register += {"SPI_RDR", "SPI_CR", "SPI_IMR"}
+        register += {"SPI_IER", "SPI_TDR", "SPI_MR"}
+    }
+# ========== Group definition for TWI peripheral ========== 
+    TWI {
+        ln = "TWI"
+        desc = "Two-wire Interface Registers"
+        hk = "Two-wire Interface Registers"
+        register += {"TWI_RHR", "TWI_IDR", "TWI_SR"}
+        register += {"TWI_CWGR", "TWI_SMR", "TWI_CR"}
+        register += {"TWI_THR", "TWI_IMR", "TWI_IER"}
+        register += {"TWI_IADR", "TWI_MMR"}
+    }
+
+# ========== Group definition for SSC peripheral ========== 
+    SSC0 {
+        ln = "SSC0"
+        desc = "Serial Synchronous Controller 0 Registers"
+        hk = "Serial Synchronous Controller 0 Registers"
+        register += {"SSC0_IMR", "SSC0_IER", "SSC0_RC1R"}
+        register += {"SSC0_TSHR", "SSC0_THR", "SSC0_TFMR"}
+        register += {"SSC0_RFMR", "SSC0_CMR", "SSC0_IDR"}
+        register += {"SSC0_SR", "SSC0_RC0R", "SSC0_RSHR"}
+        register += {"SSC0_RHR", "SSC0_TCMR", "SSC0_RCMR"}
+        register += {"SSC0_CR"}
+    }
+# ========== Group definition for SSC peripheral ========== 
+    SSC1 {
+        ln = "SSC1"
+        desc = "Serial Synchronous Controller 1 Registers"
+        hk = "Serial Synchronous Controller 1 Registers"
+        register += {"SSC1_IMR", "SSC1_IER", "SSC1_RC1R"}
+        register += {"SSC1_TSHR", "SSC1_THR", "SSC1_TFMR"}
+        register += {"SSC1_RFMR", "SSC1_CMR", "SSC1_IDR"}
+        register += {"SSC1_SR", "SSC1_RC0R", "SSC1_RSHR"}
+        register += {"SSC1_RHR", "SSC1_TCMR", "SSC1_RCMR"}
+        register += {"SSC1_CR"}
+    }
+
+# ========== Group definition for SSC peripheral ========== 
+    SSC2 {
+        ln = "SSC2"
+        desc = "Serial Synchronous Controller 2 Registers"
+        hk = "Serial Synchronous Controller 2 Registers"
+        register += {"SSC2_IMR", "SSC2_IER", "SSC2_RC1R"}
+        register += {"SSC2_TSHR", "SSC2_THR", "SSC2_TFMR"}
+        register += {"SSC2_RFMR", "SSC2_CMR", "SSC2_IDR"}
+        register += {"SSC2_SR", "SSC2_RC0R", "SSC2_RSHR"}
+        register += {"SSC2_RHR", "SSC2_TCMR", "SSC2_RCMR"}
+        register += {"SSC2_CR"}
+    }    
+
+# ========== Group definition for TC 0 peripheral ========== 
+    TC0 {
+        ln = "TC0"
+        desc = "Timer Counter 0 Registers"
+        hk = "Timer Counter 0 Registers"
+        register += {"TC0_IMR", "TC0_IER", "TC0_RC"}
+        register += {"TC0_RA", "TC0_CMR", "TC0_IDR"}
+        register += {"TC0_SR", "TC0_RB", "TC0_CV"}
+        register += {"TC0_CCR"}
+    }
+
+# ========== Group definition for TC 3 peripheral ========== 
+    TC3 {
+        ln = "TC3"
+        desc = "Timer Counter 3 Registers"
+        hk = "Timer Counter 3 Registers"
+        register += {"TC3_IMR", "TC3_IER", "TC3_RC"}
+        register += {"TC3_RA", "TC3_CMR", "TC3_IDR"}
+        register += {"TC3_SR", "TC3_RB", "TC3_CV"}
+        register += {"TC3_CCR"}
+    }
+
+# ========== Group definition for MCI peripheral ========== 
+    MCI {
+        ln = "MCI"
+        desc = "MultiMedia Card Interface Registers"
+        hk = "MultiMedia Card Interface Registers"
+        register += {"MCI_IDR", "MCI_SR", "MCI_RDR"}
+        register += {"MCI_RSPR", "MCI_ARGR", "MCI_DTOR"}
+        register += {"MCI_CR", "MCI_IMR", "MCI_IER"}
+        register += {"MCI_TDR", "MCI_CMDR", "MCI_SDCR"}
+        register += {"MCI_MR"}
+    }
+    
+# ========== Group definition for UDP peripheral ========== 
+    UDP {
+        ln = "USB Device Port Registers"
+        desc = "USB Device Port Registers"
+        hk = "USB Device Port Registers"
+        register += {"USB_ISR", "USB_IDR", "USB_GLB_STAT"}
+        register += {"USB_FDR0", "USB_CSR0", "USB_RSTEP"}
+        register += {"USB_CSR1", "USB_CSR2", "USB_CSR3"}
+        register += {"USB_CSR4", "USB_CSR5", "USB_CSR6"}
+        register += {"USB_CSR7"}
+        register += {"USB_FDR1","USB_FDR2", "USB_FDR3"}
+        register += {"USB_FDR4","USB_FDR5", "USB_FDR6"}
+        register += {"USB_FDR7"}	
+        register += {"USB_ICR", "USB_IMR", "USB_IER"}
+        register += {"USB_FADDR", "USB_FRM_NUM", "USB_RST_EP"}
+    }
+}
+
+###########################################################################

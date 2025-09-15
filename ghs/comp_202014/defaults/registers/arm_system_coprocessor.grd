@@ -1,0 +1,951 @@
+
+#ARM Coprocessor 15 (system coprocessor) registers
+
+enum {
+    "manufacturer" {
+	"ARM"     {value = 0x41; desc = "ARM Ltd"}
+	"Digital" {value = 0x44; desc = "Digital Equipment Corporation"}
+	"TI"      {value = 0x54; desc = "Texas Instruments Incorporated"}
+	"Intel"   {value = 0x69; desc = "Intel Corporation"}
+    }
+    "architecture" {
+	"ARMv4"    {value = 1}
+	"ARMv4T"   {value = 2}
+	"ARMv5"    {value = 3}
+	"ARMv5T"   {value = 4}
+	"ARMv5TE"  {value = 5}
+	"ARMv5TEJ" {value = 6}
+	"ARMv6"    {value = 7}
+	"Cortex"   {value = 0xC}
+	"Specified in Feature Registers"    {value = 15}
+    }
+    "Part_number" {
+	"TMS470P" { value = 0x239 }
+	"ARM720T" { value = 0x720 }
+	"ARM920T" { value = 0x920 }
+	"ARM925T" { value = 0x925 }
+	"ARM926T" { value = 0x926 }
+	"ARM940"  { value = 0x940 }
+	"ARM946"  { value = 0x946 }
+	"ARM966"  { value = 0x966 }
+	"ARM11 MPCore" { value = 0xB02 }
+	"ARM1136" { value = 0xB36 }
+	"ARM1156" { value = 0xB56 }
+	"ARM1176" { value = 0xB76 }
+	"Cortex-A8" { value = 0xC08 }
+	"Cortex-A9" { value = 0xC09 }
+	"Cortex-M1" { value = 0xC21 }
+	"Cortex-M3" { value = 0xC23 }
+    }
+    "cache_type" {
+	"Write-through" {
+	    value = 0
+	    desc="Method: Write-through\nCache cleaning: Not needed\nCache lockdown: Not supported"
+	}
+	"Write-back|Read" {
+	    value = 1
+	    desc="Method: Write-back\nCache cleaning: Read data block\nCache lockdown: Not supported"
+	}
+	"Write-back|R7" {
+	    value = 2
+	    desc="Method: Write-back\nCache cleaning: Register 7 operations\nCache lockdown: Not supported"
+	}
+	"Write-back|R7|A" {
+	    value = 6
+	    desc="Method: Write-back\nCache cleaning: Register 7 operations\nCache lockdown: Format A"
+	}
+	"Write-back|R7|B" {
+	    value = 7
+	    desc="Method: Write-back\nCache cleaning: Register 7 operations\nCache lockdown: Format B"
+	}
+	"Write-back|R7|C" {
+	    value = 14
+	    desc="Method: Write-back\nCache cleaning: Register 7 operations\nCache lockdown: Format C"
+	}
+    }
+    "cache_multiplier" {
+	"present" {value = 0}
+	"absent" {value = 1}
+    }
+    # note: cache size 50% larger if Mbit == 1
+    "cache_size" {
+	"0.5KB" {value = 0}
+	"1KB" {value = 1}
+	"2KB" {value = 2}
+	"4KB" {value = 3}
+	"8KB" {value = 4}
+	"16KB" {value = 5}
+	"32KB" {value = 6}
+	"64KB" {value = 7}
+	"128KB" {value = 8}
+    }
+    # note: cache associativity 50% more if Mbit == 1
+    "cache_associativity" {
+	"1-way" {value = 0}
+	"2-way" {value = 1}
+	"4-way" {value = 2}
+	"8-way" {value = 3}
+	"16-way" {value = 4}
+	"32-way" {value = 5}
+	"64-way" {value = 6}
+	"128-way" {value = 7}
+    }
+    "cache_length" {
+	"2 words (8 bytes)" {value = 0}
+	"4 words (16 bytes)" {value = 1}
+	"8 words (32 bytes)" {value = 2}
+	"16 words (32 bytes)" {value = 3}
+    }
+    "l1_cache_policy" {
+	"Reserved" {value = 0}
+	"ASID-tagged virtual index, virtual tag (AVIVT)" {value = 1}
+	"Virtual Index, Physical Tag" {value = 2}
+	"Physical Index, Physical Tag" {value = 3}
+    }
+    "cache_unified" {
+	"unified" {value = 0}
+	"separate ICache/DCache" {value = 1}
+    }
+    "tlb_unified" {
+	"unified" {value = 0}
+	"separate instruction/data TLBs" {value = 1}
+    }
+    "control_fa" {
+	"disabled" {value = 0; desc="Force AP is disabled"}
+	"enabled" {value = 1; desc="Force AP is enabled"}
+    }
+    "control_tr" {
+	"disabled" {value = 0; desc="TEX remap is disabled (normal ARMv6 behavior)"}
+	"enabled" {value = 1; desc="TEX remap is enabled"}
+    }
+    "control_ee" {
+	"little" {value = 0; desc="On entry to exception handlers, the CPU is run in little endian mode, and page table fetches are little endian."}
+	"big" {value = 1; desc="On entry to exception handlers, the CPU is run in big endian mode, and page table fetches are big endian."}
+    }
+    "control_ve" {
+	"fixed" {value = 0; desc="interrupt vectors are fixed"}
+	"VIC" {value = 1; desc="interrupt vectors are defined by the VIC interface"}
+    }
+    "control_xp" {
+	"enabled" {value = 0; desc="Subpage AP bits enabled"}
+	"disabled" {value = 1; desc="Subpage AP bits disabled"}
+    }
+    "control_fi" {
+	"performance" {value = 0; desc="All performance features enabled"}
+	"low interrupt latency" {value = 1; desc="Low interrupt latency configuration enabled"}
+    }
+    "control_l4" {
+	"set" {value = 0; desc="loads to PC set the T bit"}
+	"do not set" {value = 1; desc="loads to PC do not set the T bit (ARMv4 behavior)"}
+    }
+    "control_rr" {
+	"Random" {value = 0; desc="Random replacement"}
+	"Round-robin" {value = 1; desc="Round-robin replacement"}
+    }
+    "control_vbit" {
+	"Normal" {value = 0; desc="Normal exception vectors selected, address range = 0x0000 0000 to 0x0000 001C"}
+	"High" {value = 1; desc="High exception vectors selected, address range = 0xFFFF 0000 to 0xFFFF 001C"}
+    }
+    "control_ibit" {
+	"ICache disabled" {value = 0}
+	"ICache enabled" {value = 1}
+    }
+    "control_bpred" {
+	"Branch prediction disabled" {value = 0}
+	"Branch prediction enabled" {value = 1}
+    }
+    "control_rsbit" {
+	"No access" {value = 0; desc="Privileged permissions: No access\nUser permissions: No access" }
+	"Read-only (Privileged only)" {value = 1; desc="Privileged permissions: Read-only\nUser permissions: No access" }
+	"Read-only (Privileged + User)" {value = 2; desc="Privileged permissions: Read-only\nUser permissions: Read-only" }
+	"Unpredictable" {value = 3; desc="Privileged permissions: Unpredictable\nUser permissions: Unpredictable" }
+    }
+    "control_bbit" {
+	"Little-endian" {value = 0}
+	"Big-endian" {value = 1}
+    }
+    "control_wbit" {
+	"disabled" {value = 0; desc="Write buffer disabled"}
+	"enabled" {value = 1; desc="Write buffer enabled"}
+    }
+    "control_cbit" {
+	"disabled" {value = 0; desc="Cache disabled"}
+	"enabled" {value = 1; desc="Cache enabled"}
+    }
+    "control_abit" {
+	"disabled" {value = 0; desc="Data address alignment fault checking disabled"}
+	"enabled" {value = 1; desc="Data address alignment fault checking enabled"}
+    }
+    "control_mbit" {
+	"disabled" {value = 0}
+	"enabled" {value = 1}
+    }
+    "control_tebit" {
+	"ARM exception generation" { value = 0 }
+	"Thumb exception generation" { value = 1 }
+    }
+    "control_nmfibit" {
+	"FIQ exceptions can be masked" { value = 0 }
+	"FIQ exceptions cannot be masked" { value = 1 }
+    }
+    "control_dzbit" {
+	"don't generate" { value = 0; desc="Divide by zero doesn't generate an undefined instruction exception" }
+	"generate" { value = 1; desc="Divide by zero generates an undefined instruction exception" }
+    }
+    "dactl_domain" {
+	"No access" {value = 0; desc="Any access generates a domain fault."}
+	"Client" {value = 1; desc="Accesses are checked against the access permission bits in the section or page descriptor."}
+	"Reserved" {value = 2; desc="Reserved. Currently behaves like the no access mode."}
+	"Manager" {value = 3; desc="Accesses are not checked against the access permission bits so a permission fault cannot be generated."}
+    }
+    "fault_status" {
+	"Alignment (1)" {value = 1}
+	"Alignment (3)" {value = 3}
+	"External abort (First level)" {value = 12}
+	"External abort (Second level)" {value = 14}
+	"Translation (Section)" {value = 5}
+	"Translation (Page)" {value = 7}
+	"Domain (Section)" {value = 9}
+	"Domain (Page)" {value = 11}
+	"Permission (Section)" {value = 13}
+	"Permission (Page)" {value = 15}
+	"External abort (low priority) (8)" {value = 8}
+	"External abort (low priority) (10)" {value = 10}
+    }
+    "cache_way" {
+	"Allocation" {value = 0; desc="Allocation to the cache way is determined by the standard replacement algorithm (reset state)"}
+	"No allocation" {value = 1; desc="No allocation is performed to this cache way."}
+    }
+    "tcm_size" {
+	"0KB" {value = 0}
+	"4KB" {value = 3}
+	"8KB" {value = 4}
+	"16KB" {value = 5}
+	"32KB" {value = 6}
+	"64KB" {value = 7}
+	"128KB" {value = 8}
+	"256KB" {value = 9}
+	"512KB" {value = 10}
+	"1MB" {value = 11}
+    }
+    "tcm_enable" {
+	"disabled" {value = 0}
+	"enabled" {value = 1}
+    }
+    "tlblock_preserve" {
+	"preserve" {value = 0; desc="Subsequent hardware page table walks place the TLB entry in the lockdown region at the entry specified by the victim, in the range 0 to 7."}
+	"available" {value = 1; desc="Subsequent hardware page table walks place the TLB entry in the set associative region of the TLB."}
+    }
+    "dbg_testclean" {
+	"Default" {value = 0; desc="Default behavior for test and clean instructions"}
+	"Complete cache" {value = 1; desc="Modifies the behavior of test and clean, and test, clean, and invalidate instructions so that they act on the complete cache"}
+    }
+    "dbg_abortdata" {
+	"Do not abort" {value = 0; desc="Do not abort DTLB miss"}
+	"Abort" {value = 1; desc="Abort DTLB miss"}
+    }
+    "dbg_abortinst" {
+	"Do not abort" {value = 0; desc="Do not abort ITLB miss"}
+	"Abort" {value = 1; desc="Abort ITLB miss"}
+    }
+    "dbg_prefetch" {
+	"enable" {value = 0; desc="Enable prefetching"}
+	"disable" {value = 1; desc="Disable prefetching"}
+    }
+    "dbg_gating" {
+	"enable" {value = 0; desc="Enable block-level clock gating"}
+	"disable" {value = 1; desc="Disable block-level clock gating"}
+    }
+    "dbg_stores" {
+	"enable" {value = 0; desc="Enable NCB stores"}
+	"disable" {value = 1; desc="Disable NCB stores (force NCNB)"}
+    }
+    "dbg_behavior" {
+	"access NCNB" {value = 0; desc="If MMU disabled. level one access NCNB"}
+	"access WT" {value = 1; desc="If MMU disabled and DCache enabled level one access WT"}
+    }
+    "tracectrl_fiq" {
+	"stalling allowed" {value = 0; desc="FIQ interrupt does not prevent FIFOFULL from stalling the ARM9EJ-S core"}
+	"prevent stalling" {value = 1; desc="FIQ interrupt prevents FIFOFULL from stalling the ARM9EJ-S core"}
+    }
+    "tracectrl_irq" {
+	"stalling allowed" {value = 0; desc="IRQ interrupt does not prevent FIFOFULL from stalling the ARM9EJ-S core"}
+	"prevent stalling" {value = 1; desc="IRQ interrupt prevents FIFOFULL from stalling the ARM9EJ-S core"}
+    }
+    "cachedcr_dwb" {
+	"enable" {value = 0; desc="Enable write-back behavior"}
+	"disable" {value = 1; desc="Force write-through behavior"}
+    }
+    "cachedcr_dil" {
+	"enable" {value = 0; desc="Enable ICache linefills"}
+	"disable" {value = 1; desc="Disable ICache linefills"}
+    }
+    "cachedcr_ddl" {
+	"enable" {value = 0; desc="Enable DCache linefills"}
+	"disable" {value = 1; desc="Disable DCache linefills"}
+    }
+    "mmudcr_dmtmi" {
+	"enable" {value = 0; desc="Enable matching"}
+	"disable" {value = 1; desc="Disable matching"}
+    }
+    "mmudcr_dmtmd" {
+	"enable" {value = 0; desc="Enable matching"}
+	"disable" {value = 1; desc="Disable matching"}
+    }
+    "mmudcr_dmtli" {
+	"enable" {value = 0; desc="Enable TLB load"}
+	"disable" {value = 1; desc="Disable TLB load"}
+    }
+    "mmudcr_dmtld" {
+	"enable" {value = 0; desc="Enable TLB load"}
+	"disable" {value = 1; desc="Disable TLB load"}
+    }
+    "mmudcr_diutm" {
+	"enable" {value = 0; desc="Enable I-micro TLB load"}
+	"disable" {value = 1; desc="Disable I-micro TLB load"}
+    }
+    "mmudcr_ddutm" {
+	"enable" {value = 0; desc="Enable D-micro TLB match"}
+	"disable" {value = 1; desc="Disable D-micro TLB match"}
+    }
+    "mmudcr_diutl" {
+	"enable" {value = 0; desc="Enable D-micro TLB load"}
+	"disable" {value = 1; desc="Disable D-micro TLB load"}
+    }
+    "mmudcr_ddutl" {
+	"enable" {value = 0; desc="Enable I-micro TLB load"}
+	"disable" {value = 1; desc="Disable I-micro TLB load"}
+    }
+}
+
+
+bitfield {
+    id_bitfield {
+        "Implementor"  {
+	    loc = "24..31"
+	    desc = "ASCII code of implementer trademark"
+	    type = "manufacturer"
+	}
+        "Variant"  {
+	    loc = "20..23"
+	    desc = "Variant"
+	}
+        "Architecture"  {
+	    loc = "16..19"
+	    desc = "Architecture"
+	    type = "architecture"
+	}
+        "Part"  {
+	    loc = "4..15"
+	    desc = "Part number"
+	    type = "Part_number"
+	}
+        "Revision"  {
+	    loc = "0..3"
+	    desc = "Revision"
+	}
+    }
+#    size_bitfield {
+#	"Size" {
+#	    loc = "6..9"
+#	    type = "cache_size"
+#	    desc = "cache size (in conjunction with M bit)"
+#	}
+#	"Assoc" {
+#	    loc = "3..5"
+#	    type = "cache_associativity"
+#	    desc = "cache associativity (in conjunction with M bit)"
+#	}
+#	"M bit" {
+#	    loc = "2..2"
+#	    type = "cache_multiplier"
+#	    desc = "multiplier bit determines cache presence"
+#	}
+#	"Len" {
+#	    loc = "0..1"
+#	    type = "cache_length"
+#	    desc = "cache line length"
+#	}
+#    }
+%if (defined(V7_TARGET))
+    cachetype_bitfield {
+	SB4 { loc = "31..29"; desc = "Should be 0x4" }
+	SBZ { loc = "20..28"; desc = "Should be zero" }
+	DMinLine { loc="16..19"; desc = "Log2 of the number of words in the smallest cache line of all the data and unified caches under the core control." }
+	L1Policy { loc = "14..15"; ln = "L1 Instruction Cache Policy"; type="l1_cache_policy"; desc = "Level one instruction cache policy with respect to virtual/physical indexing and tagging." }
+	SBZ { loc = "4..13"; desc = "Should be zero" }
+	IMinLine { loc="0..3"; desc = "Log2 of the number of words in the smallest cache line of all instruction caches under the core control." }
+    }
+%else
+    cachetype_bitfield {
+	"SBZ" { loc = "29..31"; desc = "Should be zero" }
+        "Ctype"  {
+	    loc = "25..28"
+	    type = "cache_type"
+	    desc = "cache type"
+	}
+        "S bit"  {
+	    loc = "24..24";
+	    type = "cache_unified"
+	    desc = "Specifies if cache is unified or separate ICache and DCache"
+	}
+%if ((_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS))
+	"Dsize.P" { 
+	    loc = "23"
+	    #type = "page_bit"; 
+	    desc = "The P, Page, bit indicates restrictions on page allocation for bits [13:12] of the VA" 
+	}
+	"Dsize.SBZ" { loc = "22"; sn="SBZ"; desc = "Should be zero" }
+%else
+	"Dsize.SBZ" { loc = "22..23"; sn="SBZ"; desc = "Should be zero" }
+%endif
+	"Dsize.Size" {
+	    loc = "18..21"
+	    type = "cache_size"
+	    desc = "DCache size (in conjunction with M bit)"
+	}
+	"Dsize.Assoc" {
+	    loc = "15..17"
+	    type = "cache_associativity"
+	    desc = "DCache associativity (in conjunction with M bit)"
+	}
+	"Dsize.M bit" {
+	    loc = "14"
+	    type = "cache_multiplier"
+	    desc = "DCache multiplier bit determines cache presence"
+	}
+	"Dsize.Len" {
+	    loc = "12..13"
+	    type = "cache_length"
+	    desc = "DCache line length"
+	}
+%if ((_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS))
+	"Isize.P" { 
+	    loc = "11"
+	    #type = ""
+	    desc = "The functions of the Isize bit fields are the same as the equivalent Dsize bit fields and the Isize values have the corresponding meanings."
+	}
+	"Isize.SBZ" { loc = "10"; sn="SBZ"; desc = "Should be zero" }
+%else
+	"Isize.SBZ" { loc = "10..11"; sn="SBZ"; desc = "Should be zero" }
+%endif
+	"Isize.Size" {
+	    loc = "6..9"
+	    type = "cache_size"
+	    desc = "ICache size (in conjunction with M bit)"
+	}
+	"Isize.Assoc" {
+	    loc = "3..5"
+	    type = "cache_associativity"
+	    desc = "ICache associativity (in conjunction with M bit)"
+	}
+	"Isize.M bit" {
+	    loc = "2"
+	    type = "cache_multiplier"
+	    desc = "ICache multiplier bit determines cache presence"
+	}
+	"Isize.Len" {
+	    loc = "0..1"
+	    type = "cache_length"
+	    desc = "ICache line length"
+	}
+    }
+%endif
+    tcmstatus_bitfield {
+	"DTCM.SBZ" { loc = "19..31"; sn="SBZ"; desc = "Should be zero" }
+        "DTCM"  {
+	    loc = "16..18"
+	    desc = "Number of Data Tightly Coupled Memories present"
+	}
+	"ITCM.SBZ" { loc = "3..15"; sn="SBZ"; desc = "Should be zero" }
+        "ITCM"  {
+	    loc = "0..2"
+	    desc = "Number of Instruction Tightly Coupled Memories present"
+	}
+    }
+    tlbtype_bitfield {
+	"ILsize" {
+	    loc = "16..23"
+	    desc = "Number of instruction TLB lockable entries"
+	}
+	"DLsize" {
+	    loc = "8..15"
+	    desc = "Number of unified or data TLB lockable entries"
+	}
+	"U" {
+	    loc = "0"
+	    type = "tlb_unified"
+	    desc="Unified TLB"
+	}
+    }
+    cr4_control_bitfield {
+	"IE" { loc = "31"; sn = "IE"; type = "control_bbit"; desc = "Instruction Endianness"}
+	"TE" { loc = "30"; sn = "TE"; type = "control_tebit"; desc = "Thumb exception enable"}
+	"AFE/SBZ" { loc = "29"; sn = "AFE/SBZ"; desc = "AFE/SBZ"}
+	"TRE/SBZ" { loc = "28"; sn = "TRE/SBZ"; desc = "TRE/SBZ"}
+	"NMFI" { loc = "27"; sn = "NMFI"; type = "control_nmfibit"; desc = "Non-maskable fast interrupt enable"}
+	"SBZ" { loc = "26"; sn = "SBZ"; desc = "SBZ"}
+        "EE"  { loc = "25" type = "control_ee" desc = "Determines if the CPSR E bit is set on taking an exception" }
+        "VE"  { loc = "24" type = "control_ve" desc = "Enables the VIC interface to determine the interrupt vectors" }
+	"SBZ" { loc = "22..23"; sn = "SBZ"; desc = "SBZ"}
+	"FI/SBO" { loc = "21"; sn = "FI/SBO"; desc = "FI/SBO"}
+	"SBZ" { loc = "20"; sn = "SBZ"; desc = "SBZ"}
+	"DZ" { loc = "19"; sn = "DZ"; type = "control_dzbit"; desc = "Controls whether divide by zero generates an undefined instruction exception" }
+	"SBO" { loc = "18"; sn = "SBO"; desc = "SBO"}
+	"SBZ" { loc = "17"; sn = "SBZ"; desc = "SBZ"}
+	"SBO" { loc = "16"; sn = "SBO"; desc = "SBO"}
+	"SBZ" { loc = "15"; sn = "SBZ"; desc = "SBZ"}
+        "RR"  { loc = "14" type = "control_rr" desc = "Replacement strategy for ICache and DCache" }
+        "V"  { loc = "13" type = "control_vbit" desc = "Location of exception vectors" }
+        "I"  { loc = "12" type = "control_ibit" desc = "ICache enable/disable" }
+	"Z/SBO" { loc = "11"; sn = "Z/SBO"; desc = "Z/SBO"}
+	"F/SBZ" { loc = "10"; sn = "F/SBZ"; desc = "F/SBZ"}
+	"SBZ" { loc = "7..9"; sn = "SBZ"; desc = "SBZ"}
+	"SBO" { loc = "3..6"; sn = "SBO"; desc = "SBO"}
+        "C"  { loc = "2" type = "control_cbit" desc = "DCache enable/disable" }
+        "A"  { loc = "1" type = "control_abit" desc = "Alignment fault enable/disable" }
+        "M"  { loc = "0" type = "control_mbit" desc = "MMU enable/disable" }
+    }
+    control_bitfield {
+%if (_TARGET==ARM_1136) || (_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS) ||\
+    (_TARGET==ARM_11MP)
+%if (_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS) || (_TARGET==ARM_11MP)
+	"SBZ2" { loc = "30..31"; sn = "SBZ"; desc = "Should be zero"}
+	"FA"  {
+	    loc = "29"
+	    type = "control_fa"
+	    desc = "This bit controls the Force AP functionality in the MMU that generates Access Bit faults"
+	}
+        "TR"  {
+	    loc = "28"
+	    type = "control_tr"
+	    desc = "This bit controls the TEX remap functionality in the MMU"
+	}
+%if (_TARGET==ARM_11MP)
+	"NMFI" { loc = "27"; sn = "NMFI"; type = "control_nmfibit"; desc = "Non-maskable fast interrupt enable"}
+	"SBZ1" { loc = "26"; sn = "SBZ"; desc = "Should be zero"}
+%else
+	"SBZ1" { loc = "26..27"; sn = "SBZ"; desc = "Should be zero"}
+%endif
+%else
+	"SBZ1" { loc = "26..31"; sn = "SBZ"; desc = "Should be zero"}
+%endif
+        "EE"  {
+	    loc = "25"
+	    type = "control_ee"
+	    desc = "The EE bit is used to define the value of the CPSR E-bit on entry to an exception vector, including reset. The value is also used to indicate the endianness of page table data for page table lookups."
+	}
+%if (_TARGET==ARM_11MP)
+	"SBZ24" { loc = "24"; sn = "SBZ"; desc = "Should be zero"}
+%else
+        "VE"  {
+	    loc = "24"
+	    type = "control_ve"
+	    desc = "Enables the VIC interface to determine the interrupt vectors"
+	}
+%endif
+        "XP"  {
+	    loc = "23"
+	    type = "control_xp"
+	    desc = "Configure extended page table configuration"
+	}
+        "U"  {
+	    loc = "22"
+	    desc = "Enables unaligned data access operation"
+	}
+%if (_TARGET==ARM_11MP)
+	"-16" {
+	    loc = "16..21"
+	    sn = "-"
+	    desc = "Writing to these bits has no effect. Read as 6'b000101."
+	}
+%else
+        "FI"  {
+	    loc = "21"
+	    type = "control_fi"
+	    desc = "Configures fast interrupt configuration"
+	}
+	"SBZ2" { loc = "19..20"; sn = "SBZ"; desc = "Should be zero"}
+        "IT"  {
+	    loc = "18"
+	    desc = "Global Instruction TCM enable/disable bit"
+	}
+	"SBZ3" { loc = "17"; sn = "SBZ"; desc = "Should be zero"}
+        "DT"  {
+	    loc = "16"
+	    desc = "Global Data TCM enabled/disable bit"
+	}
+%endif
+%elif (_TARGET == ARM_920)
+        "iA"   { loc = "31..31"; sn = "Asynchronous clock select" }
+        "nF"   { loc = "30..30"; sn = "notFastBus select" }
+	"SBZ1" { loc = "29..15"; sn = "SBZ"; desc = "Should Be Zero"}
+%elif (_TARGET == ARM_966)
+	"SBZ1" { loc = "31..16"; sn = "SBZ"; desc = "Should Be Zero"}
+%else
+	"SBZ1" { loc = "19..31"; sn = "SBZ"; desc = "Should be zero"}
+	"SBO1" { loc = "18..18"; sn = "SBO"; desc = "Should be one"}
+	"SBZ2" { loc = "17..17"; sn = "SBZ"; desc = "Should be zero"}
+	"SBO2" { loc = "16..16"; sn = "SBO"; desc = "Should be one"}
+%endif
+%if (_TARGET != ARM_920)
+	"L4"  {
+	    loc = "15"
+	    type = "control_l4"
+	    desc = "Determines if the T bit is set when load instructions change the PC"
+	}
+%endif
+%if (_TARGET==ARM_11MP)
+	"SBO14" { loc = "14"; sn = "SBO"; desc = "Should be one"}
+%else
+        "RR"  {
+	    loc = "14"
+	    type = "control_rr"
+	    desc = "Replacement strategy for ICache and DCache"
+	}
+%endif
+        "V"  {
+	    loc = "13"
+	    type = "control_vbit"
+	    desc = "Location of exception vectors"
+	}
+        "I"  {
+	    loc = "12"
+	    type = "control_ibit"
+	    desc = "ICache enable/disable"
+	}
+%if (_TARGET==ARM_966)
+	"SBO4" { loc = "10..11"; sn = "SBO"; desc = "Should be one"}
+%elif (_TARGET==ARM_920) || (_TARGET==ARM_926)
+	"SBZ3" { loc = "10..11"; sn = "SBZ"; desc = "Should be zero"}
+%else
+        "Z"  {
+	    loc = "11"
+	    type = "control_bpred"
+	    desc = "Branch prediction enable/disable"
+	}
+%if (_TARGET==ARM_11MP)
+	"SBZ10" { loc = "10"; sn = "SBZ"; desc = "Should be zero"}
+%else
+        "F"  {
+	    loc = "10"
+	    type = "control_ibit"
+	    desc = "Implementation defined"
+	}
+%endif
+%endif
+        "R/S bits"  {
+	    loc = "8..9"
+	    type = "control_rsbit"
+	    desc = "ROM/System protection"
+	}
+%if (_TARGET==ARM_11MP)
+	"SBZ7" { loc = "7"; sn = "SBZ"; desc = "Should be zero"}
+%else
+        "B"  {
+	    loc = "7"
+	    type = "control_bbit"
+	    desc = "Endianness"
+	}
+%endif
+%if (_TARGET==ARM_1136) || (_TARGET==ARM_966) || \
+	(_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS)
+	"SBO3" { loc = "4..6"; sn = "SBO"; desc = "Should be one"}
+        "W"  {
+	    loc = "3"
+	    type = "control_wbit"
+	    desc = "Write buffer enable/disable"
+	}
+%else
+	"SBO3" { loc = "3..6"; sn = "SBO"; desc = "Should be one"}
+%endif
+        "C"  {
+	    loc = "2"
+	    type = "control_cbit"
+	    desc = "DCache enable/disable"
+	}
+        "A"  {
+	    loc = "1"
+	    type = "control_abit"
+	    desc = "Alignment fault enable/disable"
+	}
+        "M"  {
+	    loc = "0"
+	    type = "control_mbit"
+	    desc = "MMU enable/disable"
+	}
+    }
+    ttbase_bitfield {
+        "Base"  {
+	    loc = "14..31"
+	    desc = "Translation table base"
+	}
+%if (_TARGET==ARM_1136) || (_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS)
+	"SBZ" { loc = "5..13"; desc = "Should be zero" }
+	"RGN" { loc = "3..4"; desc = "Outer cachable attributes for page table walking" }
+	"P" { loc = "2"; desc = "Indicates to memory controller that ECC is enabled" }
+	"S" { loc = "1"; desc = "Page table walk is Shared/Non-Shared memory" }
+	"C" { loc = "0"; desc = "Page table walk is Inner Cachable/Noncachable" }
+%elif (_TARGET==ARM_11MP)
+	"SBZ5" { loc = "5..13"; sn="SBZ"; desc = "Should be zero" }
+	"RGN" { loc = "3..4"; desc = "Outer cachable attributes for page table walking" }
+	"SBZ2" { loc = "2"; sn="SBZ"; desc = "Should be zero" }
+	"S" { loc = "1"; desc = "Page table walk is Shared/Non-Shared memory" }
+	"SBZ0" { loc = "0"; sn="SBZ"; desc = "Should be zero" }
+%else
+	"SBZ" { loc = "0..13"; desc = "Should be zero" }
+%endif
+    }
+    dactl_bitfield {
+        "D15"  { loc = "30..31"; type = "dactl_domain"; desc = "Domain 15" }
+        "D14"  { loc = "28..29"; type = "dactl_domain"; desc = "Domain 14" }
+        "D13"  { loc = "26..27"; type = "dactl_domain"; desc = "Domain 13" }
+        "D12"  { loc = "24..25"; type = "dactl_domain"; desc = "Domain 12" }
+        "D11"  { loc = "22..23"; type = "dactl_domain"; desc = "Domain 11" }
+        "D10"  { loc = "20..21"; type = "dactl_domain"; desc = "Domain 10" }
+        "D9"   { loc = "18..19"; type = "dactl_domain"; desc = "Domain 9" }
+        "D8"   { loc = "16..17"; type = "dactl_domain"; desc = "Domain 8" }
+        "D7"   { loc = "14..15"; type = "dactl_domain"; desc = "Domain 7" }
+        "D6"   { loc = "12..13"; type = "dactl_domain"; desc = "Domain 6" }
+        "D5"   { loc = "10..11"; type = "dactl_domain"; desc = "Domain 5" }
+        "D4"   { loc = "8..9"; type = "dactl_domain"; desc = "Domain 4" }
+        "D3"   { loc = "6..7"; type = "dactl_domain"; desc = "Domain 3" }
+        "D2"   { loc = "4..5"; type = "dactl_domain"; desc = "Domain 2" }
+        "D1"   { loc = "2..3"; type = "dactl_domain"; desc = "Domain 1" }
+        "D0"   { loc = "0..1"; type = "dactl_domain"; desc = "Domain 0" }
+    }
+    faultstatus_bitfield {
+%if (_TARGET==ARM_1136) || (_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS) ||\
+    (_TARGET==ARM_11MP)
+%if (_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS) || (_TARGET==ARM_11MP)
+	"SBZ" { loc = "13..31"; desc = "Should be zero" }
+	"SD" { loc = "12"; desc = "Indicates if an AXI Decode or Slave error caused an abort" }
+%else
+	"SBZ" { loc = "12..31"; desc = "Should be zero" }
+%endif
+	"RW" { loc = "11"; desc = "Indicates what type of access (read/write) caused the abort" }
+	"S" { loc = "10"; desc = "Upper part of status field" }
+%else
+	"SBZ" { loc = "8..31"; desc = "Should be zero" }
+%endif
+	"Domain" {
+	    loc = "4..7"
+	    type = "unsigned"
+	    desc = "Specifies which of the 16 domains (D15-D0) was being accessed when a data fault occurred."
+	}
+	"Status" {
+	    loc = "0..3"
+	    type = "fault_status"
+	    desc = "Type of fault generated"
+	}
+    }
+    cachelock_bitfield {
+%if (_TARGET==ARM_1136) || (_TARGET==ARM_11MP)
+	"SBO" { loc = "4..31"; desc = "Should be one" }
+%else
+	"SBZ" { loc = "16..31"; desc = "Should be zero" }
+	"SBO" { loc = "4..15"; desc = "Should be one" }
+%endif
+        "Way 3"  { loc = "3..3"; type = "cache_way"; desc = "L bit for way 3" }
+        "Way 2"  { loc = "2..2"; type = "cache_way"; desc = "L bit for way 2" }
+        "Way 1"  { loc = "1..1"; type = "cache_way"; desc = "L bit for way 1" }
+        "Way 0"  { loc = "0..0"; type = "cache_way"; desc = "L bit for way 0" }
+    }
+    tcmregion_bitfield {
+	"Base" { loc = "12..31"; desc = "Base address (physical address)" }
+%if (_TARGET==ARM_1136) || (_TARGET==ARM_1176JZFS) || (_TARGET==ARM_1176JZS)
+	"SBZ1" { loc = "7..11"; sn="SBZ"; desc = "Should be zero" }
+	"Size" { loc = "2..6"; type = "tcm_size"; desc = "Memory size" }
+	"SC" { loc = "1..1"; sn="SBZ"; desc = "enabled as SmartCache" }
+%else
+	"SBZ1" { loc = "6..11"; sn="SBZ"; desc = "Should be zero" }
+	"Size" { loc = "2..5"; type = "tcm_size"; desc = "Memory size" }
+	"SBZ2" { loc = "1..1"; sn="SBZ"; desc = "Should be zero" }
+%endif
+	"Enable" { loc = "0..0"; type = "tcm_enable" }
+    }
+    tlblock_bitfield {
+	"SBZ1" { loc = "29..31"; sn="SBZ"; desc = "Should be zero" }
+	"Victim" { loc = "26..28"; type = "unsigned"; desc = "TLB lockdown victim region" }
+	"SBZ2" { loc = "1..25"; sn="SBZ"; desc = "Should be zero" }
+	"P" { loc = "0..0"; type = "tlblock_preserve"; desc = "Preserve" }
+    }
+    pid_bitfield {
+	"FCSE PID" { loc = "25..31"; desc = "FSCE PID" }
+	"SBZ" { loc = "0..24"; desc = "Should be zero" }
+    }
+    dbgoverride_bitfield {
+	"SBZ1" { loc = "20..31"; sn="SBZ"; desc = "Should be zero" }
+	"Test and clean all" { loc = "19..19"; type = "dbg_testclean" }
+	"Abort data TLB miss" { loc = "18..18"; type = "dbg_abortdata" }
+	"Abort instruction TLB miss" { loc = "17..17"; type = "dbg_abortinst" }
+	"NC instruction prefetching" { loc = "16..16"; type = "dbg_prefetch" }
+	"block-level clock gating" { loc = "15..15"; type = "dbg_gating" }
+	"NCB stores" { loc = "14..14"; type = "dbg_stores" }
+	"MMU disabled, DCache enabled behavior" { loc = "13..13"; type = "dbg_behavior" }
+	"SBZ2" { loc = "0..12"; sn="SBZ"; desc = "Should be zero" }
+    }
+    tracectrl_bitfield {
+	"SBZ1" { loc = "3..31"; sn="SBZ"; desc = "Should be zero" }
+	"FIQ" {loc = "2..2"; type = "tracectrl_fiq"; desc = "FIQ interrupt behavior" }
+	"IRQ" {loc = "1..1"; type = "tracectrl_irq"; desc = "IRQ interrupt behavior" }
+	"SBZ2" { loc = "0..0"; sn="SBZ"; desc = "Should be zero" }
+    }
+    cachedcr_bitfield {
+	"SBZ" { loc = "3..31"; desc = "Should be zero" }
+	"DWB" { loc = "2..2"; type = "cachedcr_dwb"; desc = "Disable write-back" }
+	"DIL" { loc = "1..1"; type = "cachedcr_dil"; desc = "Disable ICache linefill" }
+	"DDL" { loc = "0..0"; type = "cachedcr_ddl"; desc = "Disable DCache linefill" }
+    }
+    mmudcr_bitfield {
+	"SBZ" { loc = "8..31"; desc = "Should be zero" }
+	"DMTMI" { loc = "7..7"; type = "mmudcr_dmtmi"; desc = "Disable main TLB matching for instruction fetches" }
+	"DMTMD" { loc = "6..6"; type = "mmudcr_dmtmd"; desc = "Disable main TLB matching for data accesses" }
+	"DMTLI" { loc = "5..5"; type = "mmudcr_dmtli"; desc = "Disable main TLB load because of instruction fetch miss" }
+	"DMTLD" { loc = "4..4"; type = "mmudcr_dmtld"; desc = "Disable main TLB load because of data access miss" }
+	"DIUTM" { loc = "3..3"; type = "mmudcr_diutm"; desc = "Disable instruction micro TLB match" }
+	"DDUTM" { loc = "2..2"; type = "mmudcr_ddutm"; desc = "Disable data micro TLB match" }
+	"DIUTL" { loc = "1..1"; type = "mmudcr_diutl"; desc = "Disable instruction micro TLB load" }
+	"DDUTL" { loc = "0..0"; type = "mmudcr_ddutl"; desc = "Disable data micro TLB load" }
+    }
+    sbz_bitfield {
+	"SBZ" { loc = "0..31"; desc = "Should be zero" }
+    }
+    mva_bitfield {
+	"MVA" { loc = "0..31"; desc = "Modified Virtual Address" }
+    }	
+    primary_region_remap_bitfield {
+	"RESERVED"{
+		desc = "RESERVED";
+		loc = "31..20" 
+		type = "binary" }
+	"remap1"{
+		desc = "Remaps shareable attribute when S=1 for Normal regions";
+		loc = "19" 
+		type = "binary" }
+	"remap2"{
+		desc = "Remaps shareable attribute when S=0 for Normal regions";
+		loc = "18" 
+		type = "binary" }
+	"remap3"{
+		desc = "Remaps shareable attribute when S=1 for Device regions";
+		loc = "17" 
+		type = "binary" }
+	"remap4"{
+		desc = "Remaps shareable attribute when S=0 for Device regions";
+		loc = "16" 
+		type = "binary" }
+	"remap5"{
+		desc = "Remaps {TEX0,C,B} = b111";
+		loc = "15..14" 
+		type = "binary" }
+%if (_TARGET==ARM_11MP)
+	"SBZ" { desc = "Should be zero"; loc = "13..12" }
+%else
+	"remap6"{
+		desc = "Remaps {TEX0,C,B} = b110";
+		loc = "13..12" 
+		type = "binary" }
+%endif
+	"remap7"{
+		desc = "Remaps {TEX0,C,B} = b101";
+		loc = "11..10" 
+		type = "binary" }
+	"remap8"{
+		desc = "Remaps {TEX0,C,B} = b100";
+		loc = "9..8" 
+		type = "binary" }
+	"remap9"{
+		desc = "Remaps {TEX0,C,B} = b011";
+		loc = "7..6" 
+		type = "binary" }
+	"remap10"{
+		desc = "Remaps {TEX0,C,B} = b010";
+		loc = "5..4" 
+		type = "binary" }
+	"remap11"{
+		desc = "Remaps {TEX0,C,B} = b001";
+		loc = "3..2" 
+		type = "binary" }
+	"remap12"{
+		desc = "Remaps {TEX0,C,B} = b000";
+		loc = "1..0" 
+		type = "binary" }
+    }
+    normal_memory_remap_bitfield {
+	"remap1"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b111";
+		loc = "31..30" 
+		type = "binary" }
+%if (_TARGET==ARM_11MP)
+	"IMPDEF" { desc = "IMPLEMENTATION DEFINED"; loc = "29..28" }
+%else
+	"remap2"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b110";
+		loc = "29..28" 
+		type = "binary" }
+%endif
+	"remap3"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b101";
+		loc = "27..26" 
+		type = "binary" }
+	"remap4"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b100";
+		loc = "25..24" 
+		type = "binary" }
+	"remap5"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b011";
+		loc = "23..22" 
+		type = "binary" }
+	"remap6"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b010";
+		loc = "21..20" 
+		type = "binary" }
+	"remap7"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b001";
+		loc = "19..18" 
+		type = "binary" }
+	"remap8"{
+		desc = "Remaps outer attribute for {TEX0,C,B} = b000";
+		loc = "17..16" 
+		type = "binary" }
+	"remap9"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b111";
+		loc = "15..14" 
+		type = "binary" }
+%if (_TARGET==ARM_11MP)
+	"-" { desc = "-"; loc = "13..12" }
+%else
+	"remap10"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b110";
+		loc = "13..12" 
+		type = "binary" }
+%endif
+	"remap11"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b101";
+		loc = "11..10" 
+		type = "binary" }
+	"remap12"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b100";
+		loc = "9..8" 
+		type = "binary" }
+	"remap13"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b011";
+		loc = "7..6" 
+		type = "binary" }
+	"remap14"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b010";
+		loc = "5..4" 
+		type = "binary" }
+	"remap15"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b001";
+		loc = "3..2" 
+		type = "binary" }
+	"remap16"{
+		desc = "Remaps inner attribute for {TEX0,C,B} = b000";
+		loc = "1..0" 
+		type = "binary" }
+    }
+}
+
+

@@ -1,0 +1,42 @@
+//
+// Program layout for running out of RAM.
+//
+//
+
+SECTIONS
+{
+
+//
+// The text segment
+//
+    .picbase                                            : > dram_memory
+    .text                                               : > .
+    .syscall                                            : > .
+    .fixaddr                                            : > .
+    .fixtype                                            : > .
+    .rodata                                             : > .
+    .secinfo                                            : > .
+
+//
+// The data segment
+//
+    .pidbase                                  ALIGN(16) : > .
+    .data                                               : > .
+    .bss                                                : > .
+    .ghcovfz					  CLEAR : > .
+    .ghcovcz					  CLEAR : > .
+    .ghcovdz					  CLEAR : > .
+    .heap                   ALIGN(16) PAD(heap_reserve) : > .
+    .stack                 ALIGN(16) PAD(stack_reserve) : > .
+    .ghs_etr_buffer        ALIGN(0x100000) PAD(etr_reserve) : > .
+
+//
+// These special symbols mark the bounds of RAM and ROM memory.
+// They are used by the MULTI debugger.
+//
+    __ghs_romstart  = MEMADDR(flash_rsvd1);
+    __ghs_romend    = MEMENDADDR(flash_rsvd2);
+    __ghs_ramstart  = MEMADDR(dram_rsvd1);
+    __ghs_ramend    = MEMENDADDR(dram_rsvd2);
+        
+}

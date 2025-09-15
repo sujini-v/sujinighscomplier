@@ -1,0 +1,50 @@
+// MULTI Server Script
+// Intel DBPXA250 (Cotulla) setup script for use with the GHS probe
+
+target rst
+target sleep 1
+
+//// Intel Recommended Startup Sequence ////
+
+// Setup nCS[0:5]
+// MSC0
+target mw 0x48000008 0x24f224f2
+// MSC1
+target mw 0x4800000C 0x3ff1a441
+// MSC2
+target mw 0x48000010 0x7ff0
+
+// Enable MDREFR:K0RUN and E0PIN w/ Refresh Value
+target mw 0x48000004	0x03CA0018
+
+// self-refresh + clock-stop -> self-refresh via MDREFR:K1RUN, K2RUN
+target mw 0x48000004	0x03CF4018
+
+// self-refresh -> power-down via MDREFR:SLFRSH
+target mw 0x48000004	0x038F4018
+
+// power-down -> PWRDNX via MDREFR:E1PIN
+target mw 0x48000004	0xbc018
+
+// configure SDRAM view MDCNFG, enables off
+target mw 0x48000000	0x1ac8
+
+// wait a bit
+target mr 0x48000000
+target mr 0x48000000
+
+// do 8 reads from SDRAM to force refreshes
+target mr 0xa0000000
+target mr 0xa0000004
+target mr 0xa0000008
+target mr 0xa000000c
+target mr 0xa0000010
+target mr 0xa0000014
+target mr 0xa0000018
+target mr 0xa000001c
+
+// enable SDRAM via MDCNFG
+target mw 0x48000000	0x1ac9
+
+// write MDMRS to send an MRS command to SDRAM
+target mw 0x48000040	0

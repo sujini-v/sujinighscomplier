@@ -1,0 +1,11 @@
+// MULTI Server Script
+// ADI 80200EVB Setup Script
+target rst
+target run
+target sleep 2
+target halt
+target reg cpsr 0xd3
+// turn off the branch target buffer so Thumb debug works
+target control=reg control
+target control=control & 0xfffff7ff
+target reg control 0x$$control

@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/LogcPDimx31lite/standalone
+	:defines=__ghs_board_is_imx31lite
+	:arm_cputype=arm11
+

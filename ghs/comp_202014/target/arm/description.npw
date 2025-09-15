@@ -1,0 +1,2 @@
+display_name="ARM"
+cpu_type_scope_var_name="arm_cputype"

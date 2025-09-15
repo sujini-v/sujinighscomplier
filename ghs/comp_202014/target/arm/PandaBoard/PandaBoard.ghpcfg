@@ -1,0 +1,91 @@
+{ 
+  "fw_version_min" : [ 4, 2 ],
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    1
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "use_max_reset" : "off"
+        }, 
+        "core 1" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x48242000", 
+          "l2_cache_present" : "on"
+        }, 
+        "core 2" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x48242000", 
+          "l2_cache_present" : "on"
+        }, 
+        "global" : { 
+          "adapter" : "auto", 
+          "etm_arch_version" : "PTM1.1", 
+          "use_rtck" : "normal", 
+          "logic_high" : "2.5", 
+          "target" : "icepick.d(9:omap4)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "0 ms", 
+          "rst_settle" : "300 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "independent"
+        }
+      }
+    },
+    {
+      "tserv_version_min" : [5, 1, 0],
+      "options" : {
+        "core 1" : { 
+          "vfp_type"    : "vfp_d32"
+	},
+        "core 2" : { 
+          "vfp_type"    : "vfp_d32"
+	}
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "options" : { 
+        "global" : { 
+          "trace_clock_source" : "normal"
+        }
+      }
+    }
+  ]
+}
+

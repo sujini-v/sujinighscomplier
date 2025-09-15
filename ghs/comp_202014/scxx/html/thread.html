@@ -1,0 +1,386 @@
+<HTML><HEAD><TITLE>&quot;thread&quot;</TITLE></HEAD><BODY>
+
+<H1><A NAME="&quot;thread&quot;"><CODE>&quot;Dinkum/threads/thread&quot;</CODE></A></H1><HR>
+
+<P><B><CODE><A HREF="#get_id">get_id</A>
+&#183; <A HREF="#operator&lt;&lt;">operator&lt;&lt;</A>
+&#183; <A HREF="#operator==">operator==</A>
+&#183; <A HREF="#operator!=">operator!=</A>
+&#183; <A HREF="#operator&lt;">operator&lt;</A>
+&#183; <A HREF="#operator&lt;=">operator&lt;=</A>
+&#183; <A HREF="#operator&gt;">operator&gt;</A>
+&#183; <A HREF="#operator&gt;=">operator&gt;=</A>
+&#183; <A HREF="#sleep_for">sleep_for</A>
+&#183; <A HREF="#sleep_until">sleep_until</A>
+&#183; <A HREF="#swap">swap</A>
+&#183; <A HREF="#thread">thread</A>
+&#183; <A HREF="#yield">yield</A>
+</CODE></B></P>
+<HR>
+
+<P>Include the header <B><CODE>&quot;Dinkum/threads/thread&quot;</CODE></B>
+to define the class <B><CODE>thread</CODE></B> and various
+supporting functions.</P>
+
+<P>A <B><A HREF="#thread">thread</A></B> object can be used to observe and
+manage a thread of execution within an application. A thread object created
+with the default constructor is not associated with any thread of execution. A
+thread object constructed with a callable object creates a new thread of
+execution and calls the callable object in that thread. Thread objects can be
+moved but not copied; thus, there can be only one thread object associated
+with any thread of execution.</P>
+
+<P>Every thread of execution has a unique identifier of type
+<B><A HREF="#thread::id">thread::id</A></B>.
+The function <B><A HREF="#get_id">this_thread::get_id</A></B>
+returns the identifier of the calling thread; the member function
+<B><A HREF="#thread::get_id">thread::get_id</A></B>
+returns the identifier of the
+thread managed by a thread object. For a default-constructed thread object, the member function <CODE>thread::get_id</CODE> returns an object with a value
+that is the same for all default-constructed thread objects and different from
+the value returned by <CODE>this_thread::get_id</CODE> for any thread of
+execution that could be joined at the time of the call.</P>
+
+<PRE>namespace Dinkum {
+    namespace threads {
+    class <B><A HREF="#thread">thread</A></B>;
+
+    bool <B><A HREF="#operator==">operator==</A></B>(thread::id Left, thread::id Right);
+    bool <B><A HREF="#operator!=">operator!=</A></B>(thread::id Left, thread::id Right);
+    bool <B><A HREF="#operator&lt;">operator&lt;</A></B> (thread::id Left, thread::id Right);
+    bool <B><A HREF="#operator&lt;=">operator&lt;=</A></B>(thread::id Left, thread::id Right);
+    bool <B><A HREF="#operator&gt;">operator&gt;</A></B> (thread::id Left, thread::id Right);
+    bool <B><A HREF="#operator&gt;=">operator&gt;=</A></B>(thread::id Left, thread::id Right);
+
+    void <B><A HREF="#swap">swap</A></B>(thread&amp;  Left, thread&amp;  Right);
+    void <B><A HREF="#swap">swap</A></B>(thread&amp;&amp; Left, thread&amp;  Right);
+    void <B><A HREF="#swap">swap</A></B>(thread&amp;  Left, thread&amp;&amp; Right);
+
+    template &lt;class Elem, class Tr&gt;
+        basic_ostream&lt;Elem, Tr&gt;&amp; <B><A HREF="#operator&lt;&lt;">operator&lt;&lt;</A></B>(
+            basic_ostream&lt;Elem, Tr&gt;&amp; ostr, thread::id id);
+
+    namespace this_thread {
+        thread::id <B><A HREF="#get_id">get_id</A></B>();
+
+        void <B><A HREF="#yield">yield</A></B>();
+        template &lt;class Rep, class Period&gt;
+            void <B><A HREF="#sleep_for">sleep_for</A></B>(const chrono::duration&lt;Rep, Period&gt;&amp; Rel_time);
+        template &lt;class Clock, class Duration&gt;
+            void <B><A HREF="#sleep_until">sleep_until</A></B>(const chrono::time_point&lt;Clock, Duration&gt;&amp; Abs_time);
+        void <B><A HREF="#sleep_until">sleep_until</A></B>(const xtime *Abs_time);
+    }   // namespace this_thread
+    }  // namespace threads
+}  // namespace Dinkum</PRE>
+
+<H2><CODE><A NAME="get_id">this_thread::get_id</A></CODE></H2>
+
+<PRE>thread::id <B>get_id</B>;</PRE>
+
+<P>The function returns an object of type <CODE>thread::id</CODE> that
+uniquely identifies the current thread of execution.</P>
+
+<H2><CODE><A NAME="operator&lt;&lt;">operator&lt;&lt;</A></CODE></H2>
+
+<PRE>template &lt;class Elem, class Tr&gt;
+    basic_ostream&lt;Elem, Tr&gt;&amp; <B>operator&lt;&lt;</B>(
+        basic_ostream&lt;Elem, Tr&gt;&amp; ostr, thread::id id);</PRE>
+
+<P>The template function overloads <CODE>operator&lt;&lt;</CODE> to insert a
+text representation of the object <CODE>id</CODE> of class
+<CODE>thread::id</CODE> into the stream <CODE>ostr</CODE>. If two objects of
+class <CODE>thread::id</CODE> compare equal, the inserted text representations
+for the two objects will be the same; if they do not compare equal, the
+inserted text representations will be different.</P>
+
+
+<H2><CODE><A NAME="operator==">operator==</A></CODE></H2>
+
+<PRE>bool <B>operator==</B>(thread::id Left, thread::id Right);</PRE>
+
+<P>The template function overloads <CODE>operator==</CODE> to compare two
+objects of class <CODE>thread::id</CODE>. It returns <CODE>true</CODE> if the
+two objects represent the same thread of execution or if neither of the two
+objects represents a thread of execution, otherwise it returns
+<CODE>false</CODE>. It does not throw any exceptions.</P>
+
+<H2><CODE><A NAME="operator!=">operator!=</A></CODE></H2>
+
+<PRE>bool <B>operator!=</B>(thread::id Left, thread::id Right);</PRE>
+
+<P>The template function overloads <CODE>operator!=</CODE> to compare two
+objects of class <CODE>thread::id</CODE>. It returns <CODE>!(Left ==
+Right)</CODE>.</P>
+
+<H2><CODE><A NAME="operator&lt;">operator&lt;</A></CODE></H2>
+
+<PRE>bool <B>operator&lt;</B>(thread::id Left, thread::id Right);</PRE>
+
+<P>The template function overloads <CODE>operator&lt;</CODE> to compare two
+objects of class <CODE>thread::id</CODE>. It defines a total ordering on all
+such objects; thus, objects of type <CODE>thread::id</CODE> can be used as
+keys in associative containers. It does not throw any exceptions.</P>
+
+<H2><CODE><A NAME="operator&lt;=">operator&lt;=</A></CODE></H2>
+
+<PRE>bool <B>operator&lt;=</B>(thread::id Left, thread::id Right);</PRE>
+
+<P>The template function overloads <CODE>operator&lt;=</CODE> to compare two
+objects of class <CODE>thread::id</CODE>. It returns <CODE>!(Right &lt;
+Left)</CODE>.</P>
+
+<H2><CODE><A NAME="operator&gt;">operator&gt;</A></CODE></H2>
+
+<PRE>bool <B>operator&gt;</B>(thread::id Left, thread::id Right);</PRE>
+
+<P>The template function overloads <CODE>operator&gt;</CODE> to compare two
+objects of class <CODE>thread::id</CODE>. It returns <CODE>Right &lt;
+Left</CODE>.</P>
+
+<H2><CODE><A NAME="operator&gt;=">operator&gt;=</A></CODE></H2>
+
+<PRE>bool <B>operator&gt;=</B>(thread::id Left, thread::id Right);</PRE>
+
+<P>The template function overloads <CODE>operator&gt;=</CODE> to compare two
+objects of class <CODE>thread::id</CODE>. It returns <CODE>!(Left &lt;
+Right)</CODE>.</P>
+
+<H2><CODE><A NAME="sleep_for">this_thread::sleep_for</A></CODE></H2>
+
+<PRE>template &lt;class Rep, class Period&gt;
+    void <B>sleep_for</B>(const chrono::duration&lt;Rep, Period&gt;&amp; Rel_time);</PRE>
+
+<P>The template function blocks the calling thread for at least the time
+specified by <CODE>Rel_time</CODE>. It does not throw any exceptions.</P>
+
+<H2><CODE><A NAME="sleep_until">this_thread::sleep_until</A></CODE></H2>
+
+<PRE>template &lt;class Clock, class Duration&gt;
+    void <B>sleep_until</B>(const chrono::time_point&lt;Clock, Duration&gt;&amp; Abs_time);
+void <B>sleep_until</B>(const xtime *Abs_time);</PRE>
+
+<P>The first template function blocks the calling thread at least until the
+time specified by <CODE>Abs_time</CODE>. It does not throw any exceptions.</P>
+
+<P>In <A HREF="index.html#This Implementation">this implementation</A>, the second function blocks the calling thread at
+least until the time specified by <CODE>Abs_time</CODE>. It does not throw any
+exceptions.</P>
+
+<H2><CODE><A NAME="swap">swap</A></CODE></H2>
+
+<PRE>void <B>swap</B>(thread&amp;  Left, thread&amp;  Right);
+void <B>swap</B>(thread&amp;&amp; Left, thread&amp;  Right);
+void <B>swap</B>(thread&amp;  Left, thread&amp;&amp; Right);</PRE>
+
+<P>The functions call <CODE>Left.swap(Right)</CODE>.</P>
+
+<H2><CODE><A NAME="thread">thread</A></CODE></H2>
+
+<HR>
+<P><B><CODE><A HREF="#thread::detach">detach</A>
+&#183; <A HREF="#thread::get_id">get_id</A>
+&#183; <A HREF="#thread::hardware_concurrency">hardware_concurrency</A>
+&#183; <A HREF="#thread::id">id</A>
+&#183; <A HREF="#thread::join">join</A>
+&#183; <A HREF="#thread::joinable">joinable</A>
+&#183; <A HREF="#thread::native_handle">native_handle</A>
+&#183; <A HREF="#thread::native_handle_type">native_handle_type</A>
+&#183; <A HREF="#thread::operator=">operator=</A>
+&#183; <A HREF="#thread::swap">swap</A>
+&#183; <A HREF="#thread::thread">thread</A>
+&#183; <A HREF="#thread::~thread">~thread</A>
+</CODE></B></P>
+<HR>
+
+<PRE>namespace std {
+    class <B>thread</B>
+    {
+public:
+    struct <B><A HREF="#thread::id">id</A></B>;
+
+    <B><A HREF="#thread::thread">thread</A></B>();
+    template &lt;class Fn, class... Args&gt;
+        explicit <B><A HREF="#thread::thread">thread</A></B>(Fn&amp;&amp; F, Args&amp;&amp;... A);
+    <B><A HREF="#thread::thread">thread</A></B>(thread&amp;&amp; Other);
+    thread&amp; <B><A HREF="#thread::operator=">operator=</A></B>(thread&amp;&amp; Other);
+    <B><A HREF="#thread::~thread">~thread</A></B>();
+
+    <B>thread</B>(const thread&amp;) = delete;
+    thread&amp; <B>operator=</B>(const thread&amp;) = delete;
+
+    void <B><A HREF="#thread::swap">swap</A></B>(thread&amp;&amp; Other);
+
+    bool <B><A HREF="#thread::joinable">joinable</A></B>() const;
+    void <B><A HREF="#thread::join">join</A></B>();
+    void <B><A HREF="#thread::detach">detach</A></B>();
+    id <B><A HREF="#thread::get_id">get_id</A></B>() const;
+
+    static unsigned <B><A HREF="#thread::hardware_concurrency">hardware_concurrency</A></B>();
+
+    typedef <I>h-type</I> <B><A HREF="#thread::native_handle_type">native_handle_type</A></B>;
+    native_handle_type <B><A HREF="#thread::native_handle">native_handle</A></B>();
+    };
+}   // namespace std</PRE>
+
+<H3><CODE><A NAME="thread::detach">thread::detach</A></CODE></H3>
+
+<PRE>void <B>detach</B>();</PRE>
+
+<P>The member function detaches the thread of execution, if any, associated
+with the calling object; thus, the operating system becomes responsible for
+releasing any resources owned by the thread when the thread terminates. After
+a call to <CODE>detach()</CODE>, a call to <CODE>get_id()</CODE> returns
+<CODE>id()</CODE>.</P>
+
+<P>If the thread associated with the calling object is not
+<A HREF="#joinable">joinable</A>,
+the function throws an object of type
+<CODE>system_error</CODE> with an error code of
+<CODE>invalid_argument</CODE>. If the thread associated with the calling
+object is invalid, the function throws an object of type
+<CODE>system_error</CODE> with an error code of
+<CODE>no_such_process</CODE>.</P>
+
+<H3><CODE><A NAME="thread::get_id">thread::get_id</A></CODE></H3>
+
+<PRE>id <B>get_id</B>() const;</PRE>
+
+<P>The member function returns an object of type <CODE>thread::id</CODE> that
+uniquely identifies the thread of execution associated with this object, or
+<CODE>thread::id()</CODE> if there is no thread of execution associated with
+this object.</P>
+
+<H3><CODE><A NAME="thread::hardware_concurrency">thread::hardware_concurrency</A></CODE></H3>
+
+<PRE>unsigned <B>hardware_concurrency</B>();</PRE>
+
+<P>The static member function returns an estimate of the number of hardware thread contexts. If this value cannot be computed or is not well defined it returns 0.</P>
+
+<H3><CODE><A NAME="thread::id">thread::id</A></CODE></H3>
+
+<PRE>struct <B>id</B> {
+    <B>id</B>();
+    };</PRE>
+
+<P>The struct <CODE>thread::id</CODE> provides a unique identifier for each
+thread of execution in the process. Its default constructor creates an object
+that does not compare equal to the <CODE>thread::id</CODE> object for any
+existing thread. All default-constructed <CODE>thread::id</CODE> objects
+compare equal.</P>
+
+<H3><CODE><A NAME="thread::join">thread::join</A></CODE></H3>
+
+<PRE>void <B>join</B>();</PRE>
+
+<P>The member function blocks until the thread of execution associated with
+the calling object completes. If the call succeeds, subsequent calls to
+<CODE>get_id()</CODE> for the calling object return <CODE>id()</CODE>; if the
+call does not succeed, the value returned by <CODE>get_id()</CODE> is
+unchanged.</P>
+
+<P>If the thread associated with the calling object is not
+<A HREF="#joinable">joinable</A>,
+the function throws an object of type
+<CODE>system_error</CODE> with an error code of
+<CODE>invalid_argument</CODE>. If the thread associated with the calling
+object is the current thread (i.e. <CODE>get_id() ==
+this_thread::get_id()</CODE>) or if the system otherwise detects that a
+deadlock would occur, the function throws an object of type
+<CODE>system_error</CODE> with an error code of
+<CODE>resource_deadlock_would_occur</CODE>. If the thread associated with the
+calling object is invalid, the function throws an object of type
+<CODE>system_error</CODE> with an error code of
+<CODE>no_such_process</CODE>.</P>
+
+<H3><CODE><A NAME="thread::joinable">thread::joinable</A></CODE></H3>
+
+<PRE>bool <B>joinable</B>() const;</PRE>
+
+<P>The member function returns <CODE>true</CODE> if the thread of execution
+associated with the calling object is
+<A HREF="#joinable">joinable</A>,
+otherwise <CODE>false</CODE>.</P>
+
+<P>A thread object is <B><A NAME="joinable">joinable</A></B> if <CODE>get_id()
+!= id()</CODE>.</P>
+
+<H3><CODE><A NAME="thread::native_handle">thread::native_handle</A></CODE></H3>
+
+<PRE>native_handle_type <B>native_handle</B>();</PRE>
+
+<P>The member function returns an object of type
+<CODE>native_handle_type</CODE> that can be used in implementation-specific
+ways.</P>
+
+<H3><CODE><A NAME="thread::native_handle_type">thread::native_handle_type</A></CODE></H3>
+
+<PRE>typedef <I>h-type</I> <B>native_handle_type</B>;</PRE>
+
+<P>The typedef is a synonym for an implementation-specific type that can be
+used in implementation-specific ways.</P>
+
+<P>In <B><A HREF="index.html#This Implementation">this implementation</A></B>,
+it is a synonym for <CODE>thrd_t</CODE>, and can be used as an argument to any
+of the <CODE>thrd_XXX</CODE> functions other than
+<CODE>thrd_create</CODE>.</P>
+
+<H3><CODE><A NAME="thread::operator=">thread::operator=</A></CODE></H3>
+
+<PRE>thread&amp; <B>operator=</B>(thread&amp;&amp; Right);</PRE>
+
+<P>The member function calls <CODE>detach()</CODE> if the calling object is
+<A HREF="#joinable">joinable</A>. Regardless, it then associates the
+calling object with the thread associated with <CODE>Right</CODE> and sets
+<CODE>Right</CODE> to a default-constructed state.</P>
+
+<H3><CODE><A NAME="thread::swap">thread::swap</A></CODE></H3>
+
+<PRE>void <B>swap</B>(thread&amp;&amp; Other);</PRE>
+
+<P>The member function swaps the states of the calling object and
+<CODE>Other</CODE>.</P>
+
+<H3><CODE><A NAME="thread::thread">thread::thread</A></CODE></H3>
+
+<PRE><B>thread</B>();
+template &lt;class Fn, class... Args&gt;
+    explicit <B>thread</B>(Fn&amp;&amp; F, Args&amp;&amp;... A);
+<B>thread</B>(thread&amp;&amp; Other);</PRE>
+
+<P>The first constructor constructs an object that is not associated with any
+thread of execution. The value returned by a call to <CODE>get_id()</CODE> for
+such an object compares equal to <CODE>thread::id()</CODE>.</P>
+
+<P>The second constructor constructs an object that is associated
+with a new thread of execution and executes
+<A HREF="functio2.html#INVOKE">INVOKE</A><CODE>(F, t1, t2, ..., tN)</CODE>
+(where <CODE>t1, t2, ..., tN</CODE> are the values in <CODE>args...</CODE>)
+in the new thread. Each constructor calls <CODE>terminate()</CODE>
+if the call to <CODE>F</CODE> terminates with an uncaught exception.</P>
+
+<P>The third constructor constructs an object that is associated with the
+the thread associated with <CODE>Other</CODE> and sets
+<CODE>Other</CODE> to a default-constructed state.</P>
+
+<H3><CODE><A NAME="thread::~thread">thread::~thread</A></CODE></H3>
+
+<PRE><B>~thread</B>();</PRE>
+
+<P>The destructor calls <CODE>detach()</CODE> if the thread object is
+<A HREF="#joinable">joinable</A>.</P>
+
+<H2><CODE><A NAME="yield">this_thread::yield</A></CODE></H2>
+
+<PRE>void <B>yield</B>();</PRE>
+
+<P>The function tells the operating system that it may run other threads even
+if the current thread would ordinarily continue to run.</P>
+
+<HR>
+<P>See also the
+<B><A HREF="index.html#Table of Contents">Table of Contents</A></B> and the
+<B><A HREF="_index.html">Index</A></B>.</P>
+
+<P><I>
+<A HREF="crit_pjp.html">Copyright</A> (c) by P.J. Plauger. All rights reserved.</I></P>
+<!--V6.40:0009--></BODY></HTML>

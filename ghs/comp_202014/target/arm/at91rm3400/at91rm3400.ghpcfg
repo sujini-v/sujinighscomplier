@@ -1,0 +1,88 @@
+{ 
+  "fw_version_min" : [ 4, 2 ],
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    1
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "abort_check" : "on", 
+          "dbgrq_halt" : "off", 
+          "disable_swbp" : "off", 
+          "endianness" : "little", 
+          "fast_dl" : "off", 
+          "halt_settle" : "0x0", 
+          "reset_fixup" : "off"
+        }, 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "5 MHz", 
+          "etm_arch_version" : "none", 
+          "use_rtck" : "off", 
+          "target" : "arm7tdmi", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "300 ms", 
+          "rst_settle" : "300 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "300 ms", 
+          "jrst_settle" : "300 ms", 
+          "target_reset_pin" : "resets_tap"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    },
+   { "probe_hardware" : [ 
+        "STPv3"
+      ],  
+      "adapter" : [ 
+        "tp400"
+      ],  
+      "options" : { 
+        "global" : { 
+          "logic_high" : "3.3"
+        }   
+      }   
+    },  
+    { "probe_hardware" : [ 
+        "STPv3"
+      ],  
+      "adapter" : [ 
+        "tp410"
+      ],  
+      "options" : { 
+        "global" : { 
+          "logic_high" : "3.0"
+        }   
+      }   
+    },  
+    { "probe_hardware" : [ 
+        "GHPv3"
+      ],  
+      "options" : { 
+        "global" : { 
+          "logic_high" : "3.0"
+        }   
+      }   
+    }
+  ]
+}
+

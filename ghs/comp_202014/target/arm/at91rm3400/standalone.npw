@@ -1,0 +1,26 @@
+%include "../standalone.npw"
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+}
+
+target_connection {
+    rdiserv_adp.enabled=false;
+    rdiserv_multiice.enabled=false;
+}
+
+exports {
+
+    # This board can't hold the catalog demo, custom gflash demo, or c++ rtec
+    # demo, even when we revert to eec++. So we define this variable to make
+    # that entry go away.
+    TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+    TOO_SMALL_FOR_GFLASH="1"
+    TOO_SMALL_FOR_RTEC_CXX="1"
+    TOO_SMALL_FOR_CXX_PROFILE="1"
+
+    # due to memory limitations, we should default to eec++ instead of stdc++
+    TOO_SMALL_FOR_STD_CXX="1"
+}
+

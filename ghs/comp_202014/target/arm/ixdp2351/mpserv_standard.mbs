@@ -1,0 +1,17 @@
+// Setup script for Intel IXDP2351 board
+
+target tr r
+
+target sleep 6
+
+target th
+
+// allow write access to flash.
+target mw 0xc4000000 0xbfff3c43
+target mw 0xc4000004 0xbfff3c43
+target mw 0xc4000008 0xbfff3c43
+target mw 0xc400000c 0xbfff3c43
+target mw 0xc4000010 0xbfff3c43
+target mw 0xc4000014 0xbfff3c43
+target mw 0xc4000018 0xbfff3c43
+target mw 0xc400001c 0xbfff3c43

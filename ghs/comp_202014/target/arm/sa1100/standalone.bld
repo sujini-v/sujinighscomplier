@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/sa1100/standalone
+        :defines=__ghs_board_is_arm_sa1100
+        :arm_cputype=strongarm

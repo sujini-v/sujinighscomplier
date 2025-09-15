@@ -1,0 +1,26 @@
+Atmel AT91SAM7S-EK
+==================
+o To program the internal flash memory of the SAM7S processor, verify
+  that the target CPU type is set to ARM7TDMI, then open the MULTI
+  Fast Flash Programmer. The internal flash starting at 0x100000 will
+  be shown in the flash bank list.
+
+Flashing examples (gflash dialog settings): 
+1) linked to addresses in the 1M range - NORMAL
+	.reset @ 0x100000
+	TO DOWNLOAD(Program) as ELF, ERASE, VERIFY
+	BASE = 0x100000		unlock = true	OFFSET = 0
+	NOTE: same settings for Program/RAW
+	
+2) linked to addresses at 0 - NEVER ISSUE A REMAP!
+	.reset @ 0x0
+	TO DOWNLOAD(Program) as ELF, ERASE, VERIFY
+	BASE = 0x100000		unlock = true	OFFSET = 0x100000
+	NOTE: for Program/RAW, use OFFSET = 0
+	NOTE 2: if you issue a remap and are executing out of flash badness
+		will ensue.
+
+o Green Hills Probe
+  When using the Green Hills probe, be sure to set logic_high to 3.0V, despite
+  the schematics indicating that the part should be running at 3.3V.
+

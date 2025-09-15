@@ -1,0 +1,6 @@
+#!gbuild
+macro SUPPORT_VFP=true
+[Project]
+	-cpu=arm10
+	-interruptible_load_multiple
+../intarm4/intarmlib.gpj [Project]

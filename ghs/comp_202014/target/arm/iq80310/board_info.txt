@@ -1,0 +1,6 @@
+Intel IQ80310
+=============
+In order to flash this board, you need to disable caching and remap the
+flash device to 0x10000000. To remap the flash device, add this line to
+the setup script:
+m 0x00001550=0x10000000

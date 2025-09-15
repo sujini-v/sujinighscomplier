@@ -1,0 +1,9 @@
+Netsilicon NS9750
+=================
+This board runs in Big Endian mode.  
+
+In order to use the Green Hills Probe (via mpserv), you must first
+configure the probe in big endian mode by using the command:
+	set endianness big
+and then save this configuration before connecting via mpserv.
+Consult the Green Hills Probe user's guide for more information.

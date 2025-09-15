@@ -1,0 +1,5 @@
+{
+	name="-cpu=arm11"
+	enumLabel="ARM 11"
+	primarySort="0006000"
+}

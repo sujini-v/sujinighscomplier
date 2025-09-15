@@ -1,0 +1,11 @@
+%include "../standalone.npw"
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    ocdarm.disabled_for_current_project=true;
+    rdiserv_armulator.disabled_for_current_project=true;
+    rdiserv_adp.disabled_for_current_project=true;
+    rdiserv_multiice.disabled_for_current_project=true;
+}
+
+

@@ -1,0 +1,9 @@
+OsaPlugin.uvelosity {
+    Name = "u-velOSity"
+    Code = 10
+    Configuration = "uvelosity"
+    Executable = "osa_uvelosity_plugin"
+    Library = "osa_uvelosity.so"
+    Symbol = {"uv_task_create"}
+    Symbol1 = {"_uv_task_create"}
+}

@@ -1,0 +1,728 @@
+# ARM VFP floating point registers
+
+%if (((_TARGET_COPROCESSOR >= 4) && (_TARGET_COPROCESSOR <= 7)) || \
+	((_TARGET_COPROCESSOR == 2) && !defined(V7M_TARGET)))
+%define ARM_HAS_DOUBLE	1
+%endif
+%if ((_TARGET_COPROCESSOR == 5) || (_TARGET_COPROCESSOR == 7) || \
+	((_TARGET_COPROCESSOR == 2) && !defined(ARM_VFP_D16) && \
+		defined(V7_TARGET) && defined(ARM_HAS_DOUBLE) && \
+		_TARGET != ARM_PJ4 && _TARGET != ARM_CORTEXR4 && \
+		!(defined(ARM_CORTEXR4F) && _TARGET == ARM_CORTEXR4F)))
+%define ARM_HAS_D32	1
+%endif
+%if ((_TARGET_COPROCESSOR == 6) || (_TARGET_COPROCESSOR == 7) || \
+	((_TARGET_COPROCESSOR == 2) && defined(ARM_HAS_D32)))
+%define ARM_HAS_NEON	1
+%endif
+
+# Enum definitions
+enum {
+    "implementor" {
+        "Arm Ltd" {value=41}
+    }
+    "software" {
+        "hardware" {value=0}
+        "software" {value=1}
+    }
+    "format" {
+        "standard 1" {value=0}
+        "standard 2" {value=1}
+	"reserved" {value=2}
+	"non-standard" {value=3}
+    }
+    "sng" {
+	"D" {value=0}
+	"S" {value=1}
+    }
+    "architecture" {
+        "VFPv1" {value=0}
+        "VFPv2" {value=1}
+	"VFPv3" {value=2}
+    }
+    
+    "overflowBit" {
+        "none" {value=0}
+        "overflow" {value=1}
+    }
+    "carryBit" {
+        "none" {value=0}
+        "carry" {value=1}
+    }
+    "zeroBit" {
+        "none" {value=0}
+        "zero" {value=1}
+    }
+    "negativeBit" {
+        "none" {value=0}
+        "negative" {value=1}
+    }
+    "enableBit" {
+	"disabled" {value=0}
+	"enabled" {value=1}
+    }
+    "rounding" {
+	"nearest" {value=0}
+	"to infinity" {value=1}
+	"to -infinity" {value=2}
+	"to zero" {value=3}
+    }
+    "stride" {
+	"1" {value=0}
+	"2" {value=3}
+    }
+    "length" {
+	"1" {value=0}
+	"2" {value=1}
+	"3" {value=2}
+	"4" {value=3}
+	"5" {value=4}
+	"6" {value=5}
+	"7" {value=6}
+	"8" {value=7}
+    }
+    "setFlag" {
+	"clear" {value=0}
+	"set" {value=1}
+    }
+    "validFlag" {
+	"invalid" {value=0}
+	"valid" {value=1}
+    }
+}
+
+# Bitfield definitions
+bitfield {
+    qreg_bitfield {
+        "LO" {ln="Low half"; loc="0..63"}
+        "HI" {ln="High half"; loc="64..127"}
+    }
+    fpsid_struct_bitfield {
+        "Imp Code" {
+	    loc = "24..31";
+	    type = "implementor";
+	    desc = "Implementor Code\n";
+	    desc += "\n";
+	    desc += "Code identifying VFP implementor.\n";
+	}
+        "SW" {
+	    loc = "23..23";
+	    type = "software"
+	    desc = "Software Implementation\n";
+	    desc += "\n";
+	    desc += "This bit indicates a pure software implementation\n";
+	    desc += "of VFP rather than a hardware coprocessor.\n";
+	}
+        "Format" {
+	    loc = "21..22";
+	    type = "format"
+	    desc = "Format\n";
+	    desc += "\n";
+	    desc += "Indicates the FSTMX/FLDMX format used.\n";
+	}
+        "SNG" {
+	    loc = "20..20";
+	    type = "sng"
+	    desc = "Single Precision\n";
+	    desc += "\n";
+	    desc += "Indicates a single precision only implementation.\n";
+	}
+        "Arch" {
+	    loc = "16..19";
+	    type = "architecture"
+	    desc = "Architecture\n";
+	    desc += "\n";
+	    desc += "The architecture version code.\n";
+	}
+        "Part" {
+	    loc = "8..15";
+	    desc = "Part Number\n";
+	    desc += "\n";
+	    desc += "Implementation defined primary part number.\n";
+	}
+        "Variant" {
+	    loc = "4..7";
+	    desc = "Variant Number\n";
+	    desc += "\n";
+	    desc += "Implementation defined variant number.\n";
+	}
+        "Revision" {
+	    loc = "0..3";
+	    desc = "Revision Number\n";
+	    desc += "\n";
+	    desc += "Implementation defined revision number.\n";
+	}
+    }
+    fpscr_struct_bitfield {
+        "N" {
+	    loc = "31..31";
+	    type = "negativeBit";
+	    desc = "Negative Flag\n";
+	    desc += "\n";
+	    desc += "Set if comparison produces a less than result.\n";
+	}
+        "Z" {
+	    loc = "30..30";
+	    type = "zeroBit";
+	    desc = "Zero Flag\n";
+	    desc += "\n";
+	    desc += "Set if comparison produces an equal result.\n";
+	}
+        "C" {
+	    loc = "29..29";
+	    type = "carryBit";
+	    desc = "Carry Flag\n";
+	    desc += "\n";
+	    desc += "Set if comparison result is greater than, equal, or unordered.\n";
+	}
+        "V" {
+	    loc = "28..28";
+	    type = "overflowBit";
+	    desc = "Overflow Flag\n";
+	    desc += "\n";
+	    desc += "Set if comparison produces an unordered result.\n";
+	}
+	"Reserved1" {
+	    loc = "27..27";
+	    desc = "Reserved\n";
+	}
+        "AHP" {
+	    loc = "26..26";
+	    type = "enableBit";
+	    desc = "Alternative half-precision format\n";
+	}
+        "DN" {
+	    loc = "25..25";
+	    type = "enableBit";
+	    desc = "Default NaN mode\n";
+	}
+        "FZ" {
+	    loc = "24..24";
+	    type = "enableBit";
+	    desc = "Flush-to-zero mode\n";
+	}
+        "Rmode" {
+	    loc = "22..23";
+	    type = "rounding";
+	    desc = "Rounding Mode control field\n";
+	}
+        "Stride" {
+	    loc = "20..21";
+	    type = "stride";
+	    desc = "Vector Stride\n";
+	    desc += "\n";
+	    desc += "Increment between registers used in vector.\n";
+	}
+        "LEN" {
+	    loc = "16..18";
+	    type = "length";
+	    desc = "Vector Length\n";
+	    desc += "\n";
+	    desc += "Number of registers in a vector operation.\n";
+	}
+        "IDE" {
+	    loc = "15..15";
+	    type = "enableBit";
+	    desc = "Input subnormal exceptions\n";
+	}
+        "IXE" {
+	    loc = "12..12";
+	    type = "enableBit";
+	    desc = "Inexact exceptions\n";
+	}
+        "UFE" {
+	    loc = "11..11";
+	    type = "enableBit";
+	    desc = "Underflow exceptions\n";
+	}
+        "OFE" {
+	    loc = "10..10";
+	    type = "enableBit";
+	    desc = "Overflow exceptions\n";
+	}
+        "DZE" {
+	    loc = "9..9";
+	    type = "enableBit";
+	    desc = "Division by Zero exceptions\n";
+	}
+        "IOE" {
+	    loc = "8..8";
+	    type = "enableBit";
+	    desc = "Invalid Operation exceptions\n";
+	}
+        "IDC" {
+	    loc = "7..7";
+	    type = "setFlag";
+	    desc = "Input Subnormal cumulative flag\n";
+	}
+	"Reserved2" {
+	    loc = "5..6";
+	    desc = "Reserved\n";
+	}
+        "IXC" {
+	    loc = "4..4";
+	    type = "setFlag";
+	    desc = "Inexact cumulative flag\n";
+	}
+        "UFC" {
+	    loc = "3..3";
+	    type = "setFlag";
+	    desc = "Underflow cumulative flag\n";
+	}
+        "OFC" {
+	    loc = "2..2";
+	    type = "setFlag";
+	    desc = "Overflow cumulative flag\n";
+	}
+        "DZC" {
+	    loc = "1..1";
+	    type = "setFlag";
+	    desc = "Division by Zero cumulative flag\n";
+	}
+        "IOC" {
+	    loc = "0..0";
+	    type = "setFlag";
+	    desc = "Invalid Operation cumulative flag\n";
+	}
+    }
+    fpexc_struct_bitfield {
+    	"EX" {
+	    loc = "31..31";
+	    type = "setFlag";
+	    desc = "Exception Flag\n";
+	    desc += "\n";
+	    desc += "EX is set during an exception and must be cleared by the handler.\n";
+	}
+    	"EN" {
+	    loc = "30..30";
+	    type = "enableBit";
+	    desc = "VFP enable bit\n";
+	    desc += "\n";
+	    desc += "EN enables VFP coprocessor and is cleared by Reset.\n";
+	}
+    	"FP2V" {
+	    loc = "28..28";
+	    type = "validFlag";
+	    desc = "FPINST2 Instruction Valid flag\n";
+	    desc += "\n";
+	    desc += "Indicates whether FPINST2 contains a valid instruction.\n";
+	    desc += "Must be cleared by exception handler.\n";
+	}
+    	"VECITR" {
+	    loc = "8..10";
+	    type = "length";
+	    desc = "Vector iteration count field\n";
+	    desc += "\n";
+	    desc += "The number of remaining short vector iterations.\n";
+	}
+    	"INV" {
+	    loc = "7..7";
+	    type = "setFlag";
+	    desc = "Input exception flag\n";
+	    desc += "\n";
+	    desc += "Set if coprocessor not in flush-to-zero mode and operand is subnormal,\n";
+	    desc += "or if not in default NaN mode and operand is NaN.\n";
+	}
+    	"UFC" {
+	    loc = "3..3";
+	    type = "setFlag";
+	    desc = "Potential underflow flag\n";
+	    desc += "\n";
+	    desc += "Set if not in flush-to-zero mode and potential underflow exists.\n";
+	}
+    	"OFC" {
+	    loc = "2..2";
+	    type = "setFlag";
+	    desc = "Potential overflow flag\n";
+	    desc += "\n";
+	    desc += "Set if OFE set, not in RunFast mode, and potential overflow exists.\n";
+	}
+    	"IOC" {
+	    loc = "0..0";
+	    type = "setFlag";
+	    desc = "Potential invalid operation flag\n";
+	    desc += "\n";
+	    desc += "Set if IOE set, not in RunFast mode, and potential invalid operation exists.\n";
+	}
+    }
+
+    mvfr0_struct_bitfield {
+	"RM" {
+	    loc = "31..28";
+	    desc = "All VFP rounding modes supported: 0x1";
+	}
+    	"SV" {
+	    loc = "27..24";
+	    desc = "VFP short vector supported: 0x1";
+	}
+    	"SR" {
+	    loc = "23..20";
+	    desc = "VFP hardware square root supported: 0x1";
+	}
+    	"D" {
+	    loc = "19..16";
+	    desc = "VFP hardware divide supported: 0x1";
+	}
+    	"TE" {
+	    loc = "15..12";
+	    desc = "TE Only untrapped exception handling can be selected : 0x1";
+	}
+    	"DP" {
+	    loc = "11..8";
+	    desc = "Double precision supported in VFPv3: 0x1";
+	}
+    	"SP" {
+	    loc = "7..4";
+	    desc = "Single precision supported in VFPv3: 0x1";
+	}
+    	"RB" {
+	    loc = "3..0";
+	    desc = "32x64-bit media register bank supported: 0x1";
+	}
+    }
+
+    mvfr1_struct_bitfield {
+	"Reserved" {
+	    loc = "31..20";
+	    desc = "Reserved";
+	}
+    	"SP" {
+	    loc = "19..16";
+	    desc = "Single precision floating-point instructions supported for NEON: 0x1";
+	}
+    	"I" {
+	    loc = "15..12";
+	    desc = "Integer instructions supported for NEON: 0x1";
+	}
+    	"LS" {
+	    loc = "11..8";
+	    desc = "Load/store instructions supported for NEON: 0x1";
+	}
+    	"DN" {
+	    loc = "7..4";
+	    desc = "Propagation of NaN values supported for VFP: 0x1";
+	}
+    	"FZ" {
+	    loc = "3..0";
+	    desc = "Full denormal arithmetic supported for VFP: 0x1";
+	}
+    }
+
+    fpccr_struct_bitfield {
+	"ASPEN" {
+	    loc = "31..31";
+	    type = "enableBit";
+	    desc = "Automatic setting of CONTROL<2>.\n";
+	}
+	"LSPEN" {
+	    loc = "30..30";
+	    type = "enableBit";
+	    desc = "Automatic lazy state preservation\n";
+	}
+	"Reserved1" {
+	    loc = "9..29";
+	    desc = "Reserved\n";
+	}
+	"MONRDY" {
+	    loc = "8..8";
+	    type = "enableBit";
+	    desc = "DebugMonitor Ready\n";
+	}
+	"Reserved2" {
+	    loc = "7..7";
+	    desc = "Reserved\n";
+	}
+	"BFRDY" {
+	    loc = "6..6";
+	    type = "enableBit";
+	    desc = "BusFault Ready\n";
+	}
+	"MMRDY" {
+	    loc = "5..5";
+	    type = "enableBit";
+	    desc = "MemManage Ready\n";
+	}
+	"HFRDY" {
+	    loc = "4..4";
+	    type = "setFlag";
+	    desc = "HardFault Ready\n";
+	}
+	"THREAD" {
+	    loc = "3..3";
+	    type = "setFlag";
+	    desc = "Thread Mode\n";
+	}
+	"Reserved3" {
+	    loc = "2..2";
+	    desc = "Reserved\n";
+	}
+	"USER" {
+	    loc = "1..1";
+	    type = "setFlag";
+	    desc = "Privilege level was User\n";
+	}
+	"LSPACT" {
+	    loc = "0..0";
+	    type = "enableBit";
+	    desc = "Lazy State Preservation Active\n";
+	}
+    }
+
+    fpcar_struct_bitfield {
+	"ADDRESS" {
+	    loc = "3..31";
+	    desc = "Register space allocated on exception stack frame\n;
+	}
+	"Reserved" {
+	    loc = "0..2";
+	    desc = "Reserved\n";
+	}
+    }
+
+    fpdscr_struct_bitfield {
+	"Reserved1" {
+	    loc = "27..31";
+	    desc = "Reserved\n";
+	}
+	"AHP" {
+	    loc = "26..26";
+	    type = "enableBit";
+	    desc = "Default value for FPSCR.AHP";
+	}
+	"DN" {
+	    loc = "25..25";
+	    type = "enableBit";
+	    desc = "Default value for FPSCR.DN";
+	}
+	"FZ" {
+	    loc = "24..24";
+	    type = "enableBit";
+	    desc = "Default value for FPSCR.FZ";
+	}
+	"RMode" {
+	    loc = "22..23";
+	    type = "rounding";
+	    desc = "Default value for FPSCR.Rmode";
+	}
+	"Reserved2" {
+	    loc = "0..21";
+	    desc = "Reserved\n";
+	}
+    }
+
+}
+
+# Register definitions
+register {
+    s0 {sn="S0";access="fpu"; width=32; address=245}
+    s1 {sn="S1"; access="fpu"; width=32; address=246}
+    s2 {sn="S2"; access="fpu"; width=32; address=247}
+    s3 {sn="S3"; access="fpu"; width=32; address=248}
+    s4 {sn="S4"; access="fpu"; width=32; address=249}
+    s5 {sn="S5"; access="fpu"; width=32; address=250}
+    s6 {sn="S6"; access="fpu"; width=32; address=251}
+    s7 {sn="S7"; access="fpu"; width=32; address=252}
+    s8 {sn="S8"; access="fpu"; width=32; address=253}
+    s9 {sn="S9"; access="fpu"; width=32; address=254}
+    s10 {sn="S10"; access="fpu"; width=32; address=255}
+    s11 {sn="S11"; access="fpu"; width=32; address=256}
+    s12 {sn="S12"; access="fpu"; width=32; address=257}
+    s13 {sn="S13"; access="fpu"; width=32; address=258}
+    s14 {sn="S14"; access="fpu"; width=32; address=259}
+    s15 {sn="S15"; access="fpu"; width=32; address=260}
+    s16 {sn="S16"; access="fpu"; width=32; address=261}
+    s17 {sn="S17"; access="fpu"; width=32; address=262}
+    s18 {sn="S18"; access="fpu"; width=32; address=263}
+    s19 {sn="S19"; access="fpu"; width=32; address=264}
+    s20 {sn="S20"; access="fpu"; width=32; address=265}
+    s21 {sn="S21"; access="fpu"; width=32; address=266}
+    s22 {sn="S22"; access="fpu"; width=32; address=267}
+    s23 {sn="S23"; access="fpu"; width=32; address=268}
+    s24 {sn="S24"; access="fpu"; width=32; address=269}
+    s25 {sn="S25"; access="fpu"; width=32; address=270}
+    s26 {sn="S26"; access="fpu"; width=32; address=271}
+    s27 {sn="S27"; access="fpu"; width=32; address=272}
+    s28 {sn="S28"; access="fpu"; width=32; address=273}
+    s29 {sn="S29"; access="fpu"; width=32; address=274}
+    s30 {sn="S30"; access="fpu"; width=32; address=275}
+    s31 {sn="S31"; access="fpu"; width=32; address=276}
+
+%if (defined(ARM_HAS_DOUBLE))
+    d0 {sn="D0"; access="fpu"; width=64; address=17077}
+    d1 {sn="D1"; access="fpu"; width=64; address=17078}
+    d2 {sn="D2"; access="fpu"; width=64; address=17079}
+    d3 {sn="D3"; access="fpu"; width=64; address=17080}
+    d4 {sn="D4"; access="fpu"; width=64; address=17081}
+    d5 {sn="D5"; access="fpu"; width=64; address=17082}
+    d6 {sn="D6"; access="fpu"; width=64; address=17083}
+    d7 {sn="D7"; access="fpu"; width=64; address=17084}
+    d8 {sn="D8"; access="fpu"; width=64; address=17085}
+    d9 {sn="D9"; access="fpu"; width=64; address=17086}
+    d10 {sn="D10"; access="fpu"; width=64; address=17087}
+    d11 {sn="D11"; access="fpu"; width=64; address=17088}
+    d12 {sn="D12"; access="fpu"; width=64; address=17089}
+    d13 {sn="D13"; access="fpu"; width=64; address=17090}
+    d14 {sn="D14"; access="fpu"; width=64; address=17091}
+    d15 {sn="D15"; access="fpu"; width=64; address=17092}
+%if (defined(ARM_HAS_D32))
+    d16 {sn="D16"; access="fpu"; width=64; address=17093}
+    d17 {sn="D17"; access="fpu"; width=64; address=17094}
+    d18 {sn="D18"; access="fpu"; width=64; address=17095}
+    d19 {sn="D19"; access="fpu"; width=64; address=17096}
+    d20 {sn="D20"; access="fpu"; width=64; address=17097}
+    d21 {sn="D21"; access="fpu"; width=64; address=17098}
+    d22 {sn="D22"; access="fpu"; width=64; address=17099}
+    d23 {sn="D23"; access="fpu"; width=64; address=17100}
+    d24 {sn="D24"; access="fpu"; width=64; address=17101}
+    d25 {sn="D25"; access="fpu"; width=64; address=17102}
+    d26 {sn="D26"; access="fpu"; width=64; address=17103}
+    d27 {sn="D27"; access="fpu"; width=64; address=17104}
+    d28 {sn="D28"; access="fpu"; width=64; address=17105}
+    d29 {sn="D29"; access="fpu"; width=64; address=17106}
+    d30 {sn="D30"; access="fpu"; width=64; address=17107}
+    d31 {sn="D31"; access="fpu"; width=64; address=17108}
+%endif
+%if (defined(ARM_HAS_NEON))
+    q0 {sn="Q0"; width=128; type="qreg_bitfield"; address=17109}
+    q1 {sn="Q1"; width=128; type="qreg_bitfield"; address=17110}
+    q2 {sn="Q2"; width=128; type="qreg_bitfield"; address=17111}
+    q3 {sn="Q3"; width=128; type="qreg_bitfield"; address=17112}
+    q4 {sn="Q4"; width=128; type="qreg_bitfield"; address=17113}
+    q5 {sn="Q5"; width=128; type="qreg_bitfield"; address=17114}
+    q6 {sn="Q6"; width=128; type="qreg_bitfield"; address=17115}
+    q7 {sn="Q7"; width=128; type="qreg_bitfield"; address=17116}
+%if (defined(ARM_HAS_D32))
+    q8 {sn="Q8"; width=128; type="qreg_bitfield"; address=17117}
+    q9 {sn="Q9"; width=128; type="qreg_bitfield"; address=17118}
+    q10 {sn="Q10"; width=128; type="qreg_bitfield"; address=17119}
+    q11 {sn="Q11"; width=128; type="qreg_bitfield"; address=17120}
+    q12 {sn="Q12"; width=128; type="qreg_bitfield"; address=17121}
+    q13 {sn="Q13"; width=128; type="qreg_bitfield"; address=17122}
+    q14 {sn="Q14"; width=128; type="qreg_bitfield"; address=17123}
+    q15 {sn="Q15"; width=128; type="qreg_bitfield"; address=17124}
+%endif
+%endif
+%endif
+
+
+    fpscr {
+    	sn = "FPSCR";
+	ln = "Floating-Point Status and Control Register";
+	address = 278;
+	type = "fpscr_struct_bitfield"
+    }
+
+%if defined(V7M_TARGET)
+    fpccr {
+    	sn = "FPCCR";
+	ln = "Floating-Point Context Control Register";
+	gui_tab="Processor";
+	access="memorymapped";
+	address="0xE000EF34"
+	type = "fpccr_struct_bitfield"
+    }
+    fpcar {
+    	sn = "FPCAR";
+	ln = "Floating-Point Context Address Register";
+	gui_tab="Processor";
+	access="memorymapped";
+	address="0xE000EF38"
+	type = "fpcar_struct_bitfield"
+    }
+    fpdscr {
+    	sn = "FPDSCR";
+	ln = "Floating-Point Default Status Control Register";
+	gui_tab="Processor";
+	access="memorymapped";
+	address="0xE000EF3C"
+	type = "fpdscr_struct_bitfield"
+    }
+
+%else
+    fpsid {
+    	sn = "FPSID";
+	ln = "Floating-Point System ID Register";
+	address = 277;
+	type = "fpsid_struct_bitfield"
+    }
+%if !(_IS_RUN_MODE)
+    fpexc {
+    	sn = "FPEXC";
+	ln = "Floating-Point Exception Register";
+	address = 279;
+	type = "fpexc_struct_bitfield"
+    }
+
+%if (!defined(V7_TARGET))
+    fpinst {sn="FPINST"; width=32; address=467}
+    fpinst2 {sn="FPINST2"; width=32; address=468}
+%endif
+%endif
+%endif
+
+
+%if (defined(V7_TARGET) && !(_IS_RUN_MODE))
+    mvfr0 {
+    	sn = "MVFR0";
+	ln = "Media and VFP Feature Register 0";
+	address = 17075;
+	type = "mvfr0_struct_bitfield"
+    }
+    mvfr1 {
+    	sn = "MVFR1";
+	ln = "Media and VFP Feature Register 1";
+	address = 17076;
+	type = "mvfr1_struct_bitfield"
+    }
+%endif
+
+}
+
+# Group definitions
+group {
+    fpu {
+        sn = "FPU"
+        ln = "VFP Floating Point Registers"
+        top_level_index = 100
+        register += {"s0", "s1", "s2", "s3", "s4", "s5"}
+        register += {"s6", "s7", "s8", "s9", "s10", "s11"}
+        register += {"s12", "s13", "s14", "s15", "s16", "s17"}
+        register += {"s18", "s19", "s20", "s21", "s22", "s23"}
+        register += {"s24", "s25", "s26", "s27", "s28", "s29"}
+        register += {"s30", "s31"}
+%if (defined(ARM_HAS_DOUBLE))
+        register += {"d0", "d1", "d2", "d3", "d4", "d5"}
+        register += {"d6", "d7", "d8", "d9", "d10", "d11"}
+        register += {"d12", "d13", "d14", "d15"}
+
+%if (defined(ARM_HAS_D32))
+	register += {"d16", "d17", "d18", "d19", "d20", "d21"}
+        register += {"d22", "d23", "d24", "d25", "d26", "d27"}
+        register += {"d28", "d29", "d30", "d31"}
+%endif
+%if (defined(ARM_HAS_NEON))
+        register += {"q0", "q1", "q2", "q3", "q4", "q5", "q6", "q7"}
+%if (defined(ARM_HAS_D32))
+	register += {"q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15"}
+%endif
+%endif
+%endif
+
+%if defined(V7M_TARGET)
+	register += {"fpscr", "fpccr", "fpcar", "fpdscr"}
+%else
+	register += {"fpsid", "fpscr"}
+%if !(_IS_RUN_MODE)
+	register += {"fpexc"}
+%if (!defined(V7_TARGET))
+	register += {"fpinst", "fpinst2"}
+%endif
+%endif
+%endif
+	
+%if (defined(V7_TARGET) && !(_IS_RUN_MODE))
+	register += {"mvfr0", "mvfr1"}
+%endif
+
+    }
+}

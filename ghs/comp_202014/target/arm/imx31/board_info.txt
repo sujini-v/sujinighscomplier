@@ -1,0 +1,12 @@
+Freescale i.MX31ADS
+===================
+
+o To enable trace collection, you must use the following
+  ETM trace options:
+
+    Port Mode: 1:4
+    Port Size: 4 bit or 8 bit
+
+  To view or set these options in the debugger, select
+  TimeMachine->Trace Options, then click the Target Specific
+  Options button.

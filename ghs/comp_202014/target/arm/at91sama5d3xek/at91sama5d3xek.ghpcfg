@@ -1,0 +1,83 @@
+{ 
+  "fw_version_min" : [ 5, 0, 4 ],
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    1
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x80010000", 
+          "endianness" : "little", 
+          "l2_cache_present" : "off", 
+          "tpiu_type" : "none"
+        }, 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "50 MHz", 
+          "etm_arch_version" : "none", 
+          "use_rtck" : "off", 
+          "logic_high" : "3.3", 
+          "target" : "cortexa5", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "freezes_tap"
+        }
+      }
+    },
+    {
+      "tserv_version_max" : [5,4,99],
+      "options" : {
+	"core 0" : {
+	  "etm_addr" : "0x0",
+	  "cti_addr" : "0x0"
+	}
+      }
+    },
+    {
+      "tserv_version_min" : [5,5,0],
+      "options" : {
+	"core 0" : {
+	  "etm_addr" : "none",
+	  "cti_addr" : "none"
+	}
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }, 
+        "core 0" : { 
+          "memap_type" : "none", 
+          "apb_index" : "0x0", 
+          "vfp_type" : "vfp_d16"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    }
+  ]
+}
+

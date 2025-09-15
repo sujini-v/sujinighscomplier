@@ -1,0 +1,14 @@
+<ID_MAP>
+"help.multi.section.comp_sys_requirements" = "ch01s02.html": target="topic"
+"help.multi.compiler_release_notes" = "ch11.html#help.multi.compiler_release_notes": target="topic"
+"help.multi.section.version_defects" = "ch11s01.html": target="topic"
+"help.multi.section.compiler_probe_missing_install" = "ch11s02s02.html": target="topic"
+"help.multi.section.toolchain_problems" = "ch11s04.html": target="topic"
+"help.multi.section.issue_building_with_multiple_identical_files" = "ch11s04s10.html": target="topic"
+"help.multi.section.utility_problems" = "ch11s05.html": target="topic"
+"help.multi.section.target_connection_problems" = "ch11s06.html": target="topic"
+"help.multi.section.debugging_problems" = "ch11s07.html": target="topic"
+"help.multi.section.file_system_limitations" = "ch11s08.html": target="topic"
+"help.default.topic" = "ch01.html": target="topic"
+"help.release_notes_arm64.default" = "ch01.html": target = "topic"
+</ID_MAP>

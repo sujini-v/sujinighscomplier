@@ -1,0 +1,62 @@
+// cfenv standard header
+#ifndef _CFENV_
+#define _CFENV_
+#include <yvals.h>
+
+#ifdef _STD_USING
+ #undef _STD_USING
+  #include <fenv.h>
+ #define _STD_USING
+
+#else /* _STD_USING */
+ #include <fenv.h>
+#endif /* _STD_USING */
+#if !defined(__ghs) ||  !defined(__NoFloat)
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+ #ifdef _GLOBAL_USING
+_STD_BEGIN
+using _CSTD fenv_t; using _CSTD fexcept_t;
+using _CSTD feclearexcept; using _CSTD fegetexceptflag;
+using _CSTD feraiseexcept; using _CSTD fesetexceptflag;
+using _CSTD fetestexcept; using _CSTD fegetround;
+using _CSTD fesetround; using _CSTD fegetenv;
+using _CSTD feholdexcept; using _CSTD fesetenv;
+using _CSTD feupdateenv;
+
+ #if _HAS_TR1_DECLARATIONS
+	namespace tr1 {
+using _CSTD fenv_t; using _CSTD fexcept_t;
+using _CSTD feclearexcept; using _CSTD fegetexceptflag;
+using _CSTD feraiseexcept; using _CSTD fesetexceptflag;
+using _CSTD fetestexcept; using _CSTD fegetround;
+using _CSTD fesetround; using _CSTD fegetenv;
+using _CSTD feholdexcept; using _CSTD fesetenv;
+using _CSTD feupdateenv;
+	}	// namespace tr1
+ #endif /* _HAS_TR1_DECLARATIONS */
+_STD_END
+ #endif /* _GLOBAL_USING */
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+#endif /* !defined(__ghs) ||  !defined(__NoFloat) */
+#endif /* _CFENV_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

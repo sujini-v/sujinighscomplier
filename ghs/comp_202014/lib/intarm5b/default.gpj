@@ -1,0 +1,16 @@
+#!gbuild
+macro IS_INTLIB=true
+
+
+createconfig ( "RELEASE" "RELEASE" "../buildconfigs/release.gpc" )
+createconfig ( "DEBUG" "DEBUG" "../buildconfigs/debug.gpc" ) {optional}
+createconfig ( "COVERAGE" "COVERAGE" "../buildconfigs/coverage.gpc" ) {optional}
+createconfig ( "CHECKED" "CHECKED" "../buildconfigs/checked.gpc" ) {optional}
+createconfig ( "MCDC" "MCDC" "../buildconfigs/mcdc.gpc" ) {optional}
+
+primaryTarget=arm_standalone.tgt
+[Project]
+#wbuild autoconvert:silent
+	-bigendian
+	-align4
+../intarm5/intarmlib.gpj	[Project]

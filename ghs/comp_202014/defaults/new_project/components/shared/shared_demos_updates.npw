@@ -1,0 +1,83 @@
+%if !defined(__DISTRIBUTION_TYPE__) || streq(__DISTRIBUTION_TYPE__, "TOOLS")
+
+%if !defined (__GHS_IDE_VERSION_MAJOR) || (__GHS_IDE_VERSION_MAJOR < 8)
+% if file_exists("${__DIR__}/demo_ddv_cxx/data_descriptions_upd.mdv")
+    # Updated version of MDV file used by the test is present from toolchain
+    # distro.
+    component.ddv_cxx_demo.attributes.tf_ProjectName.actions.add.standard {
+	500 += { "python ${__DIR__}/shared_demos_updates.py update_ddv_cxx_demo" }
+    }
+% else 
+    # DDV C++ demo isn't compatible with Compiler >= 2017.5 and MULTI < 8.
+    component.ddv_cxx_demo.disabled = true
+% endif
+%endif
+
+%if !defined (__GHS_NPW_PROVIDES_NONEXCLUSIVE)
+# This definition was added in MULTI 7.  If it's not present, then assume that
+# the demo_coverage and demo_timing components are using flags which aren't
+# supported by this compiler version and should use the new ones instead.
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_coverage")
+component.coverage_demo.attributes.tf_ProjectName.actions.add.standard {
+	500 += { "defineLocal OPTION_STRING -a" }
+	510 += { "python ${__SHARED_PY_DIR__}/utils.py unset_option_in_self_project" }
+	520 += { "defineLocal OPTION_STRING -coverage=flag" }
+	530 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_coverage")
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_timing")
+component.timing_demo.attributes.tf_ProjectName.actions.add.standard {
+	500 += { "defineLocal OPTION_STRING -pg" }
+	510 += { "python ${__SHARED_PY_DIR__}/utils.py unset_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_timing")
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_profile")
+component.profile_demo.attributes.tf_ProjectName.actions.add.standard {
+	500 += { "defineLocal OPTION_STRING -p" }
+	510 += { "python ${__SHARED_PY_DIR__}/utils.py unset_option_in_self_project" }
+	520 += { "defineLocal OPTION_STRING -coverage=count" }
+	530 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_profile")
+
+%endif # %if !defined (__GHS_NPW_PROVIDES_NONEXCLUSIVE)
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_catalog")
+component.catalog_demo.attributes.tf_ProjectName.actions.add.standard {
+    500 += { "defineLocal OPTION_STRING -malloc_version=memcheck" }
+    510 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_catalog")
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_editor_xref")
+component.editor_xref_demo.attributes.tf_ProjectName.actions.add.standard {
+    500 += { "defineLocal OPTION_STRING -malloc_version=memcheck" }
+    510 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_editor_xref")
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_rtec")
+component.rtec_demo.attributes.tf_ProjectName.actions.add.standard {
+    500 += { "defineLocal OPTION_STRING -malloc_version=memcheck" }
+    510 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_rtec")
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_rtec_cxx")
+component.rtec_cxx_demo.attributes.tf_ProjectName.actions.add.standard {
+    500 += { "defineLocal OPTION_STRING -malloc_version=memcheck" }
+    510 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_rtec_cxx")
+
+%if file_exists("${__SHARED_PY_DIR__}/demo_custom_rtec")
+component.custom_rtec_demo.attributes.tf_ProjectName.actions.add.standard {
+    500 += { "defineLocal OPTION_STRING -malloc_version=memcheck" }
+    510 += { "python ${__SHARED_PY_DIR__}/utils.py set_option_in_self_project" }
+}
+%endif # %if file_exists("${__SHARED_PY_DIR__}/demo_custom_rtec")
+
+%endif # %if !defined(__DISTRIBUTION_TYPE__) || streq(__DISTRIBUTION_TYPE__, "TOOLS")

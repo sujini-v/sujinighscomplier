@@ -1,0 +1,24 @@
+%if !defined(TARGET)
+%  define TARGET		arm64
+%endif
+%define C_DRIVER		ccintarm64
+%define CXX_DRIVER		cxintarm64
+%define ADA_DRIVER		acintarm64
+
+%include "arm64.bod"
+%include "integrity.bod"
+%include "ghs_filetypes.bod"
+
+Description {
+    target_cpu="arm64"
+    target_os="integrity"
+    cpu_display_name="ARM64"
+    os_display_name="INTEGRITY"
+    docs="build_arm64"
+}
+
+CommandOptions {
+    GhsCompilerOptions {
+    	Integrity_Kernel.MMU.disabled=false
+    }
+}

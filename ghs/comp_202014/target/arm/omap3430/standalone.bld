@@ -1,0 +1,9 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/omap3430/standalone
+        :defines=__ghs_board_is_omap3430_zoom
+	:register_definition_file=arm_omap3.grd
+	:arm_cputype=cortexa8
+	:linker_opts=-cortexa8_branch_errata

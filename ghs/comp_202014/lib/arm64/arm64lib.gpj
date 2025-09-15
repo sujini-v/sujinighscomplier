@@ -1,0 +1,39 @@
+#!gbuild
+[Project]
+	:outputDir=${%expand_path(./objs)}
+	-object_dir=${%expand_path(./objs)}
+	-dbg_source_root ../..
+	-DEMBEDDED
+	-DSUPPORTS_PACKED_STRUCTURES
+	-Xallow_itm_cond_store
+	${DEBUG_LEVEL}
+	-gtws
+	-I../../src/libsys
+	:sourceDir=../../src/libsys
+	-Ospace
+	-Omax
+	-globalreg=1
+	--commons
+	-arm64_errata_1183550
+	-large_memory_model
+	-argcheck=full
+	-codefactor
+	-ffunctions
+	-startfile_dir=${%expand_path(.)}
+	:noSelfDepend
+	:select=a64
+	:select=cxx
+	:select=cc
+	:select=c
+	:debug_option=ghs_library
+	:deflibdirs=${%expand_path(.)}
+libsys.gpj		[Library]
+	:sourceDir=../../src/libsys
+libstartup.gpj		[Library]
+	:sourceDir=../../src/libstartup
+crt0.gpj		[Select One]
+	:sourceDir=../../src/libstartup
+	:sourceDir=../../src/libstartup
+{isdefined(GHS_DATATRACE)} libdtrace_standalone.gpj		[Library]
+	{isdefined(GHS_DATATRACE)} :sourceDir=../../src/lib
+

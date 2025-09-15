@@ -1,0 +1,46 @@
+.section ".vector", "a"
+
+; Initial exception vector table in ROM
+__ghsalwaysimport.vector_table::
+.vector_table::
+    .word __ghsend_stack
+    .word 1 + .reset_vector
+    .rept 46
+    .word 1 + .dummy_vector
+    .endr
+.size .vector_table, .-.vector_table
+
+; .section ".vector"
+
+.section ".vector_handler", "ax"
+
+.dummy_vector::
+    b .
+.endf .dummy_vector
+
+.reset_vector::
+    mov r0, 0
+    ldr r1, =0x40048100
+    str r0, [r1]		; SIM_COPC <- 0x00, to disable the watchdog
+
+    #define START_T_OFFSET 0x9
+    .weak __ghs_rombootcodestart
+    ldr r2, =__ghs_rombootcodestart + START_T_OFFSET
+    bx r2
+.endf .reset_vector
+
+; .section ".vector_handler"
+
+.text
+.thumb
+
+; Move exception vector table to RAM
+__ghsalwaysimport__ghs_board_devices_init::
+__ghs_board_devices_init::
+    ldr r0, =.vector_table
+    ldr r1, =0xe000ed08		; VTOR
+    str r0, [r1]
+    ret 
+.endf __ghs_board_devices_init
+
+; .text

@@ -1,0 +1,104 @@
+{ 
+  "fw_version_min" : [4, 2],
+  "version" : [ 
+    3, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "catch_buserr" : "off", 
+          "catch_chkerr" : "off", 
+          "catch_harderr" : "off", 
+          "catch_interr" : "off", 
+          "catch_mmerr" : "off", 
+          "catch_nocperr" : "off", 
+          "catch_reset" : "off", 
+          "catch_staterr" : "off", 
+          "endianness" : "little"
+        }, 
+        "global" : {
+          "adapter" : "auto", 
+          "clock" : "1 MHz", 
+          "etm_arch_version" : "3.4", 
+          "use_rtck" : "off", 
+          "logic_high" : "3.3", 
+          "target" : "cortexm3", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "300 ms", 
+          "rst_settle" : "300 ms", 
+          "jrst_pulse" : "300 ms", 
+          "jrst_settle" : "300 ms", 
+          "target_reset_pin" : "independent"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 4, 5 ],
+      "options" : {
+        "global" : {
+          "power_on_settle" : "0 ms"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "SWD"
+        }
+      }
+    },
+    {
+      "tserv_version_min" : [ 5, 1, 0 ],
+      "options" : {
+        "core 0" : { 
+          "step_ints" : "off"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "on"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "options" : { 
+        "core 0" : { 
+          "num_dwt" : "0x2"
+        },
+        "global" : {
+          "trace_clock_source" : "normal"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "adapter" : [
+        "tp410"
+      ],
+      "options" : {
+        "global" : {
+          "trace_term_enable" : "off"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "GHPv3"
+      ],
+      "options" : { 
+        "core 0" : { 
+          "num_dwt" : "0x4"
+        }
+      }
+    }
+  ]
+}

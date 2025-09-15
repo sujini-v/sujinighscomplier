@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/S32V234_EVB/standalone
+        :defines=__ghs_board_is_s32v234_evb
+	:arm_cputype=cortexm4f

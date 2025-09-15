@@ -1,0 +1,7 @@
+display_name="NXP MAC57D54H EVB"
+
+sub_tree {
+    "mac57d54h,a5".display_name="MAC57D54H A5"
+    "mac57d54h,m4".display_name="MAC57D54H M4"
+    "mac57d54h,m0".display_name="MAC57D54H M0"
+}

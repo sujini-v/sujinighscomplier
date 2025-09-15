@@ -1,0 +1,169 @@
+//reset
+target tr
+
+target do
+target     t 1 tc
+target     sleep 6
+target     t 1 th
+target dowhile 0
+
+
+// Write an agent to turn on the secondary CPUs
+target t 1 mw 0x40000000i 0xe3a00001
+target t 1 mw 0x40000004i 0xee000e54
+target t 1 mw 0x40000008i 0xf57ff06f
+target t 1 mw 0x4000000ci 0xeafffffe
+target t 1 mw 0x40000010i 0xeafffffe
+target t 1 mw 0x40000014i 0xeafffffe
+target t 1 mw 0x40000018i 0xeafffffe
+target t 1 mw 0x4000001ci 0xeafffffe
+target t 1 mw 0x40000020i 0x10020800
+target t 1 mw 0x40000024i 0x9100001f
+target t 1 mw 0x40000028i 0x94000004
+target t 1 mw 0x4000002ci 0xd4400000
+target t 1 mw 0x40000030i 0xd4000003
+target t 1 mw 0x40000034i 0xd65f03c0
+target t 1 mw 0x40000038i 0xa9bf4ffe
+target t 1 mw 0x4000003ci 0x90000008
+target t 1 mw 0x40000040i 0x91038108
+target t 1 mw 0x40000044i 0xb940010a
+target t 1 mw 0x40000048i 0x340000aa
+target t 1 mw 0x4000004ci 0xb9400509
+target t 1 mw 0x40000050i 0x91002108
+target t 1 mw 0x40000054i 0xb9000149
+target t 1 mw 0x40000058i 0x17fffffb
+target t 1 mw 0x4000005ci 0x52800033
+target t 1 mw 0x40000060i 0xd3400669
+target t 1 mw 0x40000064i 0x121e0268
+target t 1 mw 0x40000068i 0x90000002
+target t 1 mw 0x4000006ci 0xd2b88000
+target t 1 mw 0x40000070i 0x2a081921
+target t 1 mw 0x40000074i 0x91027042
+target t 1 mw 0x40000078i 0x91000c00
+target t 1 mw 0x4000007ci 0x2a1303e3
+target t 1 mw 0x40000080i 0x97ffffec
+target t 1 mw 0x40000084i 0x11000673
+target t 1 mw 0x40000088i 0x7100227f
+target t 1 mw 0x4000008ci 0x54fffeab
+target t 1 mw 0x40000090i 0x2a1f03e0
+target t 1 mw 0x40000094i 0xa8c14ffe
+target t 1 mw 0x40000098i 0xd65f03c0
+target t 1 mw 0x4000009ci 0x2a0003e0
+target t 1 mw 0x400000a0i 0x36100060
+target t 1 mw 0x400000a4i 0xd2bd5848
+target t 1 mw 0x400000a8i 0x14000002
+target t 1 mw 0x400000aci 0xd2bd4848
+target t 1 mw 0x400000b0i 0xd3400409
+target t 1 mw 0x400000b4i 0x530c2d29
+target t 1 mw 0x400000b8i 0x8b090108
+target t 1 mw 0x400000bci 0x52b8b589
+target t 1 mw 0x400000c0i 0x7299caa9
+target t 1 mw 0x400000c4i 0xb90fb109
+target t 1 mw 0x400000c8i 0x52800029
+target t 1 mw 0x400000cci 0xb9000109
+target t 1 mw 0x400000d0i 0xb900a109
+target t 1 mw 0x400000d4i 0xb900211f
+target t 1 mw 0x400000d8i 0xb9001509
+target t 1 mw 0x400000dci 0x14000000
+target t 1 mw 0x400000e0i 0xe6150900
+target t 1 mw 0x400000e4i 0x5a5affff
+target t 1 mw 0x400000e8i 0xe6150904
+target t 1 mw 0x400000eci 0xa5a50000
+target t 1 mw 0x400000f0i 0xe6160070
+target t 1 mw 0x400000f4i 0x40000000
+target t 1 mw 0x400000f8i 0xe6160070
+target t 1 mw 0x400000fci 0x40000010
+target t 1 mw 0x40000100i 0xe6160074
+target t 1 mw 0x40000104i 0x00000000
+target t 1 mw 0x40000108i 0xe618024c
+target t 1 mw 0x4000010ci 0x00000001
+target t 1 mw 0x40000110i 0xe6150948
+target t 1 mw 0x40000114i 0x00400000
+target t 1 mw 0x40000118i 0x00000000
+target t 1 mw 0x4000011ci 0x00000000
+
+// Run the agent
+target t 1 rw pc 0x40000020
+target t 1 tc
+wait -time 1000
+
+// Halt everything, and do a "jr" to restore CTI registers, which the agent
+// modifies.
+target t 1..9 th
+target jr
+
+// Configure RPC HyperFlash controller
+target t 1 mw 0xee200004 0x00070707 // SSLDR
+target t 1 mw 0xee200060 0x0000000e // SMDMCR: 15 wait states
+target t 1 mw 0xee200064 0x00005111 // SMDRENR
+target t 1 mw 0xee20007c 0x80040263 // PHYCNT
+
+halt
+
+// RCAR-330: Change clock ratio between A57 Cluster and Trace Bus to 3:1.
+target t 1 mw 0xea0f0fb0p 0xc5acce55
+target t 1 mw 0xea0f0100p 0x200
+target t 1 mw 0xea0f0100p 0x201
+
+// Invalidate caches on the R7 core; R7 out-of-reset caches are undefined.
+target t 9 clop inval d * *
+target t 9 clop inval i * *
+
+// Set the ARMv8-A cores to run in AArch64 in all ELs
+target t 1..8 rw pstate 0x000000cc
+target t 1..8 rw scr_el3 0x400
+target t 1..8 rw hcr_el2 0x80000000
+
+// Enable SMP on the ARMv8-A cores
+target t 1..8 rw cpuectlr_el1 0x40
+// TODO: CCI-400?
+
+// Turn on the MMU and MPU
+if (!$PROGRAMMING_FLASH) {
+    target t 1..8 rw pstate 0x000000cc
+    target t 1..8 rw sctlr_el3 0x00000000
+    target t 1..8 rw tlbi_alle3is 0
+    target t 1..8 clop inval i * *
+    target t 1..8 clop inval d * *
+    target t 1,5  clop inval 2 * *
+    target t 1 mw 8 0x7ff01020 0x0000000000000000
+    target t 1 mw 8 0x7ff01028 0x0000000040000661
+    target t 1..8 rw vbar_el1 0x7ff00000
+    target t 1..8 rw vbar_el2 0x7ff00000
+    target t 1..8 rw vbar_el3 0x7ff00000
+    target t 1 mf 0x7ff00000 0x1000 0x14000000
+    target t 1..8 rw ttbr0_el3 0x7ff01020
+    target t 1..8 rw tcr_el3 0x00000021
+    target t 1..8 rw mair_el3 0x000000ff
+    target t 1..8 rw sctlr_el3 0x30c51835
+
+    target t 9 rw sctlr 0x00c50078
+    target t 9 rw rgnr 0
+    target t 9 rw drbar 0x40000000
+    target t 9 rw dracr      0x30b
+    target t 9 rw drsr        0x3b
+    target t 9 rw rgnr  1 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  2 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  3 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  4 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  5 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  6 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  7 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  8 ; target t 9 rw drsr 0
+    target t 9 rw rgnr  9 ; target t 9 rw drsr 0
+    target t 9 rw rgnr 10 ; target t 9 rw drsr 0
+    target t 9 rw rgnr 11 ; target t 9 rw drsr 0
+    target t 9 rw rgnr 12 ; target t 9 rw drsr 0
+    target t 9 rw rgnr 13 ; target t 9 rw drsr 0
+    target t 9 rw rgnr 14 ; target t 9 rw drsr 0
+    target t 9 rw rgnr 15 ; target t 9 rw drsr 0
+    target t 9 rw sctlr 0x00c5107d
+}
+
+// Make ETMv4 registers accessible
+target t 1..9 rw trcoslar 0
+target t 1..9 rr trcpdsr
+
+// Make FP registers accessible
+target t 1..8 rw cptr_el3  0x00000000
+target t 1..8 rw cpacr_el1 0x00300000

@@ -1,0 +1,12 @@
+Flashing a program to the Integrator board
+========================================
+
+To build a program to run out of flash, make the following choices
+when creating a new project with MULTI:
+
+Select either "Link to ROM and Execute out of RAM" to have the
+program copy itself to RAM before executing or "Link to and
+Execute out of ROM" to execute the program directly from flash.
+
+Select "Board Initialization" library to copy its source code
+to your project directory and include it in your program.

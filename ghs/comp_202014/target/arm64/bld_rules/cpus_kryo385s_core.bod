@@ -1,0 +1,5 @@
+{
+	name="-cpu=kryo385s"
+	enumLabel="ARM Kryo385-Silver"
+	primarySort="0030550"
+}

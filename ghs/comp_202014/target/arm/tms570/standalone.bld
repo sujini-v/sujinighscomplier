@@ -1,0 +1,9 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/tms570/standalone
+        :defines=__ghs_board_is_cortexr4_tms570
+        :arm_cputype=cortexr4
+        :arm_byteorder=be32
+	:fputype=hard

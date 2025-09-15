@@ -1,0 +1,5 @@
+{
+	name="-cpu=xscale"
+	enumLabel="ARM XScale"
+	primarySort="0009000"
+}

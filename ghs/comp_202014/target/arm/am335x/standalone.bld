@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/am335x/standalone
+        :defines=__ghs_board_is_am335x
+        :arm_cputype=cortexa8
+	:register_definition_file=arm_am335x.grd

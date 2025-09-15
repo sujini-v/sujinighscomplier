@@ -1,0 +1,48 @@
+// string_view header
+#ifndef _STRING_VIEW_
+#define _STRING_VIEW_
+
+#if defined(__ghs)
+ #include <yvals.h>
+ #if !_HAS_CPP17
+  #error This file requires ISO C++17 support in the compiler
+ #endif /* _HAS_CPP17 */
+#endif /* __ghs */
+
+#include <xstring_view>
+#include <string>
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+_STD_BEGIN
+template<class _Elem,
+	class _Traits>
+	basic_ostream<_Elem, _Traits>&
+		operator<<(basic_ostream<_Elem, _Traits>& _Ostr,
+			basic_string_view<_Elem, _Traits> _Str)
+	{	// insert a basic_string_view
+	return (_Ostr << basic_string<_Elem, _Traits, allocator<_Elem> >(
+		_Str.begin(), _Str.end()));
+	}
+_STD_END
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+#endif /* _STRING_VIEW_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

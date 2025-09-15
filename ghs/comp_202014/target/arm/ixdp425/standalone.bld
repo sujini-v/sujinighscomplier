@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/ixdp425/standalone
+        :defines=__ghs_board_is_intel_ixdp425
+        :arm_cputype=xscale
+	:config_setting=byteorder

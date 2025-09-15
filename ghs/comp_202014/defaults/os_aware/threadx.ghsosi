@@ -1,0 +1,7 @@
+OsaPlugin.threadx {
+    Name = "ThreadX"
+    Code = 1
+    Configuration = "threadx"
+    Executable = "osa_threadx_plugin"
+    Symbol = {"_tx_thread_created_ptr"}
+}

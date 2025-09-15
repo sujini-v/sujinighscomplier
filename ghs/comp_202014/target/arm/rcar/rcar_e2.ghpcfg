@@ -1,0 +1,151 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "20 MHz", 
+          "etm_arch_version" : "3.4", 
+          "use_rtck" : "off", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "1.8", 
+          "target" : "csdap(a7*2 etf*2 cstf*3 stm etr tpiu*3 cti*4)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "verify_download" : "sparse", 
+          "rst_pulse" : "500 ms", 
+          "rst_settle" : "500 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "500 ms", 
+          "jrst_settle" : "500 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 0" : { 
+	  "coresight_timeout" : "50 ms",
+          "ignore_csyspwrupack" : "off"
+        }, 
+        "core 1" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800f0000", 
+          "cti_addr" : "0x800f8000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x800fc000", 
+          "etm_config" : "0x8d294024", 
+          "etm_config_ext" : "0x344008f2", 
+          "etm_control" : "0x100c", 
+          "etm_fifolev" : "0x90", 
+          "etm_id" : "0x410cf250", 
+          "etm_syscfg" : "0x20c0c", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_supp_port_size" : "0xffff", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 2" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800f2000", 
+          "cti_addr" : "0x800f9000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x800fd000", 
+          "etm_config" : "0x8d294024", 
+          "etm_config_ext" : "0x344008f2", 
+          "etm_control" : "0x100c", 
+          "etm_fifolev" : "0x90", 
+          "etm_id" : "0x410cf250", 
+          "etm_syscfg" : "0x20c0c", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_supp_port_size" : "0xffff", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 3" : { 
+          "address" : "0x80001000", 
+          "ap_index" : "0x1", 
+          "rsz" : "0x400"
+        }, 
+        "core 4" : { 
+          "address" : "0x800c1000", 
+          "ap_index" : "0x1",
+          "rsz" : "0x1000"
+        }, 
+        "core 5" : { 
+          "address" : "0x80004000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 6" : { 
+          "address" : "0x8000b000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 7" : { 
+          "address" : "0x800c4000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 8" : { 
+          "address" : "0x80009000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 9" : { 
+          "address" : "0x800c5000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 10" : { 
+          "address" : "0x80003000", 
+          "ap_index" : "0x1",
+          "tpiu_supp_port_size" : "0xffff"
+        }, 
+        "core 11" : { 
+          "address" : "0x8000a000", 
+          "ap_index" : "0x1",
+          "tpiu_supp_port_size" : "0xf"
+        }, 
+        "core 12" : { 
+          "address" : "0x800c3000", 
+          "ap_index" : "0x1",
+          "tpiu_supp_port_size" : "0xffff"
+        }, 
+        "core 13" : { 
+          "address" : "0x80002000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 14" : { 
+          "address" : "0x80008000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 15" : { 
+          "address" : "0x8000c000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 16" : { 
+          "address" : "0x800c2000", 
+          "ap_index" : "0x1"
+        }
+      }
+    }
+  ]
+}
+

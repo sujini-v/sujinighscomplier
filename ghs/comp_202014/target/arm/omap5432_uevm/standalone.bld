@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/omap5432_uevm/standalone
+        :defines=__ghs_board_is_omap5432_uevm
+        :arm_cputype=cortexa15

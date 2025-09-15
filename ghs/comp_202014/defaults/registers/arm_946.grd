@@ -1,0 +1,72 @@
+# ARM946E-S Coprocessor 15 (system coprocessor) registers
+
+# Register definitions
+register {
+    id {
+	sn="id"
+	ln="ID Code Register c0"
+	address=216
+	type="id_bitfield"
+    }
+    cachetype {
+	sn="cachetype"
+	ln="Cache Type Register c0"
+	address=217
+	type="cachetype_bitfield"
+    }
+    memsize {sn="memsize"; address=218}
+    control {
+	sn="control"
+	ln="Control Register c1"
+	address=219
+	type="control_bitfield"
+    }
+    cacheable_i {sn="cacheable_i"; address=220}
+    cacheable_d {sn="cacheable_d"; address=221}
+    wbcontrol {sn="wbcontrol"; address=222}
+    inst_perms {sn="inst_perms"; address=223}
+    data_perms {sn="data_perms"; address=224}
+    region0 {sn="region0"; address=225}
+    region1 {sn="region1"; address=226}
+    region2 {sn="region2"; address=227}
+    region3 {sn="region3"; address=228}
+    region4 {sn="region4"; address=229}
+    region5 {sn="region5"; address=230}
+    region6 {sn="region6"; address=231}
+    region7 {sn="region7"; address=232}
+    imemory {sn="imemory"; address=233}
+    dmemory {sn="dmemory"; address=234}
+    pid {
+	sn="pid"
+	ln="Fast Context Switch Extension (FCSE) Process Identifier (PID) Register c13"
+	address=235
+	type="pid_bitfield"
+    }
+    test {sn="test"; address=236}
+    tagbist {sn="tagbist"; address=237}
+    cachebist {sn="cachebist"; address=238}
+    cindex {sn="cindex"; address=239}
+    dcache {sn="dcache"; address=240}
+    icache {sn="icache"; address=241}
+    dtag {sn="dtag"; address=242}
+    itag {sn="itag"; address=243}
+    ic_lock {sn="ic_lock"; address=336}
+    dc_lock {sn="dc_lock"; address=337}
+    membist {sn="membist"; address=244}
+}
+
+# Group definitions
+group {
+    arm946_CP15 {
+        sn = "CP15"
+        top_level_index = 200
+        register += {"id", "cachetype", "memsize", "control"}
+	register += {"cacheable_i", "cacheable_d", "wbcontrol"}
+	register += {"inst_perms", "data_perms"}
+	register += {"region0", "region1", "region2", "region3"}
+	register += {"region4", "region5", "region6", "region7"}
+	register += {"imemory", "dmemory", "pid", "test", "tagbist"}
+	register += {"cachebist", "cindex", "dcache", "icache"}
+	register += {"dtag", "itag", "ic_lock", "dc_lock", "membist"}
+    }
+}

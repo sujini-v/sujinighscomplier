@@ -1,0 +1,47 @@
+%include "../standalone.npw"
+
+%if !defined(__BSP_VARIANT_NAME__)
+    %define __BSP_VARIANT_NAME__ rm48
+%endif
+
+target_connection {
+%if defined(__BSP_VARIANT_NAME__) && file_exists("${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs")
+    mpserv.setup_script="${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs"
+    mpserv.enabled=true
+%else
+    mpserv.enabled=false
+%endif
+
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+%if defined(PRJ_REQUIRES_TRACE)
+    mpserv.disabled_for_current_project=false
+%endif
+
+%if defined(__BSP_VARIANT_NAME__) && (streq(__BSP_VARIANT_NAME__, "rm48"))
+    mpserv.required_args += " -no_trace_registers"
+%endif
+
+}
+
+top_level_options += { "-malloc_version=smallblock", "-delete" }
+exports.TOO_SMALL_FOR_STD_CXX="1"
+%if defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__, "rm42")
+exports.TOO_SMALL_FOR_CATALOG_DEMO = "1"
+exports.TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+exports.TOO_SMALL_FOR_RTEC = "1"
+exports.TOO_SMALL_FOR_CXX_PROFILE="1"
+exports.NO_MEMCHECKING="1"
+exports.SUPPORTS_TRACE_DEMO="0"
+%endif
+
+# Support for the board-specific initilization library.
+board_libraries {
+    libboardinit {
+        library_name="libboardinit"
+        files={"libboardinit.gpj","rm4xhdk.arm"}
+    }
+}
+component.libboardinit.disabled = false;
+component.stdlib_boardinit.disabled = false;
+

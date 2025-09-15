@@ -1,0 +1,17 @@
+display_name="Renesas R-Car Gen3 evaluation board"
+sub_tree {
+    "rcar_gen3,h3_a57".display_name="H3 Salvator-X Cortex-A57 Cores"
+    "rcar_gen3,h3_a53".display_name="H3 Salvator-X Cortex-A53 Cores"
+%if file_exists("${__DIR__}/board_m3w_a57.bld")
+    "rcar_gen3,m3w_a57".display_name="M3-W Salvator-XS Cortex-A57 Cores"
+%endif
+%if file_exists("${__DIR__}/board_m3w_a53.bld")
+    "rcar_gen3,m3w_a53".display_name="M3-W Salvator-XS Cortex-A53 Cores"
+%endif
+%if file_exists("${__DIR__}/board_d3_a53.bld")
+    "rcar_gen3,d3_a53".display_name="D3 Draak Cortex-A53"
+%endif
+%if file_exists("${__DIR__}/board_v3h_a53.bld")
+    "rcar_gen3,v3h_a53".display_name="V3H Condor Cortex-A53"
+%endif
+}

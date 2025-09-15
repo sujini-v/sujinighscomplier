@@ -1,0 +1,17 @@
+# Monitor mode register definitions
+
+register {
+    SP_mon   { address=17646  }
+    LR_mon   { address=17647  }
+    SPSR_mon { address=17648; type="spsr_fiq_struct_bitfield" }
+
+    R13_mon { access="synonym"; address="SP_mon"; hide=true }
+    R14_mon { access="synonym"; address="LR_mon"; hide=true }
+}
+group {
+    MON {
+	ln = "MON Registers"
+	top_level_index = 70
+	register += { "SP_mon", "LR_mon", "SPSR_mon" }
+    }
+}

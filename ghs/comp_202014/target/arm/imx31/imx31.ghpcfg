@@ -1,0 +1,118 @@
+{ 
+  "fw_version_min" : [4, 2],
+  "version" : [ 
+    3, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 1" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_por" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_swi" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x30000000", 
+          "l2_cache_present" : "on", 
+          "override_mmu" : "on"
+        }, 
+        "core 2" : { 
+          "associated_core" : "0x1"
+        }, 
+        "global" : {
+          "adapter" : "auto", 
+          "clock" : "2 MHz", 
+          "etm_arch_version" : "3.1", 
+          "use_rtck" : "off", 
+          "target" : "other(9,0x1ff,2) arm1136 armetb", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "300 ms", 
+          "rst_settle" : "300 ms", 
+          "jrst_pulse" : "300 ms", 
+          "jrst_settle" : "300 ms", 
+          "target_reset_pin" : "resets_tap"
+        }
+      }
+    },
+    {
+      "tserv_version_max" : [5,1,0],
+      "options" : {
+        "core 2" : {
+	  "endianness" : "big"
+	}
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "options" : {
+        "global" : {
+          "trace_clock_source" : "normal"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "adapter" : [
+        "tp400"
+      ],
+      "options" : {
+        "global" : {
+          "logic_high" : "3.3"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "adapter" : [
+        "tp410"
+      ],
+      "options" : {
+        "global" : {
+          "logic_high" : "2.8"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "GHPv3"
+      ],
+      "options" : {
+        "global" : {
+          "logic_high" : "2.8"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 4, 5 ],
+      "options" : {
+        "global" : {
+          "power_on_settle" : "0 ms"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    }
+  ]
+}

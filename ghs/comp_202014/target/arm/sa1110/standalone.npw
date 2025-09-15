@@ -1,0 +1,11 @@
+%include "../standalone.npw"
+
+target_connection {
+    rdiserv_adp.replaceable_args+=" COM1 -baud 38400"
+    rdiserv_adp.setup_script="${__DIR__}/rdiserv_standard.mbs"
+    rdiserv_adp.enabled=true
+}
+
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"

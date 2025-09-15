@@ -1,0 +1,14 @@
+// MULTI Server Script
+// Intel IQ80331 setup script for use with the GHS probe
+
+// Set the handler base to something that won't conflict with actual memory.
+// This works in most cases.
+target set handler_base 0x1fff000
+
+target rst
+target run
+target sleep 2
+target halt
+target reg cpsr 0xd3
+target reg dactl 0xffffffff
+target reg control 0x78

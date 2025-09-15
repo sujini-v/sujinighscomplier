@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm64/standalone
+	:target=arm64/rcar_gen3/standalone
+        :defines=__ghs_board_is_rcar
+	:arm64_cputype=cortexa57

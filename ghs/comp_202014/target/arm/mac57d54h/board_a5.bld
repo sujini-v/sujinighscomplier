@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_mac57d54h_a5
+        :arm_cputype=cortexa5
+	:fputype=hard

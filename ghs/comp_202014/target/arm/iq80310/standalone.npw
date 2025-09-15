@@ -1,0 +1,40 @@
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt"
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    rdiserv_adp.replaceable_args+=" -adp COM1 -baud 38400"
+    rdiserv_adp.setup_script="${__DIR__}/rdiserv_standard.mbs"
+    rdiserv_multiice.setup_script="${__DIR__}/rdiserv_standard.mbs"
+}
+
+exports {
+    # This next line enables the LED demo as we provide
+    # an implementation of parts_led.c, parts_timer.c, and
+    # parts_switch.c for this board
+    LED_DEMO_FILE_DIR="${__DIR__}"
+}
+
+
+target_connection {
+    rdiserv_multiice.enabled=true
+    rdiserv_adp.enabled=false
+}
+
+
+# [tomrz,wronkiew]
+# As of Wed Oct 31 11:48:48 2001 the JTAG port was not working
+# well and ocdserv did not work.
+
+# [rus] Andy says this should work now, so I'm re-enabling it.  
+# Matt will test it and if it doesn't work he's going to let me know.
+
+# [mlindahl] Mon Jan 28, 2002  5:39 PM
+# This does work now, so I'm adding it.  Kristen has tested it and found
+# that the Cyclone board works very well.
+target_connection.ocdarm.enabled=true
+target_connection.ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+
+# [mackay Wed Feb 13 18:28:48 PST 2002]
+# Adding MPserv, since the probe now works quite happily on this board.

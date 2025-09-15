@@ -1,0 +1,135 @@
+// Try to figure out if we're running under -force_coreid <core> where core != 1.  Thats not supported.
+py -b "import re"
+py -b "dbg = GHS_Debugger()"
+py -b "dbg.RunCmd('components', printOutput=False)"
+py -b "pids = re.findall('debugger[.]pid[.][0-9]+', dbg.cmdExecOutput)"
+py -b "if len(pids) == 1 and pids != ['debugger.pid.2']: print 'WARNING: This script does not support -force_coreid except to force the first core'"
+py -b "del dbg; del pids; None"
+
+target tr r
+wait -time 5000
+// Halt the boot core
+target t 1 th
+
+target t 1 rw sctlr 0x00c50078
+target t 1 rw cpsr 0x1d3
+
+eval $OCRAMAddr = 0x00900000
+// Set up a loop for the secondary cores to run in that can be programmatically changed to run
+// somewhere else. These expect R0 to be set to the address of a two word array, with the first
+// word being the function to run and the second word being the parameter, the same layout as the
+// SRC PERSISTENT_ENTRY/ARG registers.
+// Skip the page table and exception vectors (below)
+eval $SecondaryLoop = $OCRAMAddr + 0x4020
+target t 1 mw %EVAL{mprintf("%#x", $SecondaryLoop + 4*0)} 0xe320f002 // WFE
+target t 1 mw %EVAL{mprintf("%#x", $SecondaryLoop + 4*1)} 0xe5901000 // LDR  R1,[R0]   ; Load entry point from boot info
+target t 1 mw %EVAL{mprintf("%#x", $SecondaryLoop + 4*2)} 0xe5900004 // LDR  R0,[R0,4] ; Load parameter from boot info
+target t 1 mw %EVAL{mprintf("%#x", $SecondaryLoop + 4*3)} 0xe12fff11 // BX   R1        ; Branch to entry point
+
+// Set up the entry points and parameters in the SRC to point back to itself
+target t 1 mw 0x020d8028 %EVAL{mprintf("%#x", $SecondaryLoop)}
+target t 1 mw 0x020d802c 0x020d8028
+target t 1 mw 0x020d8030 %EVAL{mprintf("%#x", $SecondaryLoop)}
+target t 1 mw 0x020d8034 0x020d8030
+target t 1 mw 0x020d8038 %EVAL{mprintf("%#x", $SecondaryLoop)}
+target t 1 mw 0x020d803c 0x020d8038
+
+// Turn on and halt the secondary cores
+target t 1 mw 0x020d8000 0x01c00521
+groupaction -h @all
+target gh
+
+wait
+eval $MPCoreRegion = $CBAR & 0xfffff000
+target scu_config=mr %EVAL{mprintf("%#x", $MPCoreRegion + 4)}
+target last_core=(scu_config & 3) + 1
+target cti_core=last_core + 1
+
+target if last_core > 1
+target     t 2..$last_core rw sctlr 0x00c50078
+target     t 2..$last_core rw cpsr 0x1d3
+target endif
+
+// Set the pin mux for trace.
+target mf 0x020e025c 72 0x00000007
+// Tweak the drive strength
+target mf 0x020e062c 72 0x000000f2
+// Hook up the trace funnel
+target rw apb[0x82144000] 0x317
+
+// Figure out how much memory there is
+define mdctl_to_megabytes($mdctl) {
+    eval $data_bits = (($mdctl >> 16) & 3) + 4;
+    eval $row_bits = (($mdctl >> 24) & 7) + 11;
+    eval $col_code = ($mdctl >> 20) & 3;
+    if ($col_code == 3) {
+	eval $col_bits = 8
+    } else if ($col_code == 4) {
+	eval $col_bits = 12
+    } else {
+	eval $col_bits = $col_code + 9
+    }
+
+    eval $total_bits = $data_bits + $row_bits + $col_bits
+    eval $local_megabytes = 0
+    if ($mdctl & 0x80000000) { eval $local_megabytes += 1 << ($total_bits-20) }
+    if ($mdctl & 0x40000000) { eval $local_megabytes += 1 << ($total_bits-20) }
+    return($local_megabytes)
+}
+eval $mmdc_mdctl = *(volatile unsigned *)0x021b0000;
+target print %EVAL{mprintf("MMDC0_MDCTL = %#08x", $mmdc_mdctl)}
+eval $total_megabytes  = mdctl_to_megabytes($mmdc_mdctl);
+eval $mmdc_mdctl = *(volatile unsigned *)0x021b4000;
+target print %EVAL{mprintf("MMDC1_MDCTL = %#08x", $mmdc_mdctl)}
+eval $total_megabytes += mdctl_to_megabytes($mmdc_mdctl);
+
+// Build a page table.  Put it in OCRAM to keep it out of the way
+target print %EVAL{mprintf("Detected %d MiB of RAM.\n", $total_megabytes)}
+eval $RamBase = 0x10000000
+eval $PageTableAddr = $OCRAMAddr
+target mf %EVAL{mprintf("%#x", $PageTableAddr)} 0x4000 0
+for (eval $i= 0; $i < $total_megabytes; eval $i += 16) {
+    eval $Index = $RamBase/0x100000 + $i
+    eval $Addr = $Index * 0x100000;
+    target mf %EVAL{mprintf("%#x", $PageTableAddr + $Index*4)} 64 %EVAL{mprintf("%#x", $Addr | 0x50c0e)}
+}
+// Map some device registers
+eval $ControlRegs = 0x02000000
+target mw %EVAL{mprintf("%#x", $PageTableAddr + ($ControlRegs/0x100000)*4)} %EVAL{mprintf("%#x", $ControlRegs | 0x00402)}
+target mw %EVAL{mprintf("%#x", $PageTableAddr + ($MPCoreRegion/0x100000)*4)} %EVAL{mprintf("%#x", $MPCoreRegion | 0x00402)}
+// Map the page table (and exception vectors)
+target mw %EVAL{mprintf("%#x", $PageTableAddr + ($PageTableAddr/0x100000)*4)} %EVAL{mprintf("%#x", $PageTableAddr | 0x50c0e)}
+// Map ROM
+target mw %EVAL{mprintf("%#x", $PageTableAddr)} %EVAL{mprintf("%#x", 0x50c0e)}
+// Put the exception vectors right after the page table.
+target mf %EVAL{mprintf("%#x", $PageTableAddr + 0x4000)} 0x20 0xeafffffe
+
+target t 1..$last_core rw vbar %EVAL{mprintf("%#x", $PageTableAddr + 0x4000)}
+
+// Invalidate the caches and TLBs
+target t 1..$last_core clop invalidate i * *
+target t 1..$last_core clop invalidate d * *
+target clop invalidate 2 * *
+target t 1..$last_core rw tlbiallis 0
+
+// Set up the SCU
+target mw %EVAL{mprintf("%#x", $MPCoreRegion + 0xc)} 0xffff // Invalidate SCU Tags
+target mw %EVAL{mprintf("%#x", $MPCoreRegion)}       1      // Enable SCU
+
+// Enable the L2 cache
+target mw 0x00a02100 1
+
+// Turn on the MMU
+target t 1..$last_core rw ttbr0 %EVAL{$PageTableAddr | 0x9}
+target t 1..$last_core rw ttbcr 0x20
+target t 1..$last_core rw dacr 0x55555555
+target t 1..$last_core rw actlr 0x41 // Enable SMP mode and cache maintenance broadcast
+target t 1..$last_core rw sctlr 0x0005187d
+
+// Configure PTM triggers
+target t 1..$last_core rw cti_control 1 // Enable the PTM CTI
+target t 1..$last_core rw cti_inen6 1   // PTM trigger out on channel 0
+
+target t $cti_core rw cti_control 1 // Enable the SoC CTI
+target t $cti_core rw cti_outen1 1  // Channel 0 to ETB TRIGIN
+target t $cti_core rw cti_outen3 1  // Channel 0 to TPIU TRIGIN

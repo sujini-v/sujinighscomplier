@@ -1,0 +1,10 @@
+target_server.simarm64 {
+    display_name="Simulator for ARM64 (simarm64)"
+    placer_file_name="${__DIR__}/simarm64.plc"
+    editor_dialog_name="SimARM64ConnectionEditor"
+    command_prefix="simarm64"
+    is_run_mode=0
+    is_simulator=1
+    init_script_command_prefix="error_no_init_scripts_supported"
+    supported_modes={"download"}
+}

@@ -1,0 +1,1403 @@
+enum {
+    "midr_implementer" {
+	"ARM"      { value=0x41; desc="ARM Limited" }
+	"Digital"  { value=0x44; desc="Digital Equipment Corporation" }
+	"Motorola" { value=0x4d; desc="Motorola, Freescale Semiconductor Inc." }
+	"Qualcomm" { value=0x51; desc="Qualcomm Inc." }
+	"Marvell"  { value=0x54; desc="Marvell Semiconductor Inc." }
+	"Intel"    { value=0x69; desc="Intel Corporation" }
+    }
+    "midr_architecture" {
+	"ARMv4"                   { value=1  }
+	"ARMv4T"                  { value=2  }
+	"ARMv5"                   { value=3  }
+	"ARMv5T"                  { value=4  }
+	"ARMv5TE"                 { value=5  }
+	"ARMv5TEJ"                { value=6  }
+	"ARMv6"                   { value=7  }
+	"Defined by CPUID scheme" { value=15 }
+    }
+    "ccsidr_LineSize" {
+	"4"   { value=0 }
+	"8"   { value=1 }
+	"16"  { value=2 }
+	"32"  { value=3 }
+	"64"  { value=4 }
+	"128" { value=5 }
+	"256" { value=6 }
+	"512" { value=7 }
+    }
+    clidr_Ctype {
+	"No Cache"                { value=0 }
+	"i-cache only"            { value=1 }
+	"d-cache only"            { value=2 }
+	"separate i- and d-cache" { value=3 }
+	"unified only"            { value=4 }
+    }
+    cpacr_cp {
+	"Access Denied"   { value=0 }
+	"Access from PL1" { value=1 }
+	"Full Access"     { value=3 }
+    }
+    tcmrr_Size {
+	"0 Bytes" { value=0  }
+	"4 KiB"   { value=3  }
+	"8 KiB"   { value=4  }
+	"16 KiB"  { value=5  }
+	"32 KiB"  { value=6  }
+	"64 KiB"  { value=7  }
+	"128 KiB" { value=8  }
+	"256 KiB" { value=9  }
+	"512 KiB" { value=10 }
+	"1 MiB"   { value=11 }
+	"2 MiB"   { value=12 }
+	"4 MiB"   { value=13 }
+	"8 MiB"   { value=14 }
+	"16 MiB"  { value=15 }
+	"32 MiB"  { value=16 }
+	"64 MiB"  { value=17 }
+	"128 MiB" { value=18 }
+	"256 MiB" { value=19 }
+	"512 MiB" { value=20 }
+	"1 GiB"   { value=21 }
+	"2 GiB"   { value=22 }
+	"4 GiB"   { value=23 }
+    }
+    drsr_rsize {
+	"Unpredictable" { value = 0 }
+	"4 b"     { value = 1}
+	"8 b"     { value = 2}
+	"16 b"    { value = 3}
+	"32 b"    { value = 4}
+	"64 b"    { value = 5}
+	"128 b"   { value = 6}
+	"256 b"   { value = 7}
+	"512 b"   { value = 8}
+	"1 KiB"   { value = 9}
+	"2 KiB"   { value = 10}
+	"4 KiB"   { value = 11}
+	"8 KiB"   { value = 12}
+	"16 KiB"  { value = 13}
+	"32 KiB"  { value = 14}
+	"64 KiB"  { value = 15}
+	"128 KiB" { value = 16}
+	"256 KiB" { value = 17}
+	"512 KiB" { value = 18}
+	"1 MiB"   { value = 19}
+	"2 MiB"   { value = 20}
+	"4 MiB"   { value = 21}
+	"8 MiB"   { value = 22}
+	"16 MiB"  { value = 23}
+	"32 MiB"  { value = 24}
+	"64 MiB"  { value = 25}
+	"128 MiB" { value = 26}
+	"256 MiB" { value = 27}
+	"512 MiB" { value = 28}
+	"1 GiB"   { value = 29}
+	"2 GiB"   { value = 30}
+	"4 GiB"   { value = 31}
+    }
+    ttr_rgn {
+	"Non-cacheable"                { value=0 }
+	"Write-Back Write-Allocate"    { value=1 }
+	"Write-Through"                { value=2 }
+	"Write-Back no Write-Allocate" { value=3 }
+    }
+    ttr_sh {
+	"Non-sharable"    { value = 0 }
+	"Unpredictable"   { value = 1 }
+	"Outer Shareable" { value = 2 }
+	"Inner Shareable" { value = 3 }
+    }
+    ttbr_tsz {
+	"4 GiB"   { value = 0 }
+	"2 GiB"   { value = 1 }
+	"1 GiB"   { value = 2 }
+	"512 MiB" { value = 3 }
+	"256 MiB" { value = 4 }
+	"128 MiB" { value = 5 }
+	"64 MiB"  { value = 6 }
+	"32 MiB"  { value = 7 }
+    }
+    dacr_d {
+	"No Access"      { value = 0 }
+	"Client Access"  { value = 1 }
+	"Reserved"       { value = 2 }
+	"Manager Access" { value = 3 }
+    }
+    prrr_tr {
+	"Strongly-ordered" { value = 0 }
+	"Device"           { value = 1 }
+	"Normal Memory"    { value = 2 }
+	"Reserved"         { value = 3 }
+    }
+    nmrr_r {
+	"Non-cachable"                     { value = 0 }
+	"Write-Back, Write-Allocate"       { value = 1 }
+	"Write-Through, no Write-Allocate" { value = 2 }
+	"Write-Back, no Write-Allcoate"    { value = 3 }
+    }
+    long_attr {
+        "Strongly-ordered memory"                                                                                                       { value=0x00 }
+        "Device memory"                                                                                                                 { value=0x04 }
+        "Inner/Outer: write-through, transient, read non-allocate, write allocate"                                                      { value=0x11 }
+        "Inner/Outer: write-through, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"     { value=0x12 }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                         { value=0x13 }
+        "Outer: write-through, transient, read non-allocate, write allocate; Inner: non-cacheable"                                      { value=0x14 }
+        "Inner/Outer: write-through, transient, read non-allocate, write allocate"                                                      { value=0x15 }
+        "Inner/Outer: write-through, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"     { value=0x16 }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                         { value=0x17 }
+        "Inner/Outer: write-through, transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                    { value=0x18 }
+        "Inner/Outer: write-through, transient, read non-allocate, write allocate"                                                      { value=0x19 }
+        "Inner/Outer: write-through, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"     { value=0x1a }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                         { value=0x1b }
+        "Inner/Outer: write-through, transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                    { value=0x1c }
+        "Inner/Outer: write-through, transient, read non-allocate, write allocate"                                                      { value=0x1d }
+        "Inner/Outer: write-through, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"     { value=0x1e }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                         { value=0x1f }
+        "Inner/Outer: write-through, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"     { value=0x21 }
+        "Inner/Outer: write-through, transient, read allocate, write non-allocate"                                                      { value=0x22 }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                        { value=0x23 }
+        "Outer: write-through, transient, read allocate, write non-allocate; Inner: non-cacheable"                                      { value=0x24 }
+        "Inner/Outer: write-through, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"     { value=0x25 }
+        "Inner/Outer: write-through, transient, read allocate, write non-allocate"                                                      { value=0x26 }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                        { value=0x27 }
+        "Inner/Outer: write-through, transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                     { value=0x28 }
+        "Inner/Outer: write-through, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"     { value=0x29 }
+        "Inner/Outer: write-through, transient, read allocate, write non-allocate"                                                      { value=0x2a }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                        { value=0x2b }
+        "Inner/Outer: write-through, transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                     { value=0x2c }
+        "Inner/Outer: write-through, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"     { value=0x2d }
+        "Inner/Outer: write-through, transient, read allocate, write non-allocate"                                                      { value=0x2e }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                        { value=0x2f }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                         { value=0x31 }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                        { value=0x32 }
+        "Inner/Outer: write-through, transient, read allocate, write allocate"                                                          { value=0x33 }
+        "Outer: write-through, transient, read allocate, write allocate; Inner: non-cacheable"                                          { value=0x34 }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                         { value=0x35 }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                        { value=0x36 }
+        "Inner/Outer: write-through, transient, read allocate, write allocate"                                                          { value=0x37 }
+        "Inner/Outer: write-through, transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate"     { value=0x38 }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                         { value=0x39 }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                        { value=0x3a }
+        "Inner/Outer: write-through, transient, read allocate, write allocate"                                                          { value=0x3b }
+        "Inner/Outer: write-through, transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate"     { value=0x3c }
+        "Inner/Outer: write-through, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                         { value=0x3d }
+        "Inner/Outer: write-through, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                        { value=0x3e }
+        "Inner/Outer: write-through, transient, read allocate, write allocate"                                                          { value=0x3f }
+        "Outer: non-cacheable; Inner: write-back, transient, read non-allocate, write allocate"                                         { value=0x41 }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write non-allocate"                                         { value=0x42 }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write allocate"                                             { value=0x43 }
+        "Inner/Outer: non-cacheable"                                                                                                    { value=0x44 }
+        "Outer: non-cacheable; Inner: write-back, transient, read non-allocate, write allocate"                                         { value=0x45 }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write non-allocate"                                         { value=0x46 }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write allocate"                                             { value=0x47 }
+        "Outer: non-cacheable; Inner: write-back, transient, read non-allocate, write non-allocate"                                     { value=0x48 }
+        "Outer: non-cacheable; Inner: write-back, transient, read non-allocate, write allocate"                                         { value=0x49 }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write non-allocate"                                         { value=0x4a }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write allocate"                                             { value=0x4b }
+        "Outer: non-cacheable; Inner: write-back, transient, read non-allocate, write non-allocate"                                     { value=0x4c }
+        "Outer: non-cacheable; Inner: write-back, transient, read non-allocate, write allocate"                                         { value=0x4d }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write non-allocate"                                         { value=0x4e }
+        "Outer: non-cacheable; Inner: write-back, transient, read allocate, write allocate"                                             { value=0x4f }
+        "Inner/Outer: write-back, transient, read non-allocate, write allocate"                                                         { value=0x51 }
+        "Inner/Outer: write-back, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"        { value=0x52 }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                            { value=0x53 }
+        "Outer: write-back, transient, read non-allocate, write allocate; Inner: non-cacheable"                                         { value=0x54 }
+        "Inner/Outer: write-back, transient, read non-allocate, write allocate"                                                         { value=0x55 }
+        "Inner/Outer: write-back, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"        { value=0x56 }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                            { value=0x57 }
+        "Inner/Outer: write-back, transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                       { value=0x58 }
+        "Inner/Outer: write-back, transient, read non-allocate, write allocate"                                                         { value=0x59 }
+        "Inner/Outer: write-back, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"        { value=0x5a }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                            { value=0x5b }
+        "Inner/Outer: write-back, transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                       { value=0x5c }
+        "Inner/Outer: write-back, transient, read non-allocate, write allocate"                                                         { value=0x5d }
+        "Inner/Outer: write-back, transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"        { value=0x5e }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read non-allocate; Inner: read allocate"                            { value=0x5f }
+        "Inner/Outer: write-back, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"        { value=0x61 }
+        "Inner/Outer: write-back, transient, read allocate, write non-allocate"                                                         { value=0x62 }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                           { value=0x63 }
+        "Outer: write-back, transient, read allocate, write non-allocate; Inner: non-cacheable"                                         { value=0x64 }
+        "Inner/Outer: write-back, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"        { value=0x65 }
+        "Inner/Outer: write-back, transient, read allocate, write non-allocate"                                                         { value=0x66 }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                           { value=0x67 }
+        "Inner/Outer: write-back, transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                        { value=0x68 }
+        "Inner/Outer: write-back, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"        { value=0x69 }
+        "Inner/Outer: write-back, transient, read allocate, write non-allocate"                                                         { value=0x6a }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                           { value=0x6b }
+        "Inner/Outer: write-back, transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                        { value=0x6c }
+        "Inner/Outer: write-back, transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"        { value=0x6d }
+        "Inner/Outer: write-back, transient, read allocate, write non-allocate"                                                         { value=0x6e }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write non-allocate; Inner: write allocate"                           { value=0x6f }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                            { value=0x71 }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                           { value=0x72 }
+        "Inner/Outer: write-back, transient, read allocate, write allocate"                                                             { value=0x73 }
+        "Outer: write-back, transient, read allocate, write allocate; Inner: non-cacheable"                                             { value=0x74 }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                            { value=0x75 }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                           { value=0x76 }
+        "Inner/Outer: write-back, transient, read allocate, write allocate"                                                             { value=0x77 }
+        "Inner/Outer: write-back, transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate"        { value=0x78 }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                            { value=0x79 }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                           { value=0x7a }
+        "Inner/Outer: write-back, transient, read allocate, write allocate"                                                             { value=0x7b }
+        "Inner/Outer: write-back, transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate"        { value=0x7c }
+        "Inner/Outer: write-back, transient, write allocate; Outer: read allocate; Inner: read non-allocate"                            { value=0x7d }
+        "Inner/Outer: write-back, transient, read allocate; Outer: write allocate; Inner: write non-allocate"                           { value=0x7e }
+        "Inner/Outer: write-back, transient, read allocate, write allocate"                                                             { value=0x7f }
+        "Inner/Outer: write-through, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                { value=0x81 }
+        "Inner/Outer: write-through, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                 { value=0x82 }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate" { value=0x83 }
+        "Outer: write-through, non-transient, read non-allocate, write non-allocate; Inner: non-cacheable"                              { value=0x84 }
+        "Inner/Outer: write-through, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                { value=0x85 }
+        "Inner/Outer: write-through, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                 { value=0x86 }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate" { value=0x87 }
+        "Inner/Outer: write-through, non-transient, read non-allocate, write non-allocate"                                              { value=0x88 }
+        "Inner/Outer: write-through, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                { value=0x89 }
+        "Inner/Outer: write-through, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                 { value=0x8a }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate" { value=0x8b }
+        "Inner/Outer: write-through, non-transient, read non-allocate, write non-allocate"                                              { value=0x8c }
+        "Inner/Outer: write-through, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                { value=0x8d }
+        "Inner/Outer: write-through, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                 { value=0x8e }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate" { value=0x8f }
+        "Inner/Outer: write-through, non-transient, read non-allocate, write allocate"                                                  { value=0x91 }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate" { value=0x92 }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                     { value=0x93 }
+        "Outer: write-through, non-transient, read non-allocate, write allocate; Inner: non-cacheable"                                  { value=0x94 }
+        "Inner/Outer: write-through, non-transient, read non-allocate, write allocate"                                                  { value=0x95 }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate" { value=0x96 }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                     { value=0x97 }
+        "Inner/Outer: write-through, non-transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                { value=0x98 }
+        "Inner/Outer: write-through, non-transient, read non-allocate, write allocate"                                                  { value=0x99 }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate" { value=0x9a }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                     { value=0x9b }
+        "Inner/Outer: write-through, non-transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                { value=0x9c }
+        "Inner/Outer: write-through, non-transient, read non-allocate, write allocate"                                                  { value=0x9d }
+        "Inner/Outer: write-through, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate" { value=0x9e }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                     { value=0x9f }
+        "Inner/Outer: write-through, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate" { value=0xa1 }
+        "Inner/Outer: write-through, non-transient, read allocate, write non-allocate"                                                  { value=0xa2 }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                    { value=0xa3 }
+        "Outer: write-through, non-transient, read allocate, write non-allocate; Inner: non-cacheable"                                  { value=0xa4 }
+        "Inner/Outer: write-through, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate" { value=0xa5 }
+        "Inner/Outer: write-through, non-transient, read allocate, write non-allocate"                                                  { value=0xa6 }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                    { value=0xa7 }
+        "Inner/Outer: write-through, non-transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                 { value=0xa8 }
+        "Inner/Outer: write-through, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate" { value=0xa9 }
+        "Inner/Outer: write-through, non-transient, read allocate, write non-allocate"                                                  { value=0xaa }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                    { value=0xab }
+        "Inner/Outer: write-through, non-transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                 { value=0xac }
+        "Inner/Outer: write-through, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate" { value=0xad }
+        "Inner/Outer: write-through, non-transient, read allocate, write non-allocate"                                                  { value=0xae }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                    { value=0xaf }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                     { value=0xb1 }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                    { value=0xb2 }
+        "Inner/Outer: write-through, non-transient, read allocate, write allocate"                                                      { value=0xb3 }
+        "Outer: write-through, non-transient, read allocate, write allocate; Inner: non-cacheable"                                      { value=0xb4 }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                     { value=0xb5 }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                    { value=0xb6 }
+        "Inner/Outer: write-through, non-transient, read allocate, write allocate"                                                      { value=0xb7 }
+        "Inner/Outer: write-through, non-transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate" { value=0xb8 }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                     { value=0xb9 }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                    { value=0xba }
+        "Inner/Outer: write-through, non-transient, read allocate, write allocate"                                                      { value=0xbb }
+        "Inner/Outer: write-through, non-transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate" { value=0xbc }
+        "Inner/Outer: write-through, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                     { value=0xbd }
+        "Inner/Outer: write-through, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                    { value=0xbe }
+        "Inner/Outer: write-through, non-transient, read allocate, write allocate"                                                      { value=0xbf }
+        "Inner/Outer: write-back, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                   { value=0xc1 }
+        "Inner/Outer: write-back, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                    { value=0xc2 }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate"    { value=0xc3 }
+        "Outer: write-back, non-transient, read non-allocate, write non-allocate; Inner: non-cacheable"                                 { value=0xc4 }
+        "Inner/Outer: write-back, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                   { value=0xc5 }
+        "Inner/Outer: write-back, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                    { value=0xc6 }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate"    { value=0xc7 }
+        "Inner/Outer: write-back, non-transient, read non-allocate, write non-allocate"                                                 { value=0xc8 }
+        "Inner/Outer: write-back, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                   { value=0xc9 }
+        "Inner/Outer: write-back, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                    { value=0xca }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate"    { value=0xcb }
+        "Inner/Outer: write-back, non-transient, read non-allocate, write non-allocate"                                                 { value=0xcc }
+        "Inner/Outer: write-back, non-transient, read non-allocate; Outer: write non-allocate; Inner: write allocate"                   { value=0xcd }
+        "Inner/Outer: write-back, non-transient, write non-allocate; Outer: read non-allocate; Inner: read allocate"                    { value=0xce }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write non-allocate; Inner: read allocate, write allocate"    { value=0xcf }
+        "Inner/Outer: write-back, non-transient, read non-allocate, write allocate"                                                     { value=0xd1 }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"    { value=0xd2 }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                        { value=0xd3 }
+        "Outer: write-back, non-transient, read non-allocate, write allocate; Inner: non-cacheable"                                     { value=0xd4 }
+        "Inner/Outer: write-back, non-transient, read non-allocate, write allocate"                                                     { value=0xd5 }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"    { value=0xd6 }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                        { value=0xd7 }
+        "Inner/Outer: write-back, non-transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                   { value=0xd8 }
+        "Inner/Outer: write-back, non-transient, read non-allocate, write allocate"                                                     { value=0xd9 }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"    { value=0xda }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                        { value=0xdb }
+        "Inner/Outer: write-back, non-transient, read non-allocate; Outer: write allocate; Inner: write non-allocate"                   { value=0xdc }
+        "Inner/Outer: write-back, non-transient, read non-allocate, write allocate"                                                     { value=0xdd }
+        "Inner/Outer: write-back, non-transient; Outer: read non-allocate, write allocate; Inner: read allocate, write non-allocate"    { value=0xde }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read non-allocate; Inner: read allocate"                        { value=0xdf }
+        "Inner/Outer: write-back, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"    { value=0xe1 }
+        "Inner/Outer: write-back, non-transient, read allocate, write non-allocate"                                                     { value=0xe2 }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                       { value=0xe3 }
+        "Outer: write-back, non-transient, read allocate, write non-allocate; Inner: non-cacheable"                                     { value=0xe4 }
+        "Inner/Outer: write-back, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"    { value=0xe5 }
+        "Inner/Outer: write-back, non-transient, read allocate, write non-allocate"                                                     { value=0xe6 }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                       { value=0xe7 }
+        "Inner/Outer: write-back, non-transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                    { value=0xe8 }
+        "Inner/Outer: write-back, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"    { value=0xe9 }
+        "Inner/Outer: write-back, non-transient, read allocate, write non-allocate"                                                     { value=0xea }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                       { value=0xeb }
+        "Inner/Outer: write-back, non-transient, write non-allocate; Outer: read allocate; Inner: read non-allocate"                    { value=0xec }
+        "Inner/Outer: write-back, non-transient; Outer: read allocate, write non-allocate; Inner: read non-allocate, write allocate"    { value=0xed }
+        "Inner/Outer: write-back, non-transient, read allocate, write non-allocate"                                                     { value=0xee }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write non-allocate; Inner: write allocate"                       { value=0xef }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                        { value=0xf1 }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                       { value=0xf2 }
+        "Inner/Outer: write-back, non-transient, read allocate, write allocate"                                                         { value=0xf3 }
+        "Outer: write-back, non-transient, read allocate, write allocate; Inner: non-cacheable"                                         { value=0xf4 }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                        { value=0xf5 }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                       { value=0xf6 }
+        "Inner/Outer: write-back, non-transient, read allocate, write allocate"                                                         { value=0xf7 }
+        "Inner/Outer: write-back, non-transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate"    { value=0xf8 }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                        { value=0xf9 }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                       { value=0xfa }
+        "Inner/Outer: write-back, non-transient, read allocate, write allocate"                                                         { value=0xfb }
+        "Inner/Outer: write-back, non-transient; Outer: read allocate, write allocate; Inner: read non-allocate, write non-allocate"    { value=0xfc }
+        "Inner/Outer: write-back, non-transient, write allocate; Outer: read allocate; Inner: read non-allocate"                        { value=0xfd }
+        "Inner/Outer: write-back, non-transient, read allocate; Outer: write allocate; Inner: write non-allocate"                       { value=0xfe }
+        "Inner/Outer: write-back, non-transient, read allocate, write allocate"                                                         { value=0xff }
+    }
+    Fault_Cause_Enum {
+	"Alignment fault, Domain=0"                                                      { value = 0x001 }
+	"Debug event, Domain=0"                                                          { value = 0x002 }
+	"Access flag fault, 1st level, Domain=0"                                         { value = 0x003 }
+	"Fault on instruction cache maintenance, Domain=0"                               { value = 0x004 }
+	"Translation fault, 1st level, Domain=0"                                         { value = 0x005 }
+	"Access flag fault, 2nd level, Domain=0"                                         { value = 0x006 }
+	"Translation fault, 2nd level, Domain=0"                                         { value = 0x007 }
+	"Synchronous external abort, Domain=0"                                           { value = 0x008 }
+	"Domain fault, 1st level, Domain=0"                                              { value = 0x009 }
+	"Domain fault, 2nd level, Domain=0"                                              { value = 0x00b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=0"      { value = 0x00c }
+	"Permission fault, 1st level, Domain=0"                                          { value = 0x00d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=0"      { value = 0x00e }
+	"Permission fault, 2nd level, Domain=0"                                          { value = 0x00f }
+	"Alignment fault, Domain=1"                                                      { value = 0x011 }
+	"Debug event, Domain=1"                                                          { value = 0x012 }
+	"Access flag fault, 1st level, Domain=1"                                         { value = 0x013 }
+	"Fault on instruction cache maintenance, Domain=1"                               { value = 0x014 }
+	"Translation fault, 1st level, Domain=1"                                         { value = 0x015 }
+	"Access flag fault, 2nd level, Domain=1"                                         { value = 0x016 }
+	"Translation fault, 2nd level, Domain=1"                                         { value = 0x017 }
+	"Synchronous external abort, Domain=1"                                           { value = 0x018 }
+	"Domain fault, 1st level, Domain=1"                                              { value = 0x019 }
+	"Domain fault, 2nd level, Domain=1"                                              { value = 0x01b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=1"      { value = 0x01c }
+	"Permission fault, 1st level, Domain=1"                                          { value = 0x01d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=1"      { value = 0x01e }
+	"Permission fault, 2nd level, Domain=1"                                          { value = 0x01f }
+	"Alignment fault, Domain=2"                                                      { value = 0x021 }
+	"Debug event, Domain=2"                                                          { value = 0x022 }
+	"Access flag fault, 1st level, Domain=2"                                         { value = 0x023 }
+	"Fault on instruction cache maintenance, Domain=2"                               { value = 0x024 }
+	"Translation fault, 1st level, Domain=2"                                         { value = 0x025 }
+	"Access flag fault, 2nd level, Domain=2"                                         { value = 0x026 }
+	"Translation fault, 2nd level, Domain=2"                                         { value = 0x027 }
+	"Synchronous external abort, Domain=2"                                           { value = 0x028 }
+	"Domain fault, 1st level, Domain=2"                                              { value = 0x029 }
+	"Domain fault, 2nd level, Domain=2"                                              { value = 0x02b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=2"      { value = 0x02c }
+	"Permission fault, 1st level, Domain=2"                                          { value = 0x02d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=2"      { value = 0x02e }
+	"Permission fault, 2nd level, Domain=2"                                          { value = 0x02f }
+	"Alignment fault, Domain=3"                                                      { value = 0x031 }
+	"Debug event, Domain=3"                                                          { value = 0x032 }
+	"Access flag fault, 1st level, Domain=3"                                         { value = 0x033 }
+	"Fault on instruction cache maintenance, Domain=3"                               { value = 0x034 }
+	"Translation fault, 1st level, Domain=3"                                         { value = 0x035 }
+	"Access flag fault, 2nd level, Domain=3"                                         { value = 0x036 }
+	"Translation fault, 2nd level, Domain=3"                                         { value = 0x037 }
+	"Synchronous external abort, Domain=3"                                           { value = 0x038 }
+	"Domain fault, 1st level, Domain=3"                                              { value = 0x039 }
+	"Domain fault, 2nd level, Domain=3"                                              { value = 0x03b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=3"      { value = 0x03c }
+	"Permission fault, 1st level, Domain=3"                                          { value = 0x03d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=3"      { value = 0x03e }
+	"Permission fault, 2nd level, Domain=3"                                          { value = 0x03f }
+	"Alignment fault, Domain=4"                                                      { value = 0x041 }
+	"Debug event, Domain=4"                                                          { value = 0x042 }
+	"Access flag fault, 1st level, Domain=4"                                         { value = 0x043 }
+	"Fault on instruction cache maintenance, Domain=4"                               { value = 0x044 }
+	"Translation fault, 1st level, Domain=4"                                         { value = 0x045 }
+	"Access flag fault, 2nd level, Domain=4"                                         { value = 0x046 }
+	"Translation fault, 2nd level, Domain=4"                                         { value = 0x047 }
+	"Synchronous external abort, Domain=4"                                           { value = 0x048 }
+	"Domain fault, 1st level, Domain=4"                                              { value = 0x049 }
+	"Domain fault, 2nd level, Domain=4"                                              { value = 0x04b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=4"      { value = 0x04c }
+	"Permission fault, 1st level, Domain=4"                                          { value = 0x04d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=4"      { value = 0x04e }
+	"Permission fault, 2nd level, Domain=4"                                          { value = 0x04f }
+	"Alignment fault, Domain=5"                                                      { value = 0x051 }
+	"Debug event, Domain=5"                                                          { value = 0x052 }
+	"Access flag fault, 1st level, Domain=5"                                         { value = 0x053 }
+	"Fault on instruction cache maintenance, Domain=5"                               { value = 0x054 }
+	"Translation fault, 1st level, Domain=5"                                         { value = 0x055 }
+	"Access flag fault, 2nd level, Domain=5"                                         { value = 0x056 }
+	"Translation fault, 2nd level, Domain=5"                                         { value = 0x057 }
+	"Synchronous external abort, Domain=5"                                           { value = 0x058 }
+	"Domain fault, 1st level, Domain=5"                                              { value = 0x059 }
+	"Domain fault, 2nd level, Domain=5"                                              { value = 0x05b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=5"      { value = 0x05c }
+	"Permission fault, 1st level, Domain=5"                                          { value = 0x05d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=5"      { value = 0x05e }
+	"Permission fault, 2nd level, Domain=5"                                          { value = 0x05f }
+	"Alignment fault, Domain=6"                                                      { value = 0x061 }
+	"Debug event, Domain=6"                                                          { value = 0x062 }
+	"Access flag fault, 1st level, Domain=6"                                         { value = 0x063 }
+	"Fault on instruction cache maintenance, Domain=6"                               { value = 0x064 }
+	"Translation fault, 1st level, Domain=6"                                         { value = 0x065 }
+	"Access flag fault, 2nd level, Domain=6"                                         { value = 0x066 }
+	"Translation fault, 2nd level, Domain=6"                                         { value = 0x067 }
+	"Synchronous external abort, Domain=6"                                           { value = 0x068 }
+	"Domain fault, 1st level, Domain=6"                                              { value = 0x069 }
+	"Domain fault, 2nd level, Domain=6"                                              { value = 0x06b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=6"      { value = 0x06c }
+	"Permission fault, 1st level, Domain=6"                                          { value = 0x06d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=6"      { value = 0x06e }
+	"Permission fault, 2nd level, Domain=6"                                          { value = 0x06f }
+	"Alignment fault, Domain=7"                                                      { value = 0x071 }
+	"Debug event, Domain=7"                                                          { value = 0x072 }
+	"Access flag fault, 1st level, Domain=7"                                         { value = 0x073 }
+	"Fault on instruction cache maintenance, Domain=7"                               { value = 0x074 }
+	"Translation fault, 1st level, Domain=7"                                         { value = 0x075 }
+	"Access flag fault, 2nd level, Domain=7"                                         { value = 0x076 }
+	"Translation fault, 2nd level, Domain=7"                                         { value = 0x077 }
+	"Synchronous external abort, Domain=7"                                           { value = 0x078 }
+	"Domain fault, 1st level, Domain=7"                                              { value = 0x079 }
+	"Domain fault, 2nd level, Domain=7"                                              { value = 0x07b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=7"      { value = 0x07c }
+	"Permission fault, 1st level, Domain=7"                                          { value = 0x07d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=7"      { value = 0x07e }
+	"Permission fault, 2nd level, Domain=7"                                          { value = 0x07f }
+	"Alignment fault, Domain=8"                                                      { value = 0x081 }
+	"Debug event, Domain=8"                                                          { value = 0x082 }
+	"Access flag fault, 1st level, Domain=8"                                         { value = 0x083 }
+	"Fault on instruction cache maintenance, Domain=8"                               { value = 0x084 }
+	"Translation fault, 1st level, Domain=8"                                         { value = 0x085 }
+	"Access flag fault, 2nd level, Domain=8"                                         { value = 0x086 }
+	"Translation fault, 2nd level, Domain=8"                                         { value = 0x087 }
+	"Synchronous external abort, Domain=8"                                           { value = 0x088 }
+	"Domain fault, 1st level, Domain=8"                                              { value = 0x089 }
+	"Domain fault, 2nd level, Domain=8"                                              { value = 0x08b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=8"      { value = 0x08c }
+	"Permission fault, 1st level, Domain=8"                                          { value = 0x08d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=8"      { value = 0x08e }
+	"Permission fault, 2nd level, Domain=8"                                          { value = 0x08f }
+	"Alignment fault, Domain=9"                                                      { value = 0x091 }
+	"Debug event, Domain=9"                                                          { value = 0x092 }
+	"Access flag fault, 1st level, Domain=9"                                         { value = 0x093 }
+	"Fault on instruction cache maintenance, Domain=9"                               { value = 0x094 }
+	"Translation fault, 1st level, Domain=9"                                         { value = 0x095 }
+	"Access flag fault, 2nd level, Domain=9"                                         { value = 0x096 }
+	"Translation fault, 2nd level, Domain=9"                                         { value = 0x097 }
+	"Synchronous external abort, Domain=9"                                           { value = 0x098 }
+	"Domain fault, 1st level, Domain=9"                                              { value = 0x099 }
+	"Domain fault, 2nd level, Domain=9"                                              { value = 0x09b }
+	"Synchronous external abort on translation table walk, 1st level, Domain=9"      { value = 0x09c }
+	"Permission fault, 1st level, Domain=9"                                          { value = 0x09d }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=9"      { value = 0x09e }
+	"Permission fault, 2nd level, Domain=9"                                          { value = 0x09f }
+	"Alignment fault, Domain=a"                                                      { value = 0x0a1 }
+	"Debug event, Domain=a"                                                          { value = 0x0a2 }
+	"Access flag fault, 1st level, Domain=a"                                         { value = 0x0a3 }
+	"Fault on instruction cache maintenance, Domain=a"                               { value = 0x0a4 }
+	"Translation fault, 1st level, Domain=a"                                         { value = 0x0a5 }
+	"Access flag fault, 2nd level, Domain=a"                                         { value = 0x0a6 }
+	"Translation fault, 2nd level, Domain=a"                                         { value = 0x0a7 }
+	"Synchronous external abort, Domain=a"                                           { value = 0x0a8 }
+	"Domain fault, 1st level, Domain=a"                                              { value = 0x0a9 }
+	"Domain fault, 2nd level, Domain=a"                                              { value = 0x0ab }
+	"Synchronous external abort on translation table walk, 1st level, Domain=a"      { value = 0x0ac }
+	"Permission fault, 1st level, Domain=a"                                          { value = 0x0ad }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=a"      { value = 0x0ae }
+	"Permission fault, 2nd level, Domain=a"                                          { value = 0x0af }
+	"Alignment fault, Domain=b"                                                      { value = 0x0b1 }
+	"Debug event, Domain=b"                                                          { value = 0x0b2 }
+	"Access flag fault, 1st level, Domain=b"                                         { value = 0x0b3 }
+	"Fault on instruction cache maintenance, Domain=b"                               { value = 0x0b4 }
+	"Translation fault, 1st level, Domain=b"                                         { value = 0x0b5 }
+	"Access flag fault, 2nd level, Domain=b"                                         { value = 0x0b6 }
+	"Translation fault, 2nd level, Domain=b"                                         { value = 0x0b7 }
+	"Synchronous external abort, Domain=b"                                           { value = 0x0b8 }
+	"Domain fault, 1st level, Domain=b"                                              { value = 0x0b9 }
+	"Domain fault, 2nd level, Domain=b"                                              { value = 0x0bb }
+	"Synchronous external abort on translation table walk, 1st level, Domain=b"      { value = 0x0bc }
+	"Permission fault, 1st level, Domain=b"                                          { value = 0x0bd }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=b"      { value = 0x0be }
+	"Permission fault, 2nd level, Domain=b"                                          { value = 0x0bf }
+	"Alignment fault, Domain=c"                                                      { value = 0x0c1 }
+	"Debug event, Domain=c"                                                          { value = 0x0c2 }
+	"Access flag fault, 1st level, Domain=c"                                         { value = 0x0c3 }
+	"Fault on instruction cache maintenance, Domain=c"                               { value = 0x0c4 }
+	"Translation fault, 1st level, Domain=c"                                         { value = 0x0c5 }
+	"Access flag fault, 2nd level, Domain=c"                                         { value = 0x0c6 }
+	"Translation fault, 2nd level, Domain=c"                                         { value = 0x0c7 }
+	"Synchronous external abort, Domain=c"                                           { value = 0x0c8 }
+	"Domain fault, 1st level, Domain=c"                                              { value = 0x0c9 }
+	"Domain fault, 2nd level, Domain=c"                                              { value = 0x0cb }
+	"Synchronous external abort on translation table walk, 1st level, Domain=c"      { value = 0x0cc }
+	"Permission fault, 1st level, Domain=c"                                          { value = 0x0cd }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=c"      { value = 0x0ce }
+	"Permission fault, 2nd level, Domain=c"                                          { value = 0x0cf }
+	"Alignment fault, Domain=d"                                                      { value = 0x0d1 }
+	"Debug event, Domain=d"                                                          { value = 0x0d2 }
+	"Access flag fault, 1st level, Domain=d"                                         { value = 0x0d3 }
+	"Fault on instruction cache maintenance, Domain=d"                               { value = 0x0d4 }
+	"Translation fault, 1st level, Domain=d"                                         { value = 0x0d5 }
+	"Access flag fault, 2nd level, Domain=d"                                         { value = 0x0d6 }
+	"Translation fault, 2nd level, Domain=d"                                         { value = 0x0d7 }
+	"Synchronous external abort, Domain=d"                                           { value = 0x0d8 }
+	"Domain fault, 1st level, Domain=d"                                              { value = 0x0d9 }
+	"Domain fault, 2nd level, Domain=d"                                              { value = 0x0db }
+	"Synchronous external abort on translation table walk, 1st level, Domain=d"      { value = 0x0dc }
+	"Permission fault, 1st level, Domain=d"                                          { value = 0x0dd }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=d"      { value = 0x0de }
+	"Permission fault, 2nd level, Domain=d"                                          { value = 0x0df }
+	"Alignment fault, Domain=e"                                                      { value = 0x0e1 }
+	"Debug event, Domain=e"                                                          { value = 0x0e2 }
+	"Access flag fault, 1st level, Domain=e"                                         { value = 0x0e3 }
+	"Fault on instruction cache maintenance, Domain=e"                               { value = 0x0e4 }
+	"Translation fault, 1st level, Domain=e"                                         { value = 0x0e5 }
+	"Access flag fault, 2nd level, Domain=e"                                         { value = 0x0e6 }
+	"Translation fault, 2nd level, Domain=e"                                         { value = 0x0e7 }
+	"Synchronous external abort, Domain=e"                                           { value = 0x0e8 }
+	"Domain fault, 1st level, Domain=e"                                              { value = 0x0e9 }
+	"Domain fault, 2nd level, Domain=e"                                              { value = 0x0eb }
+	"Synchronous external abort on translation table walk, 1st level, Domain=e"      { value = 0x0ec }
+	"Permission fault, 1st level, Domain=e"                                          { value = 0x0ed }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=e"      { value = 0x0ee }
+	"Permission fault, 2nd level, Domain=e"                                          { value = 0x0ef }
+	"Alignment fault, Domain=f"                                                      { value = 0x0f1 }
+	"Debug event, Domain=f"                                                          { value = 0x0f2 }
+	"Access flag fault, 1st level, Domain=f"                                         { value = 0x0f3 }
+	"Fault on instruction cache maintenance, Domain=f"                               { value = 0x0f4 }
+	"Translation fault, 1st level, Domain=f"                                         { value = 0x0f5 }
+	"Access flag fault, 2nd level, Domain=f"                                         { value = 0x0f6 }
+	"Translation fault, 2nd level, Domain=f"                                         { value = 0x0f7 }
+	"Synchronous external abort, Domain=f"                                           { value = 0x0f8 }
+	"Domain fault, 1st level, Domain=f"                                              { value = 0x0f9 }
+	"Domain fault, 2nd level, Domain=f"                                              { value = 0x0fb }
+	"Synchronous external abort on translation table walk, 1st level, Domain=f"      { value = 0x0fc }
+	"Permission fault, 1st level, Domain=f"                                          { value = 0x0fd }
+	"Synchronous external abort on translation table walk, 2nd level, Domain=f"      { value = 0x0fe }
+	"Permission fault, 2nd level, Domain=f"                                          { value = 0x0ff }
+	"Translation fault, 1st level"                                                   { value = 0x205 }
+	"Translation fault, 2nd level"                                                   { value = 0x206 }
+	"Translation fault, 3rd level"                                                   { value = 0x207 }
+	"Access flag fault, 1st level"                                                   { value = 0x209 }
+	"Access flag fault, 2nd level"                                                   { value = 0x20a }
+	"Access flag fault, 3rd level"                                                   { value = 0x20b }
+	"Permission fault, 1st level"                                                    { value = 0x20d }
+	"Permission fault, 2nd level"                                                    { value = 0x20e }
+	"Permission fault, 3rd level"                                                    { value = 0x20f }
+	"Synchronous external abort"                                                     { value = 0x210 }
+	"Asynchronous external abort"                                                    { value = 0x211 }
+	"Synchronous external abort on translation table walk, 1st level"                { value = 0x215 }
+	"Synchronous external abort on translation table walk, 2nd level"                { value = 0x216 }
+	"Synchronous external abort on translation table walk, 3rd level"                { value = 0x217 }
+	"Synchronous parity error on memory access"                                      { value = 0x218 }
+	"Asynchronous parity error on memory access"                                     { value = 0x219 }
+	"Synchronous parity error on memory access on translation table walk, 1st level" { value = 0x21d }
+	"Synchronous parity error on memory access on translation table walk, 2nd level" { value = 0x21e }
+	"Synchronous parity error on memory access on translation table walk, 3rd level" { value = 0x21f }
+	"Alignment fault"                                                                { value = 0x221 }
+	"Debug event"                                                                    { value = 0x222 }
+	"TLB conflict abort"                                                             { value = 0x230 }
+	"Implementation Defined Lockdown"                                                { value = 0x234 }
+	"Implementation Defined Coprocessor abort"                                       { value = 0x23a }
+	"Domain fault, 1st level"                                                        { value = 0x23d }
+	"Domain fault, 2nd level"                                                        { value = 0x23e }
+	"TLB conflict abort, Domain=0"                                                   { value = 0x400 }
+	"Implementation Defined Lockdown, Domain=0"                                      { value = 0x404 }
+	"Asynchronous external abort, Domain=0"                                          { value = 0x406 }
+	"Asynchronous parity error on memory access, Domain=0"                           { value = 0x408 }
+	"Synchronous parity error on memory access, Domain=0"                            { value = 0x409 }
+	"Implementation Defined Coprocessor abort, Domain=0"                             { value = 0x40a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=0"        { value = 0x40c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=0"        { value = 0x40e }
+	"TLB conflict abort, Domain=1"                                                   { value = 0x410 }
+	"Implementation Defined Lockdown, Domain=1"                                      { value = 0x414 }
+	"Asynchronous external abort, Domain=1"                                          { value = 0x416 }
+	"Asynchronous parity error on memory access, Domain=1"                           { value = 0x418 }
+	"Synchronous parity error on memory access, Domain=1"                            { value = 0x419 }
+	"Implementation Defined Coprocessor abort, Domain=1"                             { value = 0x41a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=1"        { value = 0x41c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=1"        { value = 0x41e }
+	"TLB conflict abort, Domain=2"                                                   { value = 0x420 }
+	"Implementation Defined Lockdown, Domain=2"                                      { value = 0x424 }
+	"Asynchronous external abort, Domain=2"                                          { value = 0x426 }
+	"Asynchronous parity error on memory access, Domain=2"                           { value = 0x428 }
+	"Synchronous parity error on memory access, Domain=2"                            { value = 0x429 }
+	"Implementation Defined Coprocessor abort, Domain=2"                             { value = 0x42a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=2"        { value = 0x42c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=2"        { value = 0x42e }
+	"TLB conflict abort, Domain=3"                                                   { value = 0x430 }
+	"Implementation Defined Lockdown, Domain=3"                                      { value = 0x434 }
+	"Asynchronous external abort, Domain=3"                                          { value = 0x436 }
+	"Asynchronous parity error on memory access, Domain=3"                           { value = 0x438 }
+	"Synchronous parity error on memory access, Domain=3"                            { value = 0x439 }
+	"Implementation Defined Coprocessor abort, Domain=3"                             { value = 0x43a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=3"        { value = 0x43c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=3"        { value = 0x43e }
+	"TLB conflict abort, Domain=4"                                                   { value = 0x440 }
+	"Implementation Defined Lockdown, Domain=4"                                      { value = 0x444 }
+	"Asynchronous external abort, Domain=4"                                          { value = 0x446 }
+	"Asynchronous parity error on memory access, Domain=4"                           { value = 0x448 }
+	"Synchronous parity error on memory access, Domain=4"                            { value = 0x449 }
+	"Implementation Defined Coprocessor abort, Domain=4"                             { value = 0x44a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=4"        { value = 0x44c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=4"        { value = 0x44e }
+	"TLB conflict abort, Domain=5"                                                   { value = 0x450 }
+	"Implementation Defined Lockdown, Domain=5"                                      { value = 0x454 }
+	"Asynchronous external abort, Domain=5"                                          { value = 0x456 }
+	"Asynchronous parity error on memory access, Domain=5"                           { value = 0x458 }
+	"Synchronous parity error on memory access, Domain=5"                            { value = 0x459 }
+	"Implementation Defined Coprocessor abort, Domain=5"                             { value = 0x45a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=5"        { value = 0x45c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=5"        { value = 0x45e }
+	"TLB conflict abort, Domain=6"                                                   { value = 0x460 }
+	"Implementation Defined Lockdown, Domain=6"                                      { value = 0x464 }
+	"Asynchronous external abort, Domain=6"                                          { value = 0x466 }
+	"Asynchronous parity error on memory access, Domain=6"                           { value = 0x468 }
+	"Synchronous parity error on memory access, Domain=6"                            { value = 0x469 }
+	"Implementation Defined Coprocessor abort, Domain=6"                             { value = 0x46a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=6"        { value = 0x46c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=6"        { value = 0x46e }
+	"TLB conflict abort, Domain=7"                                                   { value = 0x470 }
+	"Implementation Defined Lockdown, Domain=7"                                      { value = 0x474 }
+	"Asynchronous external abort, Domain=7"                                          { value = 0x476 }
+	"Asynchronous parity error on memory access, Domain=7"                           { value = 0x478 }
+	"Synchronous parity error on memory access, Domain=7"                            { value = 0x479 }
+	"Implementation Defined Coprocessor abort, Domain=7"                             { value = 0x47a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=7"        { value = 0x47c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=7"        { value = 0x47e }
+	"TLB conflict abort, Domain=8"                                                   { value = 0x480 }
+	"Implementation Defined Lockdown, Domain=8"                                      { value = 0x484 }
+	"Asynchronous external abort, Domain=8"                                          { value = 0x486 }
+	"Asynchronous parity error on memory access, Domain=8"                           { value = 0x488 }
+	"Synchronous parity error on memory access, Domain=8"                            { value = 0x489 }
+	"Implementation Defined Coprocessor abort, Domain=8"                             { value = 0x48a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=8"        { value = 0x48c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=8"        { value = 0x48e }
+	"TLB conflict abort, Domain=9"                                                   { value = 0x490 }
+	"Implementation Defined Lockdown, Domain=9"                                      { value = 0x494 }
+	"Asynchronous external abort, Domain=9"                                          { value = 0x496 }
+	"Asynchronous parity error on memory access, Domain=9"                           { value = 0x498 }
+	"Synchronous parity error on memory access, Domain=9"                            { value = 0x499 }
+	"Implementation Defined Coprocessor abort, Domain=9"                             { value = 0x49a }
+	"Synchronous parity error on translation table walk, 1st level, Domain=9"        { value = 0x49c }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=9"        { value = 0x49e }
+	"TLB conflict abort, Domain=a"                                                   { value = 0x4a0 }
+	"Implementation Defined Lockdown, Domain=a"                                      { value = 0x4a4 }
+	"Asynchronous external abort, Domain=a"                                          { value = 0x4a6 }
+	"Asynchronous parity error on memory access, Domain=a"                           { value = 0x4a8 }
+	"Synchronous parity error on memory access, Domain=a"                            { value = 0x4a9 }
+	"Implementation Defined Coprocessor abort, Domain=a"                             { value = 0x4aa }
+	"Synchronous parity error on translation table walk, 1st level, Domain=a"        { value = 0x4ac }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=a"        { value = 0x4ae }
+	"TLB conflict abort, Domain=b"                                                   { value = 0x4b0 }
+	"Implementation Defined Lockdown, Domain=b"                                      { value = 0x4b4 }
+	"Asynchronous external abort, Domain=b"                                          { value = 0x4b6 }
+	"Asynchronous parity error on memory access, Domain=b"                           { value = 0x4b8 }
+	"Synchronous parity error on memory access, Domain=b"                            { value = 0x4b9 }
+	"Implementation Defined Coprocessor abort, Domain=b"                             { value = 0x4ba }
+	"Synchronous parity error on translation table walk, 1st level, Domain=b"        { value = 0x4bc }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=b"        { value = 0x4be }
+	"TLB conflict abort, Domain=c"                                                   { value = 0x4c0 }
+	"Implementation Defined Lockdown, Domain=c"                                      { value = 0x4c4 }
+	"Asynchronous external abort, Domain=c"                                          { value = 0x4c6 }
+	"Asynchronous parity error on memory access, Domain=c"                           { value = 0x4c8 }
+	"Synchronous parity error on memory access, Domain=c"                            { value = 0x4c9 }
+	"Implementation Defined Coprocessor abort, Domain=c"                             { value = 0x4ca }
+	"Synchronous parity error on translation table walk, 1st level, Domain=c"        { value = 0x4cc }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=c"        { value = 0x4ce }
+	"TLB conflict abort, Domain=d"                                                   { value = 0x4d0 }
+	"Implementation Defined Lockdown, Domain=d"                                      { value = 0x4d4 }
+	"Asynchronous external abort, Domain=d"                                          { value = 0x4d6 }
+	"Asynchronous parity error on memory access, Domain=d"                           { value = 0x4d8 }
+	"Synchronous parity error on memory access, Domain=d"                            { value = 0x4d9 }
+	"Implementation Defined Coprocessor abort, Domain=d"                             { value = 0x4da }
+	"Synchronous parity error on translation table walk, 1st level, Domain=d"        { value = 0x4dc }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=d"        { value = 0x4de }
+	"TLB conflict abort, Domain=e"                                                   { value = 0x4e0 }
+	"Implementation Defined Lockdown, Domain=e"                                      { value = 0x4e4 }
+	"Asynchronous external abort, Domain=e"                                          { value = 0x4e6 }
+	"Asynchronous parity error on memory access, Domain=e"                           { value = 0x4e8 }
+	"Synchronous parity error on memory access, Domain=e"                            { value = 0x4e9 }
+	"Implementation Defined Coprocessor abort, Domain=e"                             { value = 0x4ea }
+	"Synchronous parity error on translation table walk, 1st level, Domain=e"        { value = 0x4ec }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=e"        { value = 0x4ee }
+	"TLB conflict abort, Domain=f"                                                   { value = 0x4f0 }
+	"Implementation Defined Lockdown, Domain=f"                                      { value = 0x4f4 }
+	"Asynchronous external abort, Domain=f"                                          { value = 0x4f6 }
+	"Asynchronous parity error on memory access, Domain=f"                           { value = 0x4f8 }
+	"Synchronous parity error on memory access, Domain=f"                            { value = 0x4f9 }
+	"Implementation Defined Coprocessor abort, Domain=f"                             { value = 0x4fa }
+	"Synchronous parity error on translation table walk, 1st level, Domain=f"        { value = 0x4fc }
+	"Synchronous parity error on translation table walk, 2nd level, Domain=f"        { value = 0x4fe }
+    }
+}
+
+bitfield {
+    # CP14 Jazelle Registers
+    jidr_bitfield {
+	Architecture    { loc="28..31" }
+	Implementer     { loc="20..27" }
+	Subarchitecture { loc="12..19" }
+    }
+    jmcr_bitfield {
+	JE { loc="0" }
+    }
+    joscr_bitfield {
+	CV { loc="1" }
+	CD { loc="0" }
+    }
+
+    # CP14 Thum2EE Registers
+    teecr_bitfield {
+	XED { loc="0" }
+    }
+
+    # CP15 Registers
+    midr_bitfield {
+        "Implementer"         { loc="24..31"; type="midr_implementer"  }
+        "Variant"             { loc="20..23"  }
+        "Architecture"        { loc="16..19"; type="midr_architecture" }
+        "Primary_Part_Number" { loc="4..15"   }
+        "Revision"            { loc="0..3"    }
+    }
+    ctr_bitfield {
+	Format   { loc="31..29" }
+	CWG      { loc="27..24" }
+	ERG      { loc="23..20" }
+	DminLine { loc="19..16" }
+	L1Ip     { loc="15..14" }
+	IminLine { loc="3..0"   }
+    }
+    tcmtr_armv6_bitfield {
+	Format { loc="29..31" }
+	BTCM   { loc="16..18" }
+	ATCM   { loc="0..2"   }
+    }
+    mpuir_bitfield {
+	IRegion { loc="23..16" }
+	DRegion { loc="15..8"  }
+	nU      { loc="0"      }
+    }
+    mpidr_bitfield {
+	U    { loc="30"     }
+	MT   { loc="24"     }
+	Aff2 { loc="16..23" }
+	Aff1 { loc="8..15"  }
+	Aff0 { loc="0..7"   }
+    }
+    ccsidr_bitfield {
+	WT            { loc="31"      }
+	WB            { loc="30"      }
+	RA            { loc="29"      }
+	WA            { loc="28"      }
+	NumSets       { loc="13..27"; desc="(Number of sets in cache) - 1" }
+	Associativity { loc="3..12";  desc="(Associativity of cache) -  1" }
+	LineSize      { loc="0..2";   type="ccsidr_LineSize" }
+    }
+    clidr_bitfield {
+	LoUU   { loc = "27..29"; ln="Level of Unification Uniprocessor" }
+	LoC    { loc = "24..26"; ln="Level of Coherency"   }
+	LoUIS  { loc = "21..23"; ln="Level of Unification Inner Sharable" }
+	Ctype7 { loc = "18..20"; type="clidr_Ctype" }
+	Ctype6 { loc = "15..17"; type="clidr_Ctype" }
+	Ctype5 { loc = "12..14"; type="clidr_Ctype" }
+	Ctype4 { loc = "9..11";  type="clidr_Ctype" }
+	Ctype3 { loc = "6..8";   type="clidr_Ctype" }
+	Ctype2 { loc = "3..5";   type="clidr_Ctype" }
+	Ctype1 { loc = "0..2";   type="clidr_Ctype" }
+    }
+    csselr_bitfield {
+	Level { loc="1..3" }
+	InD   { loc="0"    }
+    }
+    sctlr_pmsa_bitfield {
+	IE      { loc="31" }
+	TE      { loc="30" }
+	NMFI    { loc="27" }
+	EE      { loc="25" }
+	VE      { loc="24" }
+	U       { loc="22" }
+	FI      { loc="21" }
+	DZ      { loc="19" }
+	BR      { loc="17" }
+	RR      { loc="14" }
+	V       { loc="13" }
+	I       { loc="12" }
+	Z       { loc="11" }
+	SW      { loc="10" }
+	B       { loc="7"  }
+	CP15BEN { loc="5"  }
+	C       { loc="2"  }
+	A       { loc="1"  }
+	M       { loc="0"  }
+    }
+    sctlr_vmsa_bitfield {
+	TE      { loc="30" }
+	AFE     { loc="29" }
+	TRE     { loc="28" }
+	NMFI    { loc="27" }
+	EE      { loc="25" }
+	VE      { loc="24" }
+	U       { loc="22" }
+	FI      { loc="21" }
+	UWXN    { loc="20" }
+	WXN     { loc="19" }
+	HA      { loc="17" }
+	RR      { loc="14" }
+	V       { loc="13" }
+	I       { loc="12" }
+	Z       { loc="11" }
+	SW      { loc="10" }
+	B       { loc="7"  }
+	CP15BEN { loc="5"  }
+	C       { loc="2"  }
+	A       { loc="1"  }
+	M       { loc="0"  }
+    }
+    cpacr_bitfield {
+	ASEDIS { loc="31"      }
+	D32DIS { loc="30"      }
+	TRDIS  { loc="28"      }
+	cp13   { loc="26..27"; type="cpacr_cp" }
+	cp12   { loc="24..25"; type="cpacr_cp" }
+	cp11   { loc="22..23"; type="cpacr_cp" }
+	cp10   { loc="20..21"; type="cpacr_cp" }
+	cp9    { loc="18..19"; type="cpacr_cp" }
+	cp8    { loc="16..17"; type="cpacr_cp" }
+	cp7    { loc="14..15"; type="cpacr_cp" }
+	cp6    { loc="12..13"; type="cpacr_cp" }
+	cp5    { loc="10..11"; type="cpacr_cp" }
+	cp4    { loc="8..9";   type="cpacr_cp" }
+	cp3    { loc="6..7";   type="cpacr_cp" }
+	cp2    { loc="4..5";   type="cpacr_cp" }
+	cp1    { loc="2..3";   type="cpacr_cp" }
+	cp0    { loc="0..1";   type="cpacr_cp" }
+    }
+    fsr_pmsa_bitfield {
+	ExT       { loc="12"  }
+	WnR       { loc="11"  }
+	"FS[4]"   { loc="10"  }
+	"FS[3:0]" { loc="0..3" }
+    }
+    dracr_bitfield {
+	XN         { loc = "12"    }
+	"AP[2:0]"  { loc = "8..10" }
+	"TEX[2:0]" { loc = "3..5"  }
+	S          { loc = "2"     }
+	C          { loc = "1"     }
+	B          { loc = "0"     }
+    }
+    drsr_bitfield {
+	S7D   { loc = "15"    }
+	S6D   { loc = "14"    }
+	S5D   { loc = "13"    }
+	S4D   { loc = "12"    }
+	S3D   { loc = "11"    }
+	S2D   { loc = "10"    }
+	S1D   { loc = "9"     }
+	S0D   { loc = "8"     }
+	RSize { loc = "1..5"; type="drsr_rsize" }
+	En    { loc = "0"     }
+    }
+    tcmrr_bitfield {
+	BaseAddress { loc="12..31" }
+	Size        { loc="2..6";  type="tcmrr_Size" }
+	En          { loc="0"      }
+    }
+    pmcr_bitfield {
+	IMP    { loc="24..31"; type="midr_implementer" }
+	IDCODE { loc="16..23"  }
+	N      { loc="11..15"  }
+	DP     { loc="5"       }
+	X      { loc="4"       }
+	D      { loc="3"       }
+	C      { loc="2"       }
+	P      { loc="1"       }
+	E      { loc="0"       }
+    }
+    pm_event_c_bitfield {
+	C   { loc="31" }
+	P30 { loc="30" }
+	P29 { loc="29" }
+	P28 { loc="28" }
+	P27 { loc="27" }
+	P26 { loc="26" }
+	P25 { loc="25" }
+	P24 { loc="24" }
+	P23 { loc="23" }
+	P22 { loc="22" }
+	P21 { loc="21" }
+	P20 { loc="20" }
+	P19 { loc="19" }
+	P18 { loc="18" }
+	P17 { loc="17" }
+	P16 { loc="16" }
+	P15 { loc="15" }
+	P14 { loc="14" }
+	P13 { loc="13" }
+	P12 { loc="12" }
+	P11 { loc="11" }
+	P10 { loc="10" }
+	P9  { loc="9"  }
+	P8  { loc="8"  }
+	P7  { loc="7"  }
+	P6  { loc="6"  }
+	P5  { loc="5"  }
+	P4  { loc="4"  }
+	P3  { loc="3"  }
+	P2  { loc="2"  }
+	P1  { loc="1"  }
+	P0  { loc="0"  }
+    }
+    pm_event_bitfield {
+	P30 { loc="30" }
+	P29 { loc="29" }
+	P28 { loc="28" }
+	P27 { loc="27" }
+	P26 { loc="26" }
+	P25 { loc="25" }
+	P24 { loc="24" }
+	P23 { loc="23" }
+	P22 { loc="22" }
+	P21 { loc="21" }
+	P20 { loc="20" }
+	P19 { loc="19" }
+	P18 { loc="18" }
+	P17 { loc="17" }
+	P16 { loc="16" }
+	P15 { loc="15" }
+	P14 { loc="14" }
+	P13 { loc="13" }
+	P12 { loc="12" }
+	P11 { loc="11" }
+	P10 { loc="10" }
+	P9  { loc="9"  }
+	P8  { loc="8"  }
+	P7  { loc="7"  }
+	P6  { loc="6"  }
+	P5  { loc="5"  }
+	P4  { loc="4"  }
+	P3  { loc="3"  }
+	P2  { loc="2"  }
+	P1  { loc="1"  }
+	P0  { loc="0"  }
+    }
+    pmuserenr_bitfield {
+	EN { loc="0" }
+    }
+    tlbtr_bitfield {
+	nU { loc="0" }
+    }
+    scr_bitfield {
+	SIF { loc="9" }
+	HCE { loc="8" }
+	SCD { loc="7" }
+	nET { loc="6" }
+	AW  { loc="5" }
+	FW  { loc="4" }
+	EA  { loc="3" }
+	FIQ { loc="2" }
+	IRQ { loc="1" }
+	NS  { loc="0" }
+    }
+    sder_bitfield {
+	SUNIDEN { loc="1" }
+	SUIDEN  { loc="0" }
+    }
+    nsacr_bitfield {
+	NSTRCDIS              { loc="20"     }
+	RFR                   { loc="19"     }
+	ImplementationDefined { loc="16..18" }
+	NSASEDIS              { loc="15"     }
+	NSD32DIS              { loc="14"     }
+	cp13                  { loc="13"     }
+	cp12                  { loc="12"     }
+	cp11                  { loc="11"     }
+	cp10                  { loc="10"     }
+	cp9                   { loc="9"      }
+	cp8                   { loc="8"      }
+	cp7                   { loc="7"      }
+	cp6                   { loc="6"      }
+	cp5                   { loc="5"      }
+	cp4                   { loc="4"      }
+	cp3                   { loc="3"      }
+	cp2                   { loc="2"      }
+	cp1                   { loc="1"      }
+	cp0                   { loc="0"      }
+    }
+    hsctlr_bitfield {
+	TE      { loc="30" }
+	EE      { loc="25" }
+	FI      { loc="21" }
+	WXN     { loc="19" }
+	I       { loc="12" }
+	CP15BEN { loc="5"  }
+	C       { loc="2"  }
+	A       { loc="1"  }
+	M       { loc="0"  }
+    }
+    hcr_bitfield {
+	TGE   { loc="27"     }
+	TVM   { loc="26"     }
+	TTLB  { loc="25"     }
+	TPU   { loc="24"     }
+	TPC   { loc="23"     }
+	TSW   { loc="22"     }
+	TAC   { loc="21"     }
+	TIDCP { loc="20"     }
+	TSC   { loc="19"     }
+	TID3  { loc="18"     }
+	TID2  { loc="17"     }
+	TID1  { loc="16"     }
+	TID0  { loc="15"     }
+	TWE   { loc="14"     }
+	TWI   { loc="13"     }
+	DC    { loc="12"     }
+	BSU   { loc="10..11" }
+	FB    { loc="9"      }
+	VA    { loc="8"      }
+	VI    { loc="7"      }
+	VF    { loc="6"      }
+	AMO   { loc="5"      }
+	IMO   { loc="4"      }
+	FMO   { loc="3"      }
+	PTW   { loc="2"      }
+	SWIO  { loc="1"      }
+	VM    { loc="0"      }
+    }
+    hdcr_bitfield {
+	TDRA  { loc="11"   }
+	TDOSA { loc="10"   }
+	TDA   { loc="9"    }
+	TDE   { loc="8"    }
+	HPME  { loc="7"    }
+	TPM   { loc="6"    }
+	TPMCR { loc="5"    }
+	HPMN  { loc="0..4" }
+    }
+    hcptr_bitfield {
+	TCPAC { loc="31" }
+	TTA   { loc="20" }
+	TASE  { loc="15" }
+	TCP13 { loc="13" }
+	TCP12 { loc="12" }
+	TCP11 { loc="11" }
+	TCP10 { loc="10" }
+	TCP9  { loc="9"  }
+	TCP8  { loc="8"  }
+	TCP7  { loc="7"  }
+	TCP6  { loc="6"  }
+	TCP5  { loc="5"  }
+	TCP4  { loc="4"  }
+	TCP3  { loc="3"  }
+	TCP2  { loc="2"  }
+	TCP1  { loc="1"  }
+	TCP0  { loc="0"  }
+    }
+    hstr_bitfield {
+	TJDBX { loc="17" }
+	TTEE  { loc="16" }
+	T15   { loc="15" }
+	T13   { loc="13" }
+	T12   { loc="12" }
+	T11   { loc="11" }
+	T10   { loc="10" }
+	T9    { loc="9"  }
+	T8    { loc="8"  }
+	T7    { loc="7"  }
+	T6    { loc="6"  }
+	T5    { loc="5"  }
+	T3    { loc="3"  }
+	T2    { loc="2"  }
+	T1    { loc="1"  }
+	T0    { loc="0"  }
+    }
+    ttbr0_32_bitfield {
+	BADDR { loc="7..31" }
+	NOS   { loc="5"     }
+	RGN   { loc="3..4"; type="ttr_rgn" }
+	IMP   { loc="2"     }
+	S     { loc="1"     }
+	C     { loc="0"     }
+    }
+    ttbr0_32mp_bitfield {
+	BADDR { loc="7..31" }
+	IRGN0 { loc="6"     }
+	NOS   { loc="5"     }
+	RGN   { loc="3..4"; type="ttr_rgn" }
+	IMP   { loc="2"     }
+	S     { loc="1"     }
+	IRGN1 { loc="0"     }
+    }
+    ttbr0_64_bitfield {
+	ASID  { loc="48..55" }
+	BADDR { loc="0..39"  }
+
+	# Also include the 32-bit fields, for when the short page descriptor
+	# format is in use.
+	BADDR32 { loc="7..31" }
+	IRGN0   { loc="6"     }
+	NOS     { loc="5"     }
+	RGN     { loc="3..4"; type="ttr_rgn" }
+	IMP     { loc="2"     }
+	S       { loc="1"     }
+	IRGN1   { loc="0"     }
+    }
+    ttbr1_32_bitfield {
+	BADDR { loc="14..31" }
+	NOS   { loc="5"      }
+	RGN   { loc="3..4";  type="ttr_rgn" }
+	IMP   { loc="2"      }
+	S     { loc="1"      }
+	C     { loc="0"      }
+    }
+    ttbr1_32mp_bitfield {
+	BADDR { loc="14..31" }
+	IRGN0 { loc="6"      }
+	NOS   { loc="5"      }
+	RGN   { loc="3..4";  type="ttr_rgn" }
+	IMP   { loc="2"      }
+	S     { loc="1"      }
+	IRGN1 { loc="0"      }
+    }
+    ttbr1_64_bitfield {
+	ASID  { loc="48..55" }
+	BADDR { loc="0..39"  }
+
+	# Also include the 32-bit fields, for when the short page descriptor
+	# format is in use.
+	BADDR32 { loc="14..31" }
+	IRGN0   { loc="6"      }
+	NOS     { loc="5"      }
+	RGN     { loc="3..4";  type="ttr_rgn" }
+	IMP     { loc="2"      }
+	S       { loc="1"      }
+	IRGN1   { loc="0"      }
+    }
+    ttbcr_short_bitfield {
+	EAE { loc="31"   }
+	PD1 { loc="5"    }
+	PD0 { loc="4"    }
+	N   { loc="0..2" }
+    }
+    ttbcr_long_bitfield {
+	# Bitfields common to short and long formats
+	EAE { loc="31" }
+
+	# Bitfields when long format is in use
+	SH1   { loc="28..29"; type="ttr_sh"  }
+	ORGN1 { loc="27..26"; type="ttr_rgn" }
+	IRGN1 { loc="24..25"; type="ttr_rgn" }
+	EPD1  { loc="23"      }
+	A1    { loc="22"      }
+	T1SZ  { loc="16..18"; type="ttbr_tsz" }
+	SH0   { loc="12..13"; type="ttr_sh"  }
+	ORGN0 { loc="10..11"; type="ttr_rgn" }
+	IRGN0 { loc="8..9";   type="ttr_rgn" }
+	EPD0  { loc="7"       }
+	T0SZ  { loc="0..2";   type="ttbr_tsz" }
+
+	# Bitfields when short format is in use
+	PD1 { loc="5"    }
+	PD0 { loc="4"    }
+	N   { loc="0..2" }
+    }
+    htcr_bitfield {
+	SH0   { loc="12..13"; type="ttr_rgn"  }
+	ORGN0 { loc="10..11"; type="ttr_rgn"  }
+	IRGN0 { loc="8..9";   type="ttr_rgn"  }
+	T0SZ  { loc="0..2";   type="ttbr_tsz" }
+    }
+    vtcr_bitfield {
+	SH0   { loc="12..13"; type="ttr_rgn"  }
+	ORGN0 { loc="10..11"; type="ttr_rgn"  }
+	IRGN0 { loc="8..9";   type="ttr_rgn"  }
+	SL0   { loc="6..7"    }
+	S     { loc="4"       }
+	T0SZ  { loc="0..2";   type="ttbr_tsz" }
+    }
+    vttbr_bitfield {
+	ASID  { loc="48..55" }
+	BADDR { loc="0..39"  }
+    }
+    dacr_bitfield {
+	D15 { loc="30..31"; type="dacr_d" }
+	D14 { loc="28..29"; type="dacr_d" }
+	D13 { loc="26..27"; type="dacr_d" }
+	D12 { loc="24..25"; type="dacr_d" }
+	D11 { loc="22..23"; type="dacr_d" }
+	D10 { loc="20..21"; type="dacr_d" }
+	D9  { loc="18..19"; type="dacr_d" }
+	D8  { loc="16..17"; type="dacr_d" }
+	D7  { loc="14..15"; type="dacr_d" }
+	D6  { loc="12..13"; type="dacr_d" }
+	D5  { loc="10..11"; type="dacr_d" }
+	D4  { loc="8..9";   type="dacr_d" }
+	D3  { loc="6..7";   type="dacr_d" }
+	D2  { loc="4..5";   type="dacr_d" }
+	D1  { loc="2..3";   type="dacr_d" }
+	D0  { loc="0..1";   type="dacr_d" }
+    }
+    dfsr_pmsa_bitfield {
+	CM        { loc="13"   }
+	ExT       { loc="12"   }
+	WnR       { loc="11"   }
+	"FS[4]"   { loc="10"   }
+	LPAE      { loc="9"    }
+	Domain    { loc="4..7" }
+	"FS[3:0]" { loc="0..3" }
+	STATUS    { loc="0..5" }
+	Fault_Cause {
+	    loc="0..10"
+	    desc="This field composes the LPAE, FS and STATUS fields to "
+	    desc+="provide a single description of the fault cause"
+	    type="Fault_Cause_Enum"
+	}
+    }
+    ifsr_pmsa_bitfield {
+	ExT       { loc="12"   }
+	"FS[4]"   { loc="10"   }
+	LPAE      { loc="9"    }
+	"FS[3:0]" { loc="0..3" }
+	STATUS    { loc="0..5" }
+	Fault_Cause {
+	    loc="0..10"
+	    desc="This field composes the LPAE, FS and STATUS fields to "
+	    desc+="provide a single description of the fault cause"
+	    type="Fault_Cause_Enum"
+	}
+    }
+    hsr_bitfield {
+	EC  { loc="26..31" }
+	IL  { loc="25"     }
+	ISS { loc="0..24"  }
+    }
+    hpfar_bitfield {
+	"FIPA[39:12]" { loc="4..31" }
+    }
+    par32_bitfield {
+	PA    { loc="12..31" }
+	LPAE  { loc="11"     }
+	NOS   { loc="10"     }
+	NS    { loc="9"      }
+	SH    { loc="7"      }
+	Inner { loc="4..6"   }
+	Outer { loc="2..3"   }
+	SS    { loc="1"      }
+	FS    { loc="1..6"   }
+	F     { loc="0"      }
+    }
+    par64_bitfield {
+	ATTR   { loc="56..63"; type="long_attr" }
+	PA     { loc="12..39"  }
+	LPAE   { loc="11"      }
+	NS     { loc="9"       }
+	SH     { loc="7..8"    }
+	FSTAGE { loc="9"       }
+	S2WLK  { loc="8"       }
+	FS     { loc="1..6"    }
+	F      { loc="0"       }
+    }
+    prrr_bitfield {
+	NOS7 { loc="31"     }
+	NOS6 { loc="30"     }
+	NOS5 { loc="29"     }
+	NOS4 { loc="28"     }
+	NOS3 { loc="27"     }
+	NOS2 { loc="26"     }
+	NOS1 { loc="25"     }
+	NOS0 { loc="24"     }
+	NS1  { loc="19"     }
+	NS0  { loc="18"     }
+	DS1  { loc="17"     }
+	DS0  { loc="16"     }
+	TR7 { loc="14..15"; type="prrr_tr" }
+	TR6 { loc="12..13"; type="prrr_tr" }
+	TR5 { loc="10..11"; type="prrr_tr" }
+	TR4 { loc="8..9";   type="prrr_tr" }
+	TR3 { loc="6..7";   type="prrr_tr" }
+	TR2 { loc="4..5";   type="prrr_tr" }
+	TR1 { loc="2..3";   type="prrr_tr" }
+	TR0 { loc="0..1";   type="prrr_tr" }
+    }
+    nmrr_bitfield {
+	OR7 { loc="30..31"; type="nmrr_r" }
+	OR6 { loc="28..29"; type="nmrr_r" }
+	OR5 { loc="26..27"; type="nmrr_r" }
+	OR4 { loc="24..25"; type="nmrr_r" }
+	OR3 { loc="22..23"; type="nmrr_r" }
+	OR2 { loc="20..21"; type="nmrr_r" }
+	OR1 { loc="18..19"; type="nmrr_r" }
+	OR0 { loc="16..17"; type="nmrr_r" }
+	IR7 { loc="14..15"; type="nmrr_r" }
+	IR6 { loc="12..15"; type="nmrr_r" }
+	IR5 { loc="10..13"; type="nmrr_r" }
+	IR4 { loc="8..11";  type="nmrr_r" }
+	IR3 { loc="6..9";   type="nmrr_r" }
+	IR2 { loc="4..7";   type="nmrr_r" }
+	IR1 { loc="2..7";   type="nmrr_r" }
+	IR0 { loc="0..3";   type="nmrr_r" }
+    }
+    mair0_bitfield {
+	Attr3 { loc="24..31"; type="long_attr" }
+	Attr2 { loc="16..23"; type="long_attr" }
+	Attr1 { loc="8..15";  type="long_attr" }
+	Attr0 { loc="0..7";   type="long_attr" }
+    }
+    mair1_bitfield {
+	Attr7 { loc="24..31"; type="long_attr" }
+	Attr6 { loc="16..23"; type="long_attr" }
+	Attr5 { loc="8..15";  type="long_attr" }
+	Attr4 { loc="0..7";   type="long_attr" }
+    }
+    fcseidr_bitfield {
+	PID { loc="25..31" }
+    }
+    contextidr_bitfield {
+	PROCID_long { loc="0..31" }
+	PROCID      { loc="8..31" }
+	ASIC        { loc="0..7"  }
+    }
+    isr_bitfield {
+	A { loc="8" }
+	I { loc="7" }
+	F { loc="6" }
+    }
+    cntkctl_bitfield {
+	PL0PTEN  { loc="9"    }
+	PL0VTEN  { loc="8"    }
+	EVNTI    { loc="4..7" }
+	EVNTDIR  { loc="3"    }
+	EVNTEN   { loc="2"    }
+	PL0VCTEN { loc="1"    }
+	PL0PCTEN { loc="0"    }
+    }
+    cnt_ctl_bitfield {
+	ISTATUS { loc="2" }
+	IMASK   { loc="1" }
+	ENABLE  { loc="0" }
+    }
+    cnthctl_bitfield {
+	EVNTI    { loc="4..7" }
+	EVNTDIR  { loc="3"    }
+	EVNTEN   { loc="2"    }
+	PL1PCEN  { loc="1"    }
+	PL1PCTEN { loc="0"    }
+    }
+}

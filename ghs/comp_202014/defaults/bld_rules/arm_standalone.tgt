@@ -1,0 +1,23 @@
+%if !defined(TARGET)
+%  define TARGET		arm
+%endif
+%define C_DRIVER		ccarm
+%define CXX_DRIVER		cxarm
+%define ADA_DRIVER		acarm
+
+%define SUPPORTS_LINKONCE       true
+%define USES_GHTWS
+
+%include "arm.bod"
+%include "standalone.bod"
+%include "ghs_filetypes.bod"
+
+Description {
+    target_cpu="arm"
+    target_os="standalone"
+    cpu_display_name="ARM"
+    os_display_name="Stand-alone"
+    default=true
+    docs="build_arm"
+}
+

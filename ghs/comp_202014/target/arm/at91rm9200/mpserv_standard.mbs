@@ -1,0 +1,214 @@
+/* MBS_OPT="early"   Do not remove or change this line. MULTI depends on it */
+/* Atmel AT91RM9200 (ARM920T) setup script */
+
+/* With the ARM920, the Green Hills Probe needs a small region of scratch
+ * RAM (about 64 bytes) where it can write a target agent used for data
+ * cache cleaning.
+ * If a .probe_agent section is defined in your linkmap, the following
+ * commands will direct the probe to use that section of memory
+ * for the target agent.
+ */
+define at91rm9200_set_probe_agent() {
+    if ($M_sec_exists(".probe_agent")) {
+	target set handler_base %EVAL{$M_sec_begin(".probe_agent")};
+    }
+}
+
+define at91rm9200_before_reset() {
+    at91rm9200_set_probe_agent();
+    /* The at91rm9200 doesn't respond well to DBGRQ being asserted while it is in
+       a low power mode. */
+    target set dbgrq_halt off
+    target set catch_reset on
+    /* The at91rm9200 clock is slow when reset, so increase the clock speed. */
+    target set clock 30 kHz
+    /* Memory setup with fast_dl on doesn't quite work at the slower
+     * clock rate.  Turn on at the end of the script.
+     */
+    target set fast_dl off
+}
+
+define at91rm9200_after_reset() {
+    /* Enable the ETM by configuring pins on PIO controller D.  The ETM is */
+    /* connected to PIO controller D peripheral B. See section 4.3.4 "PIO  */
+    /* Controller D Multiplexing", section 21.4 "Functional Description"   */
+    /* and section 21.6 "Parallel Input/Output Controller (PIO) User       */
+    /* Interface" in the AT91RM9200 User Manual, and see BSP_TraceInit(),  */
+    /* BSP_StartTrace(), and BSP_StopTrace() in the INTEGRITY kernel.      */
+    /*                                                                     */
+    /* Disable PIO driver for pins, enabling control by ETM (via PIO_PDR). */
+    target mw 4 0xfffffa04 0xffffff80
+    /* Enable PIO outputs on pins (via Output Enable Register, PIO_OER).   */
+    target mw 4 0xfffffa10 0xffffff80
+    /* Select Peripheral B (via PIO_BSR).                                  */
+    target mw 4 0xfffffa74 0xffffff80
+    
+    substitute if(%EVAL{__tracearchid} >= 0) {
+	    /* Give MULTI a hint about the maximum amount of trace data lost */
+	    /* during a FIFO overflow. */
+	    trace max_gap=20
+
+	    /* Set the trace port width to 8 by default, because some revisions of */
+	    /* this board have a hardware bug that results in unreliable run-control */
+	    /* When using a trace port size of 16. Comment out the line below to use */
+	    /* Whatever value you have set in trace options */
+	    trace set etm_bits 8
+    }
+}
+
+define at91rm9200_before_download() {
+    at91rm9200_set_probe_agent();
+    
+    reset
+    
+    target rw cpsr 0xd3
+    target rw control 0x0
+    
+    /* PMC_MOR : Enable main oscillator , OSCOUNT = 0xFF */
+    memwrite 4 0xfffffc20 0x0000ff01
+    memwrite 4 0xfffffc28 0x00000000
+    
+    /* CKGR_MCFR will tell us how many main clock's for per 16 slow clocks */
+    if( ((*0xfffffc24)&0xffff) < 0x800 ){
+	memwrite 4 0xfffffc28 0x20633e02  /* Cogent Board Setup PLLA for 184.32Mhz for PCK */
+	memwrite 4 0xfffffc2c 0x12703e18  /* Cogent Board Setup PLLB for 48MHz USB clock */
+    } else {
+	memwrite 4 0xfffffc28 0x20263E04  /* Atmel Thunder Setup PLLA for 179.712MHz for PCK */
+        memwrite 4 0xfffffc2c 0x107c3e18  /* Atmel Thunder Setup PLLB for 48MHz USB clock */
+    }
+    
+    /* Setup the Master Clock and the Core Clock */
+    memwrite 4 0xfffffc30 0x00000202
+    
+    /* PMC_SCER: enable PCKn, UHP */
+    memwrite 4 0xfffffc00 0x0000ff10
+    
+    /* PMC_PCER: enable all peripheral clocks */
+    memwrite 4 0xfffffc10 0xffffffff
+    
+    /* PMC_PCK0: set PCK0 = Master PLLA/4 */
+    memwrite 4 0xfffffc40 0x0000000a
+    
+    target sleep 1
+    
+    /* Now that we've configured the PLL, set clocking mode to synchronous to
+     * clock the core using the faster FCLK instead of BCLK */
+    target rw control 0x40000000
+    
+    target set clock 15 MHz
+    
+    /* Remap internal SRAM to 0x00000000 */
+    memwrite 4 0xffffff00 0x1
+    
+    /* cs0 to 8 wait states, 16-bits, 1 clock address and strobe delay */
+    memwrite 4 0xffffff70 0x1100318a
+    
+    /* PORTC, A Function, PC6 = Wait Function A */
+    /* PIO_PDR: enable GPIO for all other bits */
+    memwrite 4 0xfffff870 0xffff0040
+    memwrite 4 0xfffff804 0xffff0040
+    memwrite 4 0xfffff800 0x0000ffbf
+    memwrite 4 0xfffff814 0xffffffff
+    
+    
+    /* enable ethernet and DTXD/DRXD on Port A */
+    memwrite 4 0xfffff470 0xC001FF80
+    memwrite 4 0xfffff404 0xC001FF80
+    
+    
+    /* PIP_PDR: PB27-12 = Ethernet, all others are GPIO */
+    memwrite 4 0xfffff604 0x080ff000
+    memwrite 4 0xfffff600 0xf7f00fff
+    memwrite 4 0xfffff670 0x08000000
+    memwrite 4 0xfffff674 0x000ff000
+    memwrite 4 0xfffff610 0x00000007
+    memwrite 4 0xfffff630 0x00000007
+    memwrite 4 0xfffff634 0x00000004
+    
+    
+    
+    /* assign CS1 to SDRAM, CS4 to CF and all others to SRAM */
+    memwrite 4 0xFFFFFF60 0x00000012
+    
+    /* EBI_CFG: disable Databus Pullup and Bus Sharing */
+    memwrite 4 0xFFFFFF64 0x00000000
+    
+    /* memwrite 4 0xffffff98 0x2188C145 */
+    /* memwrite 4 0xffffff98 0x2188C155 */
+    memwrite 4 0xffffff98 0x2188b155
+    /** memwrite 4 0xffffff98 0x2a1132d5 */
+    
+    
+    /* Setup SDRAM - all SDRAM timing is off MCLK */
+    
+    /* Two NOPs */
+    memwrite 4 0xffffff90 0x00000001
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    
+    /* Precharge */
+    memwrite 4 0xffffff90 0x00000002
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    
+    /* Eight refresh cycles */
+    memwrite 4 0xffffff90 0x00000004
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    memwrite 4 0x20000000 0x00000000
+    
+    /* SDRAMC_MR: Issue MRS */
+    memwrite 4 0xffffff90 0x00000003
+    memwrite 4 0x20000080 0x00000000
+    
+    /* Set Normal mode */
+    memwrite 4 0xffffff90 0x00000000
+    
+    /* Set refresh to 14 usecs */
+    memwrite 4 0xffffff94 0x200
+    memwrite 4 0x20000000 0x00000000
+    
+    target sleep 1
+    
+    // Now we setup the MMU for a simple VA==PA mapping.
+    // This is needed in order to enable the DCache.
+    // This is commented out by default.
+    // Uncomment it if you want a quick way to enable the DCache.
+    
+    // Setup a simple translation table that defines a flat mapping made up of 4096
+    // 1MB regions.
+    // target print Initializing translation table. This will take a few seconds...
+    // target i = 0
+    // target addr = 0x21ffc000
+    // if $x = 0 {;}
+    // while ($x++ < 4096) {
+    //   target val = (i << 20) | 0xc1e
+    //   target mw 0x$$addr 0x$$val
+    //   target addr = addr + 4
+    //   target i = i + 1
+    // }
+    
+    // Put the translation table at 0x21ffc000
+    // target rw ittbase 0x21ffc000
+    // target rw dttbase 0x21ffc000
+    
+    // Set the first MMU domain to manager
+    // target rw i_dactl 0x3
+    // target rw d_dactl 0x3
+    
+    // Actually enable the ICache, DCache and MMU.
+    // target control_val = rr control
+    // target control_val = control_val | 0x1005
+    // target rw control 0x$$control_val
+}
+
+clearhooks
+addhook -before reset { at91rm9200_before_reset() }
+addhook -after reset { at91rm9200_after_reset() }
+addhook -before download { at91rm9200_before_download() }
+addhook -after rominit { target set clock 15 MHz }

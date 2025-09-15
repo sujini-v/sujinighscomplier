@@ -1,0 +1,26 @@
+%include "../standalone.npw"
+
+%if file_exists("${__DIR__}/board_info.txt")
+board_readme_file="${__DIR__}/board_info.txt"
+%endif
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.required_args+=" -no_trace_registers"
+	mpserv.enabled=true
+%endif
+}
+
+target_connection {
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+}
+
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"
+
+component.demo_pathanalyzer_advanced.disabled = true

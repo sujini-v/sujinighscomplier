@@ -1,0 +1,22 @@
+# arm64.grd
+#
+# Contains register definitions for the ARM 64-bit Aarch64 processor family.
+#
+
+general {
+    version = 3
+    register_width = 64
+}
+
+# System constants
+%include "os_constants.grd"
+
+%if defined(_TARGET_SHORTNAME) && \
+    fileexists("${__TARGET_DIR__}/arm64/registers/registers_${_TARGET_SHORTNAME}.grd")
+%include "${__TARGET_DIR__}/arm64/registers/registers_${_TARGET_SHORTNAME}.grd"
+%else
+%define _INCLUDE_SP_ELx 1
+%define _FULL_ARM64_GRD 0
+%include "arm64_default.grd"
+%endif
+

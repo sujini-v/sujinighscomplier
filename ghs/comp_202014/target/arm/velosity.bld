@@ -1,0 +1,8 @@
+#!build
+default:
+        options_file
+        :dependency=nodepend
+        :target_os=integrity
+        :buildrevision=c2000
+        :processor=arm
+	:integrity_option=velosity

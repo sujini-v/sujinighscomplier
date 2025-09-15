@@ -1,0 +1,166 @@
+{ 
+  "fw_version_min" : [ 5, 1 ],
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    3, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x40006000", 
+          "l2_cache_present" : "on"
+        }, 
+        "core 1" : { 
+          "catch_buserr" : "off", 
+          "catch_chkerr" : "off", 
+          "catch_harderr" : "off", 
+          "catch_interr" : "off", 
+          "catch_mmerr" : "off", 
+          "catch_nocperr" : "off", 
+          "catch_reset" : "off", 
+          "catch_staterr" : "off", 
+          "endianness" : "little", 
+          "step_ints" : "off",
+	  "has_etm" : "on",
+	  "has_tpiu" : "on"
+        },
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "16 MHz", 
+          "etm_arch_version" : "3.4", 
+          "logic_high" : "3.3", 
+          "target" : "vybrid", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "freezes_tap"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }, 
+        "core 0" : { 
+          "vfp_type" : "vfp_d16"
+        }, 
+        "core 1" : { 
+          "ahb_index" : "0x3"
+        }
+      }
+    },
+    {
+      "tserv_version_min" : [ 5, 3, 0 ],
+      "options" : {
+        "core 0" : {
+          "reset_detection" : "standard"
+        },
+        "core 1" : {
+          "reset_detection" : "standard"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "tserv_version_min" : [ 5, 1, 0 ],
+      "options" : {
+        "global" : {
+          "verify_download" : "off"
+        }
+      }
+    },
+    {
+      "tserv_version_max" : [ 5, 2, 2 ],
+      "options" : {
+        "core 2" : { 
+          "address" : "0xc0091000",
+          "ap_index" : "1"
+        }
+      }
+    },
+    {
+      "tserv_version_min" : [ 5, 3, 0 ],
+      "options" : {
+        "core 2" : { 
+          "ramdepth" : "auto"
+        },
+        "core 3" : { 
+          "ramdepth" : "0x200"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "options" : {
+        "global" : {
+          "trace_clock_source" : "normal"
+        },
+	"core 1": {
+	    "num_dwt": "0x2"
+	}
+      }
+    },
+    { "probe_hardware" : [
+        "GHPv3"
+      ],
+      "options" : {
+	"core 1": {
+	    "num_dwt": "0x4"
+	}
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 3 ],
+      "tserv_version_max" : [ 5, 2, 2 ],
+      "options" : {
+        "core 3" : { 
+          "address" : "0xc0094000",
+          "ap_index" : "1"
+        }
+      }
+    },
+    {
+      "tserv_version_min" : [ 5, 3, 0 ],
+      "options" : {
+        "core 4" : { 
+          "address" : "0xc0094000", 
+          "ap_index" : "0x1", 
+          "tpiu_supp_port_size" : "auto"
+        }
+      }
+    },
+    { 
+      "adapter" : [ "tp410" ],
+      "options" : {
+        "global" : {
+          "jtag_drive" : "fast"
+        }
+      }
+    }
+  ]
+}
+

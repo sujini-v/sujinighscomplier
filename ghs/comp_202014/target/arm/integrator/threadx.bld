@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/threadx
+	:target=arm/integrator/threadx
+	:defines=__ghs_board_is_arm_integrator
+	:register_definition_file=arm_integrator.grd
+	:arm_cputype=arm7tm

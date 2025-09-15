@@ -1,0 +1,7 @@
+display_name="TI Hercules RM Development Kit"
+
+sub_tree {
+    "rm4xhdk,rm48".display_name="RM48 HDK (RM48L950)"
+    "rm4xhdk,rm46".display_name="RM46 HDK (RM46L852)"
+    "rm4xhdk,rm42".display_name="RM42 HDK (RM42L432)"
+}

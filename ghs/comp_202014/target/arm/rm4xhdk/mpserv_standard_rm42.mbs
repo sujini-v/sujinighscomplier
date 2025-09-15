@@ -1,0 +1,12 @@
+reset
+eval $cpsr = 0x1d3
+
+if ($PROGRAMMING_FLASH) {
+    // Somewhat suspect...
+    eval $HCLK = 80
+
+    //Setup EWAIT
+    target mw 0xfff87288 0x00000005
+    target mw 0xfff872b8 0x00040002 // 4 wait states
+    target mw 0xfff87288 0x00000002
+}

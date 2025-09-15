@@ -1,0 +1,199 @@
+// If the target is configured to include the M4s then they are first, so
+// we need to offset our access to the A15s accordingly.
+target count=0
+target t * count=count+1
+target if count == 3
+target   first_core=1
+target elif count == 5
+target   first_core=3
+target else
+target   print Unable to determine first core
+target   first_core=1
+target endif
+target last_core=first_core+1
+
+define target_setup() {
+    target tr r
+    wait -time 3000
+    target t $first_core..$last_core th
+
+    target t $first_core..$last_core rw cpsr 0x1d3
+    target t $first_core..$last_core rw sctlr 0x00c50078
+    target t $first_core..$last_core rw cpacr 0x00500000
+    target t $first_core..$last_core rw fpexc 0x40000000
+}
+
+define mmu_cache_setup() {
+    // Build a page table at 0x40300000
+    target mf 0x40300000 0x4000 0
+    // Map 2048 MiB at 0x80000000
+    target mf 0x40302000 64 0x80050c0e
+    target mf 0x40302040 64 0x81050c0e
+    target mf 0x40302080 64 0x82050c0e
+    target mf 0x403020c0 64 0x83050c0e
+    target mf 0x40302100 64 0x84050c0e
+    target mf 0x40302140 64 0x85050c0e
+    target mf 0x40302180 64 0x86050c0e
+    target mf 0x403021c0 64 0x87050c0e
+    target mf 0x40302200 64 0x88050c0e
+    target mf 0x40302240 64 0x89050c0e
+    target mf 0x40302280 64 0x8a050c0e
+    target mf 0x403022c0 64 0x8b050c0e
+    target mf 0x40302300 64 0x8c050c0e
+    target mf 0x40302340 64 0x8d050c0e
+    target mf 0x40302380 64 0x8e050c0e
+    target mf 0x403023c0 64 0x8f050c0e
+    target mf 0x40302400 64 0x90050c0e
+    target mf 0x40302440 64 0x91050c0e
+    target mf 0x40302480 64 0x92050c0e
+    target mf 0x403024c0 64 0x93050c0e
+    target mf 0x40302500 64 0x94050c0e
+    target mf 0x40302540 64 0x95050c0e
+    target mf 0x40302580 64 0x96050c0e
+    target mf 0x403025c0 64 0x97050c0e
+    target mf 0x40302600 64 0x98050c0e
+    target mf 0x40302640 64 0x99050c0e
+    target mf 0x40302680 64 0x9a050c0e
+    target mf 0x403026c0 64 0x9b050c0e
+    target mf 0x40302700 64 0x9c050c0e
+    target mf 0x40302740 64 0x9d050c0e
+    target mf 0x40302780 64 0x9e050c0e
+    target mf 0x403027c0 64 0x9f050c0e
+    target mf 0x40302800 64 0xa0050c0e
+    target mf 0x40302840 64 0xa1050c0e
+    target mf 0x40302880 64 0xa2050c0e
+    target mf 0x403028c0 64 0xa3050c0e
+    target mf 0x40302900 64 0xa4050c0e
+    target mf 0x40302940 64 0xa5050c0e
+    target mf 0x40302980 64 0xa6050c0e
+    target mf 0x403029c0 64 0xa7050c0e
+    target mf 0x40302a00 64 0xa8050c0e
+    target mf 0x40302a40 64 0xa9050c0e
+    target mf 0x40302a80 64 0xaa050c0e
+    target mf 0x40302ac0 64 0xab050c0e
+    target mf 0x40302b00 64 0xac050c0e
+    target mf 0x40302b40 64 0xad050c0e
+    target mf 0x40302b80 64 0xae050c0e
+    target mf 0x40302bc0 64 0xaf050c0e
+    target mf 0x40302c00 64 0xb0050c0e
+    target mf 0x40302c40 64 0xb1050c0e
+    target mf 0x40302c80 64 0xb2050c0e
+    target mf 0x40302cc0 64 0xb3050c0e
+    target mf 0x40302d00 64 0xb4050c0e
+    target mf 0x40302d40 64 0xb5050c0e
+    target mf 0x40302d80 64 0xb6050c0e
+    target mf 0x40302dc0 64 0xb7050c0e
+    target mf 0x40302e00 64 0xb8050c0e
+    target mf 0x40302e40 64 0xb9050c0e
+    target mf 0x40302e80 64 0xba050c0e
+    target mf 0x40302ec0 64 0xbb050c0e
+    target mf 0x40302f00 64 0xbc050c0e
+    target mf 0x40302f40 64 0xbd050c0e
+    target mf 0x40302f80 64 0xbe050c0e
+    target mf 0x40302fc0 64 0xbf050c0e
+    target mf 0x40303000 64 0xc0050c0e
+    target mf 0x40303040 64 0xc1050c0e
+    target mf 0x40303080 64 0xc2050c0e
+    target mf 0x403030c0 64 0xc3050c0e
+    target mf 0x40303100 64 0xc4050c0e
+    target mf 0x40303140 64 0xc5050c0e
+    target mf 0x40303180 64 0xc6050c0e
+    target mf 0x403031c0 64 0xc7050c0e
+    target mf 0x40303200 64 0xc8050c0e
+    target mf 0x40303240 64 0xc9050c0e
+    target mf 0x40303280 64 0xca050c0e
+    target mf 0x403032c0 64 0xcb050c0e
+    target mf 0x40303300 64 0xcc050c0e
+    target mf 0x40303340 64 0xcd050c0e
+    target mf 0x40303380 64 0xce050c0e
+    target mf 0x403033c0 64 0xcf050c0e
+    target mf 0x40303400 64 0xd0050c0e
+    target mf 0x40303440 64 0xd1050c0e
+    target mf 0x40303480 64 0xd2050c0e
+    target mf 0x403034c0 64 0xd3050c0e
+    target mf 0x40303500 64 0xd4050c0e
+    target mf 0x40303540 64 0xd5050c0e
+    target mf 0x40303580 64 0xd6050c0e
+    target mf 0x403035c0 64 0xd7050c0e
+    target mf 0x40303600 64 0xd8050c0e
+    target mf 0x40303640 64 0xd9050c0e
+    target mf 0x40303680 64 0xda050c0e
+    target mf 0x403036c0 64 0xdb050c0e
+    target mf 0x40303700 64 0xdc050c0e
+    target mf 0x40303740 64 0xdd050c0e
+    target mf 0x40303780 64 0xde050c0e
+    target mf 0x403037c0 64 0xdf050c0e
+    target mf 0x40303800 64 0xe0050c0e
+    target mf 0x40303840 64 0xe1050c0e
+    target mf 0x40303880 64 0xe2050c0e
+    target mf 0x403038c0 64 0xe3050c0e
+    target mf 0x40303900 64 0xe4050c0e
+    target mf 0x40303940 64 0xe5050c0e
+    target mf 0x40303980 64 0xe6050c0e
+    target mf 0x403039c0 64 0xe7050c0e
+    target mf 0x40303a00 64 0xe8050c0e
+    target mf 0x40303a40 64 0xe9050c0e
+    target mf 0x40303a80 64 0xea050c0e
+    target mf 0x40303ac0 64 0xeb050c0e
+    target mf 0x40303b00 64 0xec050c0e
+    target mf 0x40303b40 64 0xed050c0e
+    target mf 0x40303b80 64 0xee050c0e
+    target mf 0x40303bc0 64 0xef050c0e
+    target mf 0x40303c00 64 0xf0050c0e
+    target mf 0x40303c40 64 0xf1050c0e
+    target mf 0x40303c80 64 0xf2050c0e
+    target mf 0x40303cc0 64 0xf3050c0e
+    target mf 0x40303d00 64 0xf4050c0e
+    target mf 0x40303d40 64 0xf5050c0e
+    target mf 0x40303d80 64 0xf6050c0e
+    target mf 0x40303dc0 64 0xf7050c0e
+    target mf 0x40303e00 64 0xf8050c0e
+    target mf 0x40303e40 64 0xf9050c0e
+    target mf 0x40303e80 64 0xfa050c0e
+    target mf 0x40303ec0 64 0xfb050c0e
+    target mf 0x40303f00 64 0xfc050c0e
+    target mf 0x40303f40 64 0xfd050c0e
+    target mf 0x40303f80 64 0xfe050c0e
+    target mf 0x40303fc0 64 0xff050c0e
+    // Map 1 MiB at 0x40300000
+    target mw 0x4030100c 0x40300c0e
+    // Map some device registers at 0x48200000
+    target mw 0x40301208 0x48200402
+    // Map boot code at 0
+    target mw 0x40300000 0x00000c0e
+    // Set up a dummy exception vector
+    target t $first_core..$last_core rw vbar 0x40304000
+    target mf 0x40304000 0x20 0xeafffffe
+    // Turn on the MMU and caches
+    target t $first_core..$last_core rw ttbr0 0x40300009
+    target t $first_core..$last_core rw ttbcr 0x20
+    target t $first_core..$last_core rw dacr  0x55555555
+    target t $first_core..$last_core clop invalidate i * *
+    target t $first_core..$last_core clop invalidate d * *
+    target clop invalidate 2 * *
+    target t $first_core..$last_core rw tlbiallis 0
+    target t $first_core..$last_core rw actlr   0x9e000040
+    target t $first_core..$last_core rw l2actlr 0x00000080
+    target t $first_core..$last_core rw sctlr   0x0005187d
+
+    // Ask the secure firmware to modify ACTLR and L2ACTLR for us.
+    target mw 0x80000000i 0xee110f30  // mrc p15, #0, r0, c1, c0, #1
+    target mw 0x80000004i 0xe380049e  // orr r0, r0, #0x9e000000
+    target mw 0x80000008i 0xe300c107  // movw r12, #0x107
+    target mw 0x8000000ci 0xe1600071  // smc #1
+    target mw 0x80000010i 0xee3f0f10  // mrc p15, #1, r0, c15, c0, #0
+    target mw 0x80000014i 0xe3800080  // orr r0, r0, #128
+    target mw 0x80000018i 0xe300c104  // movw r12, #0x104
+    target mw 0x8000001ci 0xe1600071  // smc #1
+    target mw 0x80000020i 0xeafffffe  // b .+0 (0x20)
+    target t $first_core..$last_core rw pc 0x80000000
+    target t $first_core..$last_core tc
+    target sleep 1
+    target t $first_core..$last_core th
+    // Send the secondary core back to its loop
+    target t $last_core rw pc 0x38a0c
+}
+
+
+target_setup()
+mmu_cache_setup()

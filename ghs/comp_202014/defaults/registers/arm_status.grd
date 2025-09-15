@@ -1,0 +1,33 @@
+# Converted with command: rdf2grd.pl -c -srs -sa arm_status.rdf
+
+# other status registers, not supported with all servers.
+
+# Register definitions
+register {
+    cpsr_ {sn="CPSR_"; address=40}
+    spsr {sn="SPSR"; address=41}
+    spsr_fiq {sn="SPSR_fiq"; address=42}
+    spsr_svc {sn="SPSR_svc"; address=43}
+    spsr_abt {sn="SPSR_abt"; address=44}
+    spsr_irq {sn="SPSR_irq"; address=45}
+    spsr_und {sn="SPSR_und"; address=46}
+    fpsr {sn="FPSR"; address=47}
+    fpcr {sn="FPCR"; address=48}
+    fiq8 {sn="FIQ8"; address=49}
+    fiq9 {sn="FIQ9"; address=50}
+    fiq10 {sn="FIQ10"; address=51}
+    fiq11 {sn="FIQ11"; address=52}
+    fiq12 {sn="FIQ12"; address=53}
+    fiq13 {sn="FIQ13"; address=54}
+    fiq14 {sn="FIQ14"; address=55}
+}
+
+# Group definitions
+group {
+    status {
+        sn = "Status"
+        register += {"cpsr_", "spsr", "spsr_fiq", "spsr_svc", "spsr_abt", "spsr_irq"}
+        register += {"spsr_und", "fpsr", "fpcr", "fiq8", "fiq9", "fiq10"}
+        register += {"fiq11", "fiq12", "fiq13", "fiq14"}
+    }
+}

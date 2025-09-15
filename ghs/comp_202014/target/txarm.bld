@@ -1,0 +1,9 @@
+#!build
+default:
+	nobuild
+	:buildrevision=c2000
+	:driver_flags=dynamic_options
+	:processor=arm
+	:target_os=threadx
+        :compilation=assembly
+        :dblink.args=-wdm=0

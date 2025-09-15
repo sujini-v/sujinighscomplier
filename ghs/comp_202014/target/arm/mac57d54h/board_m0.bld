@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_mac57d54h_m0
+        :arm_cputype=cortexm0
+	:fputype=soft

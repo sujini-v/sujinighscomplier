@@ -1,0 +1,16 @@
+<ID_MAP>
+"help.multi.section.comp_sys_requirements" = "ch01s02.html": target="topic"
+"help.multi.compiler_release_notes" = "ch18.html#help.multi.compiler_release_notes": target="topic"
+"help.multi.section.version_defects" = "ch18s01.html": target="topic"
+"help.multi.section.fastsim_licenses" = "ch18s02s01.html": target="topic"
+"help.multi.section.compiler_probe_missing_install" = "ch18s02s03.html": target="topic"
+"help.multi.section.toolchain_problems" = "ch18s04.html": target="topic"
+"help.multi.section.issue_building_with_multiple_identical_files" = "ch18s04s11.html": target="topic"
+"help.multi.section.utility_problems" = "ch18s05.html": target="topic"
+"help.multi.section.target_connection_problems" = "ch18s06.html": target="topic"
+"help.multi.section.debugging_problems" = "ch18s07.html": target="topic"
+"help.multi.section.tracing_integrity_at91rm9200" = "ch18s07s12.html": target="topic"
+"help.multi.section.file_system_limitations" = "ch18s08.html": target="topic"
+"help.default.topic" = "ch01.html": target="topic"
+"help.release_notes_arm.default" = "ch01.html": target = "topic"
+</ID_MAP>

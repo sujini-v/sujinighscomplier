@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/traveo/standalone
+        :defines=__ghs_board_is_traveo
+        :arm_cputype=cortexr5

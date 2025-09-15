@@ -1,0 +1,41 @@
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt"
+
+target_connection {
+    simarm.required_args += " -flash AT49BV1614A,16x1,0x10000000"
+%if defined(BLANK_SETUP_SCRIPT)
+    mpserv.setup_script="${__DIR__}/boardsetup_demo/mpserv_standard.mbs"
+    ocdarm.disabled_for_current_project=true;
+    rdiserv_armulator.disabled_for_current_project=true;
+    rdiserv_adp.disabled_for_current_project=true;
+    rdiserv_multiice.disabled_for_current_project=true;
+%else
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    rdiserv_adp.disabled_for_current_project=true;
+%endif
+
+%if defined(PRJ_REQUIRES_TRACE)
+    # This board has an ETM.
+    mpserv.disabled_for_current_project=false;
+%endif
+}
+
+exports {
+    AT91RM9200_DEMO_FILE_DIR="${__DIR__}"
+    CUSTOM_GFLASH_FILE_DIR="${__DIR__}"
+    #BOARD_INIT_LIBRARY="${__DIR__}/libboardinit.bld"
+    BOARD_INIT_DESCRIPTION_1="Uses DBGU UART for stdin,stdout,stderr."
+    BOARD_INIT_DESCRIPTION_2="Initializes AIC and USART"
+}
+
+# Support for the board-specific initilization library.
+board_libraries {
+    libboardinit {
+        library_name="libboardinit"
+        files={"libboardinit.gpj","at91rm9200_asm.arm","at91rm9200.c","at91rm9200.h","at91rm9200_io.c"}
+    }
+}
+component.libboardinit.disabled = false;
+component.stdlib_boardinit.disabled = false;
+

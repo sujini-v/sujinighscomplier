@@ -1,0 +1,8 @@
+#!gbuild
+[Library]
+	-check=noassignbound,nobounds,noswitch,nozerodivide,nonilderef,nowatch
+	-check=nomemory
+at91rm9200_asm.arm	[Assembly]
+at91rm9200.c		[C]
+at91rm9200.h		[Header]
+at91rm9200_io.c		[C]

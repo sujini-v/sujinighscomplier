@@ -1,0 +1,7 @@
+#!build
+default:
+	nobuild
+	:arm_cputype=arm7tm
+	:arm_thumb=thumb_thumb_lib
+	:processor=arm
+	:buildrevision=c2000

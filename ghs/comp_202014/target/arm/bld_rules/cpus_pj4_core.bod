@@ -1,0 +1,5 @@
+{
+	name="-cpu=pj4"
+	enumLabel="Marvell PJ4"
+	primarySort="0011000"
+}

@@ -1,0 +1,338 @@
+/*
+ * G R E E N    H I L L S    S O F T W A R E
+ * Copyright (C) 2016 by Green Hills Software, Inc.
+ *
+ * This software is proprietary and is the property of Green Hills
+ * Software, Inc.  Software is furnished under a license agreement and
+ * is not to be disclosed to others except by the written permission
+ * of the President of Green Hills Software, Inc.
+ * -------------------------------------------------------------------
+ */
+
+// xxatomic2 internal header
+// NOTE: no include guard
+
+// Defines specializations of _Atomic_base_gen using macro-specified
+// sizes of bytes.
+
+template <typename _Ty>
+struct _Atomic_base_gen<_Ty, _SPEC_SIZE>
+{
+        typedef _ATOMIC_UNDERLYING_TYPE _UnderlyingType;
+
+	static_assert(sizeof(_Ty) == _SPEC_SIZE, "Size mismatch");
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+	static_assert(sizeof(_Ty) + _ATOMIC_PADDING_BYTES_TO_4 == sizeof(_UnderlyingType), "Size mismatch");
+
+	// The following union casts between _Ty and _UnderlyingType for aliasing
+        typedef union _Union {
+		// Delete the default constructor to force explicitly choosing
+		// a constructor that constructs or does not construct the
+		// user type.
+		_Union() _NOEXCEPT = delete;
+		constexpr _Union(_Atomic_default_construct) _NOEXCEPT : _Val()
+		        { /* Empty */ }
+                constexpr _Union(_Atomic_dont_construct adc) _NOEXCEPT : _Val(adc)
+			{ /* Empty */ }
+		_Union(const _Union &) = delete;
+		constexpr _Union(_Ty _v) _NOEXCEPT
+		    : _Val(_v)
+		        { /* Empty */ }
+	  
+	        _UnderlyingType _My_ut_val;
+		struct _S {
+		    // _padded bytes can be uninitialized, which is ok because
+		    // _ATOMIC_PADDED_FUNC picks a compare-exchange with the
+		    // appropriate masking
+# ifdef __BIG_ENDIAN__
+		        _UnderlyingType :_ATOMIC_PADDING_BYTES_TO_4*8;
+			union _U {
+			    _Ty             		_Val;
+			    _ATOMIC_UNDERLYING_VAL_TYPE _My_aut_val;
+			    
+			    constexpr _U() _NOEXCEPT : _Val()
+				    { /* Empty */ }
+                            constexpr _U(_Atomic_dont_construct) _NOEXCEPT : _My_aut_val()
+				    { /* Empty */ }
+			    _U(const _U &) = delete;
+			    constexpr _U(_Ty _v) _NOEXCEPT
+				: _Val(_v)
+				    { /* Empty */ }
+			} _Val;
+# else
+			union _U {
+			    _Ty             		_Val;
+			    _ATOMIC_UNDERLYING_VAL_TYPE _My_aut_val;
+
+			    constexpr _U() _NOEXCEPT : _Val()
+				    { /* Empty */ }
+                            constexpr _U(_Atomic_dont_construct) _NOEXCEPT : _My_aut_val()
+				    { /* Empty */ }
+			    _U(const _U &) = delete;
+			    constexpr _U(_Ty _v) _NOEXCEPT
+				: _Val(_v)
+				    { /* Empty */ }
+			} _Val;
+			_UnderlyingType :_ATOMIC_PADDING_BYTES_TO_4*8;
+# endif
+			_S() _NOEXCEPT = default;
+                        constexpr _S(_Atomic_dont_construct adc) _NOEXCEPT : _Val(adc)
+				    { /* Empty */ }
+			_S(const _S &) = delete;
+			constexpr _S(_Ty _v) _NOEXCEPT
+			    : _Val(_v)
+				{ /* Empty */ }
+		      
+		} _Val;
+	} _TmpType;
+
+# define _My_val	_u._My_ut_val
+# define _Tmp2Ty(x)	x._Val._Val._Val
+# define _Tmp2Ut(x)	x._My_ut_val
+# define _Tmp2Aut(x)	x._Val._Val._My_aut_val
+# define _ATOMIC_FUNC_N _ATOMIC_PADDED_FUNC
+#else
+	static_assert(sizeof(_Ty) == sizeof(_UnderlyingType), "Size mismatch");
+
+	typedef union _Union {
+		// Delete the default constructor to force explicitly choosing
+		// a constructor that constructs or does not construct the
+		// user type.
+		_Union() _NOEXCEPT = delete;
+		constexpr _Union(_Atomic_default_construct) _NOEXCEPT : _Val()
+		        { /* Empty */ }
+                constexpr _Union(_Atomic_dont_construct) _NOEXCEPT : _My_ut_val()
+			{ /* Empty */ }
+		_Union(const _Union &) = delete;
+		constexpr _Union(_Ty _v) _NOEXCEPT
+		    : _Val(_v)
+		        { /* Empty */ }
+
+		_Ty		_Val;
+		_UnderlyingType	_My_ut_val;
+	} _TmpType;
+	
+# define _My_val	_u._My_ut_val
+# define _Tmp2Ty(x)	x._Val
+# define _Tmp2Ut(x)	x._My_ut_val
+# define _Tmp2Aut(x)	x._My_ut_val
+# define _ATOMIC_FUNC_N _ATOMIC_FUNC
+#endif
+
+	// Constructors
+        template <class _Dummy_dependent_ty = _Ty,
+                  class = typename enable_if<is_default_constructible<_Dummy_dependent_ty>::value>::type>
+	constexpr _Atomic_base_gen() _NOEXCEPT : _u(_Atomic_default_construct{})
+		{ /* Empty */ }
+	_Atomic_base_gen(const _Atomic_base_gen &other) = delete;
+	constexpr _Atomic_base_gen(_Atomic_dont_construct adc) : _u(adc)
+		{ /* Empty */ }
+	constexpr _Atomic_base_gen(_Ty _Val) _NOEXCEPT : _u(_Val)
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE)
+						  , _My_flag(0) 
+#endif
+	        { /* Empty */ }
+
+	// Assignment operators
+	_Atomic_base_gen& operator=(const _Atomic_base_gen&) volatile = delete;
+	_Atomic_base_gen& operator=(const _Atomic_base_gen&) = delete;
+  
+	_Inline _Ty operator=(_Ty _Value) volatile _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	_Inline _Ty operator=(_Ty _Value) _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	// Misc
+	_Inline bool is_lock_free() const volatile _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	_Inline bool is_lock_free() const _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	// Load, store, etc..
+	_Inline _Ty load(memory_order _Order = memory_order_seq_cst) const volatile _NOEXCEPT
+		{       // return value held in *this
+		_TmpType _Result(_Atomic_dont_construct{});
+		_Tmp2Ut(_Result) = (_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order));
+		return _Tmp2Ty(_Result);
+		}
+
+	_Inline _Ty load(memory_order _Order = memory_order_seq_cst) const _NOEXCEPT
+		{       // return value held in *this
+		_TmpType _Result(_Atomic_dont_construct{});
+		_Tmp2Ut(_Result) = (_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order));
+		return _Tmp2Ty(_Result);
+		}
+
+	_Inline void store(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+	        // _tmp is necessary for appropriate offset in padding case
+	        // _tmp is necessary for appropriate alignment in non-padding
+	        //      case
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Value;
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, _Tmp2Ut(_tmp), _Order);
+		}
+
+	_Inline void store(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+	        // _tmp is necessary for appropriate offset in padding case
+	        // _tmp is necessary for appropriate alignment in non-padding
+	        //      case
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Value;
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, _Tmp2Ut(_tmp), _Order);
+		}
+
+	// Exchange
+	_Inline _Ty exchange(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Value;
+		_Tmp2Ut(_tmp) = _ATOMIC_FUNC(_Atomic_exchange,
+							   (_UnderlyingType*)&this->_My_val, _Tmp2Ut(_tmp), _Order);
+		return _Tmp2Ty(_tmp);
+		}
+
+	_Inline _Ty exchange(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Value;
+		_Tmp2Ut(_tmp) = _ATOMIC_FUNC(_Atomic_exchange,
+							   (_UnderlyingType*)&this->_My_val, _Tmp2Ut(_tmp), _Order);
+		return _Tmp2Ty(_tmp);
+		}
+
+	// 4-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired, memory_order _Order1,
+					   memory_order _Order2) volatile _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_weak,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired, memory_order _Order1,
+					   memory_order _Order2) _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_weak,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	// 3-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired,
+				   memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+	        return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired,
+					   memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// 4-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order1, memory_order _Order2) volatile _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_strong,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order1, memory_order _Order2) _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp(_Atomic_dont_construct{});
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_strong,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+	        }
+
+	// 3-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline	bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// Conversion operators
+	_Inline operator _Ty() const volatile _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+	_Inline operator _Ty() const _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+private:
+	// Member variables
+	_Union _u;
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE)
+	mutable _Atomic_flag_t _My_flag;
+#endif
+};
+
+#undef _Tmp2Aut
+#undef _ATOMIC_FUNC_N
+#undef _My_val
+#undef _Tmp2Ty
+#undef _Tmp2Ut
+
+/* ----- */
+#undef _SPEC_SIZE
+#undef _ATOMIC_UNDERLYING_TYPE
+#undef _ATOMIC_UNDERLYING_VAL_TYPE
+#undef _IS_ATOMIC_LOCK_FREE
+#undef _ATOMIC_FUNC
+#undef _ATOMIC_PADDING_BYTES_TO_4
+#undef _ATOMIC_PADDED_FUNC

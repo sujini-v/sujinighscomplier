@@ -1,0 +1,4 @@
+target tr
+target th
+target rw cpsr 0x1d3
+target rw control 0x0025187c

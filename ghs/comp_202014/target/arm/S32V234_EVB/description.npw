@@ -1,0 +1,6 @@
+display_name="NXP S32V234-EVB"
+
+sub_tree {
+    "S32V234_EVB,m4".display_name="Cortex-M4"
+    "S32V234_EVB,m0".display_name="Cortex-M0"
+}

@@ -1,0 +1,4 @@
+#!build
+default:
+	options_file
+	:defines=__ghs_imx6_nitrogen6x

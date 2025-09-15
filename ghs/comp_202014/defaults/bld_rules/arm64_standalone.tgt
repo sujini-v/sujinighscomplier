@@ -1,0 +1,22 @@
+%if !defined(TARGET)
+%  define TARGET		arm64
+%endif
+%define C_DRIVER		ccarm64
+%define CXX_DRIVER		cxarm64
+%define ADA_DRIVER		acarm64
+
+%define SUPPORTS_LINKONCE       true
+%define ONLY_LARGE_VTBL_OFFSETS
+
+%include "arm64.bod"
+%include "standalone.bod"
+%include "ghs_filetypes.bod"
+
+Description {
+    target_cpu="arm64"
+    target_os="standalone"
+    cpu_display_name="ARM64"
+    os_display_name="Stand-alone"
+    default=true
+    docs="build_arm64"
+}

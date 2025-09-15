@@ -1,0 +1,9 @@
+#!gbuild
+macro DO_FHARD=true
+macro DO_FSINGLE=true
+macro DO_FLOATSINGLE=true
+macro HARDWARE_SQRT=true
+[Project]
+	-cpu=arm10
+	-interruptible_load_multiple
+../arm4/armlib.gpj	[Project]

@@ -1,0 +1,26 @@
+Fujitsu SK-MB9DF125 (Atlas-L)
+=============================
+
+Programming TC Flash and EE Flash
+---------------------------------
+The MULTI Fast Flash Programmer supports programming both TC and EE flash,
+though EE flash is not listed by default in the programmer bank list. Add the
+EE flash base address (0xb0440000 or 0xb04c0000) before programming EE flash.
+For more information, consult "Programming Flash Memory" in the "MULTI:
+Debugging" book.
+
+Using EE Flash
+--------------
+The default ROM program layouts put the entire progarm in TC flash and do not
+use EE flash.  If you want to use EE flash, modify the linker directives (.ld)
+file as needed. For information about linker directives files, see "The elxr
+Linker" in the "MULTI: Building Applications for Embedded ARM" book.
+
+Debugging ROM-to-RAM Programs
+-----------------------------
+When debugging a program linked with -layout=romdebug or -layout=romcopy
+that has been flashed to the target, you may need to run the MULTI command
+"rominithbp -setup" after reset. If you do not, software breakpoints and
+syscall emulation may not work.  For more information about this command, see
+"Breakpoint Command Reference" in the "MULTI: Debugging Command Reference"
+book.

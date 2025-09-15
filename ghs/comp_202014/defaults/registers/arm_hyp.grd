@@ -1,0 +1,16 @@
+# Hyp mode register definitions
+
+register {
+    SP_hyp   { address=17649  }
+    SPSR_hyp { address=17650; type="spsr_fiq_struct_bitfield" }
+    ELR_hyp  { address=17651  }
+
+    R13_hyp { access="synonym"; address="SP_hyp"; hide=true }
+}
+group {
+    HYP {
+	ln = "HYP Registers"
+	top_level_index = 80
+	register += { "SP_hyp", "SPSR_hyp", "ELR_hyp" }
+    }
+}

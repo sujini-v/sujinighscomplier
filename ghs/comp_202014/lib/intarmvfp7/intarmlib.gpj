@@ -1,0 +1,8 @@
+#!gbuild
+macro SUPPORT_VFP=true
+[Project]
+	-cpu=cortexr4
+	--no_hardware_divide
+	-arm_branch_self_errata
+	{!isdefined(GHS_DATATRACE)} -no_data_in_text
+../intarm4/intarmlib.gpj [Project]

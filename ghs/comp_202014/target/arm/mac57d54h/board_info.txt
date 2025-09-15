@@ -1,0 +1,45 @@
+Setting up your board
+=====================
+
+The included mpserv_standard.mbs setup script uses hooks and a MULTI variable
+$needs_setup to initialize your board as necessary. The first time you download
+code to your board, MULTI will reset your board and initialize peripherals
+(clocks, A5/IOP bringup, MMU, etc). On subsequent downloads, when the board is
+already set up, MULTI will perform only minimal trace-related setup. To
+override this at any point, set the $needs_setup=1 from the MULTI> prompt.
+Resetting the board using the debugger will also cause $needs_setup to be set
+to 1. 
+
+
+Tracing to ETB
+==============
+
+The MAC57D54H includes separate ETB buffers for the A5 and M4 cores. To direct
+trace to these buffers instead of the TPIU, select the corresponding option
+in the trace options dialog:
+
+  Address          Trace Sink
+  -------          ----------
+  0xc0011000,AP=1  Cortex-A5 ETB
+  0xe0042000,AP=3  Cortex-M4 ETB
+
+
+External Trace of 208-QFP-Packaged Devices
+==========================================
+
+MAC57D54H chips in 208 QFP packages include (external) trace support, but the
+pins used for trace are severly limited with respect to data rate. Because of
+this, the trace clock must be set slower for the Super Trace Probe to
+collect valid trace data. The included setup script checks for a 208 QFP
+pacakge and trace probe, and sets the trace clock accordingly: 10MHz for the
+208 package, and 80 MHz for others. See the pll0_tpiu_setup() function in
+mpserv_standard.mbs for details. 
+
+
+Trace Triggers
+==============
+
+The MAC57D54H CPU does not provide a way to connect the ETM trigger output to
+either the ETB or TPIU trigger input. This means that it is possible to set
+a trigger and it will show up in the trace list but it will not notify the
+trace tools to stop capturing or download trace.

@@ -1,0 +1,142 @@
+.text
+.section ".vectors","ax"
+
+.need ExceptionVectors
+
+__ghsalwaysimport_ExceptionVectors::
+ExceptionVectors::
+    b ResetException
+    b UndefinedInstException
+    b SoftwareInterruptException
+    b PrefetchAbortException
+    b DataAbortException
+    b ReservedException
+    b IRQException
+    b FIQException
+.endf ExceptionVectors
+
+// If defined, __ghs_rom_start is the entry point we should use.  Otherwise,
+// use _start
+.weak __ghs_rom_start
+ResetException::
+    //// Initialize GPRs //////////////////////////////////////////////////////
+    // The reset values of the registers on each CPU is undefined.  Initialize
+    // them here, so an otherwise uninitialized use of these registers can not
+    // cause a compare error.
+    mov r0, 0
+    mov r1, 0
+    mov r2, 0
+    mov r3, 0
+    mov r4, 0
+    mov r5, 0
+    mov r6, 0
+    mov r7, 0
+    mov r8, 0
+    mov r9, 0
+    mov r10, 0
+    mov r11, 0
+    mov r12, 0
+    ldr sp, =__ghsend_stack
+    mov lr, 0
+
+    // Initialized banked registers.  A complete appllication will want to
+    // intitialize the banked SP registers more thoughtfully.
+    cps FIQ 
+    mov r8, 0
+    mov r9, 0
+    mov r10, 0
+    mov r11, 0
+    mov r12, 0
+    mov sp, 0
+    mov lr, 0
+
+    cps IRQ
+    mov sp, 0
+    mov lr, 0
+
+    cps Abort
+    mov sp, 0
+    mov lr, 0
+
+    cps Undefined
+    mov sp, 0
+    mov lr, 0
+
+    cps System 
+    mov sp, 0
+    mov lr, 0
+
+    cps Supervisor
+    ///////////////////////////////////////////////////////////////////////////
+
+    #if defined(__VFP)
+    //// Enable access to VFP and initialize VFP registers ////////////////////
+    // Set CPACR.CP10, .CP11 to allow supervisor access to VFP
+    mrc p15, 0, r0, c1, c0, 2
+    orr r0, r0, 0x00500000
+    mcr p15, 0, r0, c1, c0, 2
+    
+    // Set FPEXC.EN
+    vmrs r0, fpexc
+    orr r0, r0, 0x40000000
+    vmsr fpexc, r0
+    mov r0, 0
+
+    vmov d0,  r0, r1
+    vmov d1,  r0, r1
+    vmov d2,  r0, r1
+    vmov d3,  r0, r1
+    vmov d4,  r0, r1
+    vmov d5,  r0, r1
+    vmov d6,  r0, r1
+    vmov d7,  r0, r1
+    vmov d8,  r0, r1
+    vmov d9,  r0, r1
+    vmov d10, r0, r1
+    vmov d11, r0, r1
+    vmov d12, r0, r1
+    vmov d13, r0, r1
+    vmov d14, r0, r1
+    vmov d15, r0, r1
+    #endif
+
+    ldr lr, =__ghs_rom_start
+    cmp lr, 0
+    ldreq lr, =_start
+    bx lr
+.endf ResetException
+
+UndefinedInstException::
+    b .
+.endf  UndefinedInstException
+
+SoftwareInterruptException::
+    b .
+.endf SoftwareInterruptException
+
+PrefetchAbortException::
+    b .
+.endf PrefetchAbortException
+
+DataAbortException::
+    b .
+.endf DataAbortException
+
+ReservedException::
+    b .
+.endf ReservedException
+
+IRQException::
+    b .
+.endf IRQException
+
+FIQException::
+    b .
+.endf FIQException
+
+__ghs_alwaysimport_memory_init::
+__ghs_board_memory_init::
+	.need ExceptionVectors
+	ret
+.endf __ghs_board_memory_init
+.scall __ghs_board_memory_init, __leaf__

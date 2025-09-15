@@ -1,0 +1,10 @@
+#!build
+default:
+	nobuild
+	:arm_cputype=arm7tm
+	:arm_thumb=thumb_thumb_lib
+	:processor=arm
+	:configuration=longlong
+	:buildrevision=c2000
+	:assembler.name=oasarm
+	:xswitches=-Zghsnewasm

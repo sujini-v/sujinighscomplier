@@ -1,0 +1,17 @@
+
+%include "../standalone.npw"
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"	
+    mpserv.enabled=true
+
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+}
+
+
+component.editor_xref_demo.disabled = true
+component.demo_pathanalyzer_advanced.disabled = true
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"

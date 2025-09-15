@@ -1,0 +1,2 @@
+This board has only 8 KiB of memory, so -Osize and -delete are enabled by
+default for this BSP.  Add the desired -O option and -no_delete to override.

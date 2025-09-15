@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/MB9EF126/standalone
+        :defines=__ghs_board_is_sk_mb9ef120
+	:arm_cputype=cortexr4

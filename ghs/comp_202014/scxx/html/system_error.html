@@ -1,0 +1,729 @@
+<HTML><HEAD><TITLE>&lt;system_error&gt;</TITLE></HEAD><BODY>
+
+<H1><A NAME="&lt;system_error&gt;"><CODE>&lt;system_error&gt;</CODE></A></H1>
+
+<P>[added with C++11]</P><HR>
+
+<P><B><CODE><A HREF="#errc">errc</A>
+&#183; <A HREF="#error_code">error_code</A>
+&#183; <A HREF="#error_category">error_category</A>
+&#183; <A HREF="#error_condition">error_condition</A>
+&#183; <A HREF="#hash">hash</A>
+&#183; <A HREF="#generic_category">generic_category</A>
+&#183; <A HREF="#is_error_code_enum">is_error_code_enum</A>
+&#183; <A HREF="#is_error_condition_enum">is_error_condition_enum</A>
+&#183; <A HREF="#make_error_code">make_error_code</A>
+&#183; <A HREF="#make_error_condition">make_error_condition</A>
+&#183; <A HREF="#system_category">system_category</A>
+&#183; <A HREF="#system_error">system_error</A>
+</CODE></B></P>
+
+<P><B><CODE><A HREF="#operator==">operator==</A>
+&#183; <A HREF="#operator!=">operator!=</A>
+</CODE></B></P>
+
+<P><B><CODE><A HREF="#address_family_not_supported">address_family_not_supported</A>
+&#183; <A HREF="#address_in_use">address_in_use</A>
+&#183; <A HREF="#address_not_available">address_not_available</A>
+&#183; <A HREF="#already_connected">already_connected</A>
+&#183; <A HREF="#argument_list_too_long">argument_list_too_long</A>
+&#183; <A HREF="#argument_out_of_domain">argument_out_of_domain</A>
+&#183; <A HREF="#bad_address">bad_address</A>
+&#183; <A HREF="#bad_file_descriptor">bad_file_descriptor</A>
+&#183; <A HREF="#bad_message">bad_message</A>
+&#183; <A HREF="#broken_pipe">broken_pipe</A>
+&#183; <A HREF="#connection_aborted">connection_aborted</A>
+&#183; <A HREF="#connection_already_in_progress">connection_already_in_progress</A>
+&#183; <A HREF="#connection_refused">connection_refused</A>
+&#183; <A HREF="#connection_reset">connection_reset</A>
+&#183; <A HREF="#cross_device_link">cross_device_link</A>
+&#183; <A HREF="#destination_address_required">destination_address_required</A>
+&#183; <A HREF="#device_or_resource_busy">device_or_resource_busy</A>
+&#183; <A HREF="#directory_not_empty">directory_not_empty</A>
+&#183; <A HREF="#executable_format_error">executable_format_error</A>
+&#183; <A HREF="#file_exists">file_exists</A>
+&#183; <A HREF="#file_too_large">file_too_large</A>
+&#183; <A HREF="#filename_too_long">filename_too_long</A>
+&#183; <A HREF="#function_not_supported">function_not_supported</A>
+&#183; <A HREF="#host_unreachable">host_unreachable</A>
+&#183; <A HREF="#identifier_removed">identifier_removed</A>
+&#183; <A HREF="#illegal_byte_sequence">illegal_byte_sequence</A>
+&#183; <A HREF="#inappropriate_io_control_operation">inappropriate_io_control_operation</A>
+&#183; <A HREF="#interrupted">interrupted</A>
+&#183; <A HREF="#invalid_argument">invalid_argument</A>
+&#183; <A HREF="#invalid_seek">invalid_seek</A>
+&#183; <A HREF="#io_error">io_error</A>
+&#183; <A HREF="#is_a_directory">is_a_directory</A>
+&#183; <A HREF="#message_size">message_size</A>
+&#183; <A HREF="#network_down">network_down</A>
+&#183; <A HREF="#network_reset">network_reset</A>
+&#183; <A HREF="#network_unreachable">network_unreachable</A>
+&#183; <A HREF="#no_buffer_space">no_buffer_space</A>
+&#183; <A HREF="#no_child_process">no_child_process</A>
+&#183; <A HREF="#no_link">no_link</A>
+&#183; <A HREF="#no_lock_available">no_lock_available</A>
+&#183; <A HREF="#no_message_available">no_message_available</A>
+&#183; <A HREF="#no_message">no_message</A>
+&#183; <A HREF="#no_protocol_option">no_protocol_option</A>
+&#183; <A HREF="#no_space_on_device">no_space_on_device</A>
+&#183; <A HREF="#no_stream_resources">no_stream_resources</A>
+&#183; <A HREF="#no_such_device_or_address">no_such_device_or_address</A>
+&#183; <A HREF="#no_such_device">no_such_device</A>
+&#183; <A HREF="#no_such_file_or_directory">no_such_file_or_directory</A>
+&#183; <A HREF="#no_such_process">no_such_process</A>
+&#183; <A HREF="#not_a_directory">not_a_directory</A>
+&#183; <A HREF="#not_a_socket">not_a_socket</A>
+&#183; <A HREF="#not_a_stream">not_a_stream</A>
+&#183; <A HREF="#not_connected">not_connected</A>
+&#183; <A HREF="#not_enough_memory">not_enough_memory</A>
+&#183; <A HREF="#not_supported">not_supported</A>
+&#183; <A HREF="#operation_canceled">operation_canceled</A>
+&#183; <A HREF="#operation_in_progress">operation_in_progress</A>
+&#183; <A HREF="#operation_not_permitted">operation_not_permitted</A>
+&#183; <A HREF="#operation_not_supported">operation_not_supported</A>
+&#183; <A HREF="#operation_would_block">operation_would_block</A>
+&#183; <A HREF="#owner_dead">owner_dead</A>
+&#183; <A HREF="#permission_denied">permission_denied</A>
+&#183; <A HREF="#protocol_error">protocol_error</A>
+&#183; <A HREF="#protocol_not_supported">protocol_not_supported</A>
+&#183; <A HREF="#read_only_file_system">read_only_file_system</A>
+&#183; <A HREF="#resource_deadlock_would_occur">resource_deadlock_would_occur</A>
+&#183; <A HREF="#resource_unavailable_try_again">resource_unavailable_try_again</A>
+&#183; <A HREF="#result_out_of_range">result_out_of_range</A>
+&#183; <A HREF="#state_not_recoverable">state_not_recoverable</A>
+&#183; <A HREF="#stream_timeout">stream_timeout</A>
+&#183; <A HREF="#text_file_busy">text_file_busy</A>
+&#183; <A HREF="#timed_out">timed_out</A>
+&#183; <A HREF="#too_many_files_open_in_system">too_many_files_open_in_system</A>
+&#183; <A HREF="#too_many_files_open">too_many_files_open</A>
+&#183; <A HREF="#too_many_links">too_many_links</A>
+&#183; <A HREF="#too_many_symbolic_link_levels">too_many_symbolic_link_levels</A>
+&#183; <A HREF="#value_too_large">value_too_large</A>
+&#183; <A HREF="#wrong_protocol_type">wrong_protocol_type</A>
+</CODE></B></P>
+
+<HR>
+
+<P>Include the header <B><CODE>&lt;system_error&gt;</CODE></B> to define
+the exception class <CODE>system_error</CODE> and related templates
+for processing low-level system errors.</P>
+
+<PRE>namespace std {
+    // TYPES
+enum class <B><A HREF="#errc">errc</A></B>;
+
+class <B><A HREF="#error_code">error_code</A></B>;
+class <B><A HREF="#error_condition">error_condition</A></B>;
+class <B><A HREF="#error_category">error_category</A></B>;
+class <B><A HREF="#system_error">system_error</A></B>;
+
+template&lt;Enum&gt;
+    class <B><A HREF="#is_error_code_enum">is_error_code_enum</A></B>;
+template&lt;Enum&gt;
+    class <B><A HREF="#is_error_condition_enum">is_error_condition_enum</A></B>;
+
+template&lt;&gt;
+    struct <B><A HREF="#hash">hash</A>&lt;error_code&gt;</B>
+        : public <A HREF="functio2.html#unary_function">unary_function</A>&lt;bitset&lt;Bits&gt;, size_t&gt; {
+    size_t <B>operator()</B>(error_code val) const;
+    };
+    // FUNCTIONS
+const error_category&amp; <B><A HREF="#generic_category">generic_category</A></B>() noexcept;
+const error_category&amp; <B><A HREF="#system_category">system_category</A></B>() noexcept;
+
+bool <B><A HREF="#operator==">operator==</A></B>(const error_code&amp; left, const error_condition&amp; right) noexcept;
+bool <B><A HREF="#operator==">operator==</A></B>(const error_condition&amp; left, const error_code&amp; right) noexcept;
+bool <B><A HREF="#operator!=">operator!=</A></B>(const error_code&amp; left, const error_condition&amp; right) noexcept;
+bool <B><A HREF="#operator!=">operator!=</A></B>(const error_condition&amp; left, const error_code&amp; right) noexcept;
+
+error_code <B><A HREF="#make_error_code">make_error_code</A></B>(errc errval) noexcept;
+error_condition <B><A HREF="#make_error_condition">make_error_condition</A></B>(errc errval) noexcept;
+
+template&lt;class Elem,
+    class Traits&gt;
+    basic_ostream&lt;Elem, Traits&gt;&amp;
+        <B><A HREF="#operator&lt;&lt;">operator&lt;&lt;</A></B>(basic_ostream&lt;Elem, Traits&gt;&amp; ostr,
+            const error_code&amp; code);
+}  // namespace std</PRE>
+
+<H2><CODE><A NAME="errc">errc</A></CODE></H2>
+
+<PRE>enum class <B>errc</B> {
+    <B><A NAME="address_family_not_supported">address_family_not_supported</A></B> = EAFNOSUPPORT,
+    <B><A NAME="address_in_use">address_in_use</A></B> = EADDRINUSE,
+    <B><A NAME="address_not_available">address_not_available</A></B> = EADDRNOTAVAIL,
+    <B><A NAME="already_connected">already_connected</A></B> = EISCONN,
+    <B><A NAME="argument_list_too_long">argument_list_too_long</A></B> = E2BIG,
+    <B><A NAME="argument_out_of_domain">argument_out_of_domain</A></B> = EDOM,
+    <B><A NAME="bad_address">bad_address</A></B> = EFAULT,
+    <B><A NAME="bad_file_descriptor">bad_file_descriptor</A></B> = EBADF,
+    <B><A NAME="bad_message">bad_message</A></B> = EBADMSG,
+    <B><A NAME="broken_pipe">broken_pipe</A></B> = EPIPE,
+    <B><A NAME="connection_aborted">connection_aborted</A></B> = ECONNABORTED,
+    <B><A NAME="connection_already_in_progress">connection_already_in_progress</A></B> = EALREADY,
+    <B><A NAME="connection_refused">connection_refused</A></B> = ECONNREFUSED,
+    <B><A NAME="connection_reset">connection_reset</A></B> = ECONNRESET,
+    <B><A NAME="cross_device_link">cross_device_link</A></B> = EXDEV,
+    <B><A NAME="destination_address_required">destination_address_required</A></B> = EDESTADDRREQ,
+    <B><A NAME="device_or_resource_busy">device_or_resource_busy</A></B> = EBUSY,
+    <B><A NAME="directory_not_empty">directory_not_empty</A></B> = ENOTEMPTY,
+    <B><A NAME="executable_format_error">executable_format_error</A></B> = ENOEXEC,
+    <B><A NAME="file_exists">file_exists</A></B> = EEXIST,
+    <B><A NAME="file_too_large">file_too_large</A></B> = EFBIG,
+    <B><A NAME="filename_too_long">filename_too_long</A></B> = ENAMETOOLONG,
+    <B><A NAME="function_not_supported">function_not_supported</A></B> = ENOSYS,
+    <B><A NAME="host_unreachable">host_unreachable</A></B> = EHOSTUNREACH,
+    <B><A NAME="identifier_removed">identifier_removed</A></B> = EIDRM,
+    <B><A NAME="illegal_byte_sequence">illegal_byte_sequence</A></B> = EILSEQ,
+    <B><A NAME="inappropriate_io_control_operation">inappropriate_io_control_operation</A></B> = ENOTTY,
+    <B><A NAME="interrupted">interrupted</A></B> = EINTR,
+    <B><A NAME="invalid_argument">invalid_argument</A></B> = EINVAL,
+    <B><A NAME="invalid_seek">invalid_seek</A></B> = ESPIPE,
+    <B><A NAME="io_error">io_error</A></B> = EIO,
+    <B><A NAME="is_a_directory">is_a_directory</A></B> = EISDIR,
+    <B><A NAME="message_size">message_size</A></B> = EMSGSIZE,
+    <B><A NAME="network_down">network_down</A></B> = ENETDOWN,
+    <B><A NAME="network_reset">network_reset</A></B> = ENETRESET,
+    <B><A NAME="network_unreachable">network_unreachable</A></B> = ENETUNREACH,
+    <B><A NAME="no_buffer_space">no_buffer_space</A></B> = ENOBUFS,
+    <B><A NAME="no_child_process">no_child_process</A></B> = ECHILD,
+    <B><A NAME="no_link">no_link</A></B> = ENOLINK,
+    <B><A NAME="no_lock_available">no_lock_available</A></B> = ENOLCK,
+    <B><A NAME="no_message_available">no_message_available</A></B> = ENODATA,
+    <B><A NAME="no_message">no_message</A></B> = ENOMSG,
+    <B><A NAME="no_protocol_option">no_protocol_option</A></B> = ENOPROTOOPT,
+    <B><A NAME="no_space_on_device">no_space_on_device</A></B> = ENOSPC,
+    <B><A NAME="no_stream_resources">no_stream_resources</A></B> = ENOSR,
+    <B><A NAME="no_such_device_or_address">no_such_device_or_address</A></B> = ENXIO,
+    <B><A NAME="no_such_device">no_such_device</A></B> = ENODEV,
+    <B><A NAME="no_such_file_or_directory">no_such_file_or_directory</A></B> = ENOENT,
+    <B><A NAME="no_such_process">no_such_process</A></B> = ESRCH,
+    <B><A NAME="not_a_directory">not_a_directory</A></B> = ENOTDIR,
+    <B><A NAME="not_a_socket">not_a_socket</A></B> = ENOTSOCK,
+    <B><A NAME="not_a_stream">not_a_stream</A></B> = ENOSTR,
+    <B><A NAME="not_connected">not_connected</A></B> = ENOTCONN,
+    <B><A NAME="not_enough_memory">not_enough_memory</A></B> = ENOMEM,
+    <B><A NAME="not_supported">not_supported</A></B> = ENOTSUP,
+    <B><A NAME="operation_canceled">operation_canceled</A></B> = ECANCELED,
+    <B><A NAME="operation_in_progress">operation_in_progress</A></B> = EINPROGRESS,
+    <B><A NAME="operation_not_permitted">operation_not_permitted</A></B> = EPERM,
+    <B><A NAME="operation_not_supported">operation_not_supported</A></B> = EOPNOTSUPP,
+    <B><A NAME="operation_would_block">operation_would_block</A></B> = EWOULDBLOCK,
+    <B><A NAME="owner_dead">owner_dead</A></B> = EOWNERDEAD,
+    <B><A NAME="permission_denied">permission_denied</A></B> = EACCES,
+    <B><A NAME="protocol_error">protocol_error</A></B> = EPROTO,
+    <B><A NAME="protocol_not_supported">protocol_not_supported</A></B> = EPROTONOSUPPORT,
+    <B><A NAME="read_only_file_system">read_only_file_system</A></B> = EROFS,
+    <B><A NAME="resource_deadlock_would_occur">resource_deadlock_would_occur</A></B> = EDEADLK,
+    <B><A NAME="resource_unavailable_try_again">resource_unavailable_try_again</A></B> = EAGAIN,
+    <B><A NAME="result_out_of_range">result_out_of_range</A></B> = ERANGE,
+    <B><A NAME="state_not_recoverable">state_not_recoverable</A></B> = ENOTRECOVERABLE,
+    <B><A NAME="stream_timeout">stream_timeout</A></B> = ETIME,
+    <B><A NAME="text_file_busy">text_file_busy</A></B> = ETXTBSY,
+    <B><A NAME="timed_out">timed_out</A></B> = ETIMEDOUT,
+    <B><A NAME="too_many_files_open_in_system">too_many_files_open_in_system</A></B> = ENFILE,
+    <B><A NAME="too_many_files_open">too_many_files_open</A></B> = EMFILE,
+    <B><A NAME="too_many_links">too_many_links</A></B> = EMLINK,
+    <B><A NAME="too_many_symbolic_link_levels">too_many_symbolic_link_levels</A></B> = ELOOP,
+    <B><A NAME="value_too_large">value_too_large</A></B> = EOVERFLOW,
+    <B><A NAME="wrong_protocol_type">wrong_protocol_type</A></B> = EPROTOTYPE,
+    };</PRE>
+
+<P>The scoped enumeration supplies symbolic names for all the error-code
+macros defined by Posix in <CODE>&lt;errno.h&gt;</CODE>.</P>
+
+<H2><CODE><A NAME="error_category">error_category</A></CODE></H2>
+
+<PRE>class <B>error_category</B> {
+public:
+    <B>error_category</B>();
+    virtual ~<B>error_category</B>() noexcept;
+
+    virtual const char *<B><A HREF="#error_category::name">name</A></B>() const noexcept = 0;
+    virtual string <B><A HREF="#error_category::message">message</A></B>(int val) const = 0;
+
+    virtual error_condition 
+        <B><A HREF="#error_category::default_error_condition">default_error_condition</A></B>(int errval) const noexcept;
+    virtual bool <B><A HREF="#error_category::equivalent">equivalent</A></B>(int errval,
+        const error_condition&amp; code) const noexcept;
+    virtual bool <B><A HREF="#error_category::equivalent">equivalent</A></B>(const error_code&amp; code,
+        int errval) const noexcept;
+
+    bool <B><A HREF="#error_category::operator==">operator==</A></B>(const error_category&amp; right) const noexcept;
+    bool <B><A HREF="#error_category::operator!=">operator!=</A></B>(const error_category&amp; right) const noexcept;
+    bool <B><A HREF="#error_category::operator&lt;">operator&lt;</A></B>(const error_category&amp; right) const noexcept;
+
+    error_category(const error_category&amp;) = delete;
+    error_category&amp; operator=(const error_category&amp;) = delete;
+    };</PRE>
+
+<P>The abstract class is the common base for objects that characterize a
+<B><A NAME="category of error codes">category of error codes</A></B>.
+Two such objects are predefined, one for the
+<B><A NAME="generic category">generic category</A></B> and one for the
+<B><A NAME="system category">system category</A></B>.</P>
+
+<H3><CODE><A NAME="error_category::default_error_condition">error_category::default_error_condition</A></CODE></H3>
+
+<PRE>virtual error_condition
+    <B>default_error_condition</B>(int errval) const noexcept;</PRE>
+
+<P>The member function returns
+<CODE><A HREF="#error_condition">error_condition</A>(errval, *this)</CODE>.
+For the <A HREF="#system category">system category</A> class,
+if <CODE>errval</CODE> corresponds to a Posix code,
+the function returns
+<CODE>error_condition(errval,
+<A HREF="#generic_category">generic_category</A>())</CODE>.
+Otherwise, it returns
+<CODE>error_condition(errval,
+<A HREF="#system_category">system_category</A>())</CODE>.</P>
+
+<H3><CODE><A NAME="error_category::equivalent">error_category::equivalent</A></CODE></H3>
+
+<PRE>virtual bool <B>equivalent</B>(int errval,
+    const error_condition&amp; code) const noexcept;
+virtual bool <B>equivalent</B>(const error_code&amp; code,
+    int errval) const noexcept;</PRE>
+
+<P>The member functions return
+<CODE>*this == code.category() &amp;&amp; code.value() == errval</CODE>.</P>
+
+<H3><CODE><A NAME="error_category::error_category">error_category::error_category</A></CODE></H3>
+
+<PRE><B>error_category</B>() noexcept;</PRE>
+
+<P>The default constructor does nothing.</P>
+
+<H3><CODE><A NAME="error_category::message">error_category::message</A></CODE></H3>
+
+<PRE>virtual string <B>message</B>(int val) const = 0;</PRE>
+
+<P>The virtual function returns a description of the error code
+<CODE>val</CODE> for the category.</P>
+
+<H3><CODE><A NAME="error_category::name">error_category::name</A></CODE></H3>
+
+<PRE>virtual const char *<B>name</B>() const noexcept = 0;</PRE>
+
+<P>The virtual function returns the name of the category as an NTBS.
+For the <A HREF="#generic category">generic category</A> class,
+the function returns a pointer to the NTBS <CODE>"generic"</CODE>.
+For the <A HREF="#system category">system category</A> class,
+the function returns a pointer to the NTBS <CODE>"system"</CODE>.</P>
+
+<H3><CODE><A NAME="error_category::operator==">error_category::operator==</A></CODE></H3>
+
+<PRE>bool <B>operator==</B>(const error_category&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>this == &amp;right</CODE>.</P>
+
+<H3><CODE><A NAME="error_category::operator!=">error_category::operator!=</A></CODE></H3>
+
+<PRE>bool <B>operator!=</B>(const error_category&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>(!*this == right)</CODE>.</P>
+
+<H3><CODE><A NAME="error_category::operator&lt;">error_category::operator&lt;</A></CODE></H3>
+
+<PRE>bool <B>operator&lt;</B>(const error_category&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>this &lt; &amp;right</CODE>.</P>
+
+<H2><CODE><A NAME="error_code">error_code</A></CODE></H2>
+
+<PRE>class <B>error_code</B> {
+public:
+    <B><A HREF="#error_code::error_code">error_code</A></B>() noexcept;
+    <B><A HREF="#error_code::error_code">error_code</A></B>(int val, const error_category&amp; cat) noexcept;
+    template&lt;class Enum&gt;
+        <B><A HREF="#error_code::error_code">error_code</A></B>(Enum error) noexcept;
+
+    void <B><A HREF="#error_code::assign">assign</A></B>(int val, const error_category&amp; cat) noexcept;
+    template&lt;class Enum&gt;
+        error_code&amp; <B><A HREF="#error_code::operator=">operator=</A></B>(Enum error) noexcept;
+    void <B><A HREF="#error_code::clear">clear</A></B>() noexcept;
+
+    int <B><A HREF="#error_code::value">value</A></B>() const noexcept;
+    const error_category&amp; <B><A HREF="#error_code::category">category</A></B>() const noexcept;
+    error_condition <B><A HREF="#error_code::default_error_condition">default_error_condition</A></B>() const noexcept;
+    string <B><A HREF="#error_code::message">message</A></B>() const;
+    explicit <B><A HREF="#error_code::operator bool">operator bool</A></B>() const noexcept;
+
+    bool <B><A HREF="#error_code::operator==">operator==</A></B>(const error_code&amp; right) const noexcept;
+    bool <B><A HREF="#error_code::operator!=">operator!=</A></B>(const error_code&amp; right) const noexcept;
+    bool <B><A HREF="#error_code::operator&lt;">operator&lt;</A></B>(const error_code&amp; right) const noexcept;
+    };</PRE>
+
+<P>The class stores an error code value and a pointer to an object that
+characterizes a
+<A HREF="#category of error codes">category of error codes</A>
+to characterize a reported low-level system error.</P>
+
+<H3><A NAME="error_code::assign"><CODE>error_code::assign</CODE></A></H3>
+
+<PRE>void <B>assign</B>(int val, const error_category&amp; cat) noexcept;</PRE>
+
+<P>The member function stores <CODE>val</CODE> as the error code value
+and a pointer to <CODE>cat</CODE>.</P>
+
+<H3><A NAME="error_code::category"><CODE>error_code::category</CODE></A></H3>
+
+<PRE>const error_category&amp; <B>category</B>() const noexcept;</PRE>
+
+<P>The member function returns a reference to the stored category.</P>
+
+<H3><A NAME="error_code::clear"><CODE>error_code::clear</CODE></A></H3>
+
+<PRE><B>clear</B>() noexcept;</PRE>
+
+<P>The member function stores a zero error code value and a pointer to the
+<CODE><A HREF="#system category">system category</A></CODE>.</P>
+
+<H3><A NAME="error_code::default_error_condition"><CODE>error_code::default_error_condition</CODE></A></H3>
+
+<PRE>error_condition <B>default_error_condition</B>() const noexcept;</PRE>
+
+<P>The member function returns
+<CODE><A HREF="#error_code::category">category</A>().
+<A HREF="#error_category::default_error_condition">default_error_condition</A>(
+<A HREF="#error_code::value">value</A>())</CODE>.</P>
+
+<H3><A NAME="error_code::error_code"><CODE>error_code::error_code</CODE></A></H3>
+
+<PRE><B>error_code</B>() noexcept;
+<B>error_code</B>(int val, const error_category&amp; cat) noexcept;
+template&lt;class Enum&gt;
+    <B>error_code</B>(Enum error) noexcept;</PRE>
+
+<P>The first constructor stores a zero error code value and a pointer to the
+<CODE><A HREF="#system category">system category</A></CODE>.</P>
+
+<P>The second constructor stores <CODE>val</CODE> as the error code value
+and a pointer to <CODE>cat</CODE>.</P>
+
+<P>The third constructor assigns
+<CODE><A HREF="#make_error_code">make_error_code</A>(error)</CODE>
+to <CODE>*this</CODE>.
+Unless <CODE>is_error_code_enum&lt;Enum&gt;</CODE>
+<A HREF="typetrait.html#holds true">holds true</A>,
+the constructor does not participate in overload resolution.</P>
+
+<H3><A NAME="error_code::message"><CODE>error_code::message</CODE></A></H3>
+
+<PRE>string <B>message</B>() const noexcept;</PRE>
+
+<P>The member function returns
+<CODE><A HREF="#error_code::category">category</A>().
+<A HREF="#error_category::message">message</A>(
+<A HREF="#error_code::value">value</A>())</CODE>.</P>
+
+<H3><A NAME="error_code::operator bool"><CODE>error_code::operator bool</CODE></A></H3>
+
+<PRE>explicit <B>operator bool</B>() const noexcept;</PRE>
+
+<P>The operator returns a value convertible to <CODE>true</CODE> only if
+<CODE><A HREF="#error_code::value">value</A>() != 0</CODE>.
+The return type is convertible only to <CODE>bool</CODE>,
+not to <CODE>void *</CODE> or other known scalar type.</P>
+
+<H3><A NAME="error_code::operator="><CODE>error_code::operator=</CODE></A></H3>
+
+<PRE>template&lt;class Enum&gt;
+    error_code&amp; <B>operator=</B>(Enum error) noexcept;</PRE>
+
+<P>The member operator assigns
+<CODE><A HREF="#make_error_code">make_error_code</A>(error)</CODE>
+to <CODE>*this</CODE>.
+It returns <CODE>*this</CODE>.
+Unless <CODE>is_error_code_enum&lt;Enum&gt;</CODE>
+<A HREF="typetrait.html#holds true">holds true</A>,
+the operator does not participate in overload resolution.</P>
+
+<H3><A NAME="error_code::operator=="><CODE>error_code::operator==</CODE></A></H3>
+
+<PRE>bool <B>operator==</B>(const error_code&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>category() == right.category()
+&amp;&amp; value == right.value()</CODE>.</P>
+
+<H3><A NAME="error_code::operator!="><CODE>error_code::operator!=</CODE></A></H3>
+
+<PRE>bool <B>operator!=</B>(const error_code&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>!(*this == right)</CODE>.</P>
+
+<H3><A NAME="error_code::operator&lt;"><CODE>error_code::operator&lt;</CODE></A></H3>
+
+<PRE>bool <B>operator&lt;</B>(const error_code&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>category() &lt; right.category()
+|| category() == right.category()
+&amp;&amp; value &lt; right.value()</CODE>.</P>
+
+<H3><A NAME="error_code::value"><CODE>error_code::value</CODE></A></H3>
+
+<PRE>int <B>value</B>() const noexcept;</PRE>
+
+<P>The member function returns the stored error code value.</P>
+
+<H2><CODE><A NAME="error_condition">error_condition</A></CODE></H2>
+
+<PRE>class <B>error_condition</B> {
+public:
+    <B><A HREF="#error_condition::error_condition">error_condition</A></B>() noexcept;
+    <B><A HREF="#error_condition::error_condition">error_condition</A></B>(int val, const error_category&amp; cat) noexcept;
+    template&lt;class Enum&gt;
+        <B><A HREF="#error_condition::error_condition">error_condition</A></B>(Enum error) noexcept;
+
+    void <B><A HREF="#error_condition::assign">assign</A></B>(int val, const error_category&amp; cat) noexcept;
+    template&lt;class Enum&gt;
+        error_condition&amp; <B><A HREF="#error_condition::operator=">operator=</A></B>(Enum error) noexcept;
+    void <B><A HREF="#error_condition::clear">clear</A></B>();
+
+    int <B><A HREF="#error_condition::value">value</A></B>() const noexcept;
+    const error_category&amp; <B><A HREF="#error_condition::category">category</A></B>() const noexcept;
+    string <B><A HREF="#error_condition::message">message</A></B>() const;
+    explicit <B><A HREF="#error_condition::operator bool">operator bool</A></B>() const noexcept;
+
+    bool <B><A HREF="#error_condition::operator==">operator==</A></B>(const error_condition&amp; right) const noexcept;
+    bool <B><A HREF="#error_condition::operator!=">operator!=</A></B>(const error_condition&amp; right) const noexcept;
+    bool <B><A HREF="#error_condition::operator&lt;">operator&lt;</A></B>(const error_condition&amp; right) const noexcept;
+    };</PRE>
+
+<P>The class stores an error code value and a pointer to an object that
+characterizes a
+<A HREF="#category of error codes">category of error codes</A>
+to characterize a reported user-defined error.</P>
+
+<H3><A NAME="error_condition::assign"><CODE>error_condition::assign</CODE></A></H3>
+
+<PRE>void <B>assign</B>(int val, const error_category&amp; cat) noexcept;</PRE>
+
+<P>The member function stores <CODE>val</CODE> as the error code value
+and a pointer to <CODE>cat</CODE>.</P>
+
+<H3><A NAME="error_condition::category"><CODE>error_condition::category</CODE></A></H3>
+
+<PRE>const error_category&amp; <B>category</B>() const noexcept;</PRE>
+
+<P>The member function returns a reference to the stored category.</P>
+
+<H3><A NAME="error_condition::clear"><CODE>error_condition::clear</CODE></A></H3>
+
+<PRE><B>clear</B>() noexcept;</PRE>
+
+<P>The member function stores a zero error code value and a pointer to the
+<CODE><A HREF="#generic category">generic category</A></CODE>.</P>
+
+<H3><A NAME="error_condition::error_condition"><CODE>error_condition::error_condition</CODE></A></H3>
+
+<PRE><B>error_condition</B>() noexcept;
+<B>error_condition</B>(int val, const error_category&amp; cat) noexcept;
+template&lt;class Enum&gt;
+    <B>error_condition</B>(Enum error) noexcept;</PRE>
+
+<P>The first constructor stores a zero error code value and a pointer to the
+<CODE><A HREF="#generic category">generic category</A></CODE>.</P>
+
+<P>The second constructor stores <CODE>val</CODE> as the error code value
+and a pointer to <CODE>error_category</CODE>.</P>
+
+<P>The third constructor assigns
+<CODE><A HREF="#make_error_code">make_error_code</A>(error)</CODE>
+to <CODE>*this</CODE>.
+Unless <CODE>is_error_condition_enum&lt;Enum&gt;</CODE>
+<A HREF="typetrait.html#holds true">holds true</A>,
+the constructor does not participate in overload resolution.</P>
+
+<H3><A NAME="error_condition::message"><CODE>error_condition::message</CODE></A></H3>
+
+<PRE>string <B>message</B>() const;</PRE>
+
+<P>The member function returns
+<CODE><A HREF="#error_condition::category">category</A>().
+<A HREF="#error_category::message">message</A>(
+<A HREF="#error_condition::value">value</A>())</CODE>.</P>
+
+<H3><A NAME="error_condition::operator bool"><CODE>error_condition::operator bool</CODE></A></H3>
+
+<PRE>explicit <B>operator bool</B>() const noexcept;</PRE>
+
+<P>The operator returns a value convertible to <CODE>true</CODE> only if
+<CODE><A HREF="#error_condition::value">value</A>() != 0</CODE>.
+The return type is convertible only to <CODE>bool</CODE>,
+not to <CODE>void *</CODE> or other known scalar type.</P>
+
+<H3><A NAME="error_condition::operator="><CODE>error_condition::operator=</CODE></A></H3>
+
+<PRE>template&lt;class Enum&gt;
+    error_condition&amp; <B>operator=</B>(Enum error) noexcept;</PRE>
+
+<P>The member operator assigns
+<CODE><A HREF="#make_error_code">make_error_code</A>(error)</CODE>
+to <CODE>*this</CODE>.
+It returns <CODE>*this</CODE>.
+Unless <CODE>is_error_condition_enum&lt;Enum&gt;</CODE>
+<A HREF="typetrait.html#holds true">holds true</A>,
+the operator does not participate in overload resolution.</P>
+
+<H3><A NAME="error_condition::operator=="><CODE>error_condition::operator==</CODE></A></H3>
+
+<PRE>bool <B>operator==</B>(const error_condition&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>category() == right.category()
+&amp;&amp; value == right.value()</CODE>.</P>
+
+<H3><A NAME="error_condition::operator!="><CODE>error_condition::operator!=</CODE></A></H3>
+
+<PRE>bool <B>operator!=</B>(const error_condition&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>!(*this == right)</CODE>.</P>
+
+<H3><A NAME="error_condition::operator&lt;"><CODE>error_condition::operator&lt;</CODE></A></H3>
+
+<PRE>bool <B>operator&lt;</B>(const error_condition&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>category() &lt; right.category()
+|| category() == right.category()
+&amp;&amp; value &lt; right.value()</CODE>.</P>
+
+<H3><A NAME="error_condition::value"><CODE>error_condition::value</CODE></A></H3>
+
+<PRE>int <B>value</B>() const noexcept;</PRE>
+
+<P>The member function returns the stored error code value.</P>
+
+<H2><CODE><A NAME="generic_category">generic_category</A></CODE></H2>
+
+<PRE>const error_category&amp; <B>generic_category</B>() noexcept;</PRE>
+
+<P>The function returns a reference to the
+<CODE><A HREF="#generic category">generic category</A></CODE>.</P>
+
+<H2><A NAME="hash"><CODE>hash</CODE></A></H2>
+
+<PRE>template&lt;&gt;
+    struct <B>hash&lt;error_code&gt;</B>
+        : public <A HREF="functio2.html#unary_function">unary_function</A>&lt;bitset&lt;Bits&gt;, size_t&gt; {
+    size_t <B>operator()</B>(error_code val) const;
+    };</PRE>
+
+<P>The template class defines its member function as returning
+a value uniquely determined by <CODE>val</CODE>. The member function defines a
+<A HREF="functio2.html#hash function">hash function</A>, suitable for mapping values of type
+<CODE><A HREF="#error_code">error_code</A></CODE>
+to a distribution of index values.</P>
+
+<H2><CODE><A NAME="is_error_code_enum">is_error_code_enum</A></CODE></H2>
+
+<PRE>template&lt;Enum&gt;
+    class <B>is_error_code_enum</B>;</PRE>
+
+<P>An instance of the <A HREF="typetrait.html#type predicate">type predicate</A>
+<A HREF="typetrait.html#holds true">holds true</A> if the type <CODE>Enum</CODE> is
+an enumeration suitable for storing in an object of type
+<CODE><A HREF="#error_code">error_code</A></CODE>.</P>
+
+<P>It is permissible to add specializations to this type for
+user-defined types.</P>
+
+<H2><CODE><A NAME="is_error_condition_enum">is_error_condition_enum</A></CODE></H2>
+
+<PRE>template&lt;Enum&gt;
+    class <B>is_error_condition_enum</B>;</PRE>
+
+<P>An instance of the <A HREF="typetrait.html#type predicate">type predicate</A>
+<A HREF="typetrait.html#holds true">holds true</A> if the type <CODE>Enum</CODE> is
+an enumeration suitable for storing in an object of type
+<CODE><A HREF="#error_condition">error_condition</A></CODE>.</P>
+
+<P>It is permissible to add specializations to this type for
+user-defined types.</P>
+
+<H2><CODE><A NAME="make_error_code">make_error_code</A></CODE></H2>
+
+<PRE>error_code <B>make_error_code</B>(errc errval) noexcept;</PRE>
+
+<P>The function returns
+<CODE><A HREF="#error_code">error_code</A>(errval,
+<A HREF="#generic_category">generic_category</A>())</CODE>.</P>
+
+<P>It is permissible to add specializations to this function for
+user-defined types.</P>
+
+<H2><CODE><A NAME="make_error_condition">make_error_condition</A></CODE></H2>
+
+<PRE>error_condition <B>make_error_condition</B>(errc errval) noexcept;</PRE>
+
+<P>The function returns
+<CODE><A HREF="#error_condition">error_condition</A>(errval,
+<A HREF="#generic_category">generic_category</A>())</CODE>.</P>
+
+<H2><CODE><A NAME="operator&lt;&lt;">operator&lt;&lt;</A></CODE></H2>
+
+<PRE>template&lt;class Elem,
+    class Traits&gt;
+    basic_ostream&lt;Elem, Traits&gt;&amp;
+        <B>operator&lt;&lt;</B>(basic_ostream&lt;Elem, Traits&gt;&amp; ostr,
+            const error_code&amp; code);</PRE>
+
+<P>The template function returns
+<CODE>ostr &lt;&lt; code.category() &lt;&lt; ':' &lt;&lt; code.value()</CODE>.</P>
+
+<H2><CODE><A NAME="operator==">operator==</A></CODE></H2>
+
+<PRE>bool <B>operator==</B>(const error_code&amp; left, const error_condition&amp; right) noexcept;
+bool <B>operator==</B>(const error_condition&amp; left, const error_code&amp; right) noexcept;</PRE>
+
+<P>The function returns <CODE>left.category().equivalent(left.value(), right)
+|| right.category().equivalent(left, right.value())</CODE>.</P>
+
+<H2><CODE><A NAME="operator!=">operator!=</A></CODE></H2>
+
+<PRE>bool <B>operator!=</B>(const error_code&amp; left, const error_condition&amp; right);
+bool <B>operator!=</B>(const error_condition&amp; left, const error_code&amp; right);</PRE>
+
+<P>The function returns <CODE>!(left == right)</CODE>.</P>
+
+<H2><CODE><A NAME="system_category">system_category</A></CODE></H2>
+
+<PRE>const error_category&amp; <B>system_category</B>() noexcept;</PRE>
+
+<P>The function returns a reference to the
+<CODE><A HREF="#system category">system category</A></CODE>.</P>
+
+<H2><A NAME="system_error"><CODE>system_error</CODE></A></H2>
+
+<PRE>class <B>system_error</B> : public <A HREF="stdexcep.html#runtime_error">runtime_error</A> {
+public:
+    <B>system_error</B>(error_code code);
+    <B>system_error</B>(error_code code, const string&amp; message);
+    <B>system_error</B>(error_code code, const char *message);
+    <B>system_error</B>(int val, const error_category&amp; cat);
+    <B>system_error</B>(int val, const error_category&amp; cat,
+        const string&amp; message);
+    <B>system_error</B>(int val, const error_category&amp; cat,
+        const char *message);
+
+    const error_code&amp; <B><A NAME="system_error::code">code</A></B>() const throw();
+    };</PRE>
+
+<P>The class serves as the base class for all exceptions thrown
+to report a low-level system overflow. The value returned by
+<CODE><A HREF="exceptio.html#exception::what">what</A>()</CODE> is constructed from
+<CODE>message</CODE> and the stored object of type
+<CODE><A HREF="#error_code">error_code</A></CODE>
+(either <CODE>code</CODE> or <CODE>error_code(val, cat)</CODE>).</P>
+
+<P>The member function <CODE>code()</CODE> returns the stored <CODE>error_code</CODE>
+object.</P>
+
+<HR>
+<P>See also the
+<B><A HREF="index.html#Table of Contents">Table of Contents</A></B> and the
+<B><A HREF="_index.html">Index</A></B>.</P>
+
+<P><I>
+<A HREF="crit_pjp.html">Copyright</A> (c) by P.J. Plauger. All rights reserved.</I></P>
+<!--V6.40:0009--></BODY></HTML>

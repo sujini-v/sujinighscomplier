@@ -1,0 +1,276 @@
+//MBS_OPT="early"
+
+clearhooks
+
+// STP detection
+eval $trace_probe = 0;
+substitute if (%EVAL{__tracearchid} == 32) {
+    eval $trace_probe = 1;
+}
+
+define setup_trace() {
+    // Clear I/O reset bits
+    target mw 0xb0600000 0x5cacce55
+    target mw 0xb0600680 0x000000e0
+
+
+    /* Set PPC_PCFGR300,301 (TRACE0, TRACE1) */
+    /* Set Port output function selection bit to POF=7 output */
+    target mw 0xb4740400 0x200000c0
+    target mw 0xb4740400 0x600000c0
+    target mw 0xb4740400 0xa00000c0
+    target mw 0xb4740400 0xe00000c0
+    target mw 0xb47400c0 0x80078007
+    target mr 0xb47400c0
+
+    /* Set PPC_PCFGR302,303 (TRACE2, TRACE3) */
+    /* Set Port output function selection bit to POF=7 output */
+    target mw 0xb4740400 0x200000c4
+    target mw 0xb4740400 0x600000c4
+    target mw 0xb4740400 0xa00000c4
+    target mw 0xb4740400 0xe00000c4
+    target mw 0xb47400c4 0x80078007
+    target mr 0xb47400c4
+
+    /* Set PPC_PCFGR304,305 (TRACECLK, TRACECTR) */
+    /* Set Port output function selection bit to POF=7 output */
+    target mw 0xb4740400 0x200000c8
+    target mw 0xb4740400 0x600000c8
+    target mw 0xb4740400 0xa00000c8
+    target mw 0xb4740400 0xe00000c8
+    target mw 0xb47400c8 0x80078007
+    target mr 0xb47400c8
+    
+    // Enable triggers
+    target t 7 rw cti_control 1
+    target t 7 rw cti_inen6   1
+    target t 6 rw cti_control 1
+    target t 6 rw cti_outen1  1
+    target t 6 rw cti_outen3  1
+
+    // Set up funnel
+    target t 3 rw ctrl_reg 0x301
+
+    if ($trace_probe) {
+	// Not enough bandwidth to capture data trace without FIFO overflows
+	trace set "Prevent Overflow by" "Suppressing Data Trace"
+	trace set "Overflow Threshold" "0x30"
+    }
+}
+
+define enable_flash() {
+    /* HyperFlash */
+    
+    // Clear I/O reset bits
+    target mw 0xb0600000 0x5cacce55
+    target mw 0xb0600680 0x000000e0
+    
+    /* Set up IO port */
+    /* GPORTEN */
+    target mw 0xb4738404 0x20000400
+    target mw 0xb4738404 0x60000400
+    target mw 0xb4738404 0xa0000400
+    target mw 0xb4738404 0xe0000400
+    target mw 0xb4738400 0x00000001
+    
+    /* P0_30 */
+    target mw 0xb4740400 0x1000003c
+    target mw 0xb4740400 0x5000003c
+    target mw 0xb4740400 0x9000003c
+    target mw 0xb4740400 0xd000003c
+    target mw 2 0xb474003c 0x10c3
+    target mr 2 0xb474003c
+    
+    /* P1_00 */
+    target mw 0xb4740400 0x10000040
+    target mw 0xb4740400 0x50000040
+    target mw 0xb4740400 0x90000040
+    target mw 0xb4740400 0xd0000040
+    target mw 2 0xb4740040 0x10c3
+    target mr 2 0xb4740040
+    
+    /* P1_01 */
+    target mw 0xb4740400 0x10000042
+    target mw 0xb4740400 0x50000042
+    target mw 0xb4740400 0x90000042
+    target mw 0xb4740400 0xd0000042
+    target mw 2 0xb4740042 0x10c3
+    target mr 2 0xb4740042
+    
+    /* P1_02 */
+    target mw 0xb4740400 0x10000044
+    target mw 0xb4740400 0x50000044
+    target mw 0xb4740400 0x90000044
+    target mw 0xb4740400 0xd0000044
+    target mw 2 0xb4740044 0x10c3
+    target mr 2 0xb4740044
+    
+    /* P1_03 */
+    target mw 0xb4740400 0x10000046
+    target mw 0xb4740400 0x50000046
+    target mw 0xb4740400 0x90000046
+    target mw 0xb4740400 0xd0000046
+    target mw 2 0xb4740046 0x10c3
+    target mr 2 0xb4740046
+    
+    /* P1_04 */
+    target mw 0xb4740400 0x10000048
+    target mw 0xb4740400 0x50000048
+    target mw 0xb4740400 0x90000048
+    target mw 0xb4740400 0xd0000048
+    target mw 2 0xb4740048 0x10c3
+    target mr 2 0xb4740048
+    
+    /* P1_05 */
+    target mw 0xb4740400 0x1000004a
+    target mw 0xb4740400 0x5000004a
+    target mw 0xb4740400 0x9000004a
+    target mw 0xb4740400 0xd000004a
+    target mw 2 0xb474004a 0x10c3
+    target mr 2 0xb474004a
+    
+    /* P1_06 */
+    target mw 0xb4740400 0x1000004c
+    target mw 0xb4740400 0x5000004c
+    target mw 0xb4740400 0x9000004c
+    target mw 0xb4740400 0xd000004c
+    target mw 2 0xb474004c 0x10c3
+    target mr 2 0xb474004c
+    
+    /* P1_07 */
+    target mw 0xb4740400 0x1000004e
+    target mw 0xb4740400 0x5000004e
+    target mw 0xb4740400 0x9000004e
+    target mw 0xb4740400 0xd000004e
+    target mw 2 0xb474004e 0x10c3
+    target mr 2 0xb474004e
+    
+    /* P1_08 */
+    target mw 0xb4740400 0x10000050
+    target mw 0xb4740400 0x50000050
+    target mw 0xb4740400 0x90000050
+    target mw 0xb4740400 0xd0000050
+    target mw 2 0xb4740050 0x00c3
+    target mr 2 0xb4740050
+    
+    /* P1_09 */
+    target mw 0xb4740400 0x10000052
+    target mw 0xb4740400 0x50000052
+    target mw 0xb4740400 0x90000052
+    target mw 0xb4740400 0xd0000052
+    target mw 2 0xb4740052 0x00c3
+    target mr 2 0xb4740052
+    
+    /* Base address */
+    target mw 0xb8028410 0x90000000
+    
+    /* Wait states */
+    target mw 0xb8028430 0x11111101
+    
+    /* Load volatile config */
+    target mw 2 0x90000aaa 0xaa
+    target mw 2 0x90000554 0x55
+    target mw 2 0x90000aaa 0x38
+    target mw 2 0x90000000 0x8ebb
+
+}
+
+define before_reset() {
+    // Disable access to AppS #0 and AppS #1, which are disconnected external
+    // busses.
+    target ma 0xb5000000 0xb6ffffff -
+
+    target tset clock 1MHz
+    target jr
+    target nofail th
+    target nofail th
+    target nofail th
+    target th
+    target bp_id = bs x 0xFFFF12F8
+}
+
+define after_reset() {
+    target ti
+    // Should be at HWBP now
+    target bc $bp_id
+    setup_trace()
+    enable_flash()
+}
+
+define mpu_setup() {
+    // Default everything as device
+    eval $DRBAR0 = 0x00000000
+    eval $DRACR0 = 0x00000200
+    eval $DRSR0  = 0x0000003f
+
+    // 128 KiB write-back/write-allocate at 0x00000000
+    eval $DRBAR1 = 0x00000000
+    eval $DRACR1 = 0x0000030b
+    eval $DRSR1  = 0x00000021
+
+    // 128 KiB write-back/write-allocate at 0x02000000
+    eval $DRBAR2 = 0x02000000
+    eval $DRACR2 = 0x0000030b
+    eval $DRSR2  = 0x00000021
+
+    // 4 MiB read-only flash, cacheable [write-back/allocate], at 0x00a00000
+    eval $DRBAR3 = 0x00a00000
+    eval $DRACR3 = 0x0000060b
+    eval $DRSR3  = 0x0000002b
+
+    target clop invalidate i * *
+    target clop invalidate d * *
+    if ($PROGRAMMING_FLASH) {
+	target rw sctlr 0x09e52878
+    } else {
+	target rw sctlr 0x09e5387d
+    }
+}
+
+addhook -before reset {
+    print "-- Begin 'before-reset' hook --"
+    before_reset()
+    print "-- End 'before-reset' hook --"
+}
+
+
+addhook -after reset {
+    print "-- Begin 'after-reset' hook --"
+    after_reset()
+    print "-- End 'after-reset' hook --"
+}
+
+addhook -after connect {
+    print "-- Begin 'connect' hook --"
+    target tset clock 1MHz
+    target th
+    setup_trace()
+    print "-- End 'connect' hook --"
+}
+
+addhook -before download {
+    print "-- Begin 'before-download' hook --"
+    reset
+
+    // Enable the MPU if we're not programming flash
+    mpu_setup()
+
+    // Disable interrupts and switch to SVC mode.
+    eval $CPSR = 0x1d3
+
+    // Mask watchdog reset
+    target rw apb[0x000C01A4] 0x5ECACCE5
+    target rw apb[0x000C01B4] 0x00000100
+    target rw apb[0x000C01A4] 0xA135331A
+
+    target tset clock 10MHz
+
+    target mf 0 0x10000 0
+    target mf 0x02z 0x20000 0
+
+    // Set up dummy exception vectors
+    $SCTLR.V = 0
+    target mf 0i 0x20 0xeafffffe
+
+    print "-- End 'before-download' hook --"
+}

@@ -1,0 +1,7 @@
+%include "../standalone.npw"
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    mpserv.enabled=true
+    ocdarm.enabled=false
+}

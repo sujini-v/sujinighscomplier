@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/rcar/standalone
+        :defines=__ghs_board_is_rcar
+	:arm_cputype=cortexa15

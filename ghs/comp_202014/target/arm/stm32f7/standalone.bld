@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/stm32f7/standalone
+        :defines=__ghs_board_is_stm32f7
+        :arm_cputype=cortexm7
+	:fputype=hard

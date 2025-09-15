@@ -1,0 +1,71 @@
+//MBS_OPT="early"
+clearhooks
+addhook -before reset { 
+    target set clock 1 MHz
+}
+addhook -before download -core 0 {
+    target set clock 1 MHz
+    target tr
+    target rw epsr 0x01000000
+
+    /////// Clock Setup
+
+    // PLL setup
+    memwrite 4 0x40023804 0x05403c19
+    wait -time 100
+    // Turn on the PLL, and give it a moment to lock
+    memwrite 4 0x40023800 0x0101a483
+    wait -time 100
+    // Use the PLL
+    memwrite 4 0x40023808 0x0000940a
+    wait -time 100
+
+    target tset clock 22 MHz
+
+    // 3 flash wait states
+    target mw 0x40023c00 3
+
+    ////// Use external SRAM, but not trace.
+
+    // Turn on pin blocks D-G
+    memwrite 4 0x40023830 0x00100078
+
+    // Configure pin block D
+    memwrite 4 0x40020c20 0x00cc00cc
+    memwrite 4 0x40020c24 0xcccccccc
+    memwrite 4 0x40020c00 0xaaaa0a0a
+    memwrite 4 0x40020c08 0xaaaa0a0a
+    memwrite 4 0x40020c04 0x00000000
+    memwrite 4 0x40020c0c 0x00000000
+
+    // Configure pin block E
+    memwrite 4 0x40021020 0xc00cc0cc
+    memwrite 4 0x40021024 0xcccccccc
+    memwrite 4 0x40021000 0xaaaa828a
+    memwrite 4 0x40021008 0xaaaa828a
+    memwrite 4 0x40021004 0x00000000
+    memwrite 4 0x4002100c 0x00000000
+
+    // Configure pin block F
+    memwrite 4 0x40021420 0x00cccccc
+    memwrite 4 0x40021424 0xcccc0000
+    memwrite 4 0x40021400 0xaa000aaa
+    memwrite 4 0x40021408 0xaa000aaa
+    memwrite 4 0x40021404 0x00000000
+    memwrite 4 0x4002140c 0x00000000
+
+    // Configure pin block G
+    memwrite 4 0x40021820 0x00cccccc
+    memwrite 4 0x40021824 0x00000cc0
+    memwrite 4 0x40021800 0x00291aaa
+    memwrite 4 0x40021808 0x002a2aaa
+    memwrite 4 0x40021804 0x00000000
+    memwrite 4 0x4002180c 0x00011000
+
+    // Turn on FSMC (memory controller) clocks
+    memwrite 4 0x40023838 1
+
+    // Configure CS1
+    memwrite 4 0xa0000008 0x00001015
+    memwrite 4 0xa000000c 0x00000505
+}

@@ -1,0 +1,26 @@
+%include "../standalone.npw"
+
+%if file_exists("${__DIR__}/board_info.txt")
+board_readme_file="${__DIR__}/board_info.txt"
+%endif
+
+target_connection {
+%if defined(__BSP_VARIANT_NAME__) && file_exists("${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs")
+    mpserv.setup_script="${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs"
+    mpserv.enabled=true
+%elif file_exists("${__DIR__}/mpserv_standard.mbs")
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    mpserv.enabled=true
+%else
+    mpserv.enabled=false
+%endif
+
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+}
+
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"
+
+component.demo_pathanalyzer_advanced.disabled = true

@@ -1,0 +1,48 @@
+target tr
+target rw cpsr 0x1d3
+
+target rw rgnr  0
+target rw drbar 0x00000000
+target rw drsr  0x1f
+target rw dracr 0x030b
+
+target rw rgnr  1
+target rw drbar 0x01000000
+target rw drsr  0x27
+target rw dracr 0x0308
+
+target rw rgnr 2
+target rw drbar 0xb0440000
+target rw drsr 0xc01f
+target rw dracr 0x0308
+
+target rw rgnr 3
+target rw drbar 0xb04c0000
+target rw drsr 0xc01f
+target rw dracr 0x0308
+
+target rw rgnr 4
+target rw drsr 0
+target rw rgnr 5
+target rw drsr 0
+target rw rgnr 6
+target rw drsr 0
+target rw rgnr 7
+target rw drsr 0
+target rw rgnr 8
+target rw drsr 0
+target rw rgnr 9
+target rw drsr 0
+target rw rgnr 10
+target rw drsr 0
+target rw rgnr 11
+target rw drsr 0
+
+target clop inval i * *
+target clop inval d * *
+if ($PROGRAMMING_FLASH) {
+	target rw sctlr 0x08e51878
+} else {
+	target rw sctlr 0x08e5187d
+}
+

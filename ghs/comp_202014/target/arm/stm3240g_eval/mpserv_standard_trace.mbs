@@ -1,0 +1,49 @@
+//MBS_OPT="early"
+clearhooks
+addhook -before reset { 
+    target set clock 1 MHz
+}
+addhook -before download -core 0 {
+    target set clock 1 MHz
+    target tr
+    target rw epsr 0x01000000
+
+    /////// Clock Setup
+
+    // PLL setup
+    memwrite 4 0x40023804 0x05403c19
+    wait -time 100
+    // Turn on the PLL, and give it a moment to lock
+    memwrite 4 0x40023800 0x0101a483
+    wait -time 100
+    // Use the PLL
+    memwrite 4 0x40023808 0x0000940a
+    wait -time 100
+
+    target tset clock 22 MHz
+
+    // 3 flash wait states
+    target mw 0x40023c00 3
+
+    ////// Use trace, but not external SRAM
+
+    // Enable clocks to pin block E
+    memwrite 4 0x40023830 0x00100010
+
+    // Set dwt_ctrl to use the cyccnt for syncing
+    target rw dwt_ctrl 0x401
+
+    // Set PE2-PE6 to alternate function
+    memwrite 4 0x40021000 0x00002aa0
+    // Set PE2-PE6 to push-pull
+    memwrite 4 0x40021004 0x00000000
+    // Set PE2-PE6 to high-speed
+    memwrite 4 0x40021008 0x00003ff0
+    // Set PE2-PE6 for no pull-up/pull-down
+    memwrite 4 0x4002100c 0x00000000
+    // Select AF0 for PE2-PE6
+    memwrite 4 0x40021020 0x00000000
+
+    // Enable trace, 4 bits
+    memwrite 4 0xe0042004 0xe0
+}

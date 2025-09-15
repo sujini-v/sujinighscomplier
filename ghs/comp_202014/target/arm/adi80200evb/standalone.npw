@@ -1,0 +1,8 @@
+%include "../standalone.npw"
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+    rdiserv_multiice.setup_script="${__DIR__}/rdiserv_standard.mbs"
+    rdiserv_adp.enabled=false
+}

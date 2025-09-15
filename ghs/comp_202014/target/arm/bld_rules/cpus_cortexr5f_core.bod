@@ -1,0 +1,5 @@
+{
+	name="-cpu=cortexr5f"
+	enumLabel="ARM Cortex-R5F"
+	primarySort="0016250"
+}

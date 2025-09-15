@@ -1,0 +1,620 @@
+// any header
+#ifndef _ANY_
+#define _ANY_
+
+#if defined(__ghs)
+ #include <yvals.h>
+ #if !_HAS_CPP17
+  #error This file requires ISO C++17 support in the compiler
+ #endif /* _HAS_CPP17 */
+#endif /* __ghs */
+
+#include <string>
+#include <typeinfo>
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+#if defined(__ghs) && _HAS_CPP17
+#define __cpp_lib_any 201606L
+#endif /* defined(__ghs) && _HAS_CPP17 */
+
+#define _SMALL_ANY	16	// largest locally stored value
+
+_STD_BEGIN
+
+	// CLASS bad_any_cast
+class bad_any_cast
+	: public _XSTD bad_cast
+	{	// signals any_cast failure
+public:
+	explicit bad_any_cast(const string& _Message)
+		: _Str(_Message)
+		{	// construct from message string
+		}
+
+	explicit bad_any_cast(const char *_Message)
+		: _Str(_Message)
+		{	// construct from message string
+		}
+
+	virtual const char *what() const noexcept
+		{	// return pointer to message string
+		return (_Str.c_str());
+		}
+
+private:
+	string _Str;	// the stored message string
+	};
+
+	// CLASS any
+struct _Holder_base
+	{	// virtual base for type-erased object
+	virtual ~_Holder_base() _NOEXCEPT
+		{	// destroy the object
+		}
+
+#if !defined(__ghs) || defined(_RTTI)
+	virtual const _XSTD type_info& _Mytype() const _NOEXCEPT = 0;
+#else
+	__attribute__((deprecated("This function requires RTTI")))
+	virtual const _XSTD type_info& _Mytype() const _NOEXCEPT
+	{
+	    terminate();
+	    /* NOTREACHED */
+	}
+#endif
+#if defined(__ghs)
+	virtual _Holder_base *_Clone(void *ptr) const = 0;
+	virtual _Holder_base *_Move(void *ptr) = 0;	
+#else	
+	virtual _Holder_base *_Clone() const = 0;
+#endif	
+	virtual void *_Get_ptr() const = 0;
+	};
+
+template<class _Ty,
+#if defined(__ghs)
+	bool _Directly_stored = sizeof (_Ty) <= _SMALL_ANY && alignof(_Ty) <= alignof(max_align_t) && is_nothrow_move_constructible_v<_Ty> >	
+#else	
+	bool _Small = sizeof (_Ty) <= _SMALL_ANY>
+#endif
+	struct _Holder
+		: public _Holder_base
+	{	// public interface for small type-erased object
+	_Holder(const _Ty& _Val)
+		: _Myval(_Val)
+		{	// copy construct
+		}
+
+	_Holder(_Ty&& _Val)
+		: _Myval(_STD move(_Val))
+		{	// move construct
+		}
+
+#if defined(__ghs)
+	template <class... _Args, class = enable_if_t<is_constructible_v<_Ty, _Args...>> >
+	_Holder(in_place_t, _Args&&... _Vals)
+		: _Myval(_STD forward<_Args>(_Vals)...)
+		{
+		}
+#endif
+
+	virtual ~_Holder() _NOEXCEPT
+		{	// destroy the object
+		}
+
+#if !defined(__ghs) || defined(_RTTI)
+	virtual const _XSTD type_info& _Mytype() const _NOEXCEPT
+		{	// get type information
+		return (typeid(_Ty));
+		}
+#endif
+
+#if defined(__ghs)
+	virtual _Holder_base *_Clone(void *ptr) const override
+		{	// copy held object
+		return (::new (ptr) _Holder(_Myval));
+		}
+
+	virtual _Holder_base *_Move(void *ptr) override
+		{	// move held object
+		return (::new (ptr) _Holder(_STD move(_Myval)));
+		}
+#else	
+	virtual _Holder_base *_Clone() const
+		{	// copy held object
+		return (new _Holder(_Myval));
+		}
+#endif
+	
+	virtual void *_Get_ptr() const
+		{	// get pointer to value
+#if defined(__ghs)                  
+		return ((void *)_STD addressof(_Myval));
+#else
+		return ((void *)&_Myval);
+#endif
+		}
+
+	_Ty _Myval;
+	};
+
+template<class _Ty>
+	struct _Holder<_Ty, false>
+		: public _Holder_base
+	{	// public interface for large type-erased object
+	_Holder(const _Ty& _Val)
+		: _Mypval(new _Ty(_Val))
+		{	// copy construct
+		}
+
+	_Holder(_Ty&& _Val)
+		: _Mypval(new _Ty(_STD move(_Val)))
+		{	// move construct
+		}
+
+#if defined(__ghs)
+	_Holder(_Holder&& _Val)
+		: _Mypval(_Val._Mypval)
+		{	// move construct
+			_Val._Mypval = nullptr;
+		}
+
+	template <class... _Args, class = enable_if_t<is_constructible_v<_Ty, _Args...>> >
+	_Holder(in_place_t, _Args&&... _Vals)
+		: _Mypval(new _Ty(_STD forward<_Args>(_Vals)...))
+		{
+		}
+#endif
+
+	virtual ~_Holder() _NOEXCEPT
+		{	// destroy the object
+		delete (_Mypval);
+		}
+
+#if !defined(__ghs) || defined(_RTTI)
+	virtual const _XSTD type_info& _Mytype() const _NOEXCEPT
+		{	// get type information
+		return (typeid(_Ty));
+		}
+#endif
+
+#if defined(__ghs)
+	virtual _Holder_base *_Clone(void *ptr) const override
+		{	// copy held object
+		return (::new (ptr) _Holder(*_Mypval));
+		}
+
+	virtual _Holder_base *_Move(void *ptr) override
+		{	// move held object
+		return (::new (ptr) _Holder(_STD move(*this)));
+		}
+#else	
+	virtual _Holder_base *_Clone() const
+		{	// copy held object
+		return (new _Holder(*_Mypval));
+		}
+#endif	
+
+	virtual void *_Get_ptr() const
+		{	// get pointer to value
+		return ((void *)_Mypval);
+		}
+
+	_Ty *_Mypval;
+	};
+
+class any
+	{	// stores object of any type
+public:
+	_CONST_FUN any() _NOEXCEPT
+#if defined(__ghs)
+		: _Myptr(nullptr), _Placeholder()	
+#else	
+		: _Myptr(nullptr)
+#endif		
+		{	// default construct
+		}
+
+	any(const any& _Other)
+#if defined(__ghs)
+		: _Myptr(_Other._Myptr ? _Other._Myptr->_Clone(&_MyStorage) : nullptr)
+#else	
+		: _Myptr(_Other._Myptr ? _Other._Myptr->_Clone() : nullptr)
+#endif		
+		{	// copy construct
+		}
+
+	any(any&& _Other) _NOEXCEPT
+#if defined(__ghs)
+		: _Myptr(_Other._Myptr ? _Other._Myptr->_Move(&_MyStorage) : nullptr)	
+#else	
+		: _Myptr(_Other._Myptr)
+#endif		
+		{	// move construct
+#if defined(__ghs)
+		_Other.reset();
+#else	    
+		_Other._Myptr = nullptr;
+#endif		
+		}
+
+	template<class _Ty,
+		class = enable_if_t<
+#if defined(__ghs)
+			is_copy_constructible<decay_t<_Ty>>::value &&
+			!_Is_in_place_type_t<decay_t<_Ty>>::value &&
+#endif
+			!is_same<decay_t<_Ty>, any>::value,
+			void> >
+		any(_Ty&& _Val)
+#if defined(__ghs)
+			: _Myptr(::new (&_MyStorage) _Holder<decay_t<_Ty> >(_STD forward<_Ty>(_Val)))		
+#else		
+			: _Myptr(new _Holder<decay_t<_Ty> >(_STD forward<_Ty>(_Val)))
+#endif			
+		{	// construct from value
+		}
+
+	template<class _Ty,
+		class... _Args,
+		class = enable_if_t<
+			is_copy_constructible<decay_t<_Ty> >::value
+				&& is_constructible<decay_t<_Ty>, _Args...>::value,
+			void> >
+		explicit any(_STD in_place_type_t<_Ty>, _Args&&... _Vals)
+#if defined(__ghs)
+			: _Myptr(::new (&_MyStorage) _Holder<decay_t<_Ty> >(in_place, _STD forward<_Args>(_Vals)...))
+#else		
+			: _Myptr(new _Holder<decay_t<_Ty> >(
+				_STD forward<_Args>(_Vals)...))
+#endif
+		{	// construct from _Val&&...
+		}
+
+	template<class _Ty,
+		class _Other,
+		class... _Args,
+		class = enable_if_t<
+			is_copy_constructible<decay_t<_Ty> >::value
+				&& is_constructible<decay_t<_Ty>,
+					_XSTD initializer_list<_Other>&, _Args...>::value,
+			void> >
+		explicit any(_STD in_place_type_t<_Ty>,
+			_XSTD initializer_list<_Other> _Ilist, _Args&&..._Vals)
+#if defined(__ghs)
+			: _Myptr(::new (&_MyStorage) _Holder<decay_t<_Ty> >(in_place, _Ilist, _STD forward<_Args>(_Vals)...))
+#else		
+			: _Myptr(new _Holder<decay_t<_Ty> >(
+				_Ilist, _STD forward<_Args>(_Vals)...))
+#endif			
+		{	// construct from _Ilist, _Vals...
+		}
+
+	~any() _NOEXCEPT
+		{	// destroy the object
+		reset();
+		}
+
+	any& operator=(const any& _Right)
+		{	// copy assign
+		any(_Right).swap(*this);
+		return (*this);
+		}
+
+	any& operator=(any&& _Right)
+#if defined(__ghs)
+		_NOEXCEPT
+#endif
+		{	// move assign
+		any(_STD move(_Right)).swap(*this);
+		return (*this);
+		}
+
+	template<class _Ty,
+		class = enable_if_t<
+			!is_same<decay_t<_Ty>, any>::value
+				&& is_copy_constructible<decay_t<_Ty> >::value,
+			void> >
+		any& operator=(_Ty&& _Right)
+		{	// copy from _Right
+#if defined(__ghs)
+		any(_STD forward<_Ty>(_Right)).swap(*this);		    
+#else		    
+		any(decay_t<_Ty>(_STD forward<_Ty>(_Right))).swap(*this);
+#endif		
+		return (*this);
+		}
+
+	template<class _Ty,
+		class... _Args,
+		class = enable_if_t<
+			is_copy_constructible<decay_t<_Ty> >::value
+				&& is_constructible<decay_t<_Ty>, _Args...>::value,
+			void> >
+		decay_t<_Ty>& emplace(_Args&&... _Vals)
+		{	// construct from _Vals...
+		reset();
+#if defined(__ghs)
+		_Myptr = ::new (&_MyStorage) _Holder<decay_t<_Ty> >(in_place, _STD forward<_Args>(_Vals)...);
+#else		
+		_Myptr = new _Holder<decay_t<_Ty> >(
+			_STD forward<_Args>(_Vals)...);
+#endif		
+#if !defined(__ghs)
+		return (*(decay_t<_Ty> *)_Myptr);
+#else
+		return (*(decay_t<_Ty> *)_Myptr->_Get_ptr());
+#endif
+		}
+
+	template<class _Ty,
+		class _Other,
+		class... _Args,
+		class = enable_if_t<
+			is_copy_constructible<decay_t<_Ty> >::value
+				&& is_constructible<decay_t<_Ty>,
+					_XSTD initializer_list<_Other>&, _Args...>::value,
+			void> >
+		decay_t<_Ty>& emplace(_XSTD initializer_list<_Other> _Ilist,
+			_Args&&..._Vals)
+		{	// construct from _Ilist, _Vals...
+		reset();
+#if defined(__ghs)
+		_Myptr = ::new (&_MyStorage) _Holder<decay_t<_Ty> >(in_place, _Ilist, _STD forward<_Args>(_Vals)...);
+#else		
+		_Myptr = new _Holder<decay_t<_Ty> >(
+			_Ilist, _STD forward<_Args>(_Vals)...);
+#endif		
+#if !defined(__ghs)
+		return (*(decay_t<_Ty> *)_Myptr);
+#else
+		return (*(decay_t<_Ty> *)_Myptr->_Get_ptr());
+#endif
+		}
+
+	void reset() _NOEXCEPT
+		{	// discard any object
+#if defined(__ghs)
+		if(_Myptr != nullptr)
+		{
+		    _Myptr->~_Holder_base();
+		}
+#else	    
+		delete(_Myptr);
+#endif		
+		_Myptr = nullptr;
+		}
+
+	void swap(any& _Right) _NOEXCEPT
+		{	// swap with _Right
+#if defined(__ghs)
+		if(_Myptr == nullptr && _Right._Myptr == nullptr)
+		{
+			;
+		}
+		else if(_Myptr == nullptr)
+		{
+			_Myptr = _Right._Myptr->_Move(&_MyStorage);
+			_Right.reset();
+		}
+		else if(_Right._Myptr == nullptr)
+		{
+			_Right._Myptr = _Myptr->_Move(&_Right._MyStorage);
+			this->reset();
+		}
+		else
+		{
+			if(this == &_Right)
+			{
+				return;
+			}
+			any _Tmp;
+			_Tmp._Myptr = _Myptr->_Move(&_Tmp._MyStorage);
+			this->reset();
+			_Myptr = _Right._Myptr->_Move(&_MyStorage);
+			_Right.reset();
+			_Right._Myptr = _Tmp._Myptr->_Move(&_Right._MyStorage);
+			_Tmp.reset();
+		}
+#else    
+		_STD swap(_Myptr, _Right._Myptr);
+#endif		
+		}
+
+	bool has_value() const _NOEXCEPT
+		{	// test for no stored object
+		return (_Myptr != nullptr);
+		}
+
+#if !defined(__ghs) || defined(_RTTI)
+	const _XSTD type_info& type() const _NOEXCEPT
+		{	// get type information for stored object
+		return (_Myptr == nullptr ? typeid(void) : _Myptr->_Mytype());
+		}
+#endif
+
+#if defined(__ghs)
+private:
+	struct _Largest_directly_stored_any_object
+	{
+		char arr[_SMALL_ANY];
+	};
+	static constexpr unsigned int _Any_storage_size = sizeof(_Holder<_Largest_directly_stored_any_object>);
+	static_assert(_Any_storage_size > _SMALL_ANY, "Unexpected storage size");
+	struct _EmptyStruct {};
+	union
+	{
+		aligned_storage_t<_Any_storage_size, alignof(max_align_t)> _MyStorage;
+		_EmptyStruct _Placeholder;
+	};
+#endif	
+	_Holder_base *_Myptr;
+
+#if defined(__ghs)	
+template<class _Ty> friend _STD add_pointer_t<_STD add_const_t<_Ty>> any_cast(const any *_Pleft) _NOEXCEPT;
+
+template<class _Ty> friend _STD add_pointer_t<_Ty> any_cast(any *_Pleft) _NOEXCEPT;
+#endif
+	};
+
+#if defined(__ghs)
+inline
+#endif
+void swap(any& _Left, any& _Right) _NOEXCEPT
+	{	// swap _Left and _Right
+	_Left.swap(_Right);
+	}
+
+	// TEMPLATE FUNCTION any_cast
+template<class _Ty>
+	_Ty any_cast(const any& _Left)
+	{	// get const reference to _Left
+#if defined(__ghs) && !defined(_RTTI)
+	static_assert(_Always_false<_Ty>::value, "std::any_cast requires RTTI");
+	/* NOTREACHED */
+#else
+	typedef remove_reference_t<_Ty> _Vx;
+	typedef remove_cv_t<_Vx> _Ux;
+#if defined(__ghs)
+	static_assert(is_constructible_v<_Ty, const _Ux &> == true, "std::any_cast requirement not satisfied");
+#endif	
+#if defined(__ghs)                  
+	const _Ux *_Ptr = any_cast<_Ux>(_STD addressof(_Left));
+#else
+	const _Ux *_Ptr = any_cast<_Ux>(&_Left);
+#endif
+	if (_Left.type() != typeid(_Vx))
+		_THROW_N(bad_any_cast, "bad any_cast call");
+	return (static_cast<_Ty>(*_Ptr));
+#endif
+	}
+
+template<class _Ty>
+	_Ty any_cast(any& _Left)
+	{	// get reference to _Left
+#if defined(__ghs) && !defined(_RTTI)
+	static_assert(_Always_false<_Ty>::value, "std::any_cast requires RTTI");
+	/* NOTREACHED */
+#else
+	typedef remove_reference_t<_Ty> _Vx;
+	typedef remove_cv_t<_Vx> _Ux;
+#if defined(__ghs)
+	static_assert(is_constructible_v<_Ty, _Ux &> == true, "std::any_cast requirement not satisfied");
+#endif	
+#if defined(__ghs)                  
+	_Ux *_Ptr = any_cast<_Ux>(_STD addressof(_Left));
+#else
+	_Ux *_Ptr = any_cast<_Ux>(&_Left);
+#endif
+	if (_Left.type() != typeid(_Vx))
+		_THROW_N(bad_any_cast, "bad any_cast call");
+	return static_cast<_Ty>(*_Ptr);
+#endif
+	}
+
+template<class _Ty>
+	_Ty any_cast(any&& _Left)
+	{	// get rvalue reference to _Left
+#if defined(__ghs) && !defined(_RTTI)
+	static_assert(_Always_false<_Ty>::value, "std::any_cast requires RTTI");
+	/* NOTREACHED */
+#else
+	typedef remove_reference_t<_Ty> _Vx;
+	typedef remove_cv_t<_Vx> _Ux;
+#if defined(__ghs)
+	static_assert(is_constructible_v<_Ty, _Ux> == true, "std::any_cast requirement not satisfied");
+#endif	
+#if defined(__ghs)                  
+	_Ux *_Ptr = any_cast<_Ux>(_STD addressof(_Left));
+#else
+	_Ux *_Ptr = any_cast<_Ux>(&_Left);
+#endif
+	if (_Left.type() != typeid(_Vx))
+		_THROW_N(bad_any_cast, "bad any_cast call");
+	return (static_cast<_Ty>(_STD move(*_Ptr)));
+#endif
+	}
+
+template<class _Ty>
+#if defined(__ghs)
+	_STD add_pointer_t<_STD add_const_t<_Ty>> any_cast(const any *_Pleft) _NOEXCEPT
+#else
+	const _Ty *any_cast(const any *_Pleft) _NOEXCEPT
+#endif
+	{	// get pointer to const operand
+#if defined(__ghs) && !defined(_RTTI)
+	static_assert(_Always_false<_Ty>::value, "std::any_cast requires RTTI");
+	/* NOTREACHED */
+#else
+
+#if defined(__ghs)
+	static_assert(!_STD is_reference<_Ty>::value, "Type may not be a reference");
+#endif
+	if (_Pleft == nullptr || _Pleft->type() !=  typeid(_Ty))
+		return (nullptr);
+	void *_Ptr = _Pleft->_Myptr->_Get_ptr();
+	return ((const _Ty *)_Ptr);
+#endif
+	}
+
+template<class _Ty>
+#if defined(__ghs)
+	_STD add_pointer_t<_Ty> any_cast(any *_Pleft) _NOEXCEPT
+#else
+	_Ty *any_cast(any *_Pleft) _NOEXCEPT
+#endif
+	{	// get pointer to operand
+#if defined(__ghs) && !defined(_RTTI)
+	static_assert(_Always_false<_Ty>::value, "std::any_cast requires RTTI");
+	/* NOTREACHED */
+#else
+
+#if defined(__ghs)
+	static_assert(!_STD is_reference<_Ty>::value, "Type may not be a reference");
+#endif
+	if (_Pleft == nullptr || _Pleft->type() !=  typeid(_Ty))
+		return (nullptr);
+	void *_Ptr = _Pleft->_Myptr->_Get_ptr();
+	return ((_Ty *)_Ptr);
+#endif
+	}
+
+	// TEMPLATE FUNCTION make_any
+template<class _Ty,
+	class... _Args>
+	any make_any(_Args&&... _Vals)
+	{	// make any from forward<_Args>(_Vals)...
+	return (any(_STD in_place_type<_Ty>, _STD forward<_Args>(_Vals)...));
+	}
+
+template<class _Ty,
+	class _Other,
+	class... _Args>
+	any make_any(_XSTD initializer_list<_Other> _Ilist, _Args&&... _Vals)
+	{	// make any from forward<_Args>(_Vals)...
+	return (any(_STD in_place_type<_Ty>, _Ilist,
+		_STD forward<_Args>(_Vals)...));
+	}
+_STD_END
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+#endif /* _ANY_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

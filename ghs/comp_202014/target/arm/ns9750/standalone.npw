@@ -1,0 +1,13 @@
+%define IS_NETARM
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt"
+
+target_connection {
+    ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+    ocdarm.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    rdiserv_adp.enabled=false
+    rdiserv_multiice.enabled=false
+    rdiserv_armulator.enabled=false
+}

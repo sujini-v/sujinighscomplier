@@ -1,0 +1,8 @@
+s6jspi_chips{
+  { jedec_mid=0x01; jedec_did=0x0220; sector_arch=0x00; fam_id=0x80
+    cpu_name="Spansion S25FL512S"
+    geometry {
+      { count=256; size="256 KB" }
+    }
+  }
+}

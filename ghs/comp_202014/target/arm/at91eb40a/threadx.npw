@@ -1,0 +1,26 @@
+%include "./standalone.npw"
+%include "../threadx.npw"
+
+# The EventAnalyzer will not work on the simulator.
+target_connection.simarm.enabled=false
+
+# Not yet tested with GH Probe
+#target_connection.mpserv.enabled=true
+#target_connection.mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+
+# Disallow RDI Angel connection
+target_connection.rdiserv_adp.enabled=false
+
+# Will not work with the following:
+target_connection.rtserv.enabled=false
+
+# Won't work on ARMulator; the EventAnalyzer needs a real board.
+target_connection.rdiserv_armulator.enabled=false
+
+# Not tested on these connections.
+target_connection.ocdarm.enabled=true
+
+exports.THREADX_DEMO_ILL_FILE="tx_illdb.arm"
+
+# no reset.arm for this configuration
+exports.THREADX_DEMO_RESET_FILE=""

@@ -1,0 +1,81 @@
+{ 
+  "fw_version_min" : [5, 0, 7],
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    1
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "use_max_reset" : "on"
+        }, 
+        "core 1" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little"
+        }, 
+        "core 2" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little"
+        }, 
+        "global" : { 
+          "adapter" : "auto", 
+          "etm_arch_version" : "none", 
+          "logic_high" : "1.8", 
+          "target" : "icepick.d(15:omap5)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "0 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "10 ms", 
+          "jrst_pulse" : "1 ms", 
+          "jrst_settle" : "1 s", 
+          "target_reset_pin" : "independent"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }, 
+        "core 1" : { 
+          "omap5_variant" : "OMAP543x_ES2", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 2" : { 
+          "omap5_variant" : "OMAP543x_ES2", 
+          "vfp_type" : "vfp_d32"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    },
+    {
+      "skip_adapter" : [ "tp400" ],
+      "options" : {
+        "global" : {
+          "use_rtck" : "normal"
+        }
+      }
+    }
+  ]
+}

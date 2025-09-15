@@ -1,0 +1,525 @@
+// MBS_OPT="early"
+clearhooks
+
+// STP detection
+eval $trace_probe = 0;
+substitute if (%EVAL{__tracearchid} == 32) {
+    eval $trace_probe = 1;
+}
+
+// Helper functions for accessing memory via the probe.
+define target_mr(core, size, addr) {
+    substitute %EVAL{mprintf("target a=t %d m -d%d 0x%x", core, size, addr)}
+    substitute return %EVAL{target print 0x$$a}
+}
+define target_mw(core, size, addr, val) {
+    substitute %EVAL{mprintf("target a=t %d m -d%d 0x%x=0x%x", core, size, addr, val)}
+}
+
+// convenience functions for accessing 4 bytes of memory via core 2
+define mr4(addr)      { return target_mr(2, 4, addr)      }
+define mw4(addr, val) { return target_mw(2, 4, addr, val) }
+
+
+
+define change_mode(mode) {
+    mw4(0x400d8004, (mode<<28)|0x5af0);
+    mw4(0x400d8004, (mode<<28)|0xa50f);
+    eval $timeout=50;
+    while ($timeout) {
+	eval $me_gs = mr4(0x400d8000);
+	if (($me_gs & 0x08000000)==0) {
+	    break;
+	}
+	wait -time 100
+	eval $timeout--;
+	if ($timeout == 0) {
+	    print "ERROR: Timed out waiting for MTRANS to clear."
+	    mprintf("ME_GS: 0x%08x   ME_DMTS: 0x%08x\n", $me_gs, mr4(0x400d8018));
+	    break -fail;
+	}
+    }
+    if (($me_gs >> 28) != mode) {
+	print "ERROR: did not enter desired mode"
+	mprintf("ME_GS: 0x%08x   ME_DMTS: 0x%08x\n", $me_gs, mr4(0x400d8018));
+	break -fail
+    }
+
+}
+
+define firc_tpiu_setup(treg_enable) {
+    target t 2 mw 4 0x400d49e8 0x80000000 // CGM_AC15_DC0: DE, DIV=0 (TPIU)
+    target t 2 mw 4 0x400d49ec 0x80000000 // CGM_AC15_DC1: DE, DIV=0 (SWO)
+    target t 2 mw 4 0x400d49e0 0x00000000 // CGM_AC15_SC: SELCTL=FIRC
+    target a=t 0 rr 4_4
+    target a=(a | 0x200) // Enable TPIU clock to pad in MDMAP_CONTROL
+    target t 0 rw 4_4 0x$$a
+    print "TPIU clock now running from FIRC"
+
+    if (treg_enable && ($_TARGET != 0x00310018) /* skip CM0/IOP */) {
+	// Enable trace register access, but only if the ETM registers are
+	// accessible. This may not be the case if the selected core is held
+	// in reset.
+	if (_STATE == 2) {
+	    target trace_registers on
+	    print "  Trace access is enabled."
+	} else {
+	    target trace_registers off
+	    print "  WARNING: Trace access is disabled. Enter 'target trace_registers on' after setting"
+	    print "  up your core, or download the program to enable trace access.\n"
+	}
+    }
+}
+define pll0_tpiu_setup(is_208qfp) {
+    // Set up TPIU clock divider and enable trace clock
+    // The 208qfp chip uses a low-speed port for trace pins, and thus the
+    // trace clock must be very slow (10MHz).
+    if (is_208qfp) {
+	target t 2 mw 4 0x400d49e8 0x801f0000 // CGM_AC15_DC0: DE, DIV=31 (TPIU), 10MHz clock
+    } else {
+	target t 2 mw 4 0x400d49e8 0x80030000 // CGM_AC15_DC0: DE, DIV=3 (TPIU), 80MHz clock
+    }
+    target t 2 mw 4 0x400d49ec 0x801f0000 // CGM_AC15_DC1: DE, DIV=31 (SWO)
+    target t 2 mw 4 0x400d49e0 0x04000000 // CGM_AC15_SC: SELCTL=PLL0
+    target a=t 0 rr 4_4
+    target a=(a | 0x200) // Enable TPIU clock to pad in MDMAP_CONTROL
+    target t 0 rw 4_4 0x$$a
+    print "TPIU clock now running from PLL0"
+    if (is_208qfp) {
+	// Enable trace output on multiplexed pins
+	target t 2 mw 0x400dc2c0 0x10000008 // data 4
+	target t 2 mw 0x400dc2c4 0x10000008
+	target t 2 mw 0x400dc2c8 0x10000008
+	target t 2 mw 0x400dc2cc 0x10000008
+	target t 2 mw 0x400dc2d0 0x10000008
+	target t 2 mw 0x400dc2d4 0x10000008
+	target t 2 mw 0x400dc2d8 0x10000008
+	target t 2 mw 0x400dc2dc 0x10000008
+	target t 2 mw 0x400dc2e0 0x10000008
+	target t 2 mw 0x400dc2e4 0x10000008
+	target t 2 mw 0x400dc2e8 0x10000008
+	target t 2 mw 0x400dc2ec 0x10000008 // data 15
+	
+	target t 2 mw 0x400dc300 0x10000008 // control
+	target t 2 mw 0x400dc304 0x00000008 // clock
+	
+	target t 2 mw 0x400dc310 0x10000008 // data 0
+	target t 2 mw 0x400dc314 0x10000008
+	target t 2 mw 0x400dc318 0x10000008
+	target t 2 mw 0x400dc31c 0x10000008 // data 3
+    }
+}
+
+define initialize_clocks() {
+    print "initialize_clocks()"
+
+    eval $p_midr1 = mr4(0x400dc004)
+    eval $is_208qfp = (($p_midr1 & 0x7c00) == 0x4000)
+
+    // CA5: 160MHz if using a 208-QFP package with trace, otherwise 320MHz
+    // DDR: 320MHz
+    // BUS: 160MHz
+    // IPS: 80MHz
+    // IOP: 80MHz
+    // CM4: 160MHz
+      
+    /* Setup System Clock dividers: */
+    target t 2 mw 0x400d4400 0x80030000 /* Div by 4 to give /2 clock */
+    target t 2 mw 0x400d47e8 0x80010000 /* set DDR/SDR div to 2 */
+    if ($is_208qfp && $trace_probe) {
+	target t 2 mw 0x400d47ec 0x80030000 /* set CA5 div to 4 */
+    } else {
+	target t 2 mw 0x400d47ec 0x80010000 /* set CA5 div to 2 */
+    }
+    target t 2 mw 0x400d47f0 0x80030000 /* set CM4/Platform div to 4 */
+    target t 2 mw 0x400d47f4 0x80070000 /* set Peripherals div to 8 */
+    target t 2 mw 0x400d47f8 0x80070000 /* set IOP div to 8 */
+    target t 2 mw 0x400d47fc 0x80010000 /* set 2xPlatform div to 2 */
+
+    /* enable FXOSC */
+    target t 2 mw 0x400d802c 0x00130030 // MC_ME_DRUN_MC
+    change_mode(3)
+
+    /* change PLL source to FXOSC */
+    target t 2 mw 0x400d4800 0x01000000 // MC_CGM_AC0_SC
+
+    eval $timeout=10
+    while (((mr4(0x400d4800) & 0x01000000) == 0) && $timeout--) { wait -time 100 }
+    if ($timeout == 0) {
+	print "Timed out waiting for AC0_SC change."; break -fail;
+    }
+
+    /* Configure PLL0 Dividers - input 40Mhx XOSC */
+    target t 2 mw 0x400d4028 0x04001020 // PLLDV - VCO=1280MHz, PLL0_out=640MHz
+    target t 2 mw 0x400d4018 0x09C3C000 // PLLCAL3
+    target t 2 mw 0x400d4030 0x40000000 // PLLFD
+
+    /* Configure PLL1 */
+    target t 2 mw 0x400d40a8 0x04001010 // PLLDV - VCO=800MHz
+    target t 2 mw 0x400d4098 0x09C3C000 // PLLCAL3
+    target t 2 mw 0x400d40b0 0x40000000 // PLLFD
+
+
+    /* enable PLL0 and PLL1 */
+    target t 2 mw 0x400d802c 0x00130330 // MC_ME_DRUN_MC
+    change_mode(3)
+
+    /* wait for locks */
+    eval $timeout=10
+    while (((mr4(0x400d4024) & 0x4) == 0) && $timeout--) {wait -time 100} // PLL0_PLLSR[LOCK]
+    if ($timeout == 0) {
+	print "Timed out waiting for PLL0_PLLSR[LOCK]."; break -fail;
+    }
+
+    eval $timeout=10
+    while (((mr4(0x400d40a4) & 0x4) == 0) && $timeout--) {wait -time 100} // PLL1_PLLSR[LOCK]
+    if ($timeout == 0) {
+	print "Timed out waiting for PLL1_PLLSR[LOCK]."; break -fail;
+    }
+
+    /* Speed up the TPIU clock now that PLL0 is up and running. */
+    if ($trace_probe) {
+	pll0_tpiu_setup($is_208qfp)
+    }
+    
+    /* change system clock to PLL0 */
+    target t 2 mw 0x400d802c 0x00130334 // MC_ME_DRUN_MC
+    change_mode(3)
+
+    /* wait for pll0 lock again? */
+    while ((mr4(0x400d4024) & 0x4) == 0) {wait -time 100} // PLL0_PLLSR[LOCK]
+
+}
+
+define ddr_setup() {
+    print "ddr_setup()"
+    target quiet on
+    //print "DDR configuration"
+    target t 2 mw 4 0x40024000 0xaa800300  /* enable */
+
+    target t 2 mw 4 0x400dc44c 0x32000001 /* MSCR[131] */
+    target t 2 mw 4 0x400dc448 0x32000001 /* MSCR[130] */
+    target t 2 mw 4 0x400dc444 0x32000001 /* MSCR[129] */
+    target t 2 mw 4 0x400dc440 0x32000001 /* MSCR[128] */
+    target t 2 mw 4 0x400dc4d8 0x32000001 /* MSCR[166] */
+    target t 2 mw 4 0x400dc4d4 0x32000001 /* MSCR[165] */
+    target t 2 mw 4 0x400dc4d0 0x32000001 /* MSCR[164] */
+    target t 2 mw 4 0x400dc4cc 0x32000001 /* MSCR[163] */
+    target t 2 mw 4 0x400dc4c8 0x32000001 /* MSCR[162] */
+    target t 2 mw 4 0x400dc4c4 0x32000001 /* MSCR[161] */
+    target t 2 mw 4 0x400dc450 0x32000001 /* MSCR[132] */
+    target t 2 mw 4 0x400dc4c0 0x32000001 /* MSCR[160] */
+    target t 2 mw 4 0x400dc4bc 0x32000001 /* MSCR[159] */
+    target t 2 mw 4 0x400dc458 0x32000001 /* MSCR[134] */
+    target t 2 mw 4 0x400dc454 0x32000001 /* MSCR[133] */
+    target t 2 mw 4 0x400dc464 0x32000001 /* MSCR[137] */
+    target t 2 mw 4 0x400dc4b8 0x32000001 /* MSCR[158] */
+    target t 2 mw 4 0x400dc4b4 0x32000001 /* MSCR[157] */
+    target t 2 mw 4 0x400dc45c 0x32000001 /* MSCR[135] */
+    target t 2 mw 4 0x400dc48c 0x32080001 /* MSCR[147] */
+    target t 2 mw 4 0x400dc488 0x32080001 /* MSCR[146] */
+    target t 2 mw 4 0x400dc484 0x32080001 /* MSCR[145] */
+    target t 2 mw 4 0x400dc480 0x32080001 /* MSCR[144] */
+    target t 2 mw 4 0x400dc47c 0x32080001 /* MSCR[143] */
+    target t 2 mw 4 0x400dc478 0x32080001 /* MSCR[142] */
+    target t 2 mw 4 0x400dc474 0x32080001 /* MSCR[141] */
+    target t 2 mw 4 0x400dc470 0x32080001 /* MSCR[140] */
+    target t 2 mw 4 0x400dc4ac 0x32080001 /* MSCR[155] */
+    target t 2 mw 4 0x400dc4a8 0x32080001 /* MSCR[154] */
+    target t 2 mw 4 0x400dc4a4 0x32080001 /* MSCR[153] */
+    target t 2 mw 4 0x400dc4a0 0x32080001 /* MSCR[152] */
+    target t 2 mw 4 0x400dc49c 0x32080001 /* MSCR[151] */
+    target t 2 mw 4 0x400dc498 0x32080001 /* MSCR[150] */
+    target t 2 mw 4 0x400dc494 0x32080001 /* MSCR[149] */
+    target t 2 mw 4 0x400dc490 0x32080001 /* MSCR[148] */
+    target t 2 mw 4 0x400dc4b0 0x32000001 /* MSCR[156] */
+    target t 2 mw 4 0x400dc46c 0x32000001 /* MSCR[139] */
+    target t 2 mw 4 0x400dc460 0x32000001 /* MSCR[136] */
+    target t 2 mw 4 0x400dc468 0x32000001 /* MSCR[138] */
+
+    target t 2 mw 4 0x400dc7d8 0x22080000 /* DDR_SDR_DUMMY1 */
+    target t 2 mw 4 0x400dc7dc 0x22080000 /* DDR_SDR_DUMMY2 */
+
+    target t 2 mw 4 0x4002403c 0x00000000 /* DQS_CFG_OFF */
+    target t 2 mw 4 0x40024038 0x00000000 /* DQS_CFG */
+
+//    target t 2 mw 4 0x40024000 0xf2e02100 /* SYS_CONFIG */
+    target t 2 mw 4 0x40024000 0xf4002100 /* SYS_CONFIG */
+    target t 2 mw 4 0x40024004 0x01f4281e /* TIME_CONFIG0 */
+    target t 2 mw 4 0x40024008 0xfeab1127 /* TIME_CONFIG1 */
+    target t 2 mw 4 0x4002400c 0x38e42064 /* TIME_CONFIG2 */
+    target t 2 mw 4 0x40024060 0x33c00000 /* EX_AT */
+
+    /* startup */
+    target t 2 mw 4 0x40024010 0x00100400 /* DRAM Precharge All */
+
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+    target t 2 mw 4 0x40024010 0x00080000 /* Refresh */
+
+    target t 2 mw 4 0x40024010 0x00000033 /* load mode register - CAS=3, burst length = 8 */
+
+    target t 2 mw 4 0x40024000 0xe2e22100 /* end command */
+
+    target quiet off
+}
+
+
+define dma_xfr(dest_addr, source_addr, size) {
+    mprintf("dma_xfr(dest=0x%08x, source=0x%08x, size=0x%x)\n", dest_addr, source_addr, size)
+    // TCD0:
+    substitute target t 2 mw 4 0x40093000 %EVAL{p/x $source_addr} // SADDR
+    target t 2 mw 4 0x40093004 0x03030000 // ATTR | SOFF
+    substitute target t 2 mw 4 0x40093008 %EVAL{p/x $size} // NBYTE_MLNO
+    target t 2 mw 4 0x4009300c 0x00000000 // SLAST
+    substitute target t 2 mw 4 0x40093010 %EVAL{p/x $dest_addr} // DADDR
+    target t 2 mw 4 0x40093014 0x00010008 // CITER_ELINKNO | DOFF
+    target t 2 mw 4 0x40093018 0x00000000 // DLASTSGA
+    target t 2 mw 4 0x4009301c 0x00010000 // BITER_ELINKNO | CSR
+
+    target t 2 mw 1 0x40092018 0 // SERQ
+    target t 2 mw 4 0x4009301c 0x00010001 // BITER_ELINKNO | CSR
+
+    /* Wait for DONE to go high. */
+    eval $timeout=50;
+    while ($timeout) {
+	if (mr4(0x4009301c) & 0x80) {
+	    break
+	}
+	wait -time 100
+	eval $timeout--
+	if ($timeout == 0) {
+	    print "ERROR: Timed out waiting for DMA done."
+	    break -fail
+	}
+    }
+}
+
+define boot_a5() {
+    print "boot_a5()"
+    target t 2 mw 4 0x3ef00000 0xeafffffe
+    target t 2 mw 2 0x400d81c4 0x00fe     //enable A5 in all modes
+    target t 2 mw 4 0x400d81e4 0x3ef00001 //Set A5 boot address and Reset on next mode change
+    change_mode(3);
+    target t 1 th
+}
+define boot_m0() {
+    print "boot_m0()"
+    // vector table stubs
+    target t 2 mw 0x3e400000 0x3e401000 // initial sp
+    target t 2 mf 0x3e400004 0xbc 0x3e4000c1
+    target t 2 mw 2 0x3e4000c0 0xe7fe // branch-to-self
+
+    target t 2 mw 2 0x400d81ca 0x00fe     //enable M0 in all modes
+    target t 2 mw 4 0x400d81e8 0x3e400001 //Set M0+ boot address and Reset on next mode change
+    change_mode(3);
+    target do
+    target   t 3 th
+    target   t 3 rw pc 0x3e400000
+    target dowhile 0
+}
+
+
+// Main board bringup function
+define board_setup() {
+    print "board_setup()"
+	
+    // Several memory mapped registers cannot be written by the probe.
+    // trg_w32 is a helper function to write a value with the target.
+    target t 2 mw 2 0x3e000000i 0x6001 // STR R1, [R0]
+    define trg_w32(addr, value) {
+	substitute target t 2 rw r0 %EVAL{mprintf("%#x", addr)}
+	substitute target t 2 rw r1 %EVAL{mprintf("%#x", value)}
+	target t 2 rw pc 0x3e000000
+	target t 2 ts
+    }
+    
+    // Enable permissions for masters to access peripherals
+    trg_w32(0x40000000, 0x77777777)
+    trg_w32(0x40000004, 0x77000000)
+    trg_w32(0x40080000, 0x77777777)
+    trg_w32(0x40080004, 0x77000000)
+    
+    // Disable functional/destructive reset escalation
+    target t 2 mw 1 0x400d0607 0x00
+    target t 2 mw 1 0x400d060b 0x00
+    
+    
+    // Enable all modes; enable all peripherals
+    target t 2 mw 0x400d8008 0x0000A5FF // MC_ME_ME
+    target t 2 mw 0x400d8080 0x000000FE // MC_ME_RUN_PC0
+    change_mode(3)
+    
+    
+    initialize_clocks()
+    
+    dma_xfr(0x1e000000, 0x3f000000,   0x8000) // Initailize CM4 TCML(code) - 32K
+    dma_xfr(0x3e000000, 0x3f000000,   0x8000) // Initailize CM4 TCMU(data) - 32K
+    dma_xfr(0x3e400000, 0x3f000000,   0x8000) // Initailize IOP RAM - 32K
+    dma_xfr(0x3ef00000, 0x3f000000, 0x14d000) // initialize SRAM - 1.3MB
+    
+    boot_a5()
+    boot_m0()
+
+    ddr_setup()
+
+    // Detect revision
+    eval $major_rev = ((mr4(0x400dc004)>>4) & 0xf);
+    
+    // Using memory from 0x3f000000 to 0x3f004020 (GRAM) for the page table and vectors.
+    
+    // Build a page table in GRAM
+    target t 1 mf 0x3f000000 0x4000 0
+    // Map 1 MiB at 0x3ef00000
+    if ($major_rev == 0) {
+	target t 1 mw 0x3f000fbc 0x3ef10c06 // e8630 - SRAM mapping from A5 must be device-type
+    } else {
+	target t 1 mw 0x3f000fbc 0x3ef10c0e
+    }
+    // Map 1 MiB at 0x3f000000 (GRAM)
+    target t 1 mw 0x3f000fc0 0x3f010c0e
+
+    // Map 8MB of DDR at 0x80000000
+    for (eval $base=0x80000000; $base<0x80800000; eval $base+=0x00100000) {
+	substitute target t 1 mw %EVAL{mprintf("0x%x 0x%x", ($base>>18)|0x3f000000, ($base)|0x10c0e)} 
+    }
+
+    // Map 1MB for peripheral registers at 0x40000000
+    target t 1 mw 0x3f001000 0x4zc06
+
+    // Map 32MB of internal flash at 0x18000000
+    for (eval $base=0x18000000; $base<0x1a000000; eval $base+=0x00100000) {
+	substitute target t 1 mw %EVAL{mprintf("0x%x 0x%x", ($base>>18)|0x3f000000, ($base)|0xc06)} 
+    }
+    
+    // Set up a dummy exception vector
+    target t 1 mf 0x3f004000 0x20 0xeafffffe
+    target t 1 rw vbar 0x3f004000
+    
+    // Turn on the MMU and caches
+    target t 1 rw ttbr0 0x3f000009
+    target t 1 rw ttbcr 0x20
+    target t 1 rw dacr 0x55555555
+    target t 1 clop invalidate i * *
+    target t 1 clop invalidate d * *
+    target t 1 rw tlbiallis 0
+    target t 1 rw actlr 0x6041
+    target t 1 rw sctlr 0x0005187d
+    
+    target t 2,3 rw epsr 0x01000000
+    
+    $needs_setup=0;
+}
+
+define trace_datapath_setup() {
+    print "trace_datapath_setup()"
+    if ($trace_probe) {
+	// Configure funnels to enable A5 and M4 trace
+	target t 10 rw ctrl_reg 0x301 // CA5 funnel (bits: ITM:ITM:ETM)
+	target t 11 rw ctrl_reg 0x301 // CM4 funnel (bits: ITM:ITM:ETM)
+	target t 12 rw ctrl_reg 0x303 // End funnel (bits: HTM:A5:M4)
+    
+	// Manually configure SWO so that it doesn't slow down the replicator
+	target t 0 mw 0x1_c0016f00 0x1 // Set SWO to integration test mode
+	target t 0 mw 0x1_c0016ef0 0x1 // Set SWO ATREADYS to 1
+    }
+}
+
+define multi_trace_setup() {
+    print "multi_trace_setup()"
+    if ($_TARGET == 0x00310018) {
+	// Cortex-M0 / IOP
+	return
+    }
+
+    target trace_registers on
+
+    // This part only needs to happen once.
+    if ($assigned_defaults == 0) {
+	eval $assigned_defaults=1;
+	trace set "CoreSight Port Size" "16 bit"
+	if ($is_208qfp) {
+	    // not much bandwidth available; prevent overflows
+	    // These only apply in the -force_coreid case.
+	    trace set "Data Capture" "No Data (PC Trace Only)"
+	    trace set "Cycle Accurate" "Off"
+	    // These apply in the non -force_coreid case.
+	    // Cortex-A5
+	    trace set "Data Capture (Core 1)" "No Data (PC Trace Only)"
+	    trace set "Cycle Accurate (Core 1)" "Off"
+	    // Cortex-M4
+	    trace set "Data Capture (Core 2)" "No Data (PC Trace Only)"
+	    trace set "Cycle Accurate (Core 2)" "Off"
+	}
+	print "  NOTE: trace option defaults applied.\n"
+    }
+}
+
+define post_reset_hook(in_download) {
+    mprintf("post_reset_hook(in_download=%d)\n", in_download)
+    // do a functional mdm-ap reset
+    target tr -s
+    // clear dpacc errors
+    target do
+    target   t 2 rw dpacc_ctrl 0xf4z20
+    target   t 2 rw dpacc_ctrl 0xfz20
+    target dowhile 0
+    // Disable SWT0
+    target t 2 mw 0x40088010 0x0000c520
+    target t 2 mw 0x40088010 0x0000d928
+    target t 2 mw 0x40088000 0xff00010a
+    // bring up the tpiu
+    firc_tpiu_setup(/*treg_enable=*/!in_download);
+    trace_datapath_setup()
+    $needs_setup=1;
+}
+
+addhook -before reset {
+    print "-- Begin 'before reset' hook --"
+    target trace_registers off
+    print "-- End 'before reset' hook --"
+}
+addhook -after reset {
+    print "-- Begin 'after reset' hook --"
+    post_reset_hook(/*in_download=*/0);
+    print "-- End 'after reset' hook --"
+}
+
+addhook -before download {
+    print "-- Begin 'before download' hook --"
+    if ($PROGRAMMING_FLASH) {
+	$needs_setup = 1;
+    }
+    if ($needs_setup == 0) {
+	print "  NOTE: $needs_setup is 0. Skipping reset and board initialization."
+	print "  To run board reset and initialization, set \"$needs_setup=1\" and download again.\n"
+	eval $needs_setup=1 // in case download fails
+    } else {
+	target trace_registers off
+	target tr
+	post_reset_hook(/*in_download=*/1);
+	board_setup()
+    }
+    print "-- End 'before download' hook --"
+}
+addhook -after download {
+    print "-- Begin 'after download' hook --"
+    multi_trace_setup()
+    $needs_setup=0
+    print "-- End 'after download' hook --"
+}
+
+print "-- Begin 'after connect' hook --"
+print $trace_probe
+firc_tpiu_setup(/*treg_enable=*/1)
+trace_datapath_setup()
+$needs_setup=1;
+print "  NOTE: This script will reset and initialize the board prior to the first download to RAM."
+print "  If your board is already initialized, you can override this by entering \"$needs_setup=0\""
+print "  before downloading. This does not apply to debugging from flash.\n"
+print "-- End 'after connect' hook --"

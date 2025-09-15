@@ -1,0 +1,25 @@
+Flashing a program to the R-Car H2 LAGER board 
+==============================================
+
+The LAGER board has two NOR flash memory chips connected to the R-Car QSPI
+port. Which one is active is determined by SW17 on the board. These memory
+devices are not mapped into the CPU address space. The flash programmer treats
+both flash chips as if they start at address 0. To program these chips, the
+SPI driver must be activated by setting the base address in the flash dialog
+to "0&driver=rcarspi".
+
+The setup script configures the IO pins and QSPI module to access flash.
+
+The flash programmer will verify that the data was programmed correctly. You
+will not be able to read from SPI flash using the debugger. All accesses
+must be done through the QSPI interface.
+
+The R-Car H2 LAGER can be configured to boot from SPI flash. Please refer to
+the reference manual for instructions on this.
+
+Tracing the R-Car E2
+====================
+
+The E2 has several available trace sinks, but not all of them are usable for
+ETM trace.  Only the ETF at 0x800C1000, which Renesas calls the CA7-ETF, is
+usable to collect ETM trace.  The other ETFs do not receive ETM data.

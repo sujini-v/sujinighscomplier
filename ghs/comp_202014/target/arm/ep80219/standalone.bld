@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/ep80219/standalone
+        :defines=__ghs_board_is_arm_ep80219
+        :arm_cputype=xscale

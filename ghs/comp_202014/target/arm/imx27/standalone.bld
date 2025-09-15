@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/imx27/standalone
+	:defines=__ghs_board_is_imx27
+	:arm_cputype=arm9e
+

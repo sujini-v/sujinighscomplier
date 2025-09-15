@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/at91sama5d3xek/standalone
+        :defines=__ghs_board_is_at91sama5d3xek
+        :arm_cputype=cortexa5
+	:fputype=hard

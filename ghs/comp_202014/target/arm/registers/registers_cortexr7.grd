@@ -1,0 +1,2316 @@
+%define V7_TARGET 1
+
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_default.grd"
+
+%if ((_TARGET_OS != OS_THREADX) && (_TARGET_OS != OS_INTEGRITY) && \
+	(_TARGET_OS != OS_UNIX))
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_banked.grd"
+%endif
+
+%if (_TARGET_COPROCESSOR >= 2 && _TARGET_OS != OS_THREADX)
+%define ARM_VFP_D16 1
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_vfp.grd"
+%endif
+
+# Don't include any of the coprocessor registers in run-mode or TimeMachine.
+%if ((_TIMEMACHINE != 1) && !defined(VXWORKS_OSE_CHORUS_INTEGRITY_UNIX) && \
+	!(_IS_RUN_MODE))
+
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_system_coprocessor.grd"
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_v7_types.grd"
+
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_v7_cpuid.grd"
+
+enum {
+    SCU_Configuration_Register_cache_size {
+	"0 KiB"  { value = 0x0 }
+	"4 KiB"  { value = 0x1 }
+	"8 KiB"  { value = 0x2 }
+	"16 KiB" { value = 0x3 }
+	"32 KiB" { value = 0x4 }
+	"64 KiB" { value = 0x5 }
+    }
+}
+
+bitfield {
+    actlr_bitfield {
+	QoS                    { loc="11" }
+	ECC_on_ITCM            { loc="10" }
+	ECC_on_caches_and_DTCM { loc="9"  }
+	Alloc_in_one_way       { loc="8"  }
+	SMP                    { loc="6"  }
+	MRP_enable             { loc="3"  }
+	FW                     { loc="0"  }
+    }
+    secondary_auxiliary_control_bitfield {
+	DCHE    { loc="22" }
+	DR2B    { loc="21" }
+	DF6DI   { loc="20" }
+	DF2DI   { loc="19" }
+	DDI     { loc="18" }
+	DOODPFP { loc="17" }
+	DOOFMAC { loc="16" }
+	IXC     { loc="13" }
+	OFC     { loc="12" }
+	UFC     { loc="11" }
+	IOC     { loc="10" }
+	DZC     { loc="9"  }
+	IDC     { loc="8"  }
+	BTCMECC { loc="3"  }
+	ATCMECC { loc="2"  }
+	BTCMRMW { loc="1"  }
+	ATCMRMW { loc="0"  }
+    }
+    peripheral_interface_region_bitfield {
+	BaseAddress { loc="12..31" }
+	Size        { loc="2..6"; type="tcmrr_Size"   }
+	En          { loc="0"      }
+    }
+    nval_enable_bitfield {
+	C  { loc="31" }
+	P2 { loc="2"  }
+	P1 { loc="1"  }
+	P0 { loc="0"  }
+    }
+    build_options_1_bitfield {
+	TCM_HI_INIT_ADDR { loc="12..31" }
+	FLOAT_PRECISION  { loc="1"      }
+	PP_BUS_ECC       { loc="0"      }
+    }
+    build_options_2_bitfield {
+	NUM_CPU             { loc="31"     }
+	LOCK_STEP           { loc="30"     }
+	NO_ICACHE           { loc="29"     }
+	NO_DCACHE           { loc="28"     }
+	ATCM_ES             { loc="27..26" }
+	BTCM_ES             { loc="25..24" }
+	NO_IE               { loc="23"     }
+	NO_FPU              { loc="22"     }
+	MPU_REGIONS         { loc="21..20" }
+	BREAK_POINTS        { loc="19..17" }
+	WATCH_POINTS        { loc="16..14" }
+	NO_A_TCM_INF        { loc="13"     }
+	NO_B0_TCM_INF       { loc="12"     }
+	NO_B1_TCM_INF       { loc="11"     }
+	TCMBUSPARITY        { loc="10"     }
+	NO_SLAVE            { loc="9"      }
+	ICACHE_ES           { loc="8..7"   }
+	DCACHE_ES           { loc="6..5"   }
+	NO_HARD_ERROR_CACHE { loc="4"      }
+	AXI_BUS_ECC         { loc="3"      }
+	SL                  { loc="2"      }
+	AHB_PP              { loc="1"      }
+	MICRO_SCU           { loc="0"      }
+    }
+    pin_options_bitfield {
+	DBGNOCLKSTOP   { loc="4" }
+	INTSYNCEN      { loc="3" }
+	IRQADDRVSYNCEN { loc="2" }
+	SLBTCMSB       { loc="1" }
+	PARITYLEVEL    { loc="0" }
+    }
+    correctable_fault_location_bitfield {
+	Way   { loc="26..29" }
+	Side  { loc="24..25" }
+	Index { loc="5..13"  }
+	Type  { loc="0..1"   }
+    }
+    r5_afsr_bitfield {
+	CacheWay          { loc="24..27" }
+	Side              { loc="22..23" }
+	Recoverable_error { loc="21"     }
+	SideExt           { loc="20"     }
+	Index             { loc="5..13"  }
+    }
+
+    SCU_Control_Register_bitfield {
+	ECC_check_enable_on_ACP          { loc="15" }
+	ECC_check_enable_on_MP           { loc="14" }
+	ECC_check_enable_on_M1           { loc="13" }
+	ECC_check_enable_on_M0           { loc="12" }
+	IC_standby_enable                { loc="6"  }
+	SCU_standby_enable               { loc="5"  }
+	SCU_speculative_linefills_enable { loc="3"  }
+	SCU_RAMs_ECC_enable              { loc="2"  }
+	Address_filtering_enable         { loc="1"  }
+	SCU_enable                       { loc="0"  }
+    }
+
+    SCU_Configuration_Register_bitfield {
+	Cache_size_for_processor_1 { loc="12..15" ; type="SCU_Configuration_Register_cache_size" }
+	Cache_size_for_processor_0 { loc="8..11"  ; type="SCU_Configuration_Register_cache_size" }
+	Processor_0_in_coherency_mode { loc="4" }
+	Processor_1_in_coherency_mode { loc="5" }
+	Number_of_processors          { loc="0" }
+    }
+
+    SCU_CPU_Power_Status_Register_bitfield {
+	Processor_1_status { loc="8..9" }
+	Processor_0_status { loc="0..1" }
+    }
+
+    SCU_Invalidate_All_Register_bitfield {
+	Processor_1_ways { loc="4..7" }
+	Processor_0_ways { loc="0..3" }
+    }
+
+    SCU_Access_Control_Register_bitfield {
+	Processor_1_SCU_register_access { loc="1" }
+	Processor_0_SCU_register_access { loc="0" }
+    }
+
+    SCU_Error_Bank_Register_bitfield {
+	Ways   { loc="16..23" }
+	Index  { loc="5..13"  }
+	Status { loc="0..1"   }
+    }
+
+    SCU_Debug_Tag_RAM_Operation_Register_bitfield {
+	SCU_tag_RAM_way_target       { loc="30..31" }
+	SCU_tag_RAM_processor_target { loc="24"     }
+	Read_or_write_operation      { loc="0"      }
+    }
+
+    SCU_Debug_Tag_RAM_Data_Value_Register_bitfield {
+	Valid { loc="22"     }
+	Value { loc="17..21" }
+    }
+}
+
+register {
+    JIDR  { address=17126; type="jidr_bitfield"; permission="write/none" }
+    JOSCR { address=17125; type="joscr_bitfield" }
+    JMCR  { address=17127; type="jmcr_bitfield"  }
+    
+    MIDR               { address=691;  type="midr_bitfield"        }
+    CTR                { address=692;  type="ctr_bitfield"         }
+    TCMTR              { address=693;  type="tcmtr_armv6_bitfield" }
+    MPUIR              { address=695;  type="mpuir_bitfield"       }
+    MPIDR              { address=696;  type="mpidr_bitfield"       }
+    REVIDR             { address=697   }
+    CCSIDR             { address=2739; type="ccsidr_bitfield"      }
+    CLIDR              { address=2740; type="clidr_bitfield"       }
+    AIDR               { address=2746  }
+    CSSELR             { address=4787; type="csselr_bitfield"      }
+    SCTLR              { address=819;  type="sctlr_pmsa_bitfield"  }
+    ACTLR              { address=820;  type="actlr_bitfield"       }
+    CPACR              { address=821;  type="cpacr_bitfield"       }
+    DFSR               { address=1331; type="fsr_pmsa_bitfield"    }
+    IFSR               { address=1332; type="fsr_pmsa_bitfield"    }
+    ADFSR              { address=1339; type="r5_afsr_bitfield"     }
+    AIFSR              { address=1340; type="r5_afsr_bitfield"     }
+    DFAR               { address=1459  }
+    IFAR               { address=1461  }
+    DRBAR              { address=1467  }
+    DRSR               { address=1469; type="drsr_bitfield"        }
+    DRACR              { address=1471; type="dracr_bitfield"       }
+    RGNR               { address=1475  }
+    ICIALLUIS          { address=1595; permission="read/none"      }
+    BPIALLIS           { address=1601; permission="read/none"      }
+    ICIALLU            { address=1627; permission="read/none"      }
+    ICIMVAU            { address=1628; permission="read/none"      }
+    CP15ISB            { address=1631; permission="read/none"      }
+    BPIALL             { address=1633; permission="read/none"      }
+    BPIMVA             { address=1634; permission="read/none"      }
+    DCIMVAC            { address=1636; permission="read/none"      }
+    DCISW              { address=1637; permission="read/none"      }
+    DCCMVAC            { address=1668; permission="read/none"      }
+    DCCSW              { address=1669; permission="read/none"      }
+    CP15DSB            { address=1671; permission="read/none"      }
+    CP15DMB            { address=1672; permission="read/none"      }
+    DCCMVAU            { address=1676; permission="read/none"      }
+    DCCIMVAC           { address=1700; permission="read/none"      }
+    DCCISW             { address=1701; permission="read/none"      }
+    DTCMRR             { address=1851; type="tcmrr_bitfield"       }
+    ITCMRR             { address=1852; type="tcmrr_bitfield"       }
+    TCMSR              { address=1859  }
+    PMCR               { address=1939; type="pmcr_bitfield"        }
+    PMCNTENSET         { address=1940; type="pm_event_c_bitfield"  }
+    PMCNTENCLR         { address=1941; type="pm_event_c_bitfield"  }
+    PMOVSR             { address=1942; type="pm_event_c_bitfield"  }
+    PMSWINC            { address=1943; type="pm_event_bitfield"; permission="read/none" }
+    PMSELR             { address=1944  }
+    PMCCNTR            { address=1947  }
+    PMXEVTYPER         { address=1948  }
+    PMXEVCNTR          { address=1949  }
+    PMUSERENR          { address=1955; type="pmuserenr_bitfield"   }
+    PMINTENSET         { address=1956; type="pm_event_c_bitfield"  }
+    PMINTENCLR         { address=1957; type="pm_event_c_bitfield"  }
+    CONTEXTIDR         { address=2356  }
+    TPIDRURW           { address=2357  }
+    TPIDRURO           { address=2358  }
+    TPIDRPRW           { address=2359  }
+
+    CBAR           { address=10803; permission="write/none" }
+    PCR            { address=2611;  }
+    CTDOR          { address=2619;  }
+    RADRLO         { address=2620;  }
+    RADRHI         { address=2621;  }
+    RAECCR         { address=2622;  }
+    D_ECC_ENTRY_0  { address=2627;  }
+    D_ECC_ENTRY_1  { address=2628;  }
+    D_ECC_ENTRY_2  { address=2629;  }
+    I_ECC_ENTRY_0  { address=2635;  }
+    I_ECC_ENTRY_1  { address=2636;  }
+    I_ECC_ENTRY_2  { address=2637;  }
+    DTCM_ECC_ENTRY { address=2643;  }
+    ITCM_ECC_ENTRY { address=2651;  }
+
+    DRBAR0  { gui_tab="Processor"; access="indirect"; address=0;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR1  { gui_tab="Processor"; access="indirect"; address=1;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR2  { gui_tab="Processor"; access="indirect"; address=2;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR3  { gui_tab="Processor"; access="indirect"; address=3;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR4  { gui_tab="Processor"; access="indirect"; address=4;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR5  { gui_tab="Processor"; access="indirect"; address=5;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR6  { gui_tab="Processor"; access="indirect"; address=6;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR7  { gui_tab="Processor"; access="indirect"; address=7;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR8  { gui_tab="Processor"; access="indirect"; address=8;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR9  { gui_tab="Processor"; access="indirect"; address=9;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR10 { gui_tab="Processor"; access="indirect"; address=10; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR11 { gui_tab="Processor"; access="indirect"; address=11; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR12 { gui_tab="Processor"; access="indirect"; address=12; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR13 { gui_tab="Processor"; access="indirect"; address=13; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR14 { gui_tab="Processor"; access="indirect"; address=14; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR15 { gui_tab="Processor"; access="indirect"; address=15; address_port="RGNR"; data_port="DRBAR" }
+
+    DRACR0  { gui_tab="Processor"; access="indirect"; address=0;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR1  { gui_tab="Processor"; access="indirect"; address=1;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR2  { gui_tab="Processor"; access="indirect"; address=2;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR3  { gui_tab="Processor"; access="indirect"; address=3;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR4  { gui_tab="Processor"; access="indirect"; address=4;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR5  { gui_tab="Processor"; access="indirect"; address=5;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR6  { gui_tab="Processor"; access="indirect"; address=6;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR7  { gui_tab="Processor"; access="indirect"; address=7;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR8  { gui_tab="Processor"; access="indirect"; address=8;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR9  { gui_tab="Processor"; access="indirect"; address=9;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR10 { gui_tab="Processor"; access="indirect"; address=10; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR11 { gui_tab="Processor"; access="indirect"; address=11; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR12 { gui_tab="Processor"; access="indirect"; address=12; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR13 { gui_tab="Processor"; access="indirect"; address=13; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR14 { gui_tab="Processor"; access="indirect"; address=14; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR15 { gui_tab="Processor"; access="indirect"; address=15; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    
+    DRSR0   { gui_tab="Processor"; access="indirect"; address=0;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR1   { gui_tab="Processor"; access="indirect"; address=1;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR2   { gui_tab="Processor"; access="indirect"; address=2;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR3   { gui_tab="Processor"; access="indirect"; address=3;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR4   { gui_tab="Processor"; access="indirect"; address=4;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR5   { gui_tab="Processor"; access="indirect"; address=5;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR6   { gui_tab="Processor"; access="indirect"; address=6;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR7   { gui_tab="Processor"; access="indirect"; address=7;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR8   { gui_tab="Processor"; access="indirect"; address=8;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR9   { gui_tab="Processor"; access="indirect"; address=9;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR10  { gui_tab="Processor"; access="indirect"; address=10; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR11  { gui_tab="Processor"; access="indirect"; address=11; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR12  { gui_tab="Processor"; access="indirect"; address=12; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR13  { gui_tab="Processor"; access="indirect"; address=13; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR14  { gui_tab="Processor"; access="indirect"; address=14; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR15  { gui_tab="Processor"; access="indirect"; address=15; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+
+    "Global_Timer_Auto_Increment" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0218"
+        width = "32"
+        read_length = 32
+        write_length = 32
+    }
+    "Global_Timer_Comparator_Value" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0210"
+        width = "64"
+        read_length = 32
+        write_length = 32
+    }
+    "Global_Timer_Control" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0208"
+        width = "32"
+        read_length = 32
+        write_length = 32
+    }
+    "Global_Timer_Counter" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0200"
+        width = "64"
+        read_length = 32
+        write_length = 32
+    }
+    "Global_Timer_Interrupt_Status" {
+        access = "memorymapped"
+        address = "$CBAR + 0x020c"
+        width = "32"
+        read_length = 32
+        write_length = 32
+    }
+    "ICCBPR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0108"
+        width = "32"
+    }
+    "ICCEOIR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0110"
+        width = "32"
+        permission = "read/none"
+    }
+    "ICCHPIR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0118"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICCIAR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x010c"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICCICR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0100"
+        width = "32"
+    }
+    "ICCIIDR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x01fc"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICCPMR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0104"
+        width = "32"
+    }
+    "ICCRPR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0114"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1300"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1304"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1328"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x132c"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1330"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1334"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1338"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x133c"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1308"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x130c"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1310"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1314"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1318"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x131c"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1320"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDABR9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1324"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDDCR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1000"
+        width = "32"
+    }
+    "ICDICER0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1180"
+        width = "32"
+    }
+    "ICDICER1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1184"
+        width = "32"
+    }
+    "ICDICER10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11a8"
+        width = "32"
+    }
+    "ICDICER11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11ac"
+        width = "32"
+    }
+    "ICDICER12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11b0"
+        width = "32"
+    }
+    "ICDICER13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11b4"
+        width = "32"
+    }
+    "ICDICER14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11b8"
+        width = "32"
+    }
+    "ICDICER15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11bc"
+        width = "32"
+    }
+    "ICDICER2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1188"
+        width = "32"
+    }
+    "ICDICER3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x118c"
+        width = "32"
+    }
+    "ICDICER4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1190"
+        width = "32"
+    }
+    "ICDICER5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1194"
+        width = "32"
+    }
+    "ICDICER6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1198"
+        width = "32"
+    }
+    "ICDICER7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x119c"
+        width = "32"
+    }
+    "ICDICER8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11a0"
+        width = "32"
+    }
+    "ICDICER9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x11a4"
+        width = "32"
+    }
+    "ICDICFR0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c00"
+        width = "32"
+    }
+    "ICDICFR1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c04"
+        width = "32"
+    }
+    "ICDICFR10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c28"
+        width = "32"
+    }
+    "ICDICFR11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c2c"
+        width = "32"
+    }
+    "ICDICFR12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c30"
+        width = "32"
+    }
+    "ICDICFR13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c34"
+        width = "32"
+    }
+    "ICDICFR14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c38"
+        width = "32"
+    }
+    "ICDICFR15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c3c"
+        width = "32"
+    }
+    "ICDICFR16" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c40"
+        width = "32"
+    }
+    "ICDICFR17" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c44"
+        width = "32"
+    }
+    "ICDICFR18" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c48"
+        width = "32"
+    }
+    "ICDICFR19" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c4c"
+        width = "32"
+    }
+    "ICDICFR2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c08"
+        width = "32"
+    }
+    "ICDICFR20" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c50"
+        width = "32"
+    }
+    "ICDICFR21" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c54"
+        width = "32"
+    }
+    "ICDICFR22" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c58"
+        width = "32"
+    }
+    "ICDICFR23" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c5c"
+        width = "32"
+    }
+    "ICDICFR24" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c60"
+        width = "32"
+    }
+    "ICDICFR25" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c64"
+        width = "32"
+    }
+    "ICDICFR26" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c68"
+        width = "32"
+    }
+    "ICDICFR27" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c6c"
+        width = "32"
+    }
+    "ICDICFR28" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c70"
+        width = "32"
+    }
+    "ICDICFR29" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c74"
+        width = "32"
+    }
+    "ICDICFR3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c0c"
+        width = "32"
+    }
+    "ICDICFR30" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c78"
+        width = "32"
+    }
+    "ICDICFR31" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c7c"
+        width = "32"
+    }
+    "ICDICFR4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c10"
+        width = "32"
+    }
+    "ICDICFR5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c14"
+        width = "32"
+    }
+    "ICDICFR6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c18"
+        width = "32"
+    }
+    "ICDICFR7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c1c"
+        width = "32"
+    }
+    "ICDICFR8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c20"
+        width = "32"
+    }
+    "ICDICFR9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1c24"
+        width = "32"
+    }
+    "ICDICPR0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1280"
+        width = "32"
+    }
+    "ICDICPR1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1284"
+        width = "32"
+    }
+    "ICDICPR10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12a8"
+        width = "32"
+    }
+    "ICDICPR11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12ac"
+        width = "32"
+    }
+    "ICDICPR12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12b0"
+        width = "32"
+    }
+    "ICDICPR13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12b4"
+        width = "32"
+    }
+    "ICDICPR14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12b8"
+        width = "32"
+    }
+    "ICDICPR15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12bc"
+        width = "32"
+    }
+    "ICDICPR2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1288"
+        width = "32"
+    }
+    "ICDICPR3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x128c"
+        width = "32"
+    }
+    "ICDICPR4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1290"
+        width = "32"
+    }
+    "ICDICPR5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1294"
+        width = "32"
+    }
+    "ICDICPR6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1298"
+        width = "32"
+    }
+    "ICDICPR7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x129c"
+        width = "32"
+    }
+    "ICDICPR8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12a0"
+        width = "32"
+    }
+    "ICDICPR9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x12a4"
+        width = "32"
+    }
+    "ICDICTR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1004"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDIIDR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1008"
+        width = "32"
+        permission = "write/none"
+    }
+    "ICDIPR0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1400"
+        width = "32"
+    }
+    "ICDIPR1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1404"
+        width = "32"
+    }
+    "ICDIPR10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1428"
+        width = "32"
+    }
+    "ICDIPR11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x142c"
+        width = "32"
+    }
+    "ICDIPR12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1430"
+        width = "32"
+    }
+    "ICDIPR13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1434"
+        width = "32"
+    }
+    "ICDIPR14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1438"
+        width = "32"
+    }
+    "ICDIPR15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x143c"
+        width = "32"
+    }
+    "ICDIPR16" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1440"
+        width = "32"
+    }
+    "ICDIPR17" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1444"
+        width = "32"
+    }
+    "ICDIPR18" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1448"
+        width = "32"
+    }
+    "ICDIPR19" {
+        access = "memorymapped"
+        address = "$CBAR + 0x144c"
+        width = "32"
+    }
+    "ICDIPR2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1408"
+        width = "32"
+    }
+    "ICDIPR20" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1450"
+        width = "32"
+    }
+    "ICDIPR21" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1454"
+        width = "32"
+    }
+    "ICDIPR22" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1458"
+        width = "32"
+    }
+    "ICDIPR23" {
+        access = "memorymapped"
+        address = "$CBAR + 0x145c"
+        width = "32"
+    }
+    "ICDIPR24" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1460"
+        width = "32"
+    }
+    "ICDIPR25" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1464"
+        width = "32"
+    }
+    "ICDIPR26" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1468"
+        width = "32"
+    }
+    "ICDIPR27" {
+        access = "memorymapped"
+        address = "$CBAR + 0x146c"
+        width = "32"
+    }
+    "ICDIPR28" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1470"
+        width = "32"
+    }
+    "ICDIPR29" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1474"
+        width = "32"
+    }
+    "ICDIPR3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x140c"
+        width = "32"
+    }
+    "ICDIPR30" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1478"
+        width = "32"
+    }
+    "ICDIPR31" {
+        access = "memorymapped"
+        address = "$CBAR + 0x147c"
+        width = "32"
+    }
+    "ICDIPR32" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1480"
+        width = "32"
+    }
+    "ICDIPR33" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1484"
+        width = "32"
+    }
+    "ICDIPR34" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1488"
+        width = "32"
+    }
+    "ICDIPR35" {
+        access = "memorymapped"
+        address = "$CBAR + 0x148c"
+        width = "32"
+    }
+    "ICDIPR36" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1490"
+        width = "32"
+    }
+    "ICDIPR37" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1494"
+        width = "32"
+    }
+    "ICDIPR38" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1498"
+        width = "32"
+    }
+    "ICDIPR39" {
+        access = "memorymapped"
+        address = "$CBAR + 0x149c"
+        width = "32"
+    }
+    "ICDIPR4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1410"
+        width = "32"
+    }
+    "ICDIPR40" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14a0"
+        width = "32"
+    }
+    "ICDIPR41" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14a4"
+        width = "32"
+    }
+    "ICDIPR42" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14a8"
+        width = "32"
+    }
+    "ICDIPR43" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14ac"
+        width = "32"
+    }
+    "ICDIPR44" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14b0"
+        width = "32"
+    }
+    "ICDIPR45" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14b4"
+        width = "32"
+    }
+    "ICDIPR46" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14b8"
+        width = "32"
+    }
+    "ICDIPR47" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14bc"
+        width = "32"
+    }
+    "ICDIPR48" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14c0"
+        width = "32"
+    }
+    "ICDIPR49" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14c4"
+        width = "32"
+    }
+    "ICDIPR5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1414"
+        width = "32"
+    }
+    "ICDIPR50" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14c8"
+        width = "32"
+    }
+    "ICDIPR51" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14cc"
+        width = "32"
+    }
+    "ICDIPR52" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14d0"
+        width = "32"
+    }
+    "ICDIPR53" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14d4"
+        width = "32"
+    }
+    "ICDIPR54" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14d8"
+        width = "32"
+    }
+    "ICDIPR55" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14dc"
+        width = "32"
+    }
+    "ICDIPR56" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14e0"
+        width = "32"
+    }
+    "ICDIPR57" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14e4"
+        width = "32"
+    }
+    "ICDIPR58" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14e8"
+        width = "32"
+    }
+    "ICDIPR59" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14ec"
+        width = "32"
+    }
+    "ICDIPR6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1418"
+        width = "32"
+    }
+    "ICDIPR60" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14f0"
+        width = "32"
+    }
+    "ICDIPR61" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14f4"
+        width = "32"
+    }
+    "ICDIPR62" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14f8"
+        width = "32"
+    }
+    "ICDIPR63" {
+        access = "memorymapped"
+        address = "$CBAR + 0x14fc"
+        width = "32"
+    }
+    "ICDIPR7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x141c"
+        width = "32"
+    }
+    "ICDIPR8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1420"
+        width = "32"
+    }
+    "ICDIPR9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1424"
+        width = "32"
+    }
+    "ICDIPTR0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1800"
+        width = "32"
+    }
+    "ICDIPTR1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1804"
+        width = "32"
+    }
+    "ICDIPTR10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1828"
+        width = "32"
+    }
+    "ICDIPTR100" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1990"
+        width = "32"
+    }
+    "ICDIPTR101" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1994"
+        width = "32"
+    }
+    "ICDIPTR102" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1998"
+        width = "32"
+    }
+    "ICDIPTR103" {
+        access = "memorymapped"
+        address = "$CBAR + 0x199c"
+        width = "32"
+    }
+    "ICDIPTR104" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19a0"
+        width = "32"
+    }
+    "ICDIPTR105" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19a4"
+        width = "32"
+    }
+    "ICDIPTR106" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19a8"
+        width = "32"
+    }
+    "ICDIPTR107" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19ac"
+        width = "32"
+    }
+    "ICDIPTR108" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19b0"
+        width = "32"
+    }
+    "ICDIPTR109" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19b4"
+        width = "32"
+    }
+    "ICDIPTR11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x182c"
+        width = "32"
+    }
+    "ICDIPTR110" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19b8"
+        width = "32"
+    }
+    "ICDIPTR111" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19bc"
+        width = "32"
+    }
+    "ICDIPTR112" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19c0"
+        width = "32"
+    }
+    "ICDIPTR113" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19c4"
+        width = "32"
+    }
+    "ICDIPTR114" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19c8"
+        width = "32"
+    }
+    "ICDIPTR115" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19cc"
+        width = "32"
+    }
+    "ICDIPTR116" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19d0"
+        width = "32"
+    }
+    "ICDIPTR117" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19d4"
+        width = "32"
+    }
+    "ICDIPTR118" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19d8"
+        width = "32"
+    }
+    "ICDIPTR119" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19dc"
+        width = "32"
+    }
+    "ICDIPTR12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1830"
+        width = "32"
+    }
+    "ICDIPTR120" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19e0"
+        width = "32"
+    }
+    "ICDIPTR121" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19e4"
+        width = "32"
+    }
+    "ICDIPTR122" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19e8"
+        width = "32"
+    }
+    "ICDIPTR123" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19ec"
+        width = "32"
+    }
+    "ICDIPTR124" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19f0"
+        width = "32"
+    }
+    "ICDIPTR125" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19f4"
+        width = "32"
+    }
+    "ICDIPTR126" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19f8"
+        width = "32"
+    }
+    "ICDIPTR127" {
+        access = "memorymapped"
+        address = "$CBAR + 0x19fc"
+        width = "32"
+    }
+    "ICDIPTR13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1834"
+        width = "32"
+    }
+    "ICDIPTR14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1838"
+        width = "32"
+    }
+    "ICDIPTR15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x183c"
+        width = "32"
+    }
+    "ICDIPTR16" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1840"
+        width = "32"
+    }
+    "ICDIPTR17" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1844"
+        width = "32"
+    }
+    "ICDIPTR18" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1848"
+        width = "32"
+    }
+    "ICDIPTR19" {
+        access = "memorymapped"
+        address = "$CBAR + 0x184c"
+        width = "32"
+    }
+    "ICDIPTR2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1808"
+        width = "32"
+    }
+    "ICDIPTR20" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1850"
+        width = "32"
+    }
+    "ICDIPTR21" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1854"
+        width = "32"
+    }
+    "ICDIPTR22" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1858"
+        width = "32"
+    }
+    "ICDIPTR23" {
+        access = "memorymapped"
+        address = "$CBAR + 0x185c"
+        width = "32"
+    }
+    "ICDIPTR24" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1860"
+        width = "32"
+    }
+    "ICDIPTR25" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1864"
+        width = "32"
+    }
+    "ICDIPTR26" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1868"
+        width = "32"
+    }
+    "ICDIPTR27" {
+        access = "memorymapped"
+        address = "$CBAR + 0x186c"
+        width = "32"
+    }
+    "ICDIPTR28" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1870"
+        width = "32"
+    }
+    "ICDIPTR29" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1874"
+        width = "32"
+    }
+    "ICDIPTR3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x180c"
+        width = "32"
+    }
+    "ICDIPTR30" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1878"
+        width = "32"
+    }
+    "ICDIPTR31" {
+        access = "memorymapped"
+        address = "$CBAR + 0x187c"
+        width = "32"
+    }
+    "ICDIPTR32" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1880"
+        width = "32"
+    }
+    "ICDIPTR33" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1884"
+        width = "32"
+    }
+    "ICDIPTR34" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1888"
+        width = "32"
+    }
+    "ICDIPTR35" {
+        access = "memorymapped"
+        address = "$CBAR + 0x188c"
+        width = "32"
+    }
+    "ICDIPTR36" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1890"
+        width = "32"
+    }
+    "ICDIPTR37" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1894"
+        width = "32"
+    }
+    "ICDIPTR38" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1898"
+        width = "32"
+    }
+    "ICDIPTR39" {
+        access = "memorymapped"
+        address = "$CBAR + 0x189c"
+        width = "32"
+    }
+    "ICDIPTR4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1810"
+        width = "32"
+    }
+    "ICDIPTR40" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18a0"
+        width = "32"
+    }
+    "ICDIPTR41" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18a4"
+        width = "32"
+    }
+    "ICDIPTR42" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18a8"
+        width = "32"
+    }
+    "ICDIPTR43" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18ac"
+        width = "32"
+    }
+    "ICDIPTR44" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18b0"
+        width = "32"
+    }
+    "ICDIPTR45" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18b4"
+        width = "32"
+    }
+    "ICDIPTR46" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18b8"
+        width = "32"
+    }
+    "ICDIPTR47" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18bc"
+        width = "32"
+    }
+    "ICDIPTR48" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18c0"
+        width = "32"
+    }
+    "ICDIPTR49" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18c4"
+        width = "32"
+    }
+    "ICDIPTR5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1814"
+        width = "32"
+    }
+    "ICDIPTR50" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18c8"
+        width = "32"
+    }
+    "ICDIPTR51" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18cc"
+        width = "32"
+    }
+    "ICDIPTR52" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18d0"
+        width = "32"
+    }
+    "ICDIPTR53" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18d4"
+        width = "32"
+    }
+    "ICDIPTR54" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18d8"
+        width = "32"
+    }
+    "ICDIPTR55" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18dc"
+        width = "32"
+    }
+    "ICDIPTR56" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18e0"
+        width = "32"
+    }
+    "ICDIPTR57" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18e4"
+        width = "32"
+    }
+    "ICDIPTR58" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18e8"
+        width = "32"
+    }
+    "ICDIPTR59" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18ec"
+        width = "32"
+    }
+    "ICDIPTR6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1818"
+        width = "32"
+    }
+    "ICDIPTR60" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18f0"
+        width = "32"
+    }
+    "ICDIPTR61" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18f4"
+        width = "32"
+    }
+    "ICDIPTR62" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18f8"
+        width = "32"
+    }
+    "ICDIPTR63" {
+        access = "memorymapped"
+        address = "$CBAR + 0x18fc"
+        width = "32"
+    }
+    "ICDIPTR64" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1900"
+        width = "32"
+    }
+    "ICDIPTR65" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1904"
+        width = "32"
+    }
+    "ICDIPTR66" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1908"
+        width = "32"
+    }
+    "ICDIPTR67" {
+        access = "memorymapped"
+        address = "$CBAR + 0x190c"
+        width = "32"
+    }
+    "ICDIPTR68" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1910"
+        width = "32"
+    }
+    "ICDIPTR69" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1914"
+        width = "32"
+    }
+    "ICDIPTR7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x181c"
+        width = "32"
+    }
+    "ICDIPTR70" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1918"
+        width = "32"
+    }
+    "ICDIPTR71" {
+        access = "memorymapped"
+        address = "$CBAR + 0x191c"
+        width = "32"
+    }
+    "ICDIPTR72" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1920"
+        width = "32"
+    }
+    "ICDIPTR73" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1924"
+        width = "32"
+    }
+    "ICDIPTR74" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1928"
+        width = "32"
+    }
+    "ICDIPTR75" {
+        access = "memorymapped"
+        address = "$CBAR + 0x192c"
+        width = "32"
+    }
+    "ICDIPTR76" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1930"
+        width = "32"
+    }
+    "ICDIPTR77" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1934"
+        width = "32"
+    }
+    "ICDIPTR78" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1938"
+        width = "32"
+    }
+    "ICDIPTR79" {
+        access = "memorymapped"
+        address = "$CBAR + 0x193c"
+        width = "32"
+    }
+    "ICDIPTR8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1820"
+        width = "32"
+    }
+    "ICDIPTR80" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1940"
+        width = "32"
+    }
+    "ICDIPTR81" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1944"
+        width = "32"
+    }
+    "ICDIPTR82" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1948"
+        width = "32"
+    }
+    "ICDIPTR83" {
+        access = "memorymapped"
+        address = "$CBAR + 0x194c"
+        width = "32"
+    }
+    "ICDIPTR84" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1950"
+        width = "32"
+    }
+    "ICDIPTR85" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1954"
+        width = "32"
+    }
+    "ICDIPTR86" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1958"
+        width = "32"
+    }
+    "ICDIPTR87" {
+        access = "memorymapped"
+        address = "$CBAR + 0x195c"
+        width = "32"
+    }
+    "ICDIPTR88" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1960"
+        width = "32"
+    }
+    "ICDIPTR89" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1964"
+        width = "32"
+    }
+    "ICDIPTR9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1824"
+        width = "32"
+    }
+    "ICDIPTR90" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1968"
+        width = "32"
+    }
+    "ICDIPTR91" {
+        access = "memorymapped"
+        address = "$CBAR + 0x196c"
+        width = "32"
+    }
+    "ICDIPTR92" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1970"
+        width = "32"
+    }
+    "ICDIPTR93" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1974"
+        width = "32"
+    }
+    "ICDIPTR94" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1978"
+        width = "32"
+    }
+    "ICDIPTR95" {
+        access = "memorymapped"
+        address = "$CBAR + 0x197c"
+        width = "32"
+    }
+    "ICDIPTR96" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1980"
+        width = "32"
+    }
+    "ICDIPTR97" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1984"
+        width = "32"
+    }
+    "ICDIPTR98" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1988"
+        width = "32"
+    }
+    "ICDIPTR99" {
+        access = "memorymapped"
+        address = "$CBAR + 0x198c"
+        width = "32"
+    }
+    "ICDISER0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1100"
+        width = "32"
+    }
+    "ICDISER1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1104"
+        width = "32"
+    }
+    "ICDISER10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1128"
+        width = "32"
+    }
+    "ICDISER11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x112c"
+        width = "32"
+    }
+    "ICDISER12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1130"
+        width = "32"
+    }
+    "ICDISER13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1134"
+        width = "32"
+    }
+    "ICDISER14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1138"
+        width = "32"
+    }
+    "ICDISER15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x113c"
+        width = "32"
+    }
+    "ICDISER2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1108"
+        width = "32"
+    }
+    "ICDISER3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x110c"
+        width = "32"
+    }
+    "ICDISER4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1110"
+        width = "32"
+    }
+    "ICDISER5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1114"
+        width = "32"
+    }
+    "ICDISER6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1118"
+        width = "32"
+    }
+    "ICDISER7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x111c"
+        width = "32"
+    }
+    "ICDISER8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1120"
+        width = "32"
+    }
+    "ICDISER9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1124"
+        width = "32"
+    }
+    "ICDISPR0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1200"
+        width = "32"
+    }
+    "ICDISPR1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1204"
+        width = "32"
+    }
+    "ICDISPR10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1228"
+        width = "32"
+    }
+    "ICDISPR11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x122c"
+        width = "32"
+    }
+    "ICDISPR12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1230"
+        width = "32"
+    }
+    "ICDISPR13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1234"
+        width = "32"
+    }
+    "ICDISPR14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1238"
+        width = "32"
+    }
+    "ICDISPR15" {
+        access = "memorymapped"
+        address = "$CBAR + 0x123c"
+        width = "32"
+    }
+    "ICDISPR2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1208"
+        width = "32"
+    }
+    "ICDISPR3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x120c"
+        width = "32"
+    }
+    "ICDISPR4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1210"
+        width = "32"
+    }
+    "ICDISPR5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1214"
+        width = "32"
+    }
+    "ICDISPR6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1218"
+        width = "32"
+    }
+    "ICDISPR7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x121c"
+        width = "32"
+    }
+    "ICDISPR8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1220"
+        width = "32"
+    }
+    "ICDISPR9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1224"
+        width = "32"
+    }
+    "ICDSGIR" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1f00"
+        width = "32"
+        permission = "read/none"
+    }
+    "Master_Filtering_End_Address_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0044"
+        width = "32"
+    }
+    "Master_Filtering_Start_Address_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0040"
+        width = "32"
+    }
+    "PPI_Status" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d00"
+        width = "32"
+        permission = "write/none"
+    }
+    "Peripherals_Filtering_End_Address_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x004c"
+        width = "32"
+    }
+    "Peripherals_Filtering_Start_Address_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0048"
+        width = "32"
+    }
+    "Private_Timer_Control" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0608"
+        width = "32"
+    }
+    "Private_Timer_Counter" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0604"
+        width = "32"
+    }
+    "Private_Timer_Interrupt_Status" {
+        access = "memorymapped"
+        address = "$CBAR + 0x060c"
+        width = "32"
+    }
+    "Private_Timer_Load" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0600"
+        width = "32"
+    }
+    "SCU_Access_Control_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0050"
+        width = "32"
+	type = "SCU_Access_Control_Register_bitfield"
+    }
+    "SCU_CPU_Power_Status_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0008"
+        width = "32"
+	type = "SCU_CPU_Power_Status_Register_bitfield"
+    }
+    "SCU_Configuration_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0004"
+        width = "32"
+	type = "SCU_Configuration_Register_bitfield"
+    }
+    "SCU_Control_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0000"
+        width = "32"
+	type = "SCU_Control_Register_bitfield"
+    }
+    "SCU_Debug_Tag_RAM_Data_Value_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0074"
+        width = "32"
+	type = "SCU_Debug_Tag_RAM_Data_Value_Register_bitfield"
+    }
+    "SCU_Debug_Tag_RAM_ECC_Chunk_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0078"
+        width = "32"
+    }
+    "SCU_Debug_Tag_RAM_Operation_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0070"
+        width = "32"
+	type = "SCU_Debug_Tag_RAM_Operation_Register_bitfield"
+    }
+    "SCU_Error_Bank_First_Entry_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0060"
+        width = "32"
+	type = "SCU_Error_Bank_Register_bitfield"
+    }
+    "SCU_Error_Bank_Second_Entry_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0064"
+        width = "32"
+	type = "SCU_Error_Bank_Register_bitfield"
+    }
+    "SCU_Invalidate_All_Register" {
+        access = "memorymapped"
+        address = "$CBAR + 0x000c"
+        width = "32"
+	type = "SCU_Invalidate_All_Register_bitfield"
+    }
+    "SPI_Status0" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d04"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status1" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d08"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status10" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d2c"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status11" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d30"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status12" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d34"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status13" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d38"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status14" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d3c"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status2" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d0c"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status3" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d10"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status4" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d14"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status5" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d18"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status6" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d1c"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status7" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d20"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status8" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d24"
+        width = "32"
+        permission = "write/none"
+    }
+    "SPI_Status9" {
+        access = "memorymapped"
+        address = "$CBAR + 0x1d28"
+        width = "32"
+        permission = "write/none"
+    }
+    "Watchdog_Control" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0628"
+        width = "32"
+    }
+    "Watchdog_Counter" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0624"
+        width = "32"
+    }
+    "Watchdog_Disable" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0634"
+        width = "32"
+        permission = "read/none"
+    }
+    "Watchdog_Interrupt_Status" {
+        access = "memorymapped"
+        address = "$CBAR + 0x062c"
+        width = "32"
+    }
+    "Watchdog_Load" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0620"
+        width = "32"
+    }
+    "Watchdog_Reset_Status" {
+        access = "memorymapped"
+        address = "$CBAR + 0x0630"
+        width = "32"
+    }
+}
+
+group {
+    cp15 {
+	sn = "CP15"
+	register += { "MIDR", "CTR", "TCMTR", "MPUIR", "MPIDR", "REVIDR" }
+	register += { "ID_PFR0", "ID_PFR1", "ID_DFR0", "ID_AFR0", "ID_MMFR0" }
+	register += { "ID_MMFR1", "ID_MMFR2", "ID_MMFR3", "ID_ISAR0" }
+	register += { "ID_ISAR1", "ID_ISAR2", "ID_ISAR3", "ID_ISAR4" }
+	register += { "ID_ISAR5", "CCSIDR", "CLIDR", "AIDR", "CSSELR" }
+	register += { "SCTLR", "ACTLR", "CPACR", "DFSR", "IFSR", "ADFSR" }
+	register += { "AIFSR", "DFAR", "IFAR", "DRBAR", "DRSR", "DRACR" }
+	register += { "RGNR", "ICIALLUIS", "BPIALLIS", "ICIALLU", "ICIMVAU" }
+	register += { "CP15ISB", "BPIALL", "BPIMVA", "DCIMVAC", "DCISW" }
+	register += { "DCCMVAC", "DCCSW", "CP15DSB", "CP15DMB", "DCCMVAU" }
+	register += { "DCCIMVAC", "DCCISW", "TLBIALLIS", "TLBIMVAIS" }
+	register += { "TLBIASIDIS", "TLBIMVAAIS", "TLBIMVAA", "ITCMRR" }
+	register += { "DTCMRR", "TCMSR", "PMCR", "PMCNTENSET", "PMCNTENCLR" }
+	register += { "PMOVSR", "PMSWINC", "PMSELR", "PMCCNTR", "PMXEVTYPER" }
+	register += { "PMXEVCNTR", "PMUSERENR", "PMINTENSET", "PMINTENCLR" }
+	register += { "CONTEXTIDR", "TPIDRURW", "TPIDRURO", "TPIDRPRW" }
+    }
+    cp15_mpu {
+	sn = "CP15 MPU Region Registers"
+	register += { "DRBAR0",  "DRACR0",  "DRSR0"  }
+	register += { "DRBAR1",  "DRACR1",  "DRSR1"  }
+	register += { "DRBAR2",  "DRACR2",  "DRSR2"  }
+	register += { "DRBAR3",  "DRACR3",  "DRSR3"  }
+	register += { "DRBAR4",  "DRACR4",  "DRSR4"  }
+	register += { "DRBAR5",  "DRACR5",  "DRSR5"  }
+	register += { "DRBAR6",  "DRACR6",  "DRSR6"  }
+	register += { "DRBAR7",  "DRACR7",  "DRSR7"  }
+	register += { "DRBAR8",  "DRACR8",  "DRSR8"  }
+	register += { "DRBAR9",  "DRACR9",  "DRSR9"  }
+	register += { "DRBAR10", "DRACR10", "DRSR10" }
+	register += { "DRBAR11", "DRACR11", "DRSR11" }
+	register += { "DRBAR12", "DRACR12", "DRSR12" }
+	register += { "DRBAR13", "DRACR13", "DRSR13" }
+	register += { "DRBAR14", "DRACR14", "DRSR14" }
+	register += { "DRBAR15", "DRACR15", "DRSR15" }
+    }
+    cp15_c15 {
+	sn = "CP15 C15"
+	register += { "CBAR", "PCR", "CTDOR", "RADRLO", "RADRHI", "RAECCR" }
+	register += { "D_ECC_ENTRY_0", "D_ECC_ENTRY_1", "D_ECC_ENTRY_2" }
+	register += { "I_ECC_ENTRY_0", "I_ECC_ENTRY_1", "I_ECC_ENTRY_2" }
+	register += { "DTCM_ECC_ENTRY", "ITCM_ECC_ENTRY" }
+    }
+    Jazelle {
+	sn = "Jazelle"
+	register += { "JIDR", "JOSCR", "JMCR" }
+    }
+
+    "SCU" {
+        register += {"SCU_Control_Register", "SCU_Configuration_Register", "SCU_CPU_Power_Status_Register"}
+        register += {"SCU_Invalidate_All_Register", "Master_Filtering_Start_Address_Register"}
+        register += {"Master_Filtering_End_Address_Register", "Peripherals_Filtering_Start_Address_Register"}
+        register += {"Peripherals_Filtering_End_Address_Register", "SCU_Access_Control_Register"}
+        register += {"SCU_Error_Bank_First_Entry_Register", "SCU_Error_Bank_Second_Entry_Register"}
+        register += {"SCU_Debug_Tag_RAM_Operation_Register", "SCU_Debug_Tag_RAM_Data_Value_Register"}
+        register += {"SCU_Debug_Tag_RAM_ECC_Chunk_Register"}
+    }
+    "Interrupt Interface" {
+        register += {"ICCICR", "ICCPMR", "ICCBPR", "ICCIAR", "ICCEOIR", "ICCRPR"}
+        register += {"ICCHPIR", "ICCIIDR"}
+    }
+    "Global Timer" {
+        register += {"Global_Timer_Counter", "Global_Timer_Control", "Global_Timer_Interrupt_Status"}
+        register += {"Global_Timer_Comparator_Value", "Global_Timer_Auto_Increment"}
+    }
+    "Private Timer and Watchdog" {
+        register += {"Private_Timer_Load", "Private_Timer_Counter", "Private_Timer_Control"}
+        register += {"Private_Timer_Interrupt_Status", "Watchdog_Load", "Watchdog_Counter"}
+        register += {"Watchdog_Control", "Watchdog_Interrupt_Status", "Watchdog_Reset_Status"}
+        register += {"Watchdog_Disable"}
+    }
+    "Interrupt Distributor" {
+        register += {"ICDDCR", "ICDICTR", "ICDIIDR", "ICDISER0", "ICDISER1", "ICDISER2"}
+        register += {"ICDISER3", "ICDISER4", "ICDISER5", "ICDISER6", "ICDISER7", "ICDISER8"}
+        register += {"ICDISER9", "ICDISER10", "ICDISER11", "ICDISER12", "ICDISER13"}
+        register += {"ICDISER14", "ICDISER15", "ICDICER0", "ICDICER1", "ICDICER2"}
+        register += {"ICDICER3", "ICDICER4", "ICDICER5", "ICDICER6", "ICDICER7", "ICDICER8"}
+        register += {"ICDICER9", "ICDICER10", "ICDICER11", "ICDICER12", "ICDICER13"}
+        register += {"ICDICER14", "ICDICER15", "ICDISPR0", "ICDISPR1", "ICDISPR2"}
+        register += {"ICDISPR3", "ICDISPR4", "ICDISPR5", "ICDISPR6", "ICDISPR7", "ICDISPR8"}
+        register += {"ICDISPR9", "ICDISPR10", "ICDISPR11", "ICDISPR12", "ICDISPR13"}
+        register += {"ICDISPR14", "ICDISPR15", "ICDICPR0", "ICDICPR1", "ICDICPR2"}
+        register += {"ICDICPR3", "ICDICPR4", "ICDICPR5", "ICDICPR6", "ICDICPR7", "ICDICPR8"}
+        register += {"ICDICPR9", "ICDICPR10", "ICDICPR11", "ICDICPR12", "ICDICPR13"}
+        register += {"ICDICPR14", "ICDICPR15", "ICDABR0", "ICDABR1", "ICDABR2", "ICDABR3"}
+        register += {"ICDABR4", "ICDABR5", "ICDABR6", "ICDABR7", "ICDABR8", "ICDABR9"}
+        register += {"ICDABR10", "ICDABR11", "ICDABR12", "ICDABR13", "ICDABR14", "ICDABR15"}
+        register += {"ICDIPR0", "ICDIPR1", "ICDIPR2", "ICDIPR3", "ICDIPR4", "ICDIPR5"}
+        register += {"ICDIPR6", "ICDIPR7", "ICDIPR8", "ICDIPR9", "ICDIPR10", "ICDIPR11"}
+        register += {"ICDIPR12", "ICDIPR13", "ICDIPR14", "ICDIPR15", "ICDIPR16", "ICDIPR17"}
+        register += {"ICDIPR18", "ICDIPR19", "ICDIPR20", "ICDIPR21", "ICDIPR22", "ICDIPR23"}
+        register += {"ICDIPR24", "ICDIPR25", "ICDIPR26", "ICDIPR27", "ICDIPR28", "ICDIPR29"}
+        register += {"ICDIPR30", "ICDIPR31", "ICDIPR32", "ICDIPR33", "ICDIPR34", "ICDIPR35"}
+        register += {"ICDIPR36", "ICDIPR37", "ICDIPR38", "ICDIPR39", "ICDIPR40", "ICDIPR41"}
+        register += {"ICDIPR42", "ICDIPR43", "ICDIPR44", "ICDIPR45", "ICDIPR46", "ICDIPR47"}
+        register += {"ICDIPR48", "ICDIPR49", "ICDIPR50", "ICDIPR51", "ICDIPR52", "ICDIPR53"}
+        register += {"ICDIPR54", "ICDIPR55", "ICDIPR56", "ICDIPR57", "ICDIPR58", "ICDIPR59"}
+        register += {"ICDIPR60", "ICDIPR61", "ICDIPR62", "ICDIPR63", "ICDIPTR0", "ICDIPTR1"}
+        register += {"ICDIPTR2", "ICDIPTR3", "ICDIPTR4", "ICDIPTR5", "ICDIPTR6", "ICDIPTR7"}
+        register += {"ICDIPTR8", "ICDIPTR9", "ICDIPTR10", "ICDIPTR11", "ICDIPTR12"}
+        register += {"ICDIPTR13", "ICDIPTR14", "ICDIPTR15", "ICDIPTR16", "ICDIPTR17"}
+        register += {"ICDIPTR18", "ICDIPTR19", "ICDIPTR20", "ICDIPTR21", "ICDIPTR22"}
+        register += {"ICDIPTR23", "ICDIPTR24", "ICDIPTR25", "ICDIPTR26", "ICDIPTR27"}
+        register += {"ICDIPTR28", "ICDIPTR29", "ICDIPTR30", "ICDIPTR31", "ICDIPTR32"}
+        register += {"ICDIPTR33", "ICDIPTR34", "ICDIPTR35", "ICDIPTR36", "ICDIPTR37"}
+        register += {"ICDIPTR38", "ICDIPTR39", "ICDIPTR40", "ICDIPTR41", "ICDIPTR42"}
+        register += {"ICDIPTR43", "ICDIPTR44", "ICDIPTR45", "ICDIPTR46", "ICDIPTR47"}
+        register += {"ICDIPTR48", "ICDIPTR49", "ICDIPTR50", "ICDIPTR51", "ICDIPTR52"}
+        register += {"ICDIPTR53", "ICDIPTR54", "ICDIPTR55", "ICDIPTR56", "ICDIPTR57"}
+        register += {"ICDIPTR58", "ICDIPTR59", "ICDIPTR60", "ICDIPTR61", "ICDIPTR62"}
+        register += {"ICDIPTR63", "ICDIPTR64", "ICDIPTR65", "ICDIPTR66", "ICDIPTR67"}
+        register += {"ICDIPTR68", "ICDIPTR69", "ICDIPTR70", "ICDIPTR71", "ICDIPTR72"}
+        register += {"ICDIPTR73", "ICDIPTR74", "ICDIPTR75", "ICDIPTR76", "ICDIPTR77"}
+        register += {"ICDIPTR78", "ICDIPTR79", "ICDIPTR80", "ICDIPTR81", "ICDIPTR82"}
+        register += {"ICDIPTR83", "ICDIPTR84", "ICDIPTR85", "ICDIPTR86", "ICDIPTR87"}
+        register += {"ICDIPTR88", "ICDIPTR89", "ICDIPTR90", "ICDIPTR91", "ICDIPTR92"}
+        register += {"ICDIPTR93", "ICDIPTR94", "ICDIPTR95", "ICDIPTR96", "ICDIPTR97"}
+        register += {"ICDIPTR98", "ICDIPTR99", "ICDIPTR100", "ICDIPTR101", "ICDIPTR102"}
+        register += {"ICDIPTR103", "ICDIPTR104", "ICDIPTR105", "ICDIPTR106", "ICDIPTR107"}
+        register += {"ICDIPTR108", "ICDIPTR109", "ICDIPTR110", "ICDIPTR111", "ICDIPTR112"}
+        register += {"ICDIPTR113", "ICDIPTR114", "ICDIPTR115", "ICDIPTR116", "ICDIPTR117"}
+        register += {"ICDIPTR118", "ICDIPTR119", "ICDIPTR120", "ICDIPTR121", "ICDIPTR122"}
+        register += {"ICDIPTR123", "ICDIPTR124", "ICDIPTR125", "ICDIPTR126", "ICDIPTR127"}
+        register += {"ICDICFR0", "ICDICFR1", "ICDICFR2", "ICDICFR3", "ICDICFR4", "ICDICFR5"}
+        register += {"ICDICFR6", "ICDICFR7", "ICDICFR8", "ICDICFR9", "ICDICFR10"}
+        register += {"ICDICFR11", "ICDICFR12", "ICDICFR13", "ICDICFR14", "ICDICFR15"}
+        register += {"ICDICFR16", "ICDICFR17", "ICDICFR18", "ICDICFR19", "ICDICFR20"}
+        register += {"ICDICFR21", "ICDICFR22", "ICDICFR23", "ICDICFR24", "ICDICFR25"}
+        register += {"ICDICFR26", "ICDICFR27", "ICDICFR28", "ICDICFR29", "ICDICFR30"}
+        register += {"ICDICFR31", "PPI_Status", "SPI_Status0", "SPI_Status1", "SPI_Status2"}
+        register += {"SPI_Status3", "SPI_Status4", "SPI_Status5", "SPI_Status6", "SPI_Status7"}
+        register += {"SPI_Status8", "SPI_Status9", "SPI_Status10", "SPI_Status11"}
+        register += {"SPI_Status12", "SPI_Status13", "SPI_Status14", "ICDSGIR"}
+    }
+}
+
+%endif

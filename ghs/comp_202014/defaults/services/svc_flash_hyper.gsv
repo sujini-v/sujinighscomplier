@@ -1,0 +1,17 @@
+Services.svc_flash_hyper_so {
+    ExecName="${__TOOLS_DIR__}/svc_flash_hyper_so"
+    PluginName="HyperFlash Driver"
+    Persistent=0
+    SharedObject=1
+    PluginData {
+	Description="HyperFlash driver so."
+    }
+    ServicesProvided {
+	{
+	    ServiceName="hyperFlash_so"
+	    ServiceData {
+		Description="HyperFlash driver."
+	    }
+	}
+    }
+}

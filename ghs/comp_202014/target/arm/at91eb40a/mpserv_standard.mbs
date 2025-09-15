@@ -1,0 +1,28 @@
+// MULTI Server Script
+// Setup script for the Atmel AT91 board
+
+// target syscalls off
+
+// Reset the target to clear any interrupt-handling left over from
+// other programs.  This is not fool-proof, as user code running
+// immediately after reset could add handlers itself.
+target tr
+
+// Disable all interrupts by writing all-ones to interrupt-diable
+// register (to protect against user-code that enable interrupts
+// post-reset, pre-halt; see note above)
+memwrite 4 0xfffff124 0xffffffff
+
+// This next mem write may not be required:
+// EBI_CSR0
+memwrite 4 0xffe00000 0x01002539
+
+// EBI_CSR1
+memwrite 4 0xffe00004 0x02002021
+// REMAP Done
+memwrite 4 0xffe00020 0x00000001
+//2M bytes per CS
+memwrite 4 0xffe00024 0x00000006
+
+eval $cpsr = 0xd3
+

@@ -1,0 +1,136 @@
+<HTML><HEAD><TITLE>&lt;codecvt&gt;</TITLE></HEAD><BODY>
+
+<H1><A NAME="&lt;codecvt&gt;"><CODE>&lt;codecvt&gt;</CODE></A></H1>
+
+<P>[added with C++11]</P><HR>
+
+<P><B><CODE><A HREF="#codecvt_mode">codecvt_mode</A>
+&#183; <A HREF="#codecvt_utf16">codecvt_utf16</A>
+&#183; <A HREF="#codecvt_utf8">codecvt_utf8</A>
+&#183; <A HREF="#codecvt_utf8_utf16">codecvt_utf8_utf16</A>
+</CODE></B></P>
+<HR>
+
+<P>Include the header <B><CODE>&lt;codecvt&gt;</CODE></B>
+to define several template classes that describe objects based
+on template class
+<CODE><A HREF="locale2.html#codecvt">codecvt</A></CODE>.
+These objects can serve as
+<A HREF="locale2.html#locale facet">locale facets</A> that
+control conversions between a sequence of values of type <CODE>Elem</CODE>
+and a sequence of values of type <CODE>char</CODE>.</P>
+
+<PRE>namespace std {
+enum <B><A HREF="#codecvt_mode">codecvt_mode</A></B>;
+
+template&lt;class Elem, unsigned long Maxcode = 0x10ffff,
+    codecvt_mode Mode = (codecvt_mode)0&gt;
+    class <B><A HREF="#codecvt_utf16">codecvt_utf16</A></B>;
+template&lt;class Elem, unsigned long Maxcode = 0x10ffff,
+    codecvt_mode Mode = (codecvt_mode)0&gt;
+    class <B><A HREF="#codecvt_utf8">codecvt_utf8</A></B>;
+template&lt;class Elem, unsigned long Maxcode = 0x10ffff,
+    codecvt_mode Mode = (codecvt_mode)0&gt;
+    class <B><A HREF="#codecvt_utf8_utf16">codecvt_utf8_utf16</A></B>;
+}  // namespace std</PRE>
+
+<P>The locale facets declared in this header convert between several character
+encodings. For wide characters (stored within the program in fixed-size
+integers):</P>
+
+<UL>
+<LI><A NAME="UCS-4">UCS-4</A> means Unicode (ISO 10646) encoded within the program
+as a 32-bit integer.</LI>
+
+<LI><A NAME="UCS-2">UCS-2</A> means Unicode encoded within the program
+as a 16-bit integer.</LI>
+
+<LI><A NAME="UTF-16">UTF-16</A> means Unicode encoded within the program as either one
+or two 16-bit integers. (Note that this does <I>not</I> meet all the
+requirements of a valid wide-character encoding for Standard C or
+Standard C++. Nevertheless it is widely used as such.)</LI>
+</UL>
+
+<P>For byte streams (stored in a file, transmitted as a byte sequence, or
+stored within the program in an array of <CODE>char</CODE>):</P>
+
+<UL>
+<LI><A NAME="UTF-8">UTF-8</A> means Unicode encoded
+within a byte stream as one or more eight-bit bytes with a deterministic
+byte order.</LI>
+
+<LI><A NAME="UTF-16LE">UTF-16LE</A> means Unicode encoded
+within a byte stream as UTF-16 with each 16-bit integer presented
+as two eight-bit bytes, less significant byte first.</LI>
+
+<LI><A NAME="UTF-16BE">UTF-16BE</A> means Unicode encoded
+within a byte stream as UTF-16 with each 16-bit integer presented
+as two eight-bit bytes, more significant byte first.</LI>
+</UL>
+
+<H2><CODE><A NAME="codecvt_mode">codecvt_mode</A></CODE></H2>
+
+<PRE>namespace std {
+enum <B>codecvt_mode</B> {
+    <B>consume_header</B> = 4,
+    <B>generate_header</B> = 2,
+    <B>little_endian</B> = 1};</PRE>
+
+<P>The enumeration defines three constants that supply configuration
+information to the locale facets declared in this header:</P>
+
+<UL>
+<LI><CODE>consume_header</CODE> -- to consume an initial header
+sequence when reading a multibyte sequence and determine the endianness
+of the subsequent multibyte sequence to be read</LI>
+
+<LI><CODE>generate_header</CODE> -- to generate an initial header
+sequence when writing a multibyte sequence to advertise the endianness
+of the subsequent multibyte sequence to be written</LI>
+
+<LI><CODE>little_endian</CODE> -- to generate a multibyte sequence
+in little-endian order, as opposed to the default big-endian order</LI>
+</UL>
+
+<P>These constants can be ORed together in arbitrary combinations.</P>
+
+<H2><CODE><A NAME="codecvt_utf16">codecvt_utf16</A></CODE></H2>
+
+<PRE>template&lt;class Elem, unsigned long Maxcode = 0x10ffff,
+    codecvt_mode Mode = (codecvt_mode)0&gt;
+    class <B>codecvt_utf16</B>;</PRE>
+
+<P>The locale facet converts between wide characters of type <CODE>Elem</CODE>,
+encoded as UCS-2 or UCS-4, and a byte stream encoded as UTF-16LE
+if <CODE>Mode &amp; little_endian</CODE> or UTF-16BE otherwise. The byte
+stream should be written to a binary file; it can be corrupted if
+written to a text file.</P>
+
+<H2><CODE><A NAME="codecvt_utf8">codecvt_utf8</A></CODE></H2>
+
+<PRE>template&lt;class Elem, unsigned long Maxcode = 0x10ffff,
+    codecvt_mode Mode = (codecvt_mode)0&gt;
+    class <B>codecvt_utf8</B>;</PRE>
+
+<P>The locale facet converts between wide characters of type <CODE>Elem</CODE>,
+encoded as UCS-2 or UCS-4, and a byte stream encoded as UTF-8. The byte
+stream can be written to either a binary file or a text file.</P>
+
+<H2><CODE><A NAME="codecvt_utf8_utf16">codecvt_utf8_utf16</A></CODE></H2>
+
+<PRE>template&lt;class Elem, unsigned long Maxcode = 0x10ffff,
+    codecvt_mode Mode = (codecvt_mode)0&gt;
+    class <B>codecvt_utf8_utf16</B>;</PRE>
+
+<P>The locale facet converts between wide characters of type <CODE>Elem</CODE>,
+encoded as UTF-16, and a byte stream encoded as UTF-8. The byte
+stream can be written to either a binary file or a text file.</P>
+
+<HR>
+<P>See also the
+<B><A HREF="index.html#Table of Contents">Table of Contents</A></B> and the
+<B><A HREF="_index.html">Index</A></B>.</P>
+
+<P><I>
+<A HREF="crit_pjp.html">Copyright</A> (c) by P.J. Plauger. All rights reserved.</I></P>
+<!--V6.40:0009--></BODY></HTML>

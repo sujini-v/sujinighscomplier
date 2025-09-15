@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/kinetisk40/standalone
+        :arm_cputype=cortexm4
+	:defines=__ghs_board_is_arm_kinetisk40

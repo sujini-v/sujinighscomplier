@@ -1,0 +1,5 @@
+#!build
+default:
+	options_file
+	:defines=__ghs_s32v234_evb_m4
+	:arm_cputype=cortexm4f

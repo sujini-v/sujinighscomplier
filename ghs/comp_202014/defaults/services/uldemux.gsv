@@ -1,0 +1,25 @@
+%if !defined(__TOOLS_DIR__)
+% define __TOOLS_DIR__ __MULTI_DIR__
+%endif
+
+%if streq(__MULTI_HOST__,"linux86_64")
+%define EXEC_PREFIX 64_
+%elif streq(__MULTI_HOST__,"win64")
+%define EXEC_PREFIX 64_
+%else
+%define EXEC_PREFIX
+%endif
+
+Services.uldemuxservice {
+    ExecName="${EXEC_PREFIX}uldemux"
+    PluginName="ULDemuxService"
+    Persistent=0
+    ServicesProvided {
+	{
+	    ServiceName="ULDemuxService"
+	    ServiceData {
+		Description="Provides Unified Log demuxing capability as a service."
+	    }
+	}
+    }
+}

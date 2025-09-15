@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/monahans/standalone
+        :defines=__ghs_board_is_arm_monahans
+        :arm_cputype=xscale

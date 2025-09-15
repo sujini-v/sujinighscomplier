@@ -1,0 +1,7 @@
+#!build
+default:
+	options_file
+	:processor=arm64
+	:target_os=standalone
+	:buildrevision=c2000
+

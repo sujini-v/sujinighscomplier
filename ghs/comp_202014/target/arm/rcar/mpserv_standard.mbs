@@ -1,0 +1,170 @@
+// RCar H2 LAGER board setup script for MPServ
+
+clearhooks
+addhook -before reset { target ma 0 0xh - }
+addhook -after  reset { target mca }
+target tset debug_sharing off
+target tr r
+wait -time 5000
+target t 1 th
+target t 1 rw cpsr 0x1d3
+target t 1 rw sctlr 0
+
+// Renasas has recomended these register writes to improve reset reliablity.
+target t 1 mw 0xE6152180 0x01F80000 // CA15_PCCU_PWRCTL
+target t 1 mw 0xE6151180 0x01F83330 // CA7_PCCU_PWRCTL
+
+// Give power to the A7 via PWRONCR3
+target t 1 rw axi[0xe618010c] 0x1
+// Release the CA7 clock via RESCNT
+target t 1 rw axi[0xe6160050] 0x0
+
+
+// Wake up A15s va CA15WUPCR
+target t 1 rw axi[0xe6152010] 0xe
+// Then wait for SYSCSR == 0x3 and CA15WUPCR == 0.
+target t 1 sleep 1
+
+// Wake up A7s via CA7WUPCR
+target t 1 rw axi[0xe6151010] 0xf
+// Then wait for SYSCSR == 0x3 and CA7WUPCR == 0.
+target t 1 sleep 1
+
+// Have all the secondary cores wait in reset
+target t 2..8 rw dbgvcr 1
+
+// Release A15s from reset via CA15RESCNT
+target t 1 rw axi[0xe6160040] 0xa5a50000
+// Release A7s from reset via CA7RESCNT
+target t 1 rw axi[0xe6160044] 0x5a5a0000
+
+// A JTAG reset incidentally restores DBGVCR
+target jr
+
+// All of the cores are halted, but MULTI might not realize that.  Trying to
+// halt all the cores will make sure MULTI realizes.
+groupaction -h @all
+
+// Setting multiplexed pins to allow flash access
+target mw 0xe6060000 0xfffffc0f // Change appropriate pins to peripheral function
+target mw 0xe6060008 0x000003f0
+
+target mw 0xe6060000 0xdfffffff // Select flash peripheral function
+target mw 0xe606002c 0x20000000
+target mw 0xe6060000 0xffffedb6
+target mw 0xe6060030 0x00001249
+
+// Initial configuration of flash registers
+// (These should never change during flash operations) 
+target mw 1 0xe6b10001 0x00 // SSLP (Slave Select Polarity) low-active 
+target mw 1 0xe6b10002 0x06 // SPPCR (Pin Control) 
+target mw 1 0xe6b1000b 0x00 // SPDCR (Data Control) no dummy data when buffer is empty
+target mw 1 0xe6b1000c 0x00 // SPCKD (Clock Delay) minimum delay
+target mw 1 0xe6b1000d 0x00 // SSLND (Slave Select Negation Delay) minimum delay 
+target mw 1 0xe6b1000e 0x00 // SPND (Next Access Delay) minimum delay
+
+// Clock setting assumes QSPICLK is set to 78 MHz
+target mw 1 0xe6b1000a 0x01 // SPBR (Bit Rate) divisor that controls clock rate
+			    // Should be max 50 MHz
+
+// Enable PTM/ETM register access
+// target t 1..8 rw etm_lock_acc 0xc5acce55
+// target t 1..8 rw etm_os_lock_acc 0      
+// target t 1..8 rr etm_pdsr               
+
+// Enable FPU register access
+target t 1..8 rw cpacr 0x00500000
+target t 1..8 rw fpexc 0x40000000
+
+// If we're not flashing, setup a page table and turn on the MMU/caches
+if (!$PROGRAMMING_FLASH) {
+    // Build a page table at 0xe6300000
+    target mf 0xe6300000 0x4000 0
+    // Map 1024 MiB at 0x40000000
+    target mf 0xe6301000 64 0x40050c0e
+    target mf 0xe6301040 64 0x41050c0e
+    target mf 0xe6301080 64 0x42050c0e
+    target mf 0xe63010c0 64 0x43050c0e
+    target mf 0xe6301100 64 0x44050c0e
+    target mf 0xe6301140 64 0x45050c0e
+    target mf 0xe6301180 64 0x46050c0e
+    target mf 0xe63011c0 64 0x47050c0e
+    target mf 0xe6301200 64 0x48050c0e
+    target mf 0xe6301240 64 0x49050c0e
+    target mf 0xe6301280 64 0x4a050c0e
+    target mf 0xe63012c0 64 0x4b050c0e
+    target mf 0xe6301300 64 0x4c050c0e
+    target mf 0xe6301340 64 0x4d050c0e
+    target mf 0xe6301380 64 0x4e050c0e
+    target mf 0xe63013c0 64 0x4f050c0e
+    target mf 0xe6301400 64 0x50050c0e
+    target mf 0xe6301440 64 0x51050c0e
+    target mf 0xe6301480 64 0x52050c0e
+    target mf 0xe63014c0 64 0x53050c0e
+    target mf 0xe6301500 64 0x54050c0e
+    target mf 0xe6301540 64 0x55050c0e
+    target mf 0xe6301580 64 0x56050c0e
+    target mf 0xe63015c0 64 0x57050c0e
+    target mf 0xe6301600 64 0x58050c0e
+    target mf 0xe6301640 64 0x59050c0e
+    target mf 0xe6301680 64 0x5a050c0e
+    target mf 0xe63016c0 64 0x5b050c0e
+    target mf 0xe6301700 64 0x5c050c0e
+    target mf 0xe6301740 64 0x5d050c0e
+    target mf 0xe6301780 64 0x5e050c0e
+    target mf 0xe63017c0 64 0x5f050c0e
+    target mf 0xe6301800 64 0x60050c0e
+    target mf 0xe6301840 64 0x61050c0e
+    target mf 0xe6301880 64 0x62050c0e
+    target mf 0xe63018c0 64 0x63050c0e
+    target mf 0xe6301900 64 0x64050c0e
+    target mf 0xe6301940 64 0x65050c0e
+    target mf 0xe6301980 64 0x66050c0e
+    target mf 0xe63019c0 64 0x67050c0e
+    target mf 0xe6301a00 64 0x68050c0e
+    target mf 0xe6301a40 64 0x69050c0e
+    target mf 0xe6301a80 64 0x6a050c0e
+    target mf 0xe6301ac0 64 0x6b050c0e
+    target mf 0xe6301b00 64 0x6c050c0e
+    target mf 0xe6301b40 64 0x6d050c0e
+    target mf 0xe6301b80 64 0x6e050c0e
+    target mf 0xe6301bc0 64 0x6f050c0e
+    target mf 0xe6301c00 64 0x70050c0e
+    target mf 0xe6301c40 64 0x71050c0e
+    target mf 0xe6301c80 64 0x72050c0e
+    target mf 0xe6301cc0 64 0x73050c0e
+    target mf 0xe6301d00 64 0x74050c0e
+    target mf 0xe6301d40 64 0x75050c0e
+    target mf 0xe6301d80 64 0x76050c0e
+    target mf 0xe6301dc0 64 0x77050c0e
+    target mf 0xe6301e00 64 0x78050c0e
+    target mf 0xe6301e40 64 0x79050c0e
+    target mf 0xe6301e80 64 0x7a050c0e
+    target mf 0xe6301ec0 64 0x7b050c0e
+    target mf 0xe6301f00 64 0x7c050c0e
+    target mf 0xe6301f40 64 0x7d050c0e
+    target mf 0xe6301f80 64 0x7e050c0e
+    target mf 0xe6301fc0 64 0x7f050c0e
+    // Map 1 MiB at 0xe6300000
+    target mw 0xe630398c 0xe6310c0e
+    // Set up a dummy exception vector
+    target t 1..8 rw vbar 0xe6304000
+    target mf 0xe6304000 0x20 0xeafffffe
+    // Turn on the MMU and caches
+    target t 1..8 rw ttbr0 0xe6300009
+    target t 1..8 rw ttbcr 0x20
+    target t 1..8 rw dacr 0x55555555
+    target t 1..8 clop invalidate i * *
+    target t 1..8 clop invalidate d * *
+    target t 1,5 clop invalidate 2 * *
+    target t 1..8 rw tlbiallis 0
+    target t 1..4 rw actlr 0x80000040
+    target t 5..8 rw actlr 0x00000040
+    target t 1..8 rw sctlr 0x0005187d
+} else {
+    // Work around errata A15 763126
+    target t 1..4 rw actlr 0x80000000  
+}
+
+// Work around A15 errata 803619
+target t 1..4 rw actlr2 0x00000001

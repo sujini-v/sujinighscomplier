@@ -1,0 +1,19 @@
+To prepare U-Boot, connect to the serial port using the instructions above, and
+turn on the target with the provided micro SD card in place.  Run the following
+commands to prepare U-Boot for interaction with the Green Hills Probe boot
+script, skipping lines that begin with "//":
+
+////////////////////////////////////////////////////////////////////////////////
+
+setenv write_uimage_0 'mw.l 10800000 56190527;mw.l 10800004 4b4bf00e; mw.l 10800008 3561ad4f;mw.l 1080000c 4000000;mw.l 10800010 8010;'
+setenv write_uimage_1 'mw.l 10800014 40008010;mw.l 10800018 717c9e2a; mw.l 1080001c 20205;mw.l 10800020 676e6168;mw.l 10800024 0 7;'
+setenv write_uimage_2 'mw.l 10800040 eafffffe;'
+
+// Consider saving the original Linux bootcmd.
+setenv bootcmd 'run write_uimage_0; run write_uimage_1; run write_uimage_2; bootm 10800000'
+
+setenv bootdelay 1
+
+saveenv
+
+////////////////////////////////////////////////////////////////////////////////

@@ -1,0 +1,54 @@
+exports {
+    DAVINCI_DM644x="1"
+}
+
+%include "../standalone.npw"
+
+%    if file_exists("${__DIR__}/board_info.pdf")
+  board_readme_file="${__DIR__}/board_info.pdf"
+%elseif file_exists("${__DIR__}/board_info.dml")
+  board_readme_file="${__DIR__}/board_info.dml"
+%elseif file_exists("${__DIR__}/board_info.txt")
+  board_readme_file="${__DIR__}/board_info.txt"
+%endif
+
+target_connection {
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    mpserv.disabled_for_current_project=false
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+    mpserv.enabled=false
+%endif
+
+# Note: tiserv and tiservmgr are not supported on win64.
+%if streq(__MULTI_HOST__,"win32") && file_exists("${__MULTI_DIR__}/tiserv")
+    tiserv.setup_script="${__DIR__}/tiserv_standard.mbs"
+    tiserv.enabled=true
+    tiserv.replaceable_args+=" -db ${__MULTI_DIR__}/ti_tools/ftsuite/targetdb/XDS560_DM6446.xml"
+    tiserv.replaceable_args+=" -key :ARM9 -+";
+    tiserv.replaceable_args+=" -db ${__MULTI_DIR__}/ti_tools/ftsuite/targetdb/XDS560_DM6446.xml"
+    tiserv.replaceable_args+=" -key :TMS320C64xplus";
+
+    tiservmgr.enabled=true
+    tiservmgr.setup_script="${__DIR__}/tiserv_dual.mbs"
+    tiservmgr.replaceable_args+=" -db ${__MULTI_DIR__}/ti_tools/ftsuite/targetdb/XDS560_DM6446.xml"
+    tiservmgr.replaceable_args+=" -key :ARM9 -+";
+    tiservmgr.replaceable_args+=" -db ${__MULTI_DIR__}/ti_tools/ftsuite/targetdb/XDS560_DM6446.xml"
+    tiservmgr.replaceable_args+=" -key :TMS320C64xplus";
+    tiservmgr.disabled=false;
+%endif
+
+}
+
+%if streq(__MULTI_HOST__,"win32") && file_exists("${__MULTI_DIR__}/tiserv")
+other_resource_files {
+    {
+        file="${__DIR__}/tiserv_arm.mbs"
+        type="board_setup"
+    }
+    {
+        file="${__DIR__}/tiserv_c64x.mbs"
+        type="board_setup"
+    }
+}
+
+%endif

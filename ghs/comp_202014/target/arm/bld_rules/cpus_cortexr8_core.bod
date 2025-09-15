@@ -1,0 +1,5 @@
+{
+	name="-cpu=cortexr8"
+	enumLabel="ARM Cortex-R8"
+	primarySort="0016500"
+}

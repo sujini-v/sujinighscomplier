@@ -1,0 +1,16 @@
+%include "../standalone.npw"
+
+target_connection {
+    # include empty placeholder .mbs scripts
+    rdiserv_multiice.setup_script="${__DIR__}/rdiserv_multiice_standard.mbs"
+    rdiserv_adp.setup_script="${__DIR__}/rdiserv_adp_standard.mbs"
+    ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+
+%if defined(PRJ_REQUIRES_TRACE)
+    # We have no idea if the customer's "generic" board has hardware trace
+    # support.  Go ahead and enable hardware trace servers in case it does.
+    mpserv.disabled_for_current_project=false;
+%endif
+
+}

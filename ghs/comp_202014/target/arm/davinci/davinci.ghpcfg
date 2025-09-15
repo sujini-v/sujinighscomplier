@@ -1,0 +1,50 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 0": {
+                    "use_max_reset": "on"
+                }, 
+                "core 1": {
+                    "abort_check": "off", 
+                    "catch_abort": "off", 
+                    "catch_fiq": "off", 
+                    "catch_irq": "off", 
+                    "catch_por": "off", 
+                    "catch_prefetch": "off", 
+                    "catch_reset": "off", 
+                    "catch_swi": "off", 
+                    "catch_undef": "off", 
+                    "disable_swbp": "off", 
+                    "endianness": "little", 
+                    "fast_dl": "off", 
+                    "override_mmu": "on", 
+                    "use_bkpt_inst": "off", 
+                    "use_hw_singlestep": "off"
+                }, 
+                "core 2": {
+                    "associated_core": "0x1", 
+                    "endianness": "big"
+                }, 
+                "global": {
+                    "etm_arch_version": "1.0", 
+                    "checker": "on", 
+                    "jrst_pulse": "300 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "3.3", 
+                    "power_detect": "on", 
+                    "rst_pulse": "1 s", 
+                    "rst_settle": "300 ms", 
+                    "target": "icepick(0:arm926 1:armetb)", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "normal"
+                }
+            }
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

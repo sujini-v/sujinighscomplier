@@ -1,0 +1,3 @@
+product = "Probe"
+version = 0x1608
+archs = { "ARM" }

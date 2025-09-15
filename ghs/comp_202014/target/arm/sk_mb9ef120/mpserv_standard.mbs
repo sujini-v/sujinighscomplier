@@ -1,0 +1,24 @@
+reset
+target clop inval i * *
+target clop inval d * *
+target rw cpsr 0x1d3
+target rw sctlr 0x08e5187c
+if ($PROGRAMMING_FLASH) {
+    target rw sctlr 0x08e51878
+}
+
+// Enable trace pins
+target rw apb[0x80009404] 0x7f
+
+// Enable trace funnel
+target rw apb[0x8000c000] 0x3ff
+
+// Enable CTI
+echo "Enabling CTI"
+target t 1..4 rw cti_control 0x1
+
+// Trigger input
+target t 1..4 rw cti_inen6 0x1
+
+// Trigger output!
+target t 1..4 rw cti_outen3 0x1

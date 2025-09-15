@@ -1,0 +1,128 @@
+# Converted with command: rdf2grd.pl -c -srs -sa armve.rdf
+
+# ARM VE Vector Register Description File
+
+##############################################################################
+#
+# This file contains the fundamental description of MIPS FPU registers
+# and is included by the standard mips.rdf file.
+#
+# Take care when modifying this file, especially if you are not familiar with
+# the register description file format.
+#
+##############################################################################
+
+# General information
+general {
+    version = 1
+}
+
+# Register definitions
+register {
+    # Vector Registers    
+    c0_x {sn="C0_X";access="fpu"; address=64}
+    c0_y {sn="C0_Y"; access="fpu"; address=65}
+    c0_z {sn="C0_Z"; access="fpu"; address=66}
+    c0_w {sn="C0_W"; access="fpu"; address=67}
+    c1_x {sn="C1_X"; access="fpu"; address=68}
+    c1_y {sn="C1_Y"; access="fpu"; address=69}
+    c1_z {sn="C1_Z"; access="fpu"; address=70}
+    c1_w {sn="C1_W"; access="fpu"; address=71}
+    c2_x {sn="C2_X"; access="fpu"; address=72}
+    c2_y {sn="C2_Y"; access="fpu"; address=73}
+    c2_z {sn="C2_Z"; access="fpu"; address=74}
+    c2_w {sn="C2_W"; access="fpu"; address=75}
+    c3_x {sn="C3_X"; access="fpu"; address=76}
+    c3_y {sn="C3_Y"; access="fpu"; address=77}
+    c3_z {sn="C3_Z"; access="fpu"; address=78}
+    c3_w {sn="C3_W"; access="fpu"; address=79}
+    c4_x {sn="C4_X"; access="fpu"; address=80}
+    c4_y {sn="C4_Y"; access="fpu"; address=81}
+    c4_z {sn="C4_Z"; access="fpu"; address=82}
+    c4_w {sn="C4_W"; access="fpu"; address=83}
+    c5_x {sn="C5_X"; access="fpu"; address=84}
+    c5_y {sn="C5_Y"; access="fpu"; address=85}
+    c5_z {sn="C5_Z"; access="fpu"; address=86}
+    c5_w {sn="C5_W"; access="fpu"; address=87}
+    c6_x {sn="C6_X"; access="fpu"; address=88}
+    c6_y {sn="C6_Y"; access="fpu"; address=89}
+    c6_z {sn="C6_Z"; access="fpu"; address=90}
+    c6_w {sn="C6_W"; access="fpu"; address=91}
+    c7_x {sn="C7_X"; access="fpu"; address=92}
+    c7_y {sn="C7_Y"; access="fpu"; address=93}
+    c7_z {sn="C7_Z"; access="fpu"; address=94}
+    c7_w {sn="C7_W"; access="fpu"; address=95}
+    c8_x {sn="C8_X"; access="fpu"; address=96}
+    c8_y {sn="C8_Y"; access="fpu"; address=97}
+    c8_z {sn="C8_Z"; access="fpu"; address=98}
+    c8_w {sn="C8_W"; access="fpu"; address=99}
+    c9_x {sn="C9_X"; access="fpu"; address=100}
+    c9_y {sn="C9_Y"; access="fpu"; address=101}
+    c9_z {sn="C9_Z"; access="fpu"; address=102}
+    c9_w {sn="C9_W"; access="fpu"; address=103}
+    c10_x {sn="C10_X"; access="fpu"; address=104}
+    c10_y {sn="C10_Y"; access="fpu"; address=105}
+    c10_z {sn="C10_Z"; access="fpu"; address=106}
+    c10_w {sn="C10_W"; access="fpu"; address=107}
+    c11_x {sn="C11_X"; access="fpu"; address=108}
+    c11_y {sn="C11_Y"; access="fpu"; address=109}
+    c11_z {sn="C11_Z"; access="fpu"; address=110}
+    c11_w {sn="C11_W"; access="fpu"; address=111}
+    c12_x {sn="C12_X"; access="fpu"; address=112}
+    c12_y {sn="C12_Y"; access="fpu"; address=113}
+    c12_z {sn="C12_Z"; access="fpu"; address=114}
+    c12_w {sn="C12_W"; access="fpu"; address=115}
+    c13_x {sn="C13_X"; access="fpu"; address=116}
+    c13_y {sn="C13_Y"; access="fpu"; address=117}
+    c13_z {sn="C13_Z"; access="fpu"; address=118}
+    c13_w {sn="C13_W"; access="fpu"; address=119}
+    c14_x {sn="C14_X"; access="fpu"; address=120}
+    c14_y {sn="C14_Y"; access="fpu"; address=121}
+    c14_z {sn="C14_Z"; access="fpu"; address=122}
+    c14_w {sn="C14_W"; access="fpu"; address=123}
+    c15_x {sn="C15_X"; access="fpu"; address=124; permission="write/none"}
+    c15_y {sn="C15_Y"; access="fpu"; address=125; permission="write/none"}
+    c15_z {sn="C15_Z"; access="fpu"; address=126; permission="write/none"}
+    c15_w {sn="C15_W"; access="fpu"; address=127; permission="write/none"}
+    ar0 {sn="AR0"; address=128}
+    ar1 {sn="AR1"; address=129}
+    ar2 {sn="AR2"; address=130}
+    ar3 {sn="AR3"; address=131}
+    ar4 {sn="AR4"; address=132}
+    ar5 {sn="AR5"; address=133}
+    ar6 {sn="AR6"; address=134}
+    ar7 {sn="AR7"; address=135}
+    ar8 {sn="AR8"; address=136}
+    ar9 {sn="AR9"; address=137}
+    ar10 {sn="AR10"; address=138}
+    ar11 {sn="AR11"; address=139}
+    ar12 {sn="AR12"; address=140}
+    ar13 {sn="AR13"; address=141}
+    ar14 {sn="AR14"; address=142}
+    ar15 {sn="AR15"; address=143}
+    fflg1 {sn="FFLG1"; address=144}
+    fflg2 {sn="FFLG2"; address=145}
+}
+
+# Group definitions
+group {
+    vector {
+        sn = "Vector"
+        ln = "Vector Registers"
+        top_level_index = 10
+        register += {"c0_x", "c0_y", "c0_z", "c0_w", "c1_x", "c1_y"}
+        register += {"c1_z", "c1_w", "c2_x", "c2_y", "c2_z", "c2_w"}
+        register += {"c3_x", "c3_y", "c3_z", "c3_w", "c4_x", "c4_y"}
+        register += {"c4_z", "c4_w", "c5_x", "c5_y", "c5_z", "c5_w"}
+        register += {"c6_x", "c6_y", "c6_z", "c6_w", "c7_x", "c7_y"}
+        register += {"c7_z", "c7_w", "c8_x", "c8_y", "c8_z", "c8_w"}
+        register += {"c9_x", "c9_y", "c9_z", "c9_w", "c10_x", "c10_y"}
+        register += {"c10_z", "c10_w", "c11_x", "c11_y", "c11_z", "c11_w"}
+        register += {"c12_x", "c12_y", "c12_z", "c12_w", "c13_x", "c13_y"}
+        register += {"c13_z", "c13_w", "c14_x", "c14_y", "c14_z", "c14_w"}
+        register += {"c15_x", "c15_y", "c15_z", "c15_w", "ar0", "ar1"}
+        register += {"ar2", "ar3", "ar4", "ar5", "ar6", "ar7"}
+        register += {"ar8", "ar9", "ar10", "ar11", "ar12", "ar13"}
+        register += {"ar14", "ar15", "fflg1", "fflg2"}
+    }
+}

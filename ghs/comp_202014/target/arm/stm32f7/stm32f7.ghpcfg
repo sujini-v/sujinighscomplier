@@ -1,0 +1,59 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    3, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "global" : { 
+          "trace_term_enable" : "off", 
+          "trace_clock_source" : "normal", 
+          "clock" : "10 MHz", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "3.3", 
+          "trace_logic_high" : "logic_high", 
+          "jtag_drive" : "auto", 
+          "target" : "other(5,0x1f,1) csdap(m7 tpiu)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "verify_download" : "sparse", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 1" : { 
+          "coresight_timeout" : "50 ms", 
+          "ignore_csyspwrupack" : "off"
+        }, 
+        "core 2" : { 
+          "ahb_index" : "0x0", 
+          "catch_buserr" : "off", 
+          "catch_chkerr" : "off", 
+          "catch_harderr" : "off", 
+          "catch_interr" : "off", 
+          "catch_mmerr" : "off", 
+          "catch_nocperr" : "off", 
+          "catch_reset" : "off", 
+          "catch_staterr" : "off", 
+          "endianness" : "little", 
+          "fp_type" : "double", 
+          "has_etm" : "off", 
+          "num_dwt" : "0x4", 
+          "reset_detection" : "standard", 
+          "step_ints" : "off"
+        }, 
+        "core 3" : { 
+          "address" : "0xe0040000", 
+          "ap_index" : "0x0", 
+          "tpiu_type" : "cortex-m"
+        }
+      }
+    }
+  ]
+}
+

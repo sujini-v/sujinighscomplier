@@ -1,0 +1,36 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 0": {
+                    "catch_abort": "off", 
+                    "catch_fiq": "off", 
+                    "catch_irq": "off", 
+                    "catch_prefetch": "off", 
+                    "catch_reset": "off", 
+                    "catch_swi": "off", 
+                    "catch_undef": "off", 
+                    "endianness": "little", 
+                    "override_mmu": "on"
+                }, 
+                "global": {
+                    "clock": "10 MHz", 
+                    "jrst_pulse": "0 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "3.3", 
+                    "power_detect": "on", 
+                    "rst_pulse": "300 ms", 
+                    "rst_settle": "3 s", 
+                    "target": "pxa320", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "off"
+                }
+            }
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

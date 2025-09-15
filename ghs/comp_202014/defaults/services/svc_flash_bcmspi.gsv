@@ -1,0 +1,17 @@
+Services.svc_flash_bcmspi_so {
+    ExecName="${__TOOLS_DIR__}/svc_flash_bcmspi_so"
+    PluginName="Broadcom iProc SPI Flash Driver"
+    Persistent=0
+    SharedObject=1
+    PluginData {
+	Description="Broadcom iProc SPI flash driver so."
+    }
+    ServicesProvided {
+	{
+	    ServiceName="bcmspiFlash_so"
+	    ServiceData {
+		Description="Broadcom iProc SPI flash driver."
+	    }
+	}
+    }
+}

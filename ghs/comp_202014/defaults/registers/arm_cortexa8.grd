@@ -1,0 +1,2521 @@
+# Exclude timemachine mode and run-mode OS debug.
+%if (_TIMEMACHINE != 1) && !defined(VXWORKS_OSE_CHORUS_INTEGRITY_UNIX)
+
+general {
+    version = 3
+    bcr_info1 {
+	# MIDR
+	address=691
+	width=32; 
+    }
+    bcr_info2 {
+	# DBGDSCR
+	address=409;
+	width=32;
+    }
+    bcr_info3 {
+	# PLEIDR
+	address=2099;
+	width=32;
+    }
+    bcr_info4 {
+	# NSACR
+	address=829;
+	width=32;
+    }
+}
+
+%define SECURE_INVASIVE_DEBUG ((bcr_value2 & 0x00010000) == 0)
+%define A9_r2p0 (_TARGET==ARM_CORTEXA9 && (bcr_value1 & 0x00f0000f) >= 0x00200000)
+%define A9_PLEIDR_PRESENT (A9_r2p0 && (SECURE_INVASIVE_DEBUG || (bcr_value4 & 0x00010000) != 0))
+# The PLE registers aren't present prior to r2p0, and require either secure
+# invasive debug to be enabled, or NSACR.PLE==1
+%define A9_PLE_PRESENT (A9_PLEIDR_PRESENT && bcr_value3 != 0)
+%define A9_NSACR_NS_SMP ((bcr_value4 & 0x00040000) != 0)
+
+#Bitfield definitions
+
+bitfield{
+
+"a8_id_bitfield" {
+"Implementor"{
+	desc = "Indicates the implementor, ARM:0x41.";
+	loc = "31..24" 
+	type = "binary" }
+"Variant"{
+	desc = "Indicates the variant number of the processor:0x2.";
+	loc = "23..20" 
+	type = "binary" }
+"Architecture"{
+	desc = "Indicates that the architecture is given in the feature registers:0xF.";
+	loc = "19..16" 
+	type = "binary" }
+"PrimaryPartNumber"{
+	desc = "Indicates the part number, Cortex-A8:0xC08.";
+	loc = "15..4" 
+	type = "binary" }
+"Revision"{
+	desc = "Indicates the revision number of the processor:0x1.";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_cache_type_bitfield" {
+"-"{
+	desc = "Always read as 4'b1000.";
+	loc = "31..28" 
+	type = "binary" }
+"CacheWritebackGranule"{
+	desc = "Cache writeback granule. ";
+	loc = "27..24" 
+	type = "binary" }
+"--"{
+	desc = "Always read as 4'b0000.";
+	loc = "23..20" 
+	type = "binary" }
+"DMinLine"{
+	desc = "Number of words of smallest line length in L1 or L2 data cache";
+	loc = "19..16" 
+	type = "binary" }
+"L1Ipolicy"{
+	desc = "VIPT instruction cache support";
+	loc = "15..14" 
+	type = "binary" }
+"---"{
+	desc = "Always read as b0000000000.";
+	loc = "13..4" 
+	type = "binary" }
+"IMinLine"{
+	desc = "Number of words of smallest line length in L1 or L2 instruction cache";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_tlb_type_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..24" 
+ 	type = "binary" }
+"ILsize"{
+	desc = "Instruction lockable size specifies the number of instruction TLB lockable entries";
+	loc = "23..16" 
+	type = "binary" }
+"DLsize"{
+	desc = "Data lockable size specifies the number of unified or data TLB lockable entries";
+	loc = "15..8" 
+	type = "binary" }
+"RESERVED2"{
+ 	desc = "RESERVED";
+ 	loc = "7..1" 
+ 	type = "binary" }
+"U"{
+	desc = "Unified specifies if the TLB is unified or if there are separate instruction and data TLBs";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+"a8_proc_feat0_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..16" 
+ 	type = "binary" }
+"State3"{
+	desc = "Indicates support for Thumb Execution Environment (ThumbEE)";
+	loc = "15..12" 
+	type = "binary" }
+"State2"{
+	desc = "Indicates support for Jazelle extension interface";
+	loc = "11..8" 
+	type = "binary" }
+"State1"{
+	desc = "Indicates the type of Thumb encoding that the processor supports";
+	loc = "7..4" 
+	type = "binary" }
+"State0"{
+	desc = "Indicates support for ARM instruction set";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+"a8_proc_feat1_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..12" 
+ 	type = "binary" }
+"MicrocontrollerProgrammerModel"{
+	desc = "Indicates support for microcontroller programmers model";
+	loc = "11..8" 
+	type = "binary" }
+"SecurityExtensions"{
+	desc = "Indicates support for Security Extensions Architecture v1";
+	loc = "7..4" 
+	type = "binary" }
+"ProgrammersModel"{
+	desc = "Indicates support for standard ARMv4 programmers model.";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+"a8_debug_feat0_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..24" 
+ 	type = "binary" }
+"MicrocontrollerDebugModelMemoryMapped"{
+	desc = "Indicates support for the microcontroller debug model memory-mapped";
+	loc = "23..20" 
+	type = "binary" }
+"TraceDebugModelMemoryMapped"{
+	desc = "Indicates support for the trace debug model memory-mapped";
+	loc = "19..16" 
+	type = "binary" }
+"TraceDebugModelCoprocessorBased"{
+	desc = "Indicates support for the coprocessor-based trace debug model";
+	loc = "15..12" 
+	type = "binary" }
+"CoreDebugModelMemoryMapped"{
+	desc = "Indicates support for the memory-mapped debug model";
+	loc = "11..8" 
+	type = "binary" }
+"SecureDebugModelCoprocessorBased"{
+	desc = "Indicates support for the secure debug model coprocessor";
+	loc = "7..4" 
+	type = "binary" }
+"CoreDebugModelCoprocessorBased"{
+	desc = "Indicates support for the coprocessor debug model";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_mm_feat0_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..28" 
+ 	type = "binary" }
+"FCSE"{
+	desc = "Indicates support for fast context switch memory mappings";
+	loc = "27..24" 
+	type = "binary" }
+"AuxiliaryControlRegister"{
+	desc = "Indicates support for Auxiliary Control Register:";
+	loc = "23..20" 
+	type = "binary" }
+"TCM"{
+	desc = "Indicates support for TCM and associated DMA:";
+	loc = "19..16" 
+	type = "binary" }
+"OuterShareable"{
+	desc = "Indicates support for outer shareable attribute:";
+	loc = "15..12" 
+	type = "binary" }
+"CacheCoherence"{
+	desc = "Indicates support for cache coherency maintenance:";
+	loc = "11..8" 
+	type = "binary" }
+"PMSA"{
+	desc = "Indicates support for Physical Memory System Architecture (PMSA):";
+	loc = "7..4" 
+	type = "binary" }
+"VMSA"{
+	desc = "Indicates support for Virtual Memory System Architecture (VMSA).";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_mm_feat1_bitfield" {
+"BTB"{
+	desc = "Indicates support for branch target buffer:";
+	loc = "31..28" 
+	type = "binary" }
+"L1TestCleanOperations"{
+	desc = "Indicates support for test and clean operations on data cache";
+	loc = "27..24" 
+	type = "binary" }
+"L1UnifiedCacheMaintenanceOperations"{
+	desc = "Indicates support for L1 cache, all maintenance operations, unified architecture";
+	loc = "23..20" 
+	type = "binary" }
+"L1HarvardCacheMaintenanceOperations"{
+	desc = "Indicates support for L1 cache, all maintenance operations, Harvard architecture.";
+	loc = "19..16" 
+	type = "binary" }
+"L1UnifiedCacheLineMaintenanceOperationsBySetAndWay"{
+	desc = "Indicates support for L1 cache line maintenance operations by set and way, unified architecture:";
+	loc = "15..12" 
+	type = "binary" }
+"L1HarvardCacheLineMaintenanceOperationsBySetAndWay"{
+	desc = "Indicates support for L1 cache line maintenance operations by set and way, Harvard architecture.";
+	loc = "11..8" 
+	type = "binary" }
+"L1UnifiedCacheLineMaintenanceOperationsByMVA"{
+	desc = "Indicates support for L1 cache line maintenance operations by MVA, unified architecture";
+	loc = "7..4" 
+	type = "binary" }
+"L1HarvardCacheLineMaintenanceOperationsByMVA"{
+	desc = "Indicates support for L1 cache line maintenance operations by MVA, Harvard architecture.";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_mm_feat2_bitfield" {
+"HardwareAccessFlag"{
+	desc = "Indicates support for hardware access flag";
+	loc = "31..28" 
+	type = "binary" }
+"WFI"{
+	desc = "Indicates support for wait-for-interrupt stalling";
+	loc = "27..24" 
+	type = "binary" }
+"MemoryBarrierFeatures"{
+	desc = "Indicates support for memory barrier operations.";
+	loc = "23..20" 
+	type = "binary" }
+"UnifiedTLBMaintenanceOperations"{
+	desc = "Indicates support for TLB maintenance operations, unified architecture.";
+	loc = "19..16" 
+	type = "binary" }
+"HarvardTLBMaintenanceOperations"{
+	desc = "Indicates support for TLB maintenance operations, Harvard architecture.";
+	loc = "15..12" 
+	type = "binary" }
+"HarvardL1CacheMaintenanceRangeOperations"{
+	desc = "Indicates support for cache maintenance range operations, Harvard architecture:";
+	loc = "11..8" 
+	type = "binary" }
+"HarvardL1BackgroundPrefetchCacheRangeOperations"{
+	desc = "Indicates support for background prefetch cache range operations, Harvard architecture";
+	loc = "7..4" 
+	type = "binary" }
+"HarvardL1ForegroundPrefetchCacheRangeOperations"{
+	desc = "Indicates support for foreground prefetch cache range operations, Harvard architecture";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_mm_feat3_bitfield" {
+"Supersection"{
+	desc = "Indicates support for supersections:";
+	loc = "31..28" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "27..12" 
+ 	type = "binary" }
+"BranchPredictorMaintenance"{
+	desc = "Indicates support for branch predictor maintenance operations:";
+	loc = "11..8" 
+	type = "binary" }
+"HierarchicalCacheMaintenanceOperationsBySetAndWay"{
+	desc = "Indicates support for invalidate cache by set and way, clean by set and way, and invalidate and clean by set and way";
+	loc = "7..4" 
+	type = "binary" }
+"HierarchicalCacheMaintenanceOperationsbyMVA"{
+	desc = "Indicates support for invalidate cache by MVA, clean by MVA, invalidate and clean by MVA, and invalidate all";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_inst_set_feat0_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..28" 
+ 	type = "binary" }
+"DivideInstructions"{
+	desc = "Indicates support for divide instructions:";
+	loc = "27..24" 
+	type = "binary" }
+"DebugInstructions"{
+	desc = "Indicates support for debug instructions:";
+	loc = "23..20" 
+	type = "binary" }
+"CoprocessorInstructions"{
+	desc = "Indicates support for coprocessor instructions.";
+	loc = "19..16" 
+	type = "binary" }
+"CompareAndBranchInstructions"{
+	desc = "Indicates support for combined compare and branch instructions";
+	loc = "15..12" 
+	type = "binary" }
+"BitfieldInstructions"{
+	desc = "Indicates support for bitfield instructions";
+	loc = "11..8" 
+	type = "binary" }
+"BitCountInstructions"{
+	desc = "Indicates support for bit counting instructions";
+	loc = "7..4" 
+	type = "binary" }
+"AtomicInstructions"{
+	desc = "Indicates support for atomic load and store instructions";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_inst_set_feat1_bitfield" {
+"JazelleInstructions"{
+	desc = "Indicates support for Jazelle instructions";
+	loc = "31..28" 
+	type = "binary" }
+"InterworkingInstructions"{
+	desc = "Indicates support for instructions that branch between ARM and Thumb code.";
+	loc = "27..24" 
+	type = "binary" }
+"ImmediateInstructions"{
+	desc = "Indicates support for immediate instructions";
+	loc = "23..20" 
+	type = "binary" }
+"ITEInstructions"{
+	desc = "Indicates support for IfThen instructions";
+	loc = "19..16" 
+	type = "binary" }
+"ExtendInstructions"{
+	desc = "Indicates support for sign or zero extend instructions.";
+	loc = "15..12" 
+	type = "binary" }
+"Exception2Instructions"{
+	desc = "Indicates support for exception 2 instructions";
+	loc = "11..8" 
+	type = "binary" }
+"Exception1Instructions"{
+	desc = "Indicates support for exception 1 instructions";
+	loc = "7..4" 
+	type = "binary" }
+"EndianInstructions"{
+	desc = "Indicates support for endianness control instructions";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_inst_set_feat2_bitfield" {
+"ReversalInstructions"{
+	desc = "Indicates support for reversal instructions.";
+	loc = "31..28" 
+	type = "binary" }
+"PSRInstructions"{
+	desc = "Indicates support for PSR instructions:";
+	loc = "27..24" 
+	type = "binary" }
+"UnsignedMultiplyInstructions"{
+	desc = "Indicates support for advanced unsigned multiply instructions.";
+	loc = "23..20" 
+	type = "binary" }
+"SignedMultiplyInstructions"{
+	desc = "Indicates support for advanced signed multiply instructions.";
+	loc = "19..16" 
+	type = "binary" }
+"MultiplyInstructions"{
+	desc = "Indicates support for multiply instructions";
+	loc = "15..12" 
+	type = "binary" }
+"InterruptibleInstructions"{
+	desc = "Indicates support for multi-access interruptible instructions";
+	loc = "11..8" 
+	type = "binary" }
+"MemoryHintInstructions"{
+	desc = "Indicates support for memory hint instructions";
+	loc = "7..4" 
+	type = "binary" }
+"LoadAndStoreInstructions"{
+	desc = "Indicates support for load and store instructions";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_inst_set_feat3_bitfield" {
+"Thumb2ExecutableEnvironmentExtensionInstructions"{
+	desc = "Indicates support for Thumb2 Executable Environment Extension instructions";
+	loc = "31..28" 
+	type = "binary" }
+"NOPInstructions"{
+	desc = "Indicates support for true NOP instructions:";
+	loc = "27..24" 
+	type = "binary" }
+"ThumbCopyInstructions"{
+	desc = "Indicates support for Thumb copy instructions:";
+	loc = "23..20" 
+	type = "binary" }
+"TableBranchInstructions"{
+	desc = "Indicates support for table branch instructions:";
+	loc = "19..16" 
+	type = "binary" }
+"SynchronizationPrimitiveInstructions"{
+	desc = "Indicates support for synchronization primitive instructions.";
+	loc = "15..12" 
+	type = "binary" }
+"SVCInstructions"{
+	desc = "Indicates support for SVC instructions";
+	loc = "11..8" 
+	type = "binary" }
+"SIMDInstructions"{
+	desc = "Indicates support for Single Instruction Multiple Data (SIMD) instructions.";
+	loc = "7..4" 
+	type = "binary" }
+"SaturateInstructions"{
+	desc = "Indicates support for saturate instructions";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_inst_set_feat4_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..24" 
+ 	type = "binary" }
+"ExclusiveInstructions"{
+	desc = "Indicates support for exclusive instructions";
+	loc = "23..20" 
+	type = "binary" }
+"BarrierInstructions"{
+	desc = "Indicates support for barrier instructions";
+	loc = "19..16" 
+	type = "binary" }
+"SMCInstructions"{
+	desc = "Indicates support for SMC instructions";
+	loc = "15..12" 
+	type = "binary" }
+"Write-backInstructions"{
+	desc = "Indicates support for write-back instructions";
+	loc = "11..8" 
+	type = "binary" }
+"With-shiftInstructions"{
+	desc = "Indicates support for with-shift instructions.";
+	loc = "7..4" 
+	type = "binary" }
+"UnprivilegedInstructions"{
+	desc = "Indicates support for Unprivileged instructions";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_cache_level_id_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..30" 
+ 	type = "binary" }
+"LoU"{
+	desc = "3'b001 = level of unification";
+	loc = "29..27" 
+	type = "binary" }
+"LoC"{
+	desc = "3'b010 = level of coherency";
+	loc = "26..24" 
+	type = "binary" }
+"CL8"{
+	desc = "3'b000 = no cache at Cache Level (CL) 8";
+	loc = "23..21" 
+	type = "binary" }
+"CL7"{
+	desc = "3'b000 = no cache at CL 7";
+	loc = "20..18" 
+	type = "binary" }
+"CL6"{
+	desc = "3'b000 = no cache at CL 6";
+	loc = "17..15" 
+	type = "binary" }
+"CL5"{
+	desc = "3'b000 = no cache at CL 5";
+	loc = "14..12" 
+	type = "binary" }
+"CL4"{
+	desc = "3'b000 = no cache at CL 4";
+	loc = "11..9" 
+	type = "binary" }
+"CL3"{
+	desc = "3'b000 = no cache at CL 3";
+	loc = "8..6" 
+	type = "binary" }
+"CL2"{
+	desc = "3'b000 = no cache at CL 2";
+	loc = "5..3" 
+	type = "binary" }
+"CL1"{
+	desc = "3'b011 = separate instruction and data cache at CL 1";
+	loc = "2..0" 
+	type = "binary" }
+}
+
+
+
+"a8_si_id_bitfield" {
+"Implementor"{
+	desc = "This field contains a code that identifies the silicon manufacturer. ARM assigns this code.";
+	loc = "31..24" 
+	type = "binary" }
+"Feature"{
+	desc = "This field is implementation-defined.";
+	loc = "23..16" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "15..8" 
+ 	type = "binary" }
+"MajorRevision"{
+	desc = "This field is implementation-defined.";
+	loc = "7..4" 
+	type = "binary" }
+"MinorRevision"{
+	desc = "This field is implementation-defined.";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_cache_size_id_bitfield" {
+"WT"{
+	desc = "Indicates support available for write-through";
+	loc = "31" 
+	type = "binary" }
+"WB"{
+	desc = "Indicates support available for write-back";
+	loc = "30" 
+	type = "binary" }
+"RA"{
+	desc = "Indicates support available for read allocation";
+	loc = "29" 
+	type = "binary" }
+"WA"{
+	desc = "Indicates support available for write allocation";
+	loc = "28" 
+	type = "binary" }
+"NumSets"{
+	desc = "Indicates number of sets .";
+	loc = "27..13" 
+	type = "binary" }
+"Associativity"{
+	desc = "Indicates number of ways .";
+	loc = "12..3" 
+	type = "binary" }
+"LineSize"{
+	desc = "Indicates (log2(number of words in cache line)) .";
+	loc = "2..0" 
+	type = "binary" }
+}
+
+
+
+"a8_cache_size_sel_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..4" 
+ 	type = "binary" }
+"Level"{
+	desc = "Cache level selected";
+	loc = "3..1" 
+	type = "binary" }
+"InD"{
+	desc = "Instruction (1) or Data/Unified (0).";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_control_bitfield" {
+"RESERVED1"{
+	desc = "RESERVED";
+	loc = "31" 
+	type = "binary" }
+"TE"{
+	desc = "Thumb exception enable bit:";
+	loc = "30" 
+	type = "binary" }
+"AFE"{
+	desc = "This is the Access Flag Enable bit. ";
+	loc = "29" 
+	type = "binary" }
+"TRE"{
+	desc = "This bit controls the TEX remap functionality in the MMU, see MMU software-accessible registers on page 6-8";
+	loc = "28" 
+	type = "binary" }
+"NMFI"{
+	desc = "This is the Non-Maskable Fast Interrupt enable bit. The reset value is determined by CFGNMFI. ";
+	loc = "27" 
+	type = "binary" }
+"RESERVED2"{
+	desc = "RESERVED";
+	loc = "26" 
+	type = "binary" }
+"EE"{
+	desc = "Determines how the E bit in the CPSR is set on an exception:";
+	loc = "25" 
+	type = "binary" }
+"-"{
+	desc = "- This field returns 11'b01100010100 when read.";
+	loc = "24..14" 
+	type = "binary" }
+"V"{
+	desc = "Determines the location of exception vectors, see c12, Secure or Nonsecure Vector Base Address Register on page 3-153. ";
+	loc = "13" 
+	type = "binary" }
+"I"{
+	desc = "Determines if instructions can be cached in any instruction cache at any cache level";
+	loc = "12" 
+	type = "binary" }
+"Z"{
+	desc = "Enables program flow prediction:";
+	loc = "11" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "10..7" 
+ 	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "6..3" 
+ 	type = "binary" }
+"C"{
+	desc = "Determines if data can be cached in a data or unified cache at any cache level:0 = data caching disabled at all levels, reset value";
+	loc = "2" 
+	type = "binary" }
+"A"{
+	desc = "Enables strict alignment of data to detect alignment faults in data accesses:";
+	loc = "1" 
+	type = "binary" }
+"M"{
+	desc = "Enables the MMU:";
+	loc = "0" 
+	type = "binary" }
+}
+
+"a9_actlr_bitfield" {
+    "Parity_On" { loc = "9"; type = "binary"; desc="Support for parity checking, if implemented.  If parity checking is not implemented this bit reads as zero and writes are ignored." }
+    "Alloc_in_one_way" { loc="8"; type = "binary"; desc="Enable allocation in one cache way only. For use with memory copy operations to reduce cache pollution. The reset value is zero." }
+    "EXCL" { loc="7"; type = "binary"; desc="Exclusive cache bit.  The exclusive cache configuration does not permit data to reside in L1 and L2 at the same time. The exclusive cache configuration provides support for only caching data on an eviction from L1 when the inner cache attributes are Write-Back, Cacheable and allocated in L1. Ensure that your cache controller is also configured for exclusive caching." }
+    "SMP" { loc="6"; type="binary"; desc="Signals if the Cortex-A9 processor is taking part in coherency or not.  In uniprocessor configurations, if this bit is set, then Inner Cacheable Shared is treated as Cacheable. The reset value is zero." }
+    "Write_full_line_of_zeros_mode" { loc="3"; type="binary"; desc="Enable write full line of zeros mode. The reset value is zero."}
+    "L1_prefetch_enable" { loc="2"; type="binary"; desc="Dside prefetch."}
+    "L2_prefetch_enable" { loc="1"; type="binary"; desc="Prefetch hint enable. The reset value is zero."}
+    "FW" { loc="0"; type="binary"; desc="Cache and TLB maintenance broadcast.  RAZ/WI if only one Cortex-A9 processor is present."}
+}
+
+"a8_aux_control_bitfield" {
+"L2HardwareResetDisable"{
+	desc = "Monitors the L2 hardware reset disable bit, L2RSTDISABLE";
+	loc = "31" 
+	type = "binary" }
+"L1HardwareResetDisable"{
+	desc = "Monitors the L1 hardware reset disable bit, L1RSTDISABLE";
+	loc = "30" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "29..20" 
+ 	type = "binary" }
+"ClockStopRequestDisable"{
+	desc = "Disables CLKSTOPREQ";
+	loc = "19" 
+	type = "binary" }
+"CP14/CP15InstructionSerialization"{
+	desc = "Some CP14 and CP15 instructions execute natively in a serial manner. This control bit imposes serialization on those CP14 and CP15 instructions that are not natively serialized.";
+	loc = "18" 
+	type = "binary" }
+"CP14/CP15WaitOnIdle"{
+	desc = "Some CP14 or CP15 instructions that execute in a serial manner require that all outstanding memory accesses complete before execution of the instruction. This control bit imposes wait on idle protocol of CP14 and CP15 serialized instructions that do not natively wait on idle.";
+	loc = "17" 
+	type = "binary" }
+"CP14/CP15PipelineFlush"{
+	desc = "After execution of some CP14 or CP15 instructions, the processor natively performs a pipeline flush before it executes the next instructions.";
+	loc = "16" 
+	type = "binary" }
+"ForceETMClock"{
+	desc = "Forces ETM clock enable active";
+	loc = "15" 
+	type = "binary" }
+"ForceNEONClock"{
+	desc = "Forces NEON clock enable active";
+	loc = "14" 
+	type = "binary" }
+"ForceMainClock"{
+	desc = "Forces the main processor clock enable active";
+	loc = "13" 
+	type = "binary" }
+"ForceNEONSingleIssue"{
+	desc = "Forces single issue of Advanced SIMD instructions";
+	loc = "12" 
+	type = "binary" }
+"ForceLoad/StoreSingleIssue"{
+	desc = "Forces single issue of load/store instructions";
+	loc = "11" 
+	type = "binary" }
+"ForceSingleIssue"{
+	desc = "Forces single issue of all instructions ";
+	loc = "10" 
+	type = "binary" }
+"PLDNOP"{
+	desc = "Executes PLD instructions as a NOP instruction";
+	loc = "9" 
+	type = "binary" }
+"WFINOP"{
+	desc = "Executes WFI instructions as a NOP instruction";
+	loc = "8" 
+	type = "binary" }
+"DisableBranchSizeMispredicts"{
+	desc = "Prevents BTB branch size mispredicts";
+	loc = "7" 
+	type = "binary" }
+"IBE"{
+	desc = "Invalidates BTB enable";
+	loc = "6" 
+	type = "binary" }
+"L1NEON"{
+	desc = "Enables caching NEON data within the L1 data cache";
+	loc = "5" 
+	type = "binary" }
+"ASA"{
+	desc = "Enables speculative accesses on AXI";
+	loc = "4" 
+	type = "binary" }
+"L1PE"{
+	desc = "Enables L1 cache parity detection";
+	loc = "3" 
+	type = "binary" }
+"RESERVED"{
+	desc = "RESERVED";
+	loc = "2" 
+	type = "binary" }
+"L2EN"{
+	desc = "Enables L2 cache";
+	loc = "1" 
+	type = "binary" }
+"L1ALIAS"{
+	desc = "Enables L1 data cache hardware alias checks";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_cp_access_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..28" 
+ 	type = "binary" }
+}
+
+
+
+"a8_sec_config_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..7" 
+ 	type = "binary" }
+"RESERVED2"{
+	desc = "RESERVED";
+	loc = "6" 
+	type = "binary" }
+"AW"{
+	desc = "Determines if the A bit in the CPSR can be modified when in the Nonsecure state";
+	loc = "5" 
+	type = "binary" }
+"FW"{
+	desc = "Determines if the F bit in the CPSR can be modified when in the Nonsecure state";
+	loc = "4" 
+	type = "binary" }
+"EA"{
+	desc = "Determines External Abort behavior for Secure and Nonsecure states";
+	loc = "3" 
+	type = "binary" }
+"FIQ"{
+	desc = "Determines FIQ behavior for Secure and Nonsecure states";
+	loc = "2" 
+	type = "binary" }
+"IRQ"{
+	desc = "Determines IRQ behavior for Secure and Nonsecure states";
+	loc = "1" 
+	type = "binary" }
+"NS"{
+	desc = "Defines the operation of the processor";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_sec_debug_en_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..2" 
+ 	type = "binary" }
+"SUNIDEN"{
+	desc = "Enables secure User noninvasive debug";
+	loc = "1" 
+	type = "binary" }
+"SUIDEN"{
+	desc = "Enables secure User invasive debug";
+	loc = "0" 
+	type = "binary" }
+}
+
+"a9_nsacr_bitfield" {
+    NS_SMP   { loc="18" }
+    TL       { loc="17" }
+    PLE      { loc="16" }
+    NSASEDIS { loc="15" }
+    NSD32DIS { loc="14" }
+    CP11     { loc="11" }
+    CP10     { loc="10" }
+}
+
+"a5_nsacr_bitfield" {
+    NS_SMP   { loc="18" }
+    NSASEDIS { loc="15" }
+    NSD32DIS { loc="14" }
+    CP11     { loc="11" }
+    CP10     { loc="10" }
+}
+
+"a8_non_secure_access_control_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..19" 
+ 	type = "binary" }
+"PLE"{
+	desc = "Determines if an access to PLE registers is permitted in Nonsecure state";
+	loc = "18" 
+	type = "binary" }
+"TL"{
+	desc = "Determines if lockable translation table entries can be allocated in Nonsecure state";
+	loc = "17" 
+	type = "binary" }
+"CL"{
+	desc = "Determines if lockdown entries can be allocated within the L2 cache in Nonsecure state";
+	loc = "16" 
+	type = "binary" }
+"RESERVED2"{
+ 	desc = "RESERVED";
+ 	loc = "15..14" 
+ 	type = "binary" }
+"CP"{
+	desc = "<n> Determines permission to access the given coprocessor in the Nonsecure state, <n> is the number of coprocessor from 0 to 13";
+	loc = "13..0" 
+	type = "binary" }
+}
+
+"ttbr_bitfield" {
+    "BaseAddr" { 
+	desc = "Translation Table Base Address"
+	loc = "31..14"
+    }
+%if (_TARGET!=ARM_CORTEXA8)
+    "IRGN[0]" { loc = "6" }
+%endif
+    "NOS" { 
+	desc="Not Outer Shareable bit. Indicates the Outer Shareable attribute "
+	desc+="for the memory associated with a translation table walk that has the "
+	desc+="Shareable attribute, indicated by TTBR0.S == 1."
+	loc="5"
+    }
+    "RGN" {
+	desc = "Indicates the outer cacheable attributes for translation table walking";
+	loc = "4..3" 
+    }
+%if (_TARGET==ARM_CORTEXA8)
+    "P" { loc = "2" }
+%else
+    "IMP" { loc = "2" }
+%endif
+    "S" {
+	desc = "Indicates the translation table walk is to nonshared or to shared memory";
+	loc = "1" 
+    }
+%if (_TARGET==ARM_CORTEXA8)
+    "C" {
+	desc = "Indicates the translation table walk is inner cacheable or inner noncacheable";
+	loc = "0" 
+    }
+%else
+    "IRGN[1]" { loc = "0" }
+%endif
+}
+
+"a8_ttbase0_bitfield" {
+"TranslationTableBase0"{
+	desc = "TranslationTableBase0";
+	loc = "31..14" 
+	type = "binary" }
+""{
+	desc = "";
+	loc = "13..5" 
+	type = "binary" }
+"RGN"{
+	desc = "Indicates the outer cacheable attributes for translation table walking";
+	loc = "4..3" 
+	type = "binary" }
+"P"{
+	desc = "Read-As-Zero and ignore writes. ";
+	loc = "2" 
+	type = "binary" }
+"S"{
+	desc = "Indicates the translation table walk is to nonshared or to shared memory";
+	loc = "1" 
+	type = "binary" }
+"C"{
+	desc = "Indicates the translation table walk is inner cacheable or inner noncacheable";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_ttbase1_bitfield" {
+"Translation"{
+	desc = "table base 1";
+	loc = "31..14" 
+	type = "binary" }
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "13..5" 
+ 	type = "binary" }
+"RGN"{
+	desc = "Indicates the outer cacheable attributes for translation table walking";
+	loc = "4..3" 
+	type = "binary" }
+"RESERVED2"{
+	desc = "RESERVED";
+	loc = "2" 
+	type = "binary" }
+"S"{
+	desc = "Indicates the translation table walk is to nonshared or to shared memory";
+	loc = "1" 
+	type = "binary" }
+"C"{
+	desc = "Indicates the translation table walk is inner cacheable or inner noncacheable";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_ttbase_ctrl_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..6" 
+ 	type = "binary" }
+"PD1"{
+	desc = "Specifies occurrence of a translation table walk on a TLB miss when using Translation Table Base Register 1.";
+	loc = "5" 
+	type = "binary" }
+"PD0"{
+	desc = "Specifies occurrence of a translation table walk on a TLB miss when using Translation Table Base Register 0. ";
+	loc = "4" 
+	type = "binary" }
+"RESERVED2"{
+	desc = "RESERVED";
+	loc = "3" 
+	type = "binary" }
+"N"{
+	desc = "Specifies the boundary size of Translation Table Base Register 0";
+	loc = "2..0" 
+	type = "binary" }
+}
+
+
+
+"a8_dfsr_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..13" 
+ 	type = "binary" }
+"SD"{
+	desc = "Indicates whether an AXI Decode or Slave error caused an abort. ";
+	loc = "12" 
+	type = "binary" }
+"RW"{
+	desc = "Indicates whether a read or write access caused an abort";
+	loc = "11" 
+	type = "binary" }
+"S"{
+	desc = "Part of the Status field. See bits 3:0 in this table. The reset value is 0.";
+	loc = "10" 
+	type = "binary" }
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "9..8" 
+ 	type = "binary" }
+"Domain"{
+	desc = "Indicates which one of the 16 domains, D15-D0, is accessed when a data fault occurs.";
+	loc = "7..4" 
+	type = "binary" }
+}
+
+
+
+"a8_ifsr_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..13" 
+ 	type = "binary" }
+"SD"{
+	desc = "Indicates whether an AXI Decode or Slave error caused an abort. ";
+	loc = "12" 
+	type = "binary" }
+"S"{
+	desc = "Part of the Status field. See bits 3:0 in this table.";
+	loc = "10" 
+	type = "binary" }
+"RESERVED2"{
+ 	desc = "RESERVED";
+ 	loc = "9..4" 
+ 	type = "binary" }
+"Status"{
+	desc = "Indicates the type of exception generated.";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"PA Register for successful translation_bitfield" {
+"PA"{
+	desc = "Contains the physical address after a successful translation.";
+	loc = "31..12" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "11..10" 
+ 	type = "binary" }
+"NS"{
+	desc = "Indicates the state of the NS attribute bit in the translation table";
+	loc = "9" 
+	type = "binary" }
+"P"{
+	desc = "Not used in the processor.";
+	loc = "8" 
+	type = "binary" }
+"SH"{
+	desc = "Indicates shareable memory:";
+	loc = "7" 
+	type = "binary" }
+"INNER"{
+	desc = "Indicates the inner attributes from the translation table:";
+	loc = "6..4" 
+	type = "binary" }
+"OUTER"{
+	desc = "Indicates the outer attributes from the translation table:";
+	loc = "3..2" 
+	type = "binary" }
+"Supersection"{
+	desc = "Indicates if the result is a supersection:";
+	loc = "1" 
+	type = "binary" }
+"-"{
+	desc = "Indicates that the translation succeeded";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_pmnc_bitfield" {
+"IMP"{
+	desc = "Specifies the implementor code:";
+	loc = "31..24" 
+	type = "binary" }
+"IDCODE"{
+	desc = "Specifies the identification code:";
+	loc = "23..16" 
+	type = "binary" }
+"N"{
+	desc = "Specifies the number of counters implemented:";
+	loc = "15..11" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "10..6" 
+ 	type = "binary" }
+"DP"{
+	desc = "Disables cycle counter, CCNT, when non-invasive debug is prohibited:";
+	loc = "5" 
+	type = "binary" }
+"X"{
+	desc = "Enables export of the events from the event bus to an external monitoring block, such as the ETM to trace events";
+	loc = "4" 
+	type = "binary" }
+"D"{
+	desc = "Cycle count divider:";
+	loc = "3" 
+	type = "binary" }
+"C"{
+	desc = "Cycle counter reset:";
+	loc = "2" 
+	type = "binary" }
+"P"{
+	desc = "Performance counter reset:";
+	loc = "1" 
+	type = "binary" }
+"E"{
+	desc = "Enable bit:";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_cntens_bitfield" {
+"C"{
+	desc = "Enable cycle counter.";
+	loc = "31" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "30..4" 
+ 	type = "binary" }
+"P3"{
+	desc = "Enable Counter 3.";
+	loc = "3" 
+	type = "binary" }
+"P2"{
+	desc = "Enable Counter 2.";
+	loc = "2" 
+	type = "binary" }
+"P1"{
+	desc = "Enable Counter 1.";
+	loc = "1" 
+	type = "binary" }
+"P0"{
+	desc = "Enable Counter 0.";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_cntenc_bitfield" {
+"C"{
+	desc = "Disable cycle counter.";
+	loc = "31" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "30..4" 
+ 	type = "binary" }
+"P3"{
+	desc = "Disable Counter 3.";
+	loc = "3" 
+	type = "binary" }
+"P2"{
+	desc = "Disable Counter 2.";
+	loc = "2" 
+	type = "binary" }
+"P1"{
+	desc = "Disable Counter 1.";
+	loc = "1" 
+	type = "binary" }
+"P0"{
+	desc = "Disable Counter 0.";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_ov_flag_bitfield" {
+"C"{
+	desc = "Cycle counter overflow flag.";
+	loc = "31" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "30..4" 
+ 	type = "binary" }
+"P3"{
+	desc = "Counter 3 overflow flag.";
+	loc = "3" 
+	type = "binary" }
+"P2"{
+	desc = "Counter 2 overflow flag.";
+	loc = "2" 
+	type = "binary" }
+"P1"{
+	desc = "Counter 1 overflow flag.";
+	loc = "1" 
+	type = "binary" }
+"P0"{
+	desc = "Counter 0 overflow flag.";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_swincr_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..4" 
+ 	type = "binary" }
+"P3"{
+	desc = "Increment Counter 3";
+	loc = "3" 
+	type = "binary" }
+"P2"{
+	desc = "Increment Counter 2";
+	loc = "2" 
+	type = "binary" }
+"P1"{
+	desc = "Increment Counter 1";
+	loc = "1" 
+	type = "binary" }
+"P0"{
+	desc = "Increment Counter 0";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_per_count_sel_bitfield" {
+"-"{
+	desc = "RAZ, SBZP.";
+	loc = "31..4" 
+	type = "binary" }
+"SEL"{
+	desc = "Counter select:";
+	loc = "4..0" 
+	type = "binary" }
+}
+
+
+
+"a8_evtselx_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..8" 
+ 	type = "binary" }
+"SEL"{
+	desc = "Specifies the event selected as shown in Table 3-97 on page 3-112";
+	loc = "7..0" 
+	type = "binary" }
+}
+
+
+
+"a8_useren_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..1" 
+ 	type = "binary" }
+"EN"{
+	desc = "User mode enable";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_intens_bitfield" {
+"C"{
+	desc = "CCNT overflow interrupt enable.";
+	loc = "31" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "30..4" 
+ 	type = "binary" }
+"P3"{
+	desc = "PMCNT3 overflow interrupt enable.";
+	loc = "3" 
+	type = "binary" }
+"P2"{
+	desc = "PMCNT2 overflow interrupt enable.";
+	loc = "2" 
+	type = "binary" }
+"P1"{
+	desc = "PMCNT1 overflow interrupt enable.";
+	loc = "1" 
+	type = "binary" }
+"P0"{
+	desc = "PMCNT0 overflow interrupt enable.";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_intenc_bitfield" {
+"C"{
+	desc = "CCNT overflow interrupt enable.";
+	loc = "31" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "30..4" 
+ 	type = "binary" }
+"P3"{
+	desc = "PMCNT3 overflow interrupt enable.";
+	loc = "3" 
+	type = "binary" }
+"P2"{
+	desc = "PMCNT2 overflow interrupt enable.";
+	loc = "2" 
+	type = "binary" }
+"P1"{
+	desc = "PMCNT1 overflow interrupt enable.";
+	loc = "1" 
+	type = "binary" }
+"P0"{
+	desc = "PMCNT0 overflow interrupt enable.";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_l2_lockdown_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..8" 
+ 	type = "binary" }
+"LOCKway-7"{
+	desc = "Lockdown bit for way 7 of the L2 cache:";
+	loc = "7" 
+	type = "binary" }
+"LOCKway-6"{
+	desc = "  Lockdown bit for way 6 of the L2 cache:";
+	loc = "6" 
+	type = "binary" }
+"LOCKway-5"{
+	desc = "Lockdown bit for way 5 of the L2 cache:";
+	loc = "5" 
+	type = "binary" }
+"LOCKway-4"{
+	desc = "Lockdown bit for way 4 of the L2 cache:";
+	loc = "4" 
+	type = "binary" }
+"LOCKway-3"{
+	desc = "Lockdown bit for way 3 of the L2 cache:";
+	loc = "3" 
+	type = "binary" }
+"LOCKway-2"{
+	desc = "1 LOCK way-1";
+	loc = "2" 
+	type = "binary" }
+"LOCKway-0"{
+	desc = "Lockdown bit for way 0 of the L2 cache:";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_l2_aux_control_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..30" 
+ 	type = "binary" }
+"L2"{
+	desc = "data RAM read multiplexer select Configures the timing of the read data multiplexer select between one or two cycles for all L2 data RAM read operations";
+	loc = "29" 
+	type = "binary" }
+"ECC"{
+	desc = "or Parity Selects ECC or parity:";
+	loc = "28" 
+	type = "binary" }
+"Load"{
+	desc = "data forwarding disable Enables or disables load data forwarding to any LS or NEON request:";
+	loc = "27" 
+	type = "binary" }
+"RESERVED2"{
+	desc = "RESERVED";
+	loc = "26" 
+	type = "binary" }
+"WriteCombiningDisable"{
+	desc = " Enables or disables write combining:";
+	loc = "25" 
+	type = "binary" }
+"WriteAllocateDelayDisable"{
+	desc = "allocate delay disable Enables or disables external linefill when storing an entire line with write allocate permission: ";
+	loc = "24" 
+	type = "binary" }
+"WriteAllocateCombineDisable"{
+	desc = " Enables or disables combining of data in the L2 write combining buffers:";
+	loc = "23" 
+	type = "binary" }
+"WriteAllocateDisable"{
+	desc = "Enables or disables allocate on write miss in L2:";
+	loc = "22" 
+	type = "binary" }
+"Parity/ECCEnable"{
+	desc = " Parity or ECC enable: ";
+	loc = "21" 
+	type = "binary" }
+"RESERVED3"{
+ 	desc = "RESERVED";
+ 	loc = "20..17" 
+ 	type = "binary" }
+"L2inner"{
+	desc = "Defines whether the L2 observes the inner or outer cacheability attributes:";
+	loc = "16" 
+	type = "binary" }
+"RESERVED4"{
+ 	desc = "RESERVED";
+ 	loc = "15..9" 
+ 	type = "binary" }
+"TagRAMlatency"{
+	desc = " Program tag RAM latency:";
+	loc = "8..6" 
+	type = "binary" }
+"RESERVED5"{
+ 	desc = "RESERVED";
+ 	loc = "5..4" 
+ 	type = "binary" }
+"DataRAMlatency"{
+	desc = "Program data RAM latency:";
+	loc = "3..0" 
+	type = "binary" }
+}
+
+
+
+"a8_tlb_lockdown_bitfield" {
+"Base"{
+	desc = "Defines the offset from TLB entry 0 for which entries 0 to base ";
+	loc = "31..27" 
+	type = "binary" }
+"Victim"{
+	desc = "Specifies the entry where the next hardware translation table walk can place a TLB entry.";
+	loc = "26..22" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "21..1" 
+ 	type = "binary" }
+"P"{
+	desc = "Determines if TLB entries allocated by subsequent translation table walks are not invalidated by the";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_pid_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..2" 
+ 	type = "binary" }
+"CH1"{
+	desc = "Provides information on PLE Channel 1 functions:";
+	loc = "1" 
+	type = "binary" }
+"CH0"{
+	desc = "Provides information on PLE Channel 0 functions:";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_ple_user_access_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..2" 
+ 	type = "binary" }
+"U1"{
+	desc = "Indicates if a User mode process can access the registers for channel 1:";
+	loc = "1" 
+	type = "binary" }
+"U0"{
+	desc = "Indicates if a User mode process can access the registers for channel 0:";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_ple_ch_number_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..1" 
+ 	type = "binary" }
+"CN"{
+	desc = "Indicates PLE channel selected:";
+	loc = "0" 
+	type = "binary" }
+}
+
+
+
+"a8_ple_control_bitfield" {
+"RESERVED"{
+	desc = "RESERVED";
+	loc = "31" 
+	type = "binary" }
+"DT"{
+	desc = "Indicates direction of transfer:";
+	loc = "30" 
+	type = "binary" }
+"IC"{
+	desc = "Indicates whether the PLE channel must assert an interrupt on completion of the PLE transfer, or if the Stop command stops the PLE, see c11, PLE enable commands on page 3-143.";
+	loc = "29" 
+	type = "binary" }
+"IE"{
+	desc = "Indicates that the PLE channel must assert an interrupt on an error.";
+	loc = "28" 
+	type = "binary" }
+"RESERVED2"{
+	desc = "RESERVED";
+	loc = "27" 
+	type = "binary" }
+"UM"{
+	desc = "Indicates that the permission checks are based on the PLE in User or privileged mode. ";
+	loc = "26" 
+	type = "binary" }
+"RESERVED3"{
+ 	desc = "RESERVED";
+ 	loc = "25..3" 
+ 	type = "binary" }
+"WY"{
+	desc = "Indicates the selected L2 cache way for filling data.";
+	loc = "2..0" 
+	type = "binary" }
+}
+
+
+
+"a8_ple_status_bitfield" {
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "31..9" 
+ 	type = "binary" }
+"Error"{
+	desc = "code Indicates the status of the external address error. ";
+	loc = "8..2" 
+	type = "binary" }
+"Status"{
+	desc = "Indicates the status of the PLE channel";
+	loc = "1..0" 
+	type = "binary" }
+}
+
+
+
+"a8_ple_contextid_bitfield" {
+"PROCID"{
+	desc = "Extends the ASID to form the process ID and identifies the current process";
+	loc = "31..8" 
+	type = "binary" }
+"ASID"{
+	desc = "Holds the ASID of the current process and identifies the current ASID";
+	loc = "7..0" 
+	type = "binary" }
+}
+
+
+
+"a8_vector_base_address_bitfield" {
+"Vector"{
+	desc = "base address Holds the base address. ";
+	loc = "31..5" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "4..0" 
+ 	type = "binary" }
+}
+
+
+
+"a8_mon_vector_base_address_bitfield" {
+"Monitor"{
+	desc = "vector base address";
+	loc = "31..5" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "4..0" 
+ 	type = "binary" }
+}
+
+
+
+"a8_interrupt_status_bitfield" {
+"RESERVED1"{
+ 	desc = "RESERVED";
+ 	loc = "31..9" 
+ 	type = "binary" }
+"A"{
+	desc = "Indicates when an external abort is pending:";
+	loc = "8" 
+	type = "binary" }
+"I"{
+	desc = "Indicates when an IRQ is pending:";
+	loc = "7" 
+	type = "binary" }
+"F"{
+	desc = "Indicates when an FIQ is pending:";
+	loc = "6" 
+	type = "binary" }
+"RESERVED2"{
+ 	desc = "RESERVED";
+ 	loc = "5..0" 
+ 	type = "binary" }
+}
+
+
+
+"a8_fcsepid_bitfield" {
+"FCSE"{
+	desc = "PID Holds the ProcID.";
+	loc = "31..25" 
+	type = "binary" }
+"RESERVED"{
+ 	desc = "RESERVED";
+ 	loc = "24..0" 
+ 	type = "binary" }
+
+}	
+#"Data"{
+#	desc = "Holds TLB CAM information.";
+#	loc = "31..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "31..5" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds TLB CAM information.";
+#	loc = "4..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "31..12" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds TLB ATTR information.";
+#	loc = "11..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "31..29" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds TLB PA information.";
+#	loc = "28..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "31..8" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds HVAB information.";
+#	loc = "7..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "31..23" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds L1 tag array information.";
+#	loc = "22..0" 
+#	type = "binary" }
+#"Data"{
+#	desc = "Holds L1 data array information.";
+#	loc = "31..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "30..6" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds L1 data array information.";
+#	loc = "5..0" 
+#	type = "binary" }
+#"Data"{
+#	desc = "Holds L1 Data 0 Register BTB information";
+#	loc = "31..0" 
+#	type = "binary" }
+#"RESERVED"{
+# 	desc = "RESERVED";
+# 	loc = "31..28" 
+# 	type = "binary" }
+#"Data"{
+#	desc = "Holds L1 Data 1 Register BTB information.";
+#	loc = "27..0" 
+#	type = "binary" }
+#"Data"{
+#	desc = "Holds L1 Data 0 Register GHB information";
+#	loc = "31..0" 
+#	type = "binary" }
+#
+
+
+"a8_dactl_bitfield" {
+"D15"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "31..30" 
+	type = "binary" }
+"D14"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "29..28" 
+	type = "binary" }
+"D13"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "27..26" 
+	type = "binary" }
+"D12"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "25..24" 
+	type = "binary" }
+"D11"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "23..22" 
+	type = "binary" }
+"D10"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "21..20" 
+	type = "binary" }
+"D9"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "19..18" 
+	type = "binary" }
+"D8"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "17..16" 
+	type = "binary" }
+"D7"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "15..14" 
+	type = "binary" }
+"D6"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "13..12" 
+	type = "binary" }
+"D5"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "11..10" 
+	type = "binary" }
+"D4"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "9..8" 
+	type = "binary" }
+"D3"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "7..6" 
+	type = "binary" }
+"D2"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "5..4" 
+	type = "binary" }
+"D1"{
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "3..2" 
+	type = "binary" }
+"D0"{
+
+	desc = "The fields D15-D0 in the register define the access permissions for each one of the 16 domains. These "
+	desc += "domains can be either sections, large pages, or small pages of memory:"
+	desc += "b00 = No access. Any access generates a domain fault."
+	desc += "b01 = Client. Accesses are checked against the access permission bits in the TLB entry."
+	desc += "b10 = Reserved. Any access generates a domain fault."
+	desc += "b11 = Manager. Accesses are not checked against the access permission bits in the TLB entry, so a"
+	desc += "permission fault cannot be generated. Attempting to execute code in a page that has the TLB eXecute" 
+	desc += "Never (XN) attribute set does not generate an abort"
+	loc = "1..0" 
+	type = "binary" }
+}
+
+"a8_ple_istart_bitfield" {
+"VirtualAddress"{
+	desc = "Virtual Address"
+	loc = "31..5"
+	type = "binary"}
+	
+"UNP/SBZ"{
+	desc = "UNP/SBZ"
+	loc = "4..0"
+	type = "binary"}
+}
+
+
+"a8_contextid_bitfield" {
+"PROCID"{
+	desc = "Extends the ASID to form the process ID and identifies the current process. The reset value is 0."
+	loc = "31..8"
+	type = "binary"}
+"ASID"{
+	desc = "Holds the ASID of the current process to identify the current ASID. The reset value is 0."
+	loc = "7..0"
+	type = "binary"}
+}
+
+
+"a8_per_mon_cnt_bitfield" {
+"IMP"{
+	desc = "Specifies the implementor code: 0x41 = ARM."
+	loc = "31..24"
+	type = "binary"}
+"IDCODE"{
+	desc = "Specifies the identification code: 0x0."
+	loc = "23..16"
+	type = "binary"}
+"N"{
+	desc = "Specifies the number of counters implemented: 0x4 = 4 counters implemented."
+	loc = "15..11"
+	type = "binary"}
+"-"{
+	desc = "Reserved. RAZ, SBZP."
+	loc = "10..6"
+	type = "binary"}
+"DP"{
+	desc = "DP Disables cycle counter, CCNT, when non-invasive debug is prohibited:"
+	desc += "0 = count is enabled in regions where non-invasive debug is prohibited"
+	desc += "1 = count is disabled in regions where non-invasive debug is prohibited."
+	loc = "5"
+	type = "binary"}
+"X"{
+	desc = "Enables export of the events from the event bus to an external monitoring block, such as the ETM to trace events:"
+	desc += "0 = export disabled, reset value"
+	desc += "1 = export enabled."
+	loc = "4"
+	type = "binary"}
+"D"{
+	desc = "Cycle count divider:"
+	desc += "0 = counts every processor clock cycle, reset value"
+	desc += "1 = counts every 64th processor clock cycle."
+	loc = "3"
+	type = "binary"}
+"C"{
+	desc = "Cycle counter reset:"
+	desc += "0 = no action"
+	desc += "1 = resets cycle counter, CCNT, to zero."
+	desc += "This bit Read-As-Zero."
+	loc = "2"
+	type = "binary"}
+"P"{
+	desc = "Performance counter reset: 0 = no action"
+	desc += "1 = resets all performance counters to zero."
+	desc += "This bit Read-As-Zero."
+	loc = "1"
+	type = "binary"}
+"E"{
+	desc = "E Enable bit:"
+	desc += "0 = disables all counters, including CCNT"
+	desc += "1 = enables all counters including CCNT."
+	loc = "0"
+	type = "binary"}
+}	
+
+"tlb_hitmap_bitfield" {
+"16MB" { desc = "Set if 16MB supersections are present in the TLB"
+	loc = "3"
+	type = "binary" }
+"1MB" { desc = "Set if 1MB sections are present in the TLB"
+	loc = "2"
+	type = "binary" }
+"16KB" { desc = "Set if 16KB pages are present in the TLB"
+	loc = "1"
+	type = "binary" }
+"4KB" { desc = "Set if 4KB pages are present in the TLB"
+	loc = "0"
+	type = "binary" }
+}
+
+"pmceid0_bitfield" {
+"Event_1D" { loc="29" ; desc="Bus cycle" ; type="binary" }
+"Event_1C" { loc="28" ; desc="Write to translation table base" ; type="binary" }
+"Event_1B" { loc="27" ; desc="Instruction speculatively executed" ; type="binary" }
+"Event_1A" { loc="26" ; desc="Local memory error" ; type="binary" }
+"Event_19" { loc="25" ; desc="Bus access" ; type="binary" }
+"Event_18" { loc="24" ; desc="Level 2 data cache write-back" ; type="binary" }
+"Event_17" { loc="23" ; desc="Level 2 data cache refill" ; type="binary" }
+"Event_16" { loc="22" ; desc="Level 2 data cache access" ; type="binary" }
+"Event_15" { loc="21" ; desc="Level 1 data cache write-back" ; type="binary" }
+"Event_14" { loc="20" ; desc="Level 1 instruction cache access" ; type="binary" }
+"Event_13" { loc="19" ; desc="Data memory access" ; type="binary" }
+"Event_12" { loc="18" ; desc="Predictable branch speculatively executed" ; type="binary" }
+"Event_11" { loc="17" ; desc="Cycle" ; type="binary" }
+"Event_10" { loc="16" ; desc="Mispredicted or not predicted branch speculatively executed" ; type="binary" }
+"Event_0F" { loc="15" ; desc="Unaligned load or store" ; type="binary" }
+"Event_0E" { loc="14" ; desc="Procedure return" ; type="binary" }
+"Event_0D" { loc="13" ; desc="Immediate branch" ; type="binary" }
+"Event_0C" { loc="12" ; desc="Software change of the PC" ; type="binary" }
+"Event_0B" { loc="11" ; desc="Write to CONTEXTIDR" ; type="binary" }
+"Event_0A" { loc="10" ; desc="Exception return" ; type="binary" }
+"Event_09" { loc="9" ; desc= "Exception taken" ; type="binary" }
+"Event_08" { loc="8" ; desc= "Instruction architecturally executed" ; type="binary" }
+"Event_07" { loc="7" ; desc= "Store" ; type="binary" }
+"Event_06" { loc="6" ; desc= "Load" ; type="binary" }
+"Event_05" { loc="5" ; desc= "Level 1 data TLB refill" ; type="binary" }
+"Event_04" { loc="4" ; desc= "Level 1 data cache access" ; type="binary" }
+"Event_03" { loc="3" ; desc= "Level 1 data cache refill" ; type="binary" }
+"Event_02" { loc="2" ; desc= "Level 1 instruction TLB refill" ; type="binary" }
+"Event_01" { loc="1" ; desc= "Level 1 instruction cache refill" ; type="binary" }
+"Event_00" { loc="0" ; desc= "Software increment" ; type="binary" }
+}
+
+}
+
+# Register definitions
+register {
+ id{sn="id"; access="synonym"; address="midr"; hide=true}
+ midr{sn="midr"; address=691 ; type ="a8_id_bitfield"}
+ cache_type{sn="cacheType"; access="synonym"; address="ctr"; hide=true}
+ ctr{sn="ctr"; address =692 ; type ="a8_cache_type_bitfield"}
+ tcm_status{sn="tcm_status"; access="synonym"; address="tcmtr"; hide=true}
+ tcmtr{sn="tcmtr"; address =693}
+ tlb_type{sn="tlb_type"; access="synonym"; address="tlbtr"; hide=true}
+ tlbtr{sn="tlbtr"; address=694 ; type ="a8_tlb_type_bitfield"}
+ multiprocID{sn="multiprocID"; access="synonym"; address="mpidr"; hide=true}
+ mp_id{address=696; access="synonym"; address="mpidr"; hide=true}
+ mpidr{sn="mpidr"; address=696}
+ proc_feat0{sn="proc_feat0"; access="synonym"; address="id_pfr0"; hide=true}
+ id_pfr0{sn="id_pfr0"; address =699 ; type ="a8_proc_feat0_bitfield"}
+ proc_feat1{sn="proc_feat1"; access="synonym"; address="id_pfr1"; hide=true}
+ id_pfr1{sn="id_pfr1"; address =700 ; type ="a8_proc_feat1_bitfield"}
+ debug_feat0{sn="debug_feat0"; access="synonym"; address="id_dfr0"; hide=true}
+ id_dfr0{sn="id_dfr0"; address = 701 ; type ="a8_debug_feat0_bitfield"}
+ aux_feat0{sn="aux_feat0"; access="synonym"; address="id_afr0"; hide=true}
+ id_afr0{sn="id_afr0"; address =702 }
+ mm_feat0{sn="mm_feat0"; access="synonym"; address="id_mmfr0"; hide=true}
+ id_mmfr0{sn="id_mmfr0"; address =703 ; type ="a8_mm_feat0_bitfield"}
+ mm_feat1{sn="mm_feat1"; access="synonym"; address="id_mmfr1"; hide=true}
+ id_mmfr1{sn="id_mmfr1"; address =704 ; type ="a8_mm_feat1_bitfield"}
+ mm_feat2{sn="mm_feat2"; access="synonym"; address="id_mmfr2"; hide=true}
+ id_mmfr2{sn="id_mmfr2"; address =705 ; type ="a8_mm_feat2_bitfield"}
+ mm_feat3{sn="mm_feat3"; access="synonym"; address="id_mmfr3"; hide=true}
+ id_mmfr3{sn="id_mmfr3"; address =706 ; type ="a8_mm_feat3_bitfield"}
+ inst_set_feat0{sn="inst_set_feat0"; access="synonym"; address="id_isar0"; hide=true}
+ id_isar0{sn="id_isar0"; address =707 ; type ="a8_inst_set_feat0_bitfield"}
+ inst_set_feat1{sn="inst_set_feat1"; access="synonym"; address="id_isar1"; hide=true}
+ id_isar1{sn="id_isar1"; address =708 ; type ="a8_inst_set_feat1_bitfield"}
+ inst_set_feat2{sn="inst_set_feat2"; access="synonym"; address="id_isar2"; hide=true}
+ id_isar2{sn="id_isar2"; address =709 ; type ="a8_inst_set_feat2_bitfield"}
+ inst_set_feat3{sn="inst_set_feat3"; access="synonym"; address="id_isar3"; hide=true}
+ id_isar3{sn="id_isar3"; address =710 ; type ="a8_inst_set_feat3_bitfield"}
+ inst_set_feat4{sn="inst_set_feat4"; access="synonym"; address="id_isar4"; hide=true}
+ id_isar4{sn="id_isar4"; address =711 ; type ="a8_inst_set_feat4_bitfield"}
+%if (_TARGET==ARM_CORTEXA8)
+ inst_set_feat5{sn="inst_set_feat5"; access="synonym"; address="id_isar5"; hide=true}
+ id_isar5{sn="id_isar5"; address =712 }
+ inst_set_feat6{sn="inst_set_feat6"; access="synonym"; address="id_isar6"; hide=true}
+ id_isar6{sn="id_isar6"; address =713 }
+ inst_set_feat7{sn="inst_set_feat7"; access="synonym"; address="id_isar7"; hide=true}
+ id_isar7{sn="id_isar7"; address =714 }
+%endif
+ cache_size_id{sn="cache_size_id"; access="synonym"; address="ccsidr"; hide=true}
+ ccsidr{sn="ccsidr"; address =2739 ; type ="a8_cache_size_id_bitfield"}
+ cache_level_id{sn="cache_level_id"; access="synonym"; address="clidr"; hide=true}
+ clidr{sn="clidr"; address = 2740 ; type ="a8_cache_level_id_bitfield"}
+ si_id{sn="si_id"; access="synonym"; address="aidr"; hide=true}
+ aidr{sn="aidr"; address =2746 ; type ="a8_si_id_bitfield"}
+ cache_size_sel{sn="cache_size_sel"; access="synonym"; address="csselr"; hide=true}
+ csselr{sn="csselr"; address = 4787 ; type ="a8_cache_size_sel_bitfield"}
+ control{sn="control"; access="synonym"; address="sctlr"; hide=true}
+ sctlr{sn="sctlr"; address = 819 ; type ="a8_control_bitfield"}
+ aux_control{sn="aux_control"; access="synonym"; address="actlr"; hide=true}
+%if (_TARGET==ARM_CORTEXA8)
+ actlr{sn="actlr"; address = 820 ; type ="a8_aux_control_bitfield"}
+%elif (_TARGET==ARM_CORTEXA9)
+%if SECURE_INVASIVE_DEBUG || A9_NSACR_NS_SMP
+ actlr{sn="actlr"; address = 820 ; type ="a9_actlr_bitfield"}
+%else
+ actlr{sn="actlr"; address = 820 ; type ="a9_actlr_bitfield"; permission="write/none" }
+%endif
+%else
+ actlr{sn="actlr"; address = 820 }
+%endif
+ cp_access{sn="cp_access"; access="synonym"; address="cpacr"; hide=true}
+ cpacr{sn="cpacr"; address = 821 ; type ="a8_cp_access_bitfield"}
+%if ((bcr_value2 & 0x00010000) == 0)
+ scr{sn="scr"; address = 827 ; type ="a8_sec_config_bitfield"}
+ sec_config{access="synonym"; address="scr"; hide=true}
+ sder{sn="sder"; address = 828 ; type ="a8_sec_debug_en_bitfield"}
+ sec_debug_en{access="synonym"; address="sder"; hide=true}
+%endif
+ non_secure_access_control{sn = "non_secure_access_control"; address = "nsacr" ; access="synonym"; hide=true} 
+%if (_TARGET==ARM_CORTEXA9)
+%if SECURE_INVASIVE_DEBUG
+ nsacr{sn = "nsacr"; address = 829 ; type ="a9_nsacr_bitfield"} 
+%else
+ nsacr{sn = "nsacr"; address = 829 ; type ="a9_nsacr_bitfield" ; permission="write/none" } 
+%endif
+%else
+%if SECURE_INVASIVE_DEBUG
+ nsacr{sn = "nsacr"; address = 829 ; type ="a8_non_secure_access_control_bitfield"} 
+%else
+ nsacr{sn = "nsacr"; address = 829 ; type ="a8_non_secure_access_control_bitfield"; permission="write/none"} 
+%endif
+%endif
+ ttbase0{sn="ttbase0"; access="synonym"; address="ttbr0"; hide=true}
+ ttbr0{sn="ttbr0"; address = 947 ; type ="ttbr_bitfield"}
+ ttbase1{sn="ttbase1"; access="synonym"; address="ttbr1"; hide=true}
+ ttbr1{sn="ttbr1"; address = 948 ; type ="ttbr_bitfield"}
+ ttbase_ctrl{sn="ttbase_ctrl"; access="synonym"; address="ttbcr"; hide=true}
+ ttbcr{sn="ttbcr"; address = 949 ; type ="a8_ttbase_ctrl_bitfield"}
+ dactl{sn="dactl"; access="synonym"; address="dacr"; hide=true}
+ dacr{sn="dacr"; address = 1075; type = "dactl_bitfield"}
+ dfsr{sn = "dfsr"; address = 1331 ; type ="a8_dfsr_bitfield"} 
+ ifsr{sn = "ifsr"; address = 1332 ; type ="a8_ifsr_bitfield"} 
+ adfsr{sn = "adfsr"; address = 1339} 
+ aifsr{sn = "aifsr"; address = 1340} 
+ dfar{sn = "dfar"; address = 1459} 
+ ifar{sn = "ifar"; address = 1461} 
+
+ phyadd{sn="phyadd"; access="synonym"; address="par"; hide=true}
+ par{sn="par"; address = 1619 }
+
+ pmnc{sn="pmnc"; access="synonym"; address="pmcr"; hide=true}
+ pmcr{sn="pmcr"; address = 1939 ; type ="a8_pmnc_bitfield"}
+ cntens{sn="cntens"; access="synonym"; address="pmcntenset"; hide=true}
+ pmcntenset{sn="pmcntenset"; address = 1940 ; type ="a8_cntens_bitfield"}
+ cntenc{sn="cntenc"; access="synonym"; address="pmcntenclr"; hide=true}
+ pmcntenclr{sn="pmcntenclr"; address = 1941 ; type ="a8_cntenc_bitfield"}
+ ov_flag{sn="ov_flag"; access="synonym"; address="pmovsr"; hide=true}
+ pmovsr{sn="pmovsr"; address=1942 ; type ="a8_ov_flag_bitfield"}
+ swincr{sn = "swincr"; access="synonym"; address="pmswinc"; permission="read/none"; hide=true } 
+ pmswinc{sn="pmswinc"; address = 1943 ; type ="a8_swincr_bitfield"; permission="read/none"; hide=true }
+ per_count_sel{sn="per_count_sel";access="synonym"; address="pmselr"; hide=true}
+ pmselr{sn="pmselr";address=1944 ; type ="a8_per_count_sel_bitfield"}
+%if (_TARGET==ARM_CORTEXA5)
+ pmceid0{address=1945 ; permission="write/none" ; type="pmceid0_bitfield" }
+ pmceid1{address=1946 ; permission="write/none" }
+%endif
+ pmnxsel{access="synonym"; address="pmselr"; hide=true}
+ ccnt{sn="ccnt"; access="synonym"; address="pmccntr"; hide=true}
+ pmccntr{sn="pmccntr"; address = 1947 }
+ evtselx{sn="evtselx"; access="synonym"; address="pmxevtyper"; hide=true}
+ pmxevtyper{sn="pmxevtyper"; address = 1948 ; type ="a8_evtselx_bitfield"}
+ per_mon_cnt{sn="per_mon_cnt"; access="synonym"; address="pmxevcntr" ; hide=true}
+ pmxevcntr{sn="pmxevcntr"; address=1949; type = "a8_per_mon_cnt_bitfield" }
+ pmnx {sn="pmxevcntr"; access="synonym"; address="pmxevcntr" ; hide=true}
+ useren{sn="useren"; access="synonym"; address="pmuserenr"; hide=true}
+ pmuserenr{sn="pmuserenr"; address = 1955 ; type ="a8_useren_bitfield"}
+ intens{sn="intens"; access="synonym"; address="pmintenset"; hide=true}
+ pmintenset{sn="pmintenset"; address = 1956 ; type ="a8_intens_bitfield"}
+ intenc{sn="intenc"; access="synonym"; address="pmintenclr"; hide=true}
+ pmintenclr{sn="pmintenclr"; address = 1957 ; type ="a8_intenc_bitfield"}
+%if (_TARGET==ARM_CORTEXA8 || _TARGET==ARM_CORTEXA9)
+ tlb_d_lockdown{sn="tlb_d_lockdown"; access="synonym"; address="tlb_lockdown"; hide=true}
+ tlb_lockdown{sn="tlb_lockdown"; address =1971 ; type ="a8_tlb_lockdown_bitfield"}
+%endif
+%if (_TARGET==ARM_CORTEXA8)
+ tlb_i_lockdown{sn = "tlb_i_lockdown"; address =1972 ; type ="a8_tlb_lockdown_bitfield"} 
+ d_tlb_preload{sn = "d_tlb_preload"; address = 1979;  permission="read/none"; hide=true } 
+ i_tlb_preload{sn = "i_tlb_preload"; address = 1980;  permission="read/none"; hide=true } 
+%endif
+ primary_region_remap{sn="primary_region_remap"; access="synonym"; address="prrr"; hide=true}
+ prrr{sn="prrr"; address =1987 ; type ="primary_region_remap_bitfield"}
+ normal_memory_remap{sn="normal_memory_remap"; access="synonym"; address="nmrr"; hide=true}
+ nmrr{sn="nmrr"; address = 1988 ; type ="normal_memory_remap_bitfield"}
+
+
+%if A9_PLEIDR_PRESENT
+ ple_st_present { access="synonym"; address = "pleidr"; hide="true" } 
+ pleidr { address = 2099 }
+%endif
+
+# Registers other than PLEIDR are only present when PLEIDR!=0
+%if A9_PLE_PRESENT
+ ple_st_running  { access="synonym"; address="pleasr"; hide=true }
+ ple_user_access { access="synonym"; address="pleuar"; hide=true }
+ pleasr { address=2101 } 
+ plefsr { address=2103 }
+ pleuar { address=2107 ; type="a8_ple_user_access_bitfield"} 
+ plepcr { address=2108 } 
+ ple_prog_new_chan { address=17132; width=64; permission="read/none"; hide=true }
+%endif
+
+%if (_TARGET==ARM_CORTEXA8)
+ ple_st_present{sn = "ple_st_present"; address =2099 ; type ="a8_pid_bitfield"} 
+ ple_st_running{sn = "ple_st_running"; address =2101} 
+ ple_st_interrupting{sn = "ple_st_interrupting"; address =2102} 
+ ple_user_access{sn = "ple_user_access"; address = 2107 ; type ="a8_ple_user_access_bitfield"} 
+ ple_ch_number{sn = "ple_ch_number"; address = 2115 ; type ="a8_ple_ch_number_bitfield"} 
+ ple_control{sn = "ple_control"; address = 2131 ; type ="a8_ple_control_bitfield"} 
+ ple_istart{sn = "ple_istart"; address = 2139; type ="a8_ple_istart_bitfield"} 
+ ple_iend{sn = "ple_iend"; address = 2155 } 
+ ple_status{sn = "ple_status"; address =2163 ; type ="a8_ple_status_bitfield"} 
+ ple_contextid{sn = "ple_contextid"; address =2219 ; type ="a8_ple_contextid_bitfield"} 
+
+ l2_lockdown{sn = "l2_lockdown"; address = 3891 ; type ="a8_l2_lockdown_bitfield"} 
+ l2_aux_control{sn = "l2_aux_control"; address = 3893; permission="read/once" ; type ="a8_l2_aux_control_bitfield"} 
+%endif
+
+
+ vector_base_address{sn="vector_base_address"; access="synonym"; address="vbar"; hide=true}
+ vbar{sn="vbar"; address = 2227 ; type ="a8_vector_base_address_bitfield"}
+%if SECURE_INVASIVE_DEBUG
+ mvbar{sn="mvbar"; address = 2228 ; type ="a8_mon_vector_base_address_bitfield"}
+ mon_vector_base_address{access="synonym"; address="mvbar"; hide=true}
+%endif
+ interrupt_status{sn="interrupt_status"; access="synonym"; address="isr"; hide=true}
+ isr{sn="isr"; address = 2235 ; type ="a8_interrupt_status_bitfield"}
+ fcsepid{sn="fcsepid"; access="synonym"; address="fcseidr"; hide=true}
+ fcseidr{sn="fcseidr"; address = 2355 ; type ="a8_fcsepid_bitfield"}
+ contextid{sn="contextid"; access="synonym"; address="contextidr"; hide=true}
+ contextidr{sn="contextidr"; address = 2356; type ="a8_contextid_bitfield"}
+ user_rw_threadid{sn="user_rw_threadid"; access="synonym"; address="tpidrurw"; hide=true}
+ tpidrurw{sn="tpidrurw"; address = 2357 }
+ user_ro_threadid{sn="user_ro_threadid"; access="synonym"; address="tpidruro"; hide=true}
+ tpidruro{sn="tpidruro"; address = 2358 }
+ priv_threadid{sn="priv_threadid"; access="synonym"; address="tpidrprw"; hide=true}
+ tpidrprw{sn="tpidrprw"; address = 2359 }
+
+ inval_inst_cache{sn = "inval_inst_cache"; access="synonym"; address="iciallu"; permission="read/none"; hide=true} 
+ iciallu{sn="iciallu"; address=1627; permission="read/none"; hide=true}
+ inval_inst_cache_line{sn = "inval_inst_cache_line"; access="synonym"; address="icimvau"; permission="read/none"; hide=true } 
+ icimvau{sn="icimvau"; address=1628; permission="read/none"; hide=true }
+ flush_prefetch_buf{sn = "flush_prefetch_buf"; access="synonym"; address="cp15isb"; permission="read/none";hide=true } 
+ cp15isb{sn="cp15isb"; address=1631; permission="read/none";hide=true }
+ inval_data_cache_line_byMVA{sn = "inval_data_cache_line_byMVA";access="synonym"; address="dcimvac"; permission="read/none";hide=true } 
+ dcimvac{sn="dcimvac";address=1636; permission="read/none";hide=true }
+ inval_data_cache_line_bySAW{sn = "inval_data_cache_line_bySAW";access="synonym"; address="dcisw"; permission="read/none";hide=true } 
+ dcisw{sn="dcisw";address=1637; permission="read/none";hide=true }
+ clean_data_cace_line_byMVA{sn = "clean_data_cache_line_byMVA"; access="synonym"; address="dccmvac"; permission="read/none";hide=true } 
+ dccmvac{sn="dccmvac"; address=1668; permission="read/none";hide=true }
+ clean_data_cace_line_bySAW{sn = "clean_data_cache_line_bySAW"; access="synonym"; address="dccsw"; permission="read/none";hide=true } 
+ dccsw{sn="dccsw"; address=1669; permission="read/none";hide=true }
+ data_sync_barrier{sn="data_sync_barrier";address=1671; access="synonym"; address="cp15dsb"; permission="read/none";hide=true } 
+ cp15dsb{sn="cp15dsb";address=1671; address=1671; permission="read/none";hide=true }
+ data_mem_barrier{sn="data_mem_barrier";address=1672; access="synonym"; address="cp15dmb"; permission="read/none";hide=true } 
+ cp15dmb{sn="cp15dmb";address=1672; address=1672; permission="read/none";hide=true }
+ clean_inval_cache_line_byMVA{sn = "clean_inval_cache_line_byMVA";access="synonym"; address="dccimvac"; permission="read/none";hide=true } 
+ dccimvac{sn="dccimvac";address=1700; permission="read/none";hide=true }
+ clean_inval_cache_line_bySAW{sn = "clean_inval_cache_line_bySAW";access="synonym"; address="dccisw"; permission="read/none";hide=true } 
+ dccisw{sn="dccisw";address=1701; permission="read/none";hide=true }
+%if (_TARGET==ARM_CORTEXA8)
+ ple_en_start{sn="ple_en_start";address=2123;permission="read/none";hide=true } 
+ ple_en_clear{sn="ple_en_clear";address=2124;permission="read/none";hide=true } 
+ ple_en_stop{sn="ple_en_stop";address=2125;permission="read/none";hide=true } 
+
+%endif
+
+ tlb_inval_inst_all{sn = "tlb_inval_inst_all"; access="synonym"; address="itlbiall";  permission="read/none"; hide=true } 
+ itlbiall{sn="itlbiall"; address = 1755;  permission="read/none"; hide=true }
+ tlb_inval_inst_mva{sn = "tlb_inval_inst_mva"; access="synonym"; address="itlbimva";  permission="read/none"; hide=true } 
+ itlbimva{sn="itlbimva"; address = 1756;  permission="read/none"; hide=true }
+ tlb_inval_inst_asid{sn = "tlb_inval_inst_asid"; access="synonym"; address="itlbiasid";  permission="read/none"; hide=true } 
+ itlbiasid{sn="itlbiasid"; address = 1757;  permission="read/none"; hide=true }
+
+%if (_TARGET!=ARM_CORTEXA8)
+ tlbiall{sn="tlbiall"; access="synonym"; address="itlbiall";  permission="read/none"; hide=true }
+ tlbimva{sn="tlbimva"; access="synonym"; address="itlbimva";  permission="read/none"; hide=true }
+ tlbiasid{sn="tlbiasid"; access="synonym"; address="itlbiasid";  permission="read/none"; hide=true }
+%endif
+
+%if (_TARGET==ARM_CORTEXA8)
+ tlb_inval_data_all{sn = "tlb_inval_data_all"; access="synonym"; address="dtlbiall";  permission="read/none"; hide=true } 
+ dtlbiall{sn="dtlbiall"; address = 1763;  permission="read/none"; hide=true }
+ tlb_inval_data_mva{sn = "tlb_inval_data_mva"; access="synonym"; address="dtlbimva";  permission="read/none"; hide=true } 
+ dtlbimva{sn="dtlbimva"; address = 1764;  permission="read/none"; hide=true }
+ tlb_inval_data_asid{sn = "tlb_inval_data_asid"; access="synonym"; address="dtlbiasid";  permission="read/none"; hide=true } 
+ dtlbiasid{sn="dtlbiasid"; address = 1765;  permission="read/none"; hide=true }
+ tlb_inval_all{sn = "tlb_inval_all"; access="synonym"; address="tlbiall";  permission="read/none"; hide=true } 
+ tlbiall{sn="tlbiall"; address = 1771;  permission="read/none"; hide=true }
+ tlb_inval_mva{sn = "tlb_inval_mva"; access="synonym"; address="tlbimva";  permission="read/none"; hide=true } 
+ tlbimva{sn="tlbimva"; address = 1772;  permission="read/none"; hide=true }
+ tlb_inval_asid{sn = "tlb_inval_asid"; access="synonym"; address="tlbiasid";  permission="read/none"; hide=true } 
+ tlbiasid{sn="tlbiasid"; address = 1773;  permission="read/none"; hide=true }
+ l1_data0{sn = "l1_data0"; address = 2611;  permission="read/none"; hide=true } 
+ l1_data1{sn = "l1_data1"; address = 2612;  permission="read/none"; hide=true } 
+ l1_inst0{sn = "l1_inst0"; address = 2619;  permission="read/none"; hide=true } 
+ l1_inst1{sn = "l1_inst1"; address = 2620;  permission="read/none"; hide=true } 
+ d_l1_cam_write{sn = "d_l1_cam_write"; address = 2613;  permission="read/none"; hide=true } 
+ d_l1_cam_read{sn = "d_l1_cam_read"; address = 2629;  permission="read/none"; hide=true } 
+ i_l1_cam_write{sn = "i_l1_cam_write"; address = 2621;  permission="read/none"; hide=true } 
+ i_l1_cam_read{sn = "i_l1_cam_read"; address = 2637;  permission="read/none"; hide=true } 
+ d_l1_tlb_attr_write{sn = "d_l1_tlb_attr_write"; address = 2614;  permission="read/none"; hide=true } 
+ d_l1_tlb_attr_read{sn = "d_l1_tlb_attr_read"; address = 2630;  permission="read/none"; hide=true } 
+ i_l1_tlb_attr_write{sn = "i_l1_tlb_attr_write"; address = 2622;  permission="read/none"; hide=true } 
+ i_l1_tlb_attr_read{sn = "i_l1_tlb_attr_read"; address = 2638;  permission="read/none"; hide=true } 
+ d_l1_tlb_pa_write{sn = "d_l1_tlb_pa_write"; address = 2615;  permission="read/none"; hide=true } 
+ d_l1_tlb_pa_read{sn = "d_l1_tlb_pa_read"; address = 2631;  permission="read/none"; hide=true } 
+ i_l1_tlb_pa_write{sn = "i_l1_tlb_pa_write"; address = 2623;  permission="read/none"; hide=true } 
+ i_l1_tlb_pa_read{sn = "i_l1_tlb_pa_read"; address = 2639;  permission="read/none"; hide=true } 
+ d_l1_hvab_write{sn = "d_l1_hvab_write"; address = 2616;  permission="read/none"; hide=true } 
+ d_l1_hvab_read{sn = "d_l1_hvab_read"; address = 2632;  permission="read/none"; hide=true } 
+ i_l1_hvab_write{sn = "i_l1_hvab_write"; address = 2624;  permission="read/none"; hide=true } 
+ i_l1_hvab_read{sn = "i_l1_hvab_read"; address = 2640;  permission="read/none"; hide=true } 
+ d_l1_tag_write{sn = "d_l1_tag_write"; address = 2617;  permission="read/none"; hide=true } 
+ d_l1_tag_read{sn = "d_l1_tag_read"; address = 2633;  permission="read/none"; hide=true } 
+ i_l1_tag_write{sn = "i_l1_tag_write"; address = 2625;  permission="read/none"; hide=true } 
+ i_l1_tag_read{sn = "i_l1_tag_read"; address = 2641;  permission="read/none"; hide=true } 
+ d_l1_data_write{sn = "d_l1_data_write"; address = 2618;  permission="read/none"; hide=true } 
+ d_l1_data_read{sn = "d_l1_data_read"; address = 2634;  permission="read/none"; hide=true } 
+ i_l1_data_write{sn = "i_l1_data_write"; address = 2626;  permission="read/none"; hide=true } 
+ i_l1_data_read{sn = "i_l1_data_read"; address = 2642;  permission="read/none"; hide=true } 
+ i_l1_btb_write{sn = "i_l1_btb_write "; address = 2654;  permission="read/none"; hide=true } 
+ i_l1_btb_read{sn = "i_l1_btb_read"; address = 2670;  permission="read/none"; hide=true } 
+ i_l1_ghb_write{sn = "i_l1_ghb_write"; address = 2653;  permission="read/none"; hide=true } 
+ i_l1_ghb_read{sn = "i_l1_ghb_read"; address = 2669;  permission="read/none"; hide=true } 
+ l2_data0{sn = "l2_data0"; address = 2675;  permission="read/none"; hide=true } 
+ l2_data1{sn = "l2_data1"; address = 2676;  permission="read/none"; hide=true } 
+ l2_data2{sn = "l2_data2"; address = 2680;  permission="read/none"; hide=true } 
+ l2_parity_ecc_write{sn = "l2_parity_ecc_write"; address = 2679;  permission="read/none"; hide=true } 
+ l2_parity_ecc_read{sn = "l2_parity_ecc_read"; address = 2687;  permission="read/none"; hide=true } 
+ l2_tag_write{sn = "l2_tag_write"; address = 2677;  permission="read/none"; hide=true } 
+ l2_tag_read{sn = "l2_tag_read"; address = 2685;  permission="read/none"; hide=true }
+%endif
+v2pcwpr { address=1651; hide=true; permission="read/none" }
+v2pcwpw { address=1652; hide=true; permission="read/none" }
+v2pcwur { address=1653; hide=true; permission="read/none" }
+v2pcwuw { address=1654; hide=true; permission="read/none" }
+v2powpr { address=1655; hide=true; permission="read/none" }
+v2powpw { address=1656; hide=true; permission="read/none" }
+v2powur { address=1657; hide=true; permission="read/none" }
+v2powuw { address=1658; hide=true; permission="read/none" }
+%if (_TARGET!=ARM_CORTEXA8)
+revidr { address=697 }
+%if ((_TARGET==ARM_CORTEXA5 || _TARGET==ARM_CORTEXA9) && SECURE_INVASIVE_DEBUG)
+vcr { address=830 }
+%endif
+icialluis { address=1595; hide=true; permission="read/none" }
+bpiallis { address=1601; hide=true; permission="read/none" }
+bpiall { address=1633; hide=true; permission="read/none" }
+bpimva { address=1634; hide=true; permission="read/none" }
+dccvau { address=1676 ; hide=true; permission="read/none" }
+tlbiallis { address=1739; hide=true; permission="read/none" }
+tlbimvais { address=1740; hide=true; permission="read/none" }
+tlbiasidis { address=1741; hide=true; permission="read/none" }
+tlbimvaais { address=1742; hide=true; permission="read/none" }
+tlbimvaa { address=1758; hide=true; permission="read/none" }
+%endif
+%if (_TARGET==ARM_CORTEXA9 || _TARGET==ARM_CORTEXA5)
+%if (_TARGET==ARM_CORTEXA5 || A9_r2p0 && SECURE_INVASIVE_DEBUG)
+vir { address=2236 }
+%endif
+cbar { address=10803 }
+config_base_addr { access="synonym"; address="cbar"; hide=true }
+%endif
+%if (_TARGET==ARM_CORTEXA9)
+%if ((bcr_value2 & 0x00010000) == 0)
+read_main_tlb_entry { address=12885; hide=true; permission="read/none" }
+write_main_tlb_entry { address=12887; hide=true; permission="read/none" }
+main_tlb_va { address=12893 }
+main_tlb_pa { address=12901 }
+main_tlb_attr { address=12909 }
+%endif
+%endif
+
+ joscr { address=17125 }
+ jidr  { address=17126; permission="write/none" }
+ jmcr  { address=17127 }
+%if (_TARGET==ARM_CORTEXA9 || _TARGET==ARM_CORTEXA5)
+ jcotr { access="synonym"; address="jcottr"; permission="read/none"; hide=true }
+ jcottr { address=17128; permission="read/none"; hide=true }
+ jpr   { address=17129 }
+%endif
+
+ teecr  { address=17130 }
+ teehbr { address=17131 }
+
+%if (_TARGET==ARM_CORTEXA5)
+    data_register_0{ address= 8755; permission="write/none"; hide=true}
+    data_register_1{ address= 8756; permission="write/none"; hide=true}
+    data_cache_tag_read_operation_register{ address= 8771; permission="read/none"; hide=true}
+    instruction_cache_tag_read_operation_register{ address= 8772; permission="read/none"; hide=true}
+    data_cache_data_read_operation_register{ address= 8787; permission="read/none"; hide=true}
+    instruction_cache_data_read_operation_register{ address= 8788; permission="read/none"; hide=true}
+    tlb_data_read_operation_register{ address= 8789; permission="read/none"; hide=true}
+    tlbhr{ address= 12851; type="tlb_hitmap_bitfield" }
+%endif
+}
+
+# Group definitions
+group {
+    cp15 {
+        sn = "CP15"
+	register += { "midr", "ctr", "tcmtr", "tlbtr", "mpidr", "id_pfr0" }
+	register += { "id_pfr1", "id_dfr0", "id_afr0", "id_mmfr0", "id_mmfr1" }
+	register += { "id_mmfr2", "id_mmfr3", "id_isar0", "id_isar1" }
+	register += { "id_isar2", "id_isar3", "id_isar4", "id_isar5" }
+	register += { "id_isar6", "id_isar7", "ccsidr", "clidr", "aidr" }
+	register += { "csselr", "sctlr", "actlr", "cpacr", "scr", "sder" }
+	register += { "ttbr0", "ttbr1", "ttbcr", "dacr", "par", "pmcr" }
+	register += { "pmcntenset", "pmcntenclr", "pmovsr", "pmselr" }
+%if (_TARGET==ARM_CORTEXA5)
+	register += { "pmceid0", "pmceid1" }
+%endif
+	register += { "pmccntr", "pmxevtyper", "pmxevcntr", "pmuserenr" }
+	register += { "pmintenset", "pmintenclr" }
+%if (_TARGET==ARM_CORTEXA8 || _TARGET==ARM_CORTEXA9)
+	register += { "tlb_lockdown", "tlb_i_lockdown" }
+%endif
+	register += { "prrr" }
+	register += { "nmrr", "vbar", "mvbar", "isr", "fcseidr", "contextidr" }
+	register += { "tpidrurw", "tpidruro", "tpidrprw" }
+	register += { "nsacr" }
+
+	register += { "dfsr", "ifsr", "adfsr", "aifsr", "dfar", "ifar"}
+	register += { "l2_lockdown", "l2_aux_control"}
+%if (_TARGET!=ARM_CORTEXA9)
+	register += { "ple_st_present"}
+%endif
+%if A9_PLEIDR_PRESENT
+	register += { "pleidr" }
+%endif
+%if A9_PLE_PRESENT
+	register += { "pleasr", "plefsr", "pleuar", "plepcr" }
+%endif
+
+%if (_TARGET==ARM_CORTEXA8)
+	register += { "ple_user_access" }
+	register += { "ple_ch_number", "ple_enable_start"}
+	register += { "ple_enable_clear", "ple_enable_stop", "ple_control", "ple_istart", "ple_iend", "ple_status", "ple_st_interrupting"}
+	register += { "ple_st_running", "ple_contextid"}
+%endif
+
+%if (_TARGET==ARM_CORTEXA9)
+	register += { "main_tlb_va", "main_tlb_pa", "main_tlb_attr" }
+%endif
+%if (_TARGET!=ARM_CORTEXA8)
+	register += { "revidr" }
+%endif
+%if (_TARGET==ARM_CORTEXA9 || _TARGET==ARM_CORTEXA5)
+	register += { "vcr", "vir", "cbar" }
+%endif
+%if (_TARGET==ARM_CORTEXA5)
+	register += { "tlbhr" }
+%endif
+  }
+  thumbee {
+     sn = "ThumbEE"
+     register += { "teecr", "teehbr" }
+  }
+  jazelle {
+     sn = "Jazelle"
+     register += { "joscr", "jidr", "jmcr" }
+%if (_TARGET==ARM_CORTEXA9 || _TARGET==ARM_CORTEXA5)
+     register += { "jpr" }
+%endif
+  }
+
+#    cortexa8 {
+#        sn = "CortexA8"
+#        top_level_index = 200
+#	group += {"cp15"}
+#    }
+}
+
+%endif # (_TIMEMACHINE != 1) && !defined(VXWORKS_OSE_CHORUS_INTEGRITY_UNIX)

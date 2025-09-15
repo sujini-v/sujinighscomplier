@@ -1,0 +1,14 @@
+hyper_chips {
+  { mid=0x01; did=0x007e; did2=0x006f; did3=0x0000
+      name="Spansion S26KL512S"
+    geometry {
+      { count=256; size="256 KB" }
+    }
+  }
+  { mid=0x01; did=0x007e; did2=0x0070; did3=0x0000
+      name="Spansion S26KS512S"
+    geometry {
+      { count=256; size="256 KB" }
+    }
+  }
+}

@@ -1,0 +1,579 @@
+# Converted with command: rdf2grd.pl -c -srs -sa arm_xscale.rdf
+
+# ARM XScale registers
+
+# Enum definitions
+enum {
+    "enable" {
+        "Disabled" {value=0}
+        "Enabled" {value=1}
+    }
+    "disable" {
+        "Enabled" {value=0}
+        "Disabled" {value=1}
+    }
+    "dbr_enable" {
+        "Disabled" {value=0}
+        "Enabled_Store" {value=1}
+        "Enabled_LoadStore" {value=2}
+        "Enabled_Load" {value=3}
+    }
+    "dbr1_mode" {
+        "DataAddressBreakpoint" {value=0}
+        "DataAddressMask" {value=1}
+    }
+    "tb_mode" {
+        "WrapAround" {value=0}
+        "FillOnce" {value=1}
+    }
+    "moe" {
+        "Reset" {value=0}
+        "IbrkHit" {value=1}
+        "DbrkHit" {value=2}
+        "BkptExecuted" {value=3}
+        "ExtDbgEvent" {value=4}
+        "VecTrap" {value=5}
+        "TbFull" {value=6}
+        "Reserved" {value=7}
+    }
+    "halt_mode" {
+        "MonitorMode" {value=0}
+        "HaltMode" {value=1}
+    }
+    "dcsr_ge" {
+        "Disables all debug functionality" { value = 0 }
+        "Enables all debug functionality" { value = 1 }
+    }
+    "endian" {
+        "Little" {value=0}
+        "Big" {value=1}
+    }
+    "vec_reloc" {
+        "None_0x00000000" {value=0}
+        "Reloc_0xffff0000" {value=1}
+    }
+    "mini_dcache" {
+        "Wback_R_Alloc" {value=0}
+        "Wback_RW_Alloc" {value=1}
+        "Wthru_R_Alloc" {value=2}
+        "Unpredictable" {value=3}
+    }
+    "domainaccess" {
+        "NoAccess" {value=0}
+        "Client" {value=1}
+        "Reserved" {value=2}
+        "Manager" {value=3}
+    }
+    "idcode_cg" {
+        "XScale" { value = 1 }
+    }
+    "idcode_arch" {
+        "ARM v5" { value = 5 }
+    }
+    "idcode_impl" {
+        "Intel" { value = 0x69 }
+    }
+    "cachetype_len" {
+        "8 words/line" { value = 2 }
+    }
+    "cachetype_ass" {
+        "32" { value = 5 }
+    }
+    "cachetype_siz" {
+        "32 kB" { value = 6 }
+    }
+}
+
+# Bitfield definitions
+bitfield {
+    dbcon_bitfield {
+        "dbr0_enable" {loc="0..1"; type="dbr_enable"}
+        "dbr1_enable" {loc="2..3"; type="dbr_enable"}
+        "unused_4_7" {loc="4..7"}
+        "dbr1_mode" {loc="8..8"; type="dbr1_mode"}
+        "unused_9_31" {loc="9..31"}
+    }
+    ibcr0_bitfield {
+        "enable" {loc="0..0"; type="enable"}
+        "ibcr0" {loc="1..31"}
+    }
+    ibcr1_bitfield {
+        "enable" {loc="0..0"; type="enable"}
+        "ibcr1" {loc="1..31"}
+    }
+    dcsr_bitfield {
+        "E" {
+	    loc="0..0";
+	    type="enable"
+	    desc = "Trace buffer enable";
+	    desc += "\n";
+	    desc += "The Trace Buffer Enable bit enables and disables the trace buffer. Both DCSR.e\n";
+	    desc += "and DCSR.ge must be set to enable the trace buffer. The processor\n";
+	    desc += "automatically clears this bit to disable the trace buffer when a debug\n";
+	    desc += "exception occurs.\n";
+	}
+        "M" {
+	    loc="1..1";
+	    type="tb_mode"
+	    desc = "Trace buffer mode";
+	    desc += "\n";
+	    desc += "The Trace Buffer Mode bit selects one of two trace buffer modes:\n";
+	    desc += "- Wrap-around mode - Trace buffer fills up and wraps around until a debug\n";
+	    desc += "  exception occurs.\n";
+	    desc += "- Fill-once mode - The trace buffer automatically generates a debug exception\n";
+	    desc += "  (trace buffer full break) when it becomes full.\n";
+	}
+        "MOE" {
+	    loc="2..4";
+	    type="moe"
+	    desc = "Method of entry\n";
+	    desc += "\n";
+	    desc += "The Method of Entry bits specify the cause of the most recent debug exception.\n";
+	    desc += "When multiple exceptions occur in parallel, the processor places the highest\n";
+	    desc += "priority exception in the MOE field.\n";
+	}
+        "SA" {
+	    loc="5..5"
+	    desc = "Sticky abort\n";
+	    desc += "\n";
+	    desc += "The Sticky Abort bit is only valid in Halt mode. It indicates a data abort\n";
+	    desc += "occurred within the Special Debug State. Since Special Debug State disables\n";
+	    desc += "all exceptions, a data abort exception does not occur. However, the processor\n";
+	    desc += "sets the Sticky Abort bit to indicate a data abort was detected. The debugger\n";
+	    desc += "can use this bit to determine if a data abort was detected during the Special\n";
+	    desc += "Debug State. The sticky abort bit must be cleared by the debug handler before\n";
+	    desc += "exiting the debug handler.\n";
+	}
+        "unused_6_15" {
+	    loc="6..15"
+	}
+        "TR" {
+	    loc="16..16"
+	    desc = "Trap reset";
+	}
+        "TU" {
+	    loc="17..17"
+	    desc = "Trap undefined instruction";
+	}
+        "TS" {
+	    loc="18..18"
+	    desc = "Trap software interrupt";
+	}
+        "TA" {
+	    loc="19..19"
+	    desc = "Trap prefetch abort";
+	}
+        "TD" {
+	    loc="20..20"
+	    desc = "Trap data abort";
+	}
+        "unused_21" {
+	    loc="21..21"
+	}
+        "TI" {
+	    loc="22..22"
+	    desc = "Trap IRQ";
+	}
+        "TF" {
+	    loc="23..23"
+	    desc = "Trap FIQ";
+	}
+        "unused_24_29" {
+	    loc="24..29"
+	}
+        "H" {
+	    loc="30..30";
+	    type="halt_mode"
+	    desc = "Halt mode\n";
+	    desc += "\n";
+	    desc += "The Halt Mode bit configures the debug unit for either halt mode or monitor mode.\n";
+	}
+        "GE" {
+	    loc="31..31";
+	    type="dcsr_ge"
+	    desc = "Global enable\n";
+	    desc += "\n";
+	    desc += "The Global Enable bit disables and enables all debug functionality (except the\n";
+	    desc += "reset vector trap). Following a processor reset, this bit is clear so all\n";
+	    desc += "debug functionality is disabled. When debug functionality is disabled, the\n";
+	    desc += "BKPT instruction becomes a noop and external debug breaks, hardware\n";
+	    desc += "breakpoints, and non-reset vector traps are ignored.\n";
+	}
+    }
+    tbreg_bitfield {
+        "data" {loc="0..7"}
+        "unused_8_31" {loc="8..31"}
+    }
+    ctl_bitfield {
+        "M" {
+	    loc="0..0";
+	    type="enable"
+	    desc = "Memory management unit enable/disable";
+	}
+        "A" {
+	    loc="1..1";
+	    type="enable"
+	    desc = "Alignment fault enable/disable";
+	}
+        "C" {
+	    loc="2..2";
+	    type="enable"
+	    desc = "Data cache enable/disable";
+	}
+        "unused_3_6" {loc="3..6"}
+        "B" {
+	    loc="7..7";
+	    type="endian"
+	    desc = "Big/little endian";
+	}
+        "S" {
+	    loc="8..8"
+	    desc = "System protection\n";
+	    desc += "\n";
+	    desc += "This selects the access checks performed by the memory management unit.\n";
+	}
+        "R" {
+	    loc="9..9"
+	    desc = "ROM protection\n";
+	    desc += "\n";
+	    desc += "This selects the access checks performed by the memory management unit.\n"
+	}
+        "unused_10" {loc="10..10"}
+        "Z" {
+	    loc="11..11";
+	    type="enable"
+	    desc = "Branch target buffer enable";
+	}
+        "I" {
+	    loc="12..12";
+	    type="enable"
+	    desc = "Instruction cache enable/disable";
+	}
+        "V" {
+	    loc="13..13";
+	    type="vec_reloc"
+	    desc = "Exception vector relocation\n";
+	    desc += "\n";
+	    desc += "The Exception Vector Relocation bit (bit 13 of the ARM control register)\n";
+	    desc += "allows the vectors to be mapped into high memory rather than their default\n";
+	    desc += "location at address 0. This bit is readable and writable by software. If the\n";
+	    desc += "MMU is enabled, the exception vectors will be accessed via the usual\n";
+	    desc += "translation method involving the PID register and the TLBs. To avoid automatic\n";
+	    desc += "application of the PID to exception vector accesses, software may relocate the\n";
+	    desc += "exceptions to high memory.\n";
+	}
+        "unused_14_31" {loc="14..31"}
+    }
+    auxctl_bitfield {
+        "K" {
+	    loc="0..0";
+	    type="disable"
+	    desc = "Write buffer coalescing disable\n";
+	    desc += "\n";
+	    desc += "This bit globally disables the coalescing of all stores in the write buffer no\n";
+	    desc += "matter what the value of the Cacheable and Bufferable bits are in the page\n";
+	    desc += "table descriptors.\n";
+	}
+        "P" {
+	    loc="1..1"
+	    desc = "Page table memory attribute";
+	}
+        "unused_2_3" {loc="2..3"}
+        "MD" {
+	    loc="4..5";
+	    type="mini_dcache"
+	    desc = "Mini data cache attributes\n";
+	    desc += "\n";
+	    desc += "All configurations of the Mini-data cache are cacheable, stores are buffered\n";
+	    desc += "in the write buffer and stores will be coalesced in the write buffer as long\n";
+	    desc += "as coalescing is globally enable (bit 0 of this register).\n";
+	}
+        "unused_6_31" {loc="6..31"}
+    }
+    idcode_bitfield {
+        "revision_number" {
+	    loc="0..3"
+	    desc = "Product revision";
+	}
+        "part_number" {
+	    loc="4..15"
+	    desc = "Product number";
+	}
+        "core_revision" {
+	    loc="10..12"
+	    desc = "Core revision";
+	}
+        "core_generation" {
+	    loc="13..15"
+	    type = "idcode_cg";
+	    desc = "Core generation";
+	}
+        "arch_version" {
+	    loc="16..23"
+	    type = "idcode_arch";
+	    desc = "Architecture version";
+	}
+        "trademark" {
+	    loc="24..31"
+	    type = "idcode_impl";
+	    desc = "Implementation trademark";
+	}
+    }
+    cachetype_bitfield {
+        "icache_len" {
+	    loc="0..1"
+	    type = "cachetype_len";
+	    desc = "Instruction cache line length";
+	}
+        "unused_2" {loc="2..2"}
+        "icache_assc" {
+	    loc="3..5"
+	    type = "cachetype_ass";
+	    desc = "Instruction cache associativity";
+	}
+        "icache_size" {
+	    loc="6..8"
+	    type = "cachetype_siz";
+	    desc = "Instruction cache size";
+	}
+        "unused_9_11" {loc="9..11"}
+        "dcache_len" {
+	    loc="12..13"
+	    type = "cachetype_len";
+	    desc = "Data cache line length";
+	}
+        "unused_14" {loc="14..14"}
+        "dcache_assc" {
+	    loc="15..17"
+	    type = "cachetype_ass";
+	    desc = "Data cache associativity";
+	}
+        "dcache_size" {
+	    loc="18..20"
+	    type = "cachetype_siz";
+	    desc = "Data cache size";
+	}
+        "unused_21_23" {loc="21..23"}
+        "harvard_cache" {
+	    loc="24..24"
+	    desc = "Harvard cache";
+	}
+        "cache_class" {
+	    loc="25..28"
+	    desc = "Cache class\n";
+	    desc += "\n";
+	    desc += "0b0101 - The caches support locking, write back and round-robin replacement.\n";
+	    desc += "         They do not support address by index.\n";
+	}
+        "unused_29_31" {loc="29..31"}
+    }
+    ttbase_bitfield {
+        "unused_0_13" {loc="0..13"}
+        "ttbase" {
+	    loc="14..31"
+	    desc = "Translation table base\n";
+	    desc += "\n";
+	    desc += "Physical address of the base of the first-level table.\n";
+	}
+    }
+    domainacc_bitfield {
+        "D0" {loc="0..1"; type="domainaccess"}
+        "D1" {loc="2..3"; type="domainaccess"}
+        "D2" {loc="4..5"; type="domainaccess"}
+        "D3" {loc="6..7"; type="domainaccess"}
+        "D4" {loc="8..9"; type="domainaccess"}
+        "D5" {loc="10..11"; type="domainaccess"}
+        "D6" {loc="12..13"; type="domainaccess"}
+        "D7" {loc="14..15"; type="domainaccess"}
+        "D8" {loc="16..17"; type="domainaccess"}
+        "D9" {loc="18..19"; type="domainaccess"}
+        "D10" {loc="20..21"; type="domainaccess"}
+        "D11" {loc="22..23"; type="domainaccess"}
+        "D12" {loc="24..25"; type="domainaccess"}
+        "D13" {loc="26..27"; type="domainaccess"}
+        "D14" {loc="28..29"; type="domainaccess"}
+        "D15" {loc="30..31"; type="domainaccess"}
+    }
+    fsr_bitfield {
+        "status" {
+	    loc="0..3"
+	    desc = "Status\n";
+	    desc += "\n";
+	    desc += "Type of data access being attempted.\n";
+	}
+        "domain" {
+	    loc="4..7"
+	    desc = "Domain\n";
+	    desc += "\n";
+	    desc += "Specifies which of the 16 domains was being accessed when a data abort\n";
+	    desc += "occurred.\n";
+	}
+        "unused_8" {loc="8..8"}
+        "D" {
+	    loc="9..9"
+	    desc = "Debug Event\n";
+	    desc += "\n";
+	    desc += "This flag indicates a debug event has occurred and that the cause of the debug\n";
+	    desc += "event is found in the MOE field ofthe debug control register (CP14, register\n";
+	    desc += "10)\n";
+	}
+        "X" {
+	    loc="10..10"
+	    desc = "Status Field Extension\n";
+	    desc += "\n";
+	    desc += "This bit is used to extend the encoding of the Status field, when there is a\n";
+	    desc += "prefetch abort and when there is a data abort.\n";
+	}
+        "unused_11_31" {loc="11..31"}
+    }
+    far_bitfield {
+        "fva" {
+	    loc="0..31"
+	    desc = "Fault Virtual Address\n";
+	    desc += "\n";
+	    desc += "Contains the MVA of the data access that caused the memory abort.\n";
+	}
+    }
+}
+
+# Register definitions
+register {
+%if !(_IS_RUN_MODE)
+    chkpt0 {sn="CHKPT0"; address=150}
+    chkpt1 {sn="CHKPT1"; address=151}
+    dbcon {sn="DBCON"; address=152; type="dbcon_bitfield"}
+    dbr0 {sn="DBR0"; address=153}
+    dbr1 {sn="DBR1"; address=154}
+    ibcr0 {sn="IBCR0"; address=155; type="ibcr0_bitfield"}
+    ibcr1 {sn="IBCR1"; address=156; type="ibcr1_bitfield"}
+    dcsr {
+	sn="DCSR";
+	address=157;
+	type="dcsr_bitfield";
+	desc = "The DCSR register is the main control register for the debug unit. The DCSR\n";
+	desc += "register can be accessed in privileged modes by software running on the core\n";
+	desc += "or by a debugger through the JTAG interface.\n";
+	desc += "\n";
+	desc += "The Vector Trap bits allow instruction breakpoints to be set on exception\n";
+	desc += "vectors without using up any of the breakpoint registers. When a bit is set,\n";
+	desc += "it acts as if an instruction breakpoint was set up on the corresponding\n";
+	desc += "exception vector. A debug exception is generated before the instruction in the\n";
+	desc += "exception vector executes.\n";
+	desc += "\n";
+	desc += "Software running on the Intel XScale core must set the Global Enable bit and\n";
+	desc += "the debugger must set the Halt Mode bit and the appropriate vector trap bit\n";
+	desc += "through JTAG to set up a non-reset vector trap.\n";
+	desc += "\n";
+	desc += "To set up a reset vector trap, the debugger sets the Halt Mode bit and reset\n";
+	desc += "vector trap bit through JTAG. The Global Enable bit does not effect the reset\n";
+	desc += "vector trap. A reset vector trap can be set up before or during a processor\n";
+	desc += "reset. When processor reset is de-asserted, a debug exception occurs before\n";
+	desc += "the instruction in the reset vector executes.\n";
+    }
+    tbreg {
+	sn="TBREG";
+	address=158;
+	type="tbreg_bitfield";
+	permission="write/none"
+    }
+    ctl {
+	sn="CTL";
+	ln = "ARM Control Register";
+	address=159;
+	type="ctl_bitfield"
+    }
+    auxctl {
+	sn="AUXCTL";
+	ln = "Auxiliary Control Register";
+	address=160;
+	type="auxctl_bitfield"
+    }
+    idcode {
+	sn="IDCODE";
+	ln = "ID Register";
+	address=161;
+	type="idcode_bitfield";
+	permission="write/none"
+    }
+    cachetype {
+	sn="CACHETYPE";
+	ln = "Cache Type Register";
+	address=162;
+	type="cachetype_bitfield";
+	permission="write/none"
+    }
+    ttbase {
+	sn="TTBASE";
+	ln = "Translation Table Base Register";
+	address=163;
+	type="ttbase_bitfield"
+    }
+    domainacc {
+	sn="DOMAINACC";
+	ln = "Domain Access Control Register";
+	address=164;
+	type="domainacc_bitfield"
+    }
+    fsr {
+	sn="FSR";
+	ln = "Fault Status Register";
+	address=165;
+	type="fsr_bitfield"
+	desc += "The Fault Status Register indicates which fault has occurred, which could be\n";
+	desc += "either a prefetch abort or a data abort. Bit 10 extends the encoding of the\n";
+	desc += "status field for prefetch aborts and data aborts. Bit 9 indicates that a debug\n";
+	desc += "event occurred and the exact source of the event is found in the debug control\n";
+	desc += "and status register (CP14, register 10). When bit 9 is set, the domain and\n";
+	desc += "extended status field are undefined.\n";
+	desc += "\n";
+	desc += "Upon entry into the prefetch abort or data abort handler, hardware will update\n";
+	desc += "this register with the source of the exception. Software is not required to\n";
+	desc += "clear these fields.\n";
+    }
+    far {
+	sn="FAR";
+	ln = "Fault Address Register";
+	address=166;
+	type = "far_bitfield";
+    }
+    pid {
+	sn="PID";
+	address=167
+    }
+    pmnc {sn="PMNC"; address=513 }
+    ccnt {sn="CCNT"; address=514 }
+    pmn0 {sn="PMN0"; address=515 }
+    pmn1 {sn="PMN1"; address=516 }
+    pwrmode {sn="PWRMODE"; address=519 }
+    cclkcfg {sn="CCLKCFG"; address=520 }
+    cpaccess {sn="CPACCESS"; address=521 }
+%endif    
+    acc0 {sn="ACC0"; access="special"; width=64; address=175; permission="write/none"}
+}
+
+# Group definitions
+group {
+%if !(_IS_RUN_MODE)
+    cp14 {
+        sn = "CP14"
+	register += {"chkpt0", "chkpt1", "dcsr", "tbreg", "idcode"}
+    }
+
+    cp15 {
+        sn = "CP15"
+	register += {"dbcon", "dbr0", "dbr1", "ibcr0", "ibcr1", "ctl"}
+	register += {"auxctl", "cachetype", "ttbase", "domainacc", "fsr"}
+	register += {"far", "pid", "cpaccess"}
+	register += {"pmnc", "ccnt", "pmn0", "pmn1", "pwrmode", "cclkcfg"}
+    }
+%endif
+
+    xscale {
+        sn = "XScale"
+        top_level_index = 200
+        register += {"acc0"}
+%if !(_IS_RUN_MODE)
+	group += {"cp14", "cp15"}
+%endif
+    }
+}

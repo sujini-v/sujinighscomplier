@@ -1,0 +1,95 @@
+// MULTI Server Script
+// Setup script for the ST STM32 series
+// Uses internal RAM and internal Flash, so it should work on any STM32
+
+// Reset the target
+target jr
+target tr
+
+/* Disable APB2 Peripheral Reset */
+memwrite 4 0x4002100C 0x00000000
+/* Disable APB1 Peripheral Reset */
+memwrite 4 0x40021010 0x00000000
+/* FLITF and SRAM Clock ON */
+memwrite 4 0x40021014 0x00000014
+/* Disable APB2 Peripheral Clock */
+memwrite 4 0x40021018 0x00000000
+/* Disable APB1 Peripheral Clock */
+memwrite 4 0x4002101C 0x00000000
+
+/* Enable trace */
+memwrite 4 0xe0042004 0xe0
+
+/* Set HSION bit */
+eval *(unsigned int *)0x40021000 |= 0x1
+/* Reset SW[1:0], HPRE[3:0], PPRE1[2:0], PPRE2[2:0], ADCPRE[1:0] and MCO[2:0]*/
+eval *(unsigned int *)0x40021004 &= 0xF8FF0000
+/* Reset HSEON, CSSON and PLLON bits */ 
+eval *(unsigned int *)0x40021000 &= 0xFEF6FFFF
+/* Reset HSEBYP bit */ 
+eval *(unsigned int *)0x40021000 &= 0xFFFBFFFF
+/* Reset PLLSRC, PLLXTPRE, PLLMUL[3:0] and USBPRE bits */ 
+eval *(unsigned int *)0x40021004 &= 0xFF80FFFF
+/* Disable all interrupts */
+memwrite 4 0x40021008 0x00000000
+/* Set HSEON bit */
+eval *(unsigned int *)0x40021000 |= 0x00010000
+/* wait till HSE is ready */
+wait -time 500
+
+/* setup clocks */
+
+/* HCLK = SYSCLK */
+/* PCLK2 = HCLK */
+/* PCLK1 = HCLK/2 */ 
+/* ADCCLK = PCLK2/6 */
+/* PLLCLK = 8MHz * 9 = 72 MHz */ 
+eval *(unsigned int *)0x40021004 |= 0x001d8400
+
+/* Flash 2 wait state */ 
+/* Enable Prefetch Buffer */ 
+eval *(unsigned int *)0x40022000 |= 0x00000012
+
+/* Enable PLL */  
+memwrite 4 0x42420060 0x00000001
+
+/* Wait till PLL is ready */ 
+wait -time 500
+//    while(RCC_GetFlagStatus(RCC_FLAG_PLLRDY) == RESET) 
+//    { 
+//    } 
+
+/* Select PLL as system clock source */
+eval $t = *(unsigned int *)0x40021004
+eval $t &= 0xfffffffc
+eval $t |= 0x00000002
+memwrite 4 0x40021004 $t
+
+/* Wait till PLL is used as system clock source */
+wait -time 500
+//    while(RCC_GetSYSCLKSource() != 0x08) 
+//    { 
+//    }
+
+// Set the T bit in the EPSR register to 1
+eval $EPSR.T  = 1
+
+
+//  /* Enable GPIOA, GPIOB, GPIOC, GPIOD, GPIOE and AFIO clocks */ 
+//  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA | RCC_APB2Periph_GPIOB |RCC_APB2Periph_GPIOC  
+//         | RCC_APB2Periph_GPIOD | RCC_APB2Periph_GPIOE | RCC_APB2Periph_AFIO, ENABLE); 
+//   
+//  /* TIM1 Periph clock enable */ 
+//  RCC_APB2PeriphClockCmd(RCC_APB2Periph_TIM1, ENABLE); 
+// 
+//  /* SPI2 Periph clock enable */ 
+//  RCC_APB1PeriphClockCmd(RCC_APB1Periph_SPI2, ENABLE); 
+//   
+//  /* TIM2  and TIM4 clocks enable */ 
+//  RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2 | RCC_APB1Periph_TIM4, ENABLE); 
+// 
+//  /* USBCLK = PLLCLK/1.5 */ 
+//  RCC_USBCLKConfig(RCC_USBCLKSource_PLLCLK_1Div5); 
+// 
+//  /* Enable USB clock */ 
+//  RCC_APB1PeriphClockCmd(RCC_APB1Periph_USB, ENABLE); 

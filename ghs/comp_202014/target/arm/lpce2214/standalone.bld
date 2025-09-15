@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/lpce2214/standalone
+        :defines=__ghs_board_is_arm_lpce2214
+	:register_definition_file=arm_lpc221x.grd
+        :arm_cputype=arm7tm

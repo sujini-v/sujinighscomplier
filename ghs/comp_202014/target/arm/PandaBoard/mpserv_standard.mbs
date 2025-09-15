@@ -1,0 +1,149 @@
+// Let XLoader setup DRAM for us
+target tr r
+target sleep 2
+target t 1..2 th
+
+target t 1..2 rw cpsr 0x1d3
+target t 1..2 rw sctlr 0x00050878
+
+// Set up pin MUXing
+target tmp = mr 0x4a1001ac
+target tmp = tmp & 0xffff
+target mw 0x4a1001ac 0x$$tmp
+target mw 0x4a1001b0 0x0
+target mw 0x4a1001b4 0x0
+target mw 0x4a1001b8 0x0
+target mw 0x4a1001bc 0x0
+target mw 0x4a1001c0 0x0
+target mw 0x4a1001c4 0x0
+target mw 0x4a1001c8 0x0
+target mw 0x4a1001cc 0x0
+target mw 0x4a1001d0 0x0
+target mw 0x4a1001d4 0x0
+
+// Claim DRM/DPM ownership
+target mw 0x54160050 0x60000000
+// Enable DRM/DPM
+target mw 0x54160050 0xa0000000
+// Set pin functions
+target mw 0x54160080 0x80000000 // Trigger 1 (unused)
+target mw 0x54160084 0x80000000 // Trigger 2 (unused)
+target mw 0x54160088 0x8000000a // Clock
+target mw 0x5416008c 0x80000009 // TRACECTL
+target mw 0x54160090 0x80000007 // Data
+target mw 0x54160094 0x80000007 // Data
+target mw 0x54160098 0x80000007 // Data
+target mw 0x5416009c 0x80000007 // Data
+target mw 0x541600a0 0x80000007 // Data
+target mw 0x541600a4 0x80000007 // Data
+target mw 0x541600a8 0x80000007 // Data
+target mw 0x541600ac 0x80000007 // Data
+target mw 0x541600b0 0x80000007 // Data
+target mw 0x541600b4 0x80000007 // Data
+target mw 0x541600b8 0x80000007 // Data
+target mw 0x541600bc 0x80000007 // Data
+target mw 0x541600c0 0x80000007 // Data
+target mw 0x541600c4 0x80000007 // Data
+target mw 0x541600c8 0x80000007 // Data
+target mw 0x541600cc 0x80000007 // Data
+target mw 0x541600d0 0x80000000 // Unused
+target mw 0x541600d4 0x80000000 // Unused
+target mw 0x541600d8 0x80000000 // Unused
+target mw 0x541600dc 0x80000000 // Unused
+target mw 0x541600e0 0x80000000 // Unused
+
+// Set funnel
+target rw apb[0xd4158000] 3
+target rw apb[0xd4164000] 1
+
+// Build a page table at 0x40300000
+target mf 0x40300000 0x4000 0
+
+// Map 1024 MiB at 0x80000000
+target mf 0x40302000 64 0x80050c0e
+target mf 0x40302040 64 0x81050c0e
+target mf 0x40302080 64 0x82050c0e
+target mf 0x403020c0 64 0x83050c0e
+target mf 0x40302100 64 0x84050c0e
+target mf 0x40302140 64 0x85050c0e
+target mf 0x40302180 64 0x86050c0e
+target mf 0x403021c0 64 0x87050c0e
+target mf 0x40302200 64 0x88050c0e
+target mf 0x40302240 64 0x89050c0e
+target mf 0x40302280 64 0x8a050c0e
+target mf 0x403022c0 64 0x8b050c0e
+target mf 0x40302300 64 0x8c050c0e
+target mf 0x40302340 64 0x8d050c0e
+target mf 0x40302380 64 0x8e050c0e
+target mf 0x403023c0 64 0x8f050c0e
+target mf 0x40302400 64 0x90050c0e
+target mf 0x40302440 64 0x91050c0e
+target mf 0x40302480 64 0x92050c0e
+target mf 0x403024c0 64 0x93050c0e
+target mf 0x40302500 64 0x94050c0e
+target mf 0x40302540 64 0x95050c0e
+target mf 0x40302580 64 0x96050c0e
+target mf 0x403025c0 64 0x97050c0e
+target mf 0x40302600 64 0x98050c0e
+target mf 0x40302640 64 0x99050c0e
+target mf 0x40302680 64 0x9a050c0e
+target mf 0x403026c0 64 0x9b050c0e
+target mf 0x40302700 64 0x9c050c0e
+target mf 0x40302740 64 0x9d050c0e
+target mf 0x40302780 64 0x9e050c0e
+target mf 0x403027c0 64 0x9f050c0e
+target mf 0x40302800 64 0xa0050c0e
+target mf 0x40302840 64 0xa1050c0e
+target mf 0x40302880 64 0xa2050c0e
+target mf 0x403028c0 64 0xa3050c0e
+target mf 0x40302900 64 0xa4050c0e
+target mf 0x40302940 64 0xa5050c0e
+target mf 0x40302980 64 0xa6050c0e
+target mf 0x403029c0 64 0xa7050c0e
+target mf 0x40302a00 64 0xa8050c0e
+target mf 0x40302a40 64 0xa9050c0e
+target mf 0x40302a80 64 0xaa050c0e
+target mf 0x40302ac0 64 0xab050c0e
+target mf 0x40302b00 64 0xac050c0e
+target mf 0x40302b40 64 0xad050c0e
+target mf 0x40302b80 64 0xae050c0e
+target mf 0x40302bc0 64 0xaf050c0e
+target mf 0x40302c00 64 0xb0050c0e
+target mf 0x40302c40 64 0xb1050c0e
+target mf 0x40302c80 64 0xb2050c0e
+target mf 0x40302cc0 64 0xb3050c0e
+target mf 0x40302d00 64 0xb4050c0e
+target mf 0x40302d40 64 0xb5050c0e
+target mf 0x40302d80 64 0xb6050c0e
+target mf 0x40302dc0 64 0xb7050c0e
+target mf 0x40302e00 64 0xb8050c0e
+target mf 0x40302e40 64 0xb9050c0e
+target mf 0x40302e80 64 0xba050c0e
+target mf 0x40302ec0 64 0xbb050c0e
+target mf 0x40302f00 64 0xbc050c0e
+target mf 0x40302f40 64 0xbd050c0e
+target mf 0x40302f80 64 0xbe050c0e
+target mf 0x40302fc0 64 0xbf050c0e
+
+// Map 1 MiB at 0x40300000
+target mw 0x4030100c 0x40300c0e
+
+// Set up a dummy exception vector
+target t 1..2 rw vbar 0x40304000
+target mf 0x40304000 0x20 0xeafffffe
+
+// Turn on the MMU and caches on both CPUs
+target t 1..2 rw ttbr0 0x40300009
+target t 1..2 rw ttbcr 0x20
+target t 1..2 rw dacr 0x55555555
+target t 1..2 rw actlr 0x41
+target t 1..2 clop invalidate i * *
+target t 1..2 clop invalidate d * *
+target clop invalidate 2 * *
+//target mw 0x48242100 1
+target t 1..2 rw tlbiallis 0
+target t 1..2 rw sctlr 0x00051879
+
+// Turn on the FPU
+target t 1..2 rw cpacr 0x00f00000
+target t 1..2 rw fpexc 0x40000000

@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/imx6/standalone
+        :defines=__ghs_board_is_imx6
+        :arm_cputype=cortexa9

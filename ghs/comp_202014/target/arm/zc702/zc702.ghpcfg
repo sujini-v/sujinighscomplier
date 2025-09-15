@@ -1,0 +1,124 @@
+{ 
+  "fw_version_min" : [ 4, 2 ],
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 0" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x80090000", 
+          "cti_addr" : "0x80098000", 
+          "endianness" : "little", 
+          "l2_cache_present" : "on", 
+          "l2_cache_address" : "0xf8f02000", 
+          "ptm_addr" : "0x8009c000", 
+          "tpiu_addr" : "0x80003000", 
+          "tpiu_type" : "full"
+        }, 
+        "core 1" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x80092000", 
+          "cti_addr" : "0x80099000", 
+          "endianness" : "little", 
+          "l2_cache_present" : "on", 
+          "l2_cache_address" : "0xf8f02000", 
+          "ptm_addr" : "0x8009d000", 
+          "tpiu_addr" : "0x80003000", 
+          "tpiu_type" : "full"
+        }, 
+        "global" : {
+          "adapter" : "auto", 
+          "clock" : "10 MHz", 
+          "etm_arch_version" : "PTM1.0", 
+          "use_rtck" : "off", 
+          "logic_high" : "3.3", 
+          "target" : "cortexa9.2.cti[80002000,80009000,8000a000].etb[0x80001000] other(6,0x3f,1)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "300 ms", 
+          "rst_settle" : "500 ms", 
+          "power_on_settle" : "14.5 s", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "250 ms", 
+          "target_reset_pin" : "resets_tap"
+        }
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }, 
+        "core 0" : { 
+          "apb_index" : "0x1", 
+          "memap_index" : "0x0", 
+          "memap_type" : "ahb", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 1" : { 
+          "apb_index" : "0x1", 
+          "memap_index" : "0x0", 
+          "memap_type" : "ahb", 
+          "vfp_type" : "vfp_d32"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "options" : {
+        "global" : {
+          "trace_clock_source" : "pll"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "adapter" : [
+        "tp400"
+      ],
+      "options" : {
+        "global" : {
+          "trace_clock_phase" : "90"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "adapter" : [
+        "tp410"
+      ],
+      "options" : {
+        "global" : {
+          "trace_clock_delay" : "185"
+        }
+      }
+    }
+  ]
+}

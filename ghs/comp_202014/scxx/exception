@@ -1,0 +1,258 @@
+// exception standard header
+#ifndef _EXCEPTION_
+#define _EXCEPTION_
+#include <xstddef>
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+_X_STD_BEGIN
+		// FORWARD REFERENCES
+class exception;
+#if defined(__ghs)
+typedef void (*_Prhand)(const exception&) __attribute__((strong_fptr("relax")));
+#else
+typedef void (*_Prhand)(const exception&);
+#endif /* defined(__ghs) */
+extern _CRTIMP2 _Prhand _Raise_handler;
+_CRTIMP2 void _Throw(const exception&);
+
+ #if __EDG__ || defined(__SUNPRO_CC)
+		// CLASS exception
+class _CRTIMP2 exception
+	{	// base of all library exceptions, EDG version
+public:
+	static _Prhand _Set_raise_handler(_Prhand _Pnew)
+		{	// register a handler for _Raise calls
+		const _Prhand _Pold = _Raise_handler;
+		_Raise_handler = _Pnew;
+		return (_Pold);
+		}
+
+#if defined(__ghs)
+	exception() _THROW0()
+		: _Ptr("unknown")
+		{
+		}
+
+	explicit exception(const char *_Message) _THROW0()
+#else
+	explicit exception(const char *_Message = "unknown") _THROW0()
+#endif
+		: _Ptr(_Message)
+		{	// construct from message string
+		}
+
+	exception(const exception& _Right) _THROW0()
+		: _Ptr(_Right._Ptr)
+		{	// construct by copying _Right
+		}
+
+	exception& operator=(const exception& _Right) _THROW0()
+		{	// assign _Right
+		_Ptr = _Right._Ptr;
+		return (*this);
+		}
+
+#if defined(__ghs)
+	// Needs to be _THROW0() for C++03
+	virtual ~exception() _THROW0()
+#else
+	virtual ~exception() _NOEXCEPT
+#endif /* defined(__ghs) */
+		{	// destroy the object
+		}
+
+ #if _HAS_TRADITIONAL_STL && !defined(__ghs)
+	virtual const char *what() const
+
+ #else /* _HAS_TRADITIONAL_STL */
+	virtual const char *what() const _THROW0()
+ #endif /* _HAS_TRADITIONAL_STL */
+
+		{	// return pointer to message string
+		return (_Ptr != 0 ? _Ptr : "unknown exception");
+		}
+
+ #if _HAS_EXCEPTIONS
+protected:
+
+ #else /* _HAS_EXCEPTIONS */
+	void _Raise() const
+		{	// raise the exception
+		if (_Raise_handler != 0)
+			(*_Raise_handler)(*this);	// call raise handler if present
+
+  #ifndef __ghs
+		_Doraise();	// call the protected virtual
+  #endif /* __ghs */
+		_RAISE(*this);	// raise this exception
+		}
+ #endif /* _HAS_EXCEPTIONS */
+
+	const char *_Ptr;	// the message pointer
+	};
+
+		// CLASS bad_exception
+class _CRTIMP2 bad_exception
+	: public exception
+	{	// base of all bad exceptions, EDG version
+public:
+	bad_exception(const char *_Message = "bad exception") _THROW0()
+		: exception(_Message)
+		{	// construct from message string
+		}
+
+#if defined(__ghs)
+	// Needs to be _THROW0() for C++03
+	virtual ~bad_exception() _THROW0()
+#else
+	virtual ~bad_exception() _NOEXCEPT
+#endif /* defined(__ghs) */
+		{	// destroy the object
+		}
+	};
+
+ #else /* __EDG__ etc. */
+		// CLASS exception
+class _CRTIMP2 exception
+	{	// base of all library exceptions, gcc version
+public:
+	static _Prhand _Set_raise_handler(_Prhand _Pnew);
+
+	exception() _THROW0()
+		{	// default constructor
+		}
+
+	explicit exception(const char *) _THROW0()
+		{	// construct from message string
+		}
+
+	virtual ~exception() _NOEXCEPT;
+
+ #if _HAS_TRADITIONAL_STL && !defined(__ghs)
+	virtual const char *what() const;
+
+ #else /* _HAS_TRADITIONAL_STL */
+	virtual const char *what() const _THROW0();
+ #endif /* _HAS_TRADITIONAL_STL */
+
+ #if _HAS_EXCEPTIONS
+
+ #else /* _HAS_EXCEPTIONS */
+
+	void _Raise() const;
+ #endif /* _HAS_EXCEPTIONS */
+	};
+
+		// CLASS bad_exception
+class bad_exception
+	: public exception
+	{	// base of all bad exceptions, gcc version
+public:
+	bad_exception() _THROW0()
+		{	// construct with no message string
+		}
+
+ #if defined(__MINGW32__) || defined(__CYGWIN__)
+	virtual ~bad_exception() _NOEXCEPT;
+
+ #else /* defined(__MINGW32__) */
+	virtual ~bad_exception() _NOEXCEPT
+		{	// destroy the object
+		}
+ #endif /* defined(__MINGW32__) */
+	};
+ #endif /* __EDG__ etc. */
+
+		// TYPES
+#if defined(__ghs)
+typedef void (*terminate_handler)()  __attribute__((strong_fptr("relax")));
+ #if !_HAS_CPP17 // Removed in C++17
+typedef void (*unexpected_handler)() __attribute__((strong_fptr("relax")));
+ #endif /* !_HAS_CPP17 */
+#else
+typedef void (*terminate_handler)();
+typedef void (*unexpected_handler)();
+#endif /* __ghs */
+
+		// FUNCTION DECLARATIONS
+#if defined(__ghs)
+_CRTIMP2 terminate_handler get_terminate() _THROW0();
+ #if !_HAS_CPP17 // Removed in C++17
+_CRTIMP2 unexpected_handler get_unexpected() _THROW0();
+ #endif /* !_HAS_CPP17 */
+#else
+_CRTIMP2 terminate_handler get_terminate() _NOEXCEPT;
+_CRTIMP2 unexpected_handler get_unexpected() _NOEXCEPT;
+#endif /* defined(__ghs) */
+_CRTIMP2 terminate_handler set_terminate(terminate_handler) _THROW0();
+#if !defined(__ghs) || !_HAS_CPP17 // Removed in C++17
+_CRTIMP2 unexpected_handler set_unexpected(unexpected_handler) _THROW0();
+#endif /* !defined(__ghs) || !_HAS_CPP17 */
+_CRTIMP2 bool uncaught_exception() _THROW0();
+
+ #if _HAS_CPP17
+#if !defined(__ghs)
+inline int uncaught_exceptions() _NOEXCEPT
+	{	// dummy
+	return (0);
+	}
+#else
+int uncaught_exceptions() _NOEXCEPT;
+#endif
+
+#if defined(__ghs)
+#define __cpp_lib_uncaught_exceptions 201411
+#endif
+ #endif /* _HAS_CPP17 */
+
+_CRTIMP2 _NO_RETURN_NOEXCEPT(terminate());
+#if !defined(__ghs) || !_HAS_CPP17 // Removed in C++17
+_CRTIMP2 _NO_RETURN(unexpected());
+#endif /* !defined(__ghs) || !_HAS_CPP17 */
+
+#if !defined(__ghs)
+inline unexpected_handler get_unexpected() _NOEXCEPT
+	{	// get unexpected handler -- UNSAFE
+	unexpected_handler _Hand = set_unexpected(0);
+	set_unexpected(_Hand);
+	return (_Hand);
+	}
+
+inline terminate_handler get_terminate() _NOEXCEPT
+	{	// get terminate handler -- UNSAFE
+	terminate_handler _Hand = set_terminate(0);
+	set_terminate(_Hand);
+	return (_Hand);
+	}
+#endif
+_X_STD_END
+
+ #if defined(__ghs)
+  // Close this enddata pragma before including another header
+  #pragma ghs enddata
+ #endif /* defined(__ghs) */
+
+ #if _HAS_CPP11
+ #include <xxexception>
+ #endif /* _HAS_CPP11 */
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+#endif /* _EXCEPTION_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

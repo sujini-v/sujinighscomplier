@@ -1,0 +1,5 @@
+{
+	name="-cpu=armv4t"
+	enumLabel="ARM v4T"
+	hidden=true
+}

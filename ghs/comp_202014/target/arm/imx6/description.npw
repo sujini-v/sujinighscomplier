@@ -1,0 +1,7 @@
+display_name="Freescale i.MX6"
+
+sub_tree {
+    "imx6,arm2".display_name="Armadillo2"
+    "imx6,nitrogen6x".display_name="Nitrogen 6X or SabreLite"
+}
+

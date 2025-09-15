@@ -1,0 +1,21 @@
+%define C_DRIVER		ccvelarm
+%define CXX_DRIVER		cxvelarm
+%define ADA_DRIVER		acvelarm
+
+%include "arm.bod"
+%include "velosity.bod"
+%include "ghs_filetypes.bod"
+
+Description {
+    target_cpu="arm"
+    target_os="velosity"
+    cpu_display_name="ARM"
+    os_display_name="velOSity"
+    docs="build_arm"
+}
+
+CommandOptions {
+    GhsCompilerOptions {
+    	Integrity_Kernel.MMU.disabled=false
+    }
+}

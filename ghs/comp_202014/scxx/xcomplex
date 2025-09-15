@@ -1,0 +1,1471 @@
+// xcomplex internal header
+// NOTE: no include guard
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+// Helper templates so we can call the C library versions of (most of) these
+// functions.
+
+extern "C" {
+	// _Func_*_r_c: real function(complex).
+	typedef float       (_Func_flt_r_c) (_Complex_float      );
+	typedef double      (_Func_dbl_r_c) (_Complex_double     );
+	typedef long double (_Func_ldbl_r_c)(_Complex_long_double);
+
+	// _Func_*_c_c: complex function(complex).
+	typedef _Complex_float       (_Func_flt_c_c) (_Complex_float      );
+	typedef _Complex_double      (_Func_dbl_c_c) (_Complex_double     );
+	typedef _Complex_long_double (_Func_ldbl_c_c)(_Complex_long_double);
+
+	// _Func_*_c_cc: complex function(complex, complex).
+	typedef _Complex_float (_Func_flt_c_cc) (_Complex_float,  _Complex_float);
+	typedef _Complex_double(_Func_dbl_c_cc) (_Complex_double, _Complex_double);
+	typedef _Complex_long_double(_Func_ldbl_c_cc)(_Complex_long_double,
+	                                              _Complex_long_double);
+}
+
+
+// _Wrapper_r_c: wrap a function with type 'real function(complex)'.
+template <_Func_flt_r_c&  _FltFunc,
+          _Func_dbl_r_c&  _DblFunc,
+          _Func_ldbl_r_c& _LdblFunc>
+inline float _Wrapper_r_c(const _CMPLX(float)& _Left)
+{
+    return _FltFunc(_Left);
+}
+
+template <_Func_flt_r_c&  _FltFunc,
+          _Func_dbl_r_c&  _DblFunc,
+          _Func_ldbl_r_c& _LdblFunc>
+inline double _Wrapper_r_c(const _CMPLX(double)& _Left)
+{
+    return _DblFunc(_Left);
+}
+
+template <_Func_flt_r_c&  _FltFunc,
+          _Func_dbl_r_c&  _DblFunc,
+          _Func_ldbl_r_c& _LdblFunc>
+inline long double _Wrapper_r_c(const _CMPLX(long double)& _Left)
+{
+    return _LdblFunc(_Left);
+}
+
+
+// _Wrapper_c_c: wrap a function with type 'complex function(complex)'.
+template <_Func_flt_c_c&  _FltFunc,
+          _Func_dbl_c_c&  _DblFunc,
+          _Func_ldbl_c_c& _LdblFunc>
+inline _CMPLX(float) _Wrapper_c_c(const _CMPLX(float)& _Left)
+{
+    return _FltFunc(_Left);
+}
+
+template <_Func_flt_c_c&  _FltFunc,
+          _Func_dbl_c_c&  _DblFunc,
+          _Func_ldbl_c_c& _LdblFunc>
+inline _CMPLX(double) _Wrapper_c_c(const _CMPLX(double)& _Left)
+{
+    return _DblFunc(_Left);
+}
+
+template <_Func_flt_c_c&  _FltFunc,
+          _Func_dbl_c_c&  _DblFunc,
+          _Func_ldbl_c_c& _LdblFunc>
+inline _CMPLX(long double) _Wrapper_c_c(const _CMPLX(long double)& _Left)
+{
+    return _LdblFunc(_Left);
+}
+
+
+// _Wrapper_c_cc: wrap a function with type
+// 'complex function(complex, complex)'.
+template <_Func_flt_c_cc&  _FltFunc,
+          _Func_dbl_c_cc&  _DblFunc,
+          _Func_ldbl_c_cc& _LdblFunc>
+inline _CMPLX(float) _Wrapper_c_cc(const _CMPLX(float)& _Left,
+                                   const _CMPLX(float)& _Right)
+{
+    return _FltFunc(_Left, _Right);
+}
+
+template <_Func_flt_c_cc&  _FltFunc,
+          _Func_dbl_c_cc&  _DblFunc,
+          _Func_ldbl_c_cc& _LdblFunc>
+inline _CMPLX(double) _Wrapper_c_cc(const _CMPLX(double)& _Left,
+                                    const _CMPLX(double)& _Right)
+{
+    return _DblFunc(_Left, _Right);
+}
+
+template <_Func_flt_c_cc&  _FltFunc,
+          _Func_dbl_c_cc&  _DblFunc,
+          _Func_ldbl_c_cc& _LdblFunc>
+inline _CMPLX(long double) _Wrapper_c_cc(const _CMPLX(long double)& _Left,
+                                         const _CMPLX(long double)& _Right)
+{
+    return _LdblFunc(_Left, _Right);
+}
+#endif
+
+		// TEMPLATE FUNCTION operator+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator+(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// add complex to complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp += _Right);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator+(const _CMPLX(_Ty)& _Left,
+		const _Ty& _Right)
+	{	// add real to complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	_Tmp.real(_Tmp.real() + _Right);
+	return (_Tmp);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator+(const _Ty& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// add complex to real
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp += _Right);
+	}
+
+		// TEMPLATE FUNCTION operator-
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator-(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// subtract complex from complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp -= _Right);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator-(const _CMPLX(_Ty)& _Left,
+		const _Ty& _Right)
+	{	// subtract real from complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	_Tmp.real(_Tmp.real() - _Right);
+	return (_Tmp);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator-(const _Ty& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// subtract complex from real
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp -= _Right);
+	}
+
+		// TEMPLATE FUNCTION operator*
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator*(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// multiply complex by complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp *= _Right);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator*(const _CMPLX(_Ty)& _Left,
+		const _Ty& _Right)
+	{	// multiply complex by real
+	_CMPLX(_Ty) _Tmp(_Left);
+	_Tmp.real(_Tmp.real() * _Right);
+	_Tmp.imag(_Tmp.imag() * _Right);
+	return (_Tmp);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator*(const _Ty& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// multiply real by complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp *= _Right);
+	}
+
+		// TEMPLATE FUNCTION operator/
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator/(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// divide complex by complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp /= _Right);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator/(const _CMPLX(_Ty)& _Left,
+		const _Ty& _Right)
+	{	// divide complex by real
+	_CMPLX(_Ty) _Tmp(_Left);
+	_Tmp.real(_Tmp.real() / _Right);
+	_Tmp.imag(_Tmp.imag() / _Right);
+	return (_Tmp);
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator/(const _Ty& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// divide real by complex
+	_CMPLX(_Ty) _Tmp(_Left);
+	return (_Tmp /= _Right);
+	}
+
+		// TEMPLATE FUNCTION UNARY operator+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator+(const _CMPLX(_Ty)& _Left)
+	{	// return +complex
+	return (_CMPLX(_Ty)(_Left));
+	}
+
+		// TEMPLATE FUNCTION UNARY operator-
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) operator-(const _CMPLX(_Ty)& _Left)
+	{	// return -complex
+	return (_CMPLX(_Ty)(-_Left.real(), -_Left.imag()));
+	}
+
+		// TEMPLATE FUNCTION operator==
+_TMPLT(_Ty) inline
+	_CONST_FUN bool operator==(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// test complex equal to complex
+	return (_PREC(_Ty, _Left.real()) == _PREC(_Ty, _Right.real())
+		&& _PREC(_Ty, _Left.imag()) == _PREC(_Ty, _Right.imag()));
+	}
+
+_TMPLT(_Ty) inline
+	_CONST_FUN bool operator==(const _CMPLX(_Ty)& _Left,
+		const _Ty& _Right)
+	{	// test real equal to complex
+	return (_PREC(_Ty, _Left.real()) == _PREC(_Ty, _Right)
+		&& _PREC(_Ty, _Left.imag()) == 0);
+	}
+
+_TMPLT(_Ty) inline
+	_CONST_FUN bool operator==(const _Ty& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// test complex equal to real
+	return (_PREC(_Ty, _Left) == _PREC(_Ty, _Right.real())
+		&& 0 == _PREC(_Ty, _Right.imag()));
+	}
+
+		// TEMPLATE FUNCTION operator!=
+_TMPLT(_Ty) inline
+	_CONST_FUN bool operator!=(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// test complex not equal to complex
+	return (!(_Left == _Right));
+	}
+
+_TMPLT(_Ty) inline
+	_CONST_FUN bool operator!=(const _CMPLX(_Ty)& _Left,
+		const _Ty& _Right)
+	{	// test real not equal to complex
+	return (!(_Left == _Right));
+	}
+
+_TMPLT(_Ty) inline
+	_CONST_FUN bool operator!=(const _Ty& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// test complex not equal to real
+	return (!(_Left == _Right));
+	}
+
+		// TEMPLATE FUNCTION imag
+_TMPLT(_Ty) inline
+	_CONST_FUN _Ty imag(const _CMPLX(_Ty)& _Left)
+	{	// return imaginary component
+	return (_Left.imag());
+	}
+
+		// TEMPLATE FUNCTION real
+_TMPLT(_Ty) inline
+	_CONST_FUN _Ty real(const _CMPLX(_Ty)& _Left)
+	{	// return real component
+	return (_Left.real());
+	}
+
+		// TEMPLATE FUNCTION _Fabs
+_TMPLT(_Ty) inline
+	_Ty _Fabs(const _CMPLX(_Ty)& _Left, int *_Pexp)
+	{	// return magnitude and scale factor
+	*_Pexp = 0;
+	_Ty _Av = real(_Left);
+	_Ty _Bv = imag(_Left);
+
+	if (_CTR(_Ty)::_Isinf(_Av) || _CTR(_Ty)::_Isinf(_Bv))
+		return (_CTR(_Ty)::_Infv(_Bv));	// at least one component is INF
+	else if (_CTR(_Ty)::_Isnan(_Av))
+		return (_Av);	//	real component is NaN
+	else if (_CTR(_Ty)::_Isnan(_Bv))
+		return (_Bv);	// imaginary component is NaN
+	else
+		{	// neither component is NaN or INF
+		if (_Av < 0)
+			_Av = -_Av;
+		if (_Bv < 0)
+			_Bv = -_Bv;
+		if (_Av < _Bv)
+			{	// ensure that |_Bv| <= |_Av|
+			_Ty _Tmp = _Av;
+			_Av = _Bv;
+			_Bv = _Tmp;
+			}
+
+		if (_Av == 0)
+			return (_Av);	// |0| == 0
+		if (1 <= _Av)
+			{ *_Pexp = 2; _Av = _Av * (_Ty)0.25; _Bv = _Bv * (_Ty)0.25; }
+		else
+			{ *_Pexp = -2; _Av = _Av * 4; _Bv = _Bv * 4; }
+
+		_Ty _Tmp = _Av - _Bv;
+		if (_Tmp == _Av)
+			return (_Av);	// _Bv unimportant
+		else if (_Bv < _Tmp)
+			{	// use simple approximation
+			const _Ty _Qv = _Av / _Bv;
+			return (_Av + _Bv / (_Qv + _CTR(_Ty)::sqrt(_Qv * _Qv + 1)));
+			}
+		else
+			{	// use 1 1/2 precision to preserve bits
+			static const _Ty _Root2 =
+				(_Ty)1.4142135623730950488016887242096981L;
+			static const _Ty _Oneplusroot2high =
+				(_Ty)(10125945.0 / 4194304.0);	// exact if prec >= 24 bits
+			static const _Ty _Oneplusroot2low =
+				(_Ty)1.4341252375973918872420969807856967e-7L;
+
+			const _Ty _Qv = _Tmp / _Bv;
+			const _Ty _Rv = (_Qv + 2) * _Qv;
+			const _Ty _Sv = _Rv / (_Root2 + _CTR(_Ty)::sqrt(_Rv + 2))
+				+ _Oneplusroot2low + _Qv + _Oneplusroot2high;
+			return (_Av + _Bv / _Sv);
+			}
+		}
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) sqrt(const _CMPLX(_Ty)& _Left);
+
+#if defined(__ghs)
+extern "C" {
+	uint32_t __ghs_getfbits(float) __attribute__((__const__));
+#if defined(__LLONG_BIT)
+	uint64_t __ghs_getdbits(double) __attribute__((__const__));
+#endif
+}
+
+// Quickly check if a complex might be a special case. For most functions in
+// the complex library, the special cases are those where EITHER component is
+// inf or NaN, or where BOTH components are zero.
+//
+// This function may return true for values that aren't special cases, but will
+// not return false for special cases. Used to provide a fast path for the
+// normal case.
+inline bool _IsPossibleSpecialCase(float _Re, float _Im)
+{
+	// Get the bits of _Re and _Im, except the sign bit (which doesn't affect
+	// whether they're special cases).
+	uint32_t _RealBits = __ghs_getfbits(_Re) << 1;
+	uint32_t _ImagBits = __ghs_getfbits(_Im) << 1;
+
+#define _InfBits 0x7f800000UL
+
+	// If either one is inf or NaN, it's a special case.
+	if (_RealBits >= (_InfBits << 1) || _ImagBits >= (_InfBits << 1))
+		return true;
+	// Else if either one is nonzero, it's not.
+	else if (_RealBits || _ImagBits)
+		return false;
+	// Else both are zero, which is a special case.
+	else
+		return true;
+
+#undef _InfBits
+}
+
+#if !defined(__FloatSingle__)
+
+inline bool _IsPossibleSpecialCase(double _Re, double _Im)
+{
+#if defined(__LLONG_BIT)
+	// Get the high 32 bits of _Re and _Im, except the sign bit.
+	uint64_t _RealBits = __ghs_getdbits(_Re);
+	uint64_t _ImagBits = __ghs_getdbits(_Im);
+	uint32_t _RealHi = (_RealBits >> 32) << 1;
+	uint32_t _ImagHi = (_ImagBits >> 32) << 1;
+
+	// Intentionally don't check the low words of the mantissas.
+	//
+	// When we check for infs and NaNs, those bits don't make a difference,
+	// because we don't distinguish infs from NaNs (we just treat both as
+	// special cases).
+	//
+	// They do make a difference when we check for zeros, but not enough to be
+	// worth the extra work of checking those bits. The only case where it'll
+	// matter is if both _Re and _Im are subnormals small enough that their
+	// high words are zero. In that case, we'll return true, even though the
+	// input is not a special case. This is valid (see the comment on this
+	// function); it just means that the caller will need to go through its
+	// slower and more careful special-case logic to handle such inputs. But
+	// this case is expected to be rare, so it's not worth slowing down the
+	// normal case to check for it here.
+
+#define _InfHi 0x7ff00000UL
+
+	// If either component is inf or NaN, it's a special case.
+	if (_RealHi >= (_InfHi << 1) || _ImagHi >= (_InfHi << 1))
+		return true;
+	// Else if either one is nonzero, it's not. Note that this check includes
+    // the case where one component is zero and the other one is nonzero.
+	else if (_RealHi || _ImagHi)
+		return false;
+	// Else both are zero, which is a special case.
+	else
+		return true;
+
+#undef _InfHi
+#else
+	// If we don't have long longs, then we can't use __ghs_getdbits, so don't
+	// do this optimization.
+	return true;
+#endif // defined(__LLONG_BIT)
+}
+
+#if __LDBL_BIT == 64
+inline bool _IsPossibleSpecialCase(long double _Re, long double _Im)
+{
+	return _IsPossibleSpecialCase((double)_Re, (double)_Im);
+}
+#else
+inline bool _IsPossibleSpecialCase(long double _Re, long double _Im)
+{
+	// For long doubles that are larger than doubles, don't do this
+	// optimization.
+	return true;
+}
+#endif
+
+#endif // !defined(__FloatSingle__)
+#endif // defined(__ghs)
+
+		// TEMPLATE FUNCTION abs
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" float       cabsf(_Complex_float      );
+extern "C" double      cabs (_Complex_double     );
+extern "C" long double cabsl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_Ty abs(const _CMPLX(_Ty)& _Left)
+	{	// return |complex| as real
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_r_c<cabsf, cabs, cabsl>(_Left);
+#endif
+	int _Leftexp;
+	_Ty _Rho = _Fabs(_Left, &_Leftexp);	// get magnitude and scale factor
+
+	if (_Leftexp == 0)
+		return (_Rho);	// no scale factor
+	else
+		return (_CTR(_Ty)::ldexp(_Rho, _Leftexp));	// scale result
+	}
+
+		// TEMPLATE FUNCTION acos
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       cacosf(_Complex_float      );
+extern "C" _Complex_double      cacos (_Complex_double     );
+extern "C" _Complex_long_double cacosl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) acos(const _CMPLX(_Ty)& _Left)
+	{	// return acos
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// The below code has some issues with the sign of zero. For simplicity,
+	// just use the C implementation unconditionally.
+	return _Wrapper_c_c<cacosf, cacos, cacosl>(_Left);
+#else
+	static const _Ty _Arcbig = (_Ty)0.25L
+		* _CTR(_Ty)::sqrt(_CTR(_Ty)::_Flt_max());
+	static const _Ty _Pi = (_Ty)3.1415926535897932384626433832795029L;
+
+	const _Ty _Re = real(_Left);
+	const _Ty _Im = imag(_Left);
+	_Ty _Ux;
+	_Ty _Vx;
+
+	if (_CTR(_Ty)::_Isnan(_Re) || _CTR(_Ty)::_Isnan(_Im))
+		{	// at least one NaN
+		_Ux = _CTR(_Ty)::_Nanv(_Re);
+		_Vx = _Ux;
+		}
+	else if (_CTR(_Ty)::_Isinf(_Re))
+		{	// (+/-Inf, not NaN)
+		if (_CTR(_Ty)::_Isinf(_Im))
+			if (_Re < 0)
+				_Ux = (_Ty)0.75 * _Pi;	// (-Inf, +/-Inf)
+			else
+				_Ux = (_Ty)0.25 * _Pi;	// (+Inf, +/-Inf)
+		else
+			if (_Re < 0)
+				_Ux = _Pi;	// (-Inf, finite)
+			else
+				_Ux = 0;	// (+Inf, finite)
+		_Vx = -_CTR(_Ty)::_Infv(_Re);
+		if (_Im < 0)
+			_Vx = -_Vx;
+		}
+	else if (_CTR(_Ty)::_Isinf(_Im))
+		{	// (finite, finite)
+		_Ux = (_Ty)0.50 * _Pi;	// (finite, +/-Inf)
+		_Vx = -_Im;
+		}
+	else
+		{	// (finite, finite)
+		const _CMPLX(_Ty) _Wx = sqrt(_CMPLX(_Ty)(1 + _Re, -_Im));
+		const _CMPLX(_Ty) _Zx = sqrt(_CMPLX(_Ty)(1 - _Re, -_Im));
+		const _Ty _Wr = real(_Wx);
+		const _Ty _Wi = imag(_Wx);
+		const _Ty _Zr = real(_Zx);
+		const _Ty _Zi = imag(_Zx);
+		_Ty _Alfa, _Beta;
+
+		_Ux = 2 * _CTR(_Ty)::atan2(_Zr, _Wr);
+
+		if (_Arcbig < _Wr)
+			{	// real parts large
+			_Alfa = _Wr;
+			_Beta = _Zi + _Wi * (_Zr / _Alfa);
+			}
+		else if (_Arcbig < _Wi)
+			{	// imag parts large
+			_Alfa = _Wi;
+			_Beta = _Wr * (_Zi / _Alfa) + _Zr;
+			}
+		else if (_Wi < -_Arcbig)
+			{	// imag part of w large negative
+			_Alfa = -_Wi;
+			_Beta = _Wr * (_Zi / _Alfa) + _Zr;
+			}
+		else
+			{	// shouldn't overflow
+			_Alfa = 0;
+			_Beta = _Wr * _Zi + _Wi * _Zr;	// Im(w * z)
+			}
+
+		_Vx = _CTR(_Ty)::asinh(_Beta);
+		if (_Alfa == 0)
+			;
+		else if (0 <= _Ux)
+			_Vx += _CTR(_Ty)::log(_Alfa);
+		else
+			_Vx -= _CTR(_Ty)::log(_Alfa);	// asinh(a*b) = asinh(a)+log(b)
+		}
+	return (_CMPLX(_Ty)(_Ux, _Vx));
+#endif
+	}
+
+		// TEMPLATE FUNCTION acosh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       cacoshf(_Complex_float      );
+extern "C" _Complex_double      cacosh (_Complex_double     );
+extern "C" _Complex_long_double cacoshl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) acosh(const _CMPLX(_Ty)& _Left)
+	{	// return acosh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<cacoshf, cacosh, cacoshl>(_Left);
+#endif
+	static const _Ty _Arcbig = (_Ty)0.25L
+		* _CTR(_Ty)::sqrt(_CTR(_Ty)::_Flt_max());
+	static const _Ty _Pi = (_Ty)3.1415926535897932384626433832795029L;
+
+	const _Ty _Re = real(_Left);
+	_Ty _Im = imag(_Left);
+	_Ty _Ux;
+	_Ty _Vx;
+
+	if (_CTR(_Ty)::_Isnan(_Re) || _CTR(_Ty)::_Isnan(_Im))
+		{	// at least one NaN
+		_Ux = _CTR(_Ty)::_Nanv(_Re);
+		_Vx = _Ux;
+		}
+	else if (_CTR(_Ty)::_Isinf(_Re))
+		{	// (+/-Inf, not NaN)
+		_Ux = _CTR(_Ty)::_Infv(_Re);
+
+		if (_CTR(_Ty)::_Isinf(_Im))
+			if (_Re < 0)
+				_Vx = (_Ty)0.75 * _Pi;	// (-Inf, +/-Inf)
+			else
+				_Vx = (_Ty)0.25 * _Pi;	// (+Inf, +/-Inf)
+		else
+			if (_Re < 0)
+				_Vx = _Pi;	// (-Inf, finite)
+			else
+				_Vx = 0;	// (+Inf, finite)
+		if (_Im < 0)
+			_Vx = -_Vx;
+		}
+	else if (_CTR(_Ty)::_Isinf(_Im))
+		{	// (finite, +/-Inf)
+		_Ux = _CTR(_Ty)::_Infv(_Re);
+		_Vx = _Im < 0 ? -(_Ty)0.50 * _Pi : (_Ty)0.50 * _Pi;
+		}
+	else
+		{	// (finite, finite)
+		const _CMPLX(_Ty) _Wx = sqrt(_CMPLX(_Ty)(_Re - 1, -_Im));
+		const _CMPLX(_Ty) _Zx = sqrt(_CMPLX(_Ty)(_Re + 1, _Im));
+		const _Ty _Wr = real(_Wx);
+		const _Ty _Wi = imag(_Wx);
+		const _Ty _Zr = real(_Zx);
+		const _Ty _Zi = imag(_Zx);
+		_Ty _Alfa, _Beta;
+
+		if (_Arcbig < _Wr)
+			{	// real parts large
+			_Alfa = _Wr;
+			_Beta = _Zr - _Wi * (_Zi / _Alfa);
+			}
+		else if (_Arcbig < _Wi)
+			{	// imag parts large
+			_Alfa = _Wi;
+			_Beta = _Wr * (_Zr / _Alfa) - _Zi;
+			}
+		else if (_Wi < -_Arcbig)
+			{	// imag part of w large negative
+			_Alfa = -_Wi;
+			_Beta = _Wr * (_Zr / _Alfa) - _Zi;
+			}
+		else
+			{	// shouldn't overflow
+			_Alfa = 0;
+			_Beta = _Wr * _Zr - _Wi * _Zi;	// Re(w * z)
+			}
+
+		_Ux = _CTR(_Ty)::asinh(_Beta);
+		if (_Alfa == 0)
+			;
+		else if (0 <= _Ux)
+			_Ux += _CTR(_Ty)::log(_Alfa);
+		else
+			_Ux -= _CTR(_Ty)::log(_Alfa);	// asinh(a*b) = asinh(a)+log(b)
+
+		bool _Neg = true;
+		if (_Im < 0)
+			_Im = -_Im;
+		else
+			_Neg = false;
+		_Vx = 2 * _CTR(_Ty)::atan2(
+			imag(sqrt(_CMPLX(_Ty)(_Re - 1, _Im))), _Zr);
+		if (_Neg)
+			_Vx = -_Vx;
+		}
+	return (_CMPLX(_Ty)(_Ux, _Vx));
+	}
+
+		// TEMPLATE FUNCTION asinh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       casinhf(_Complex_float      );
+extern "C" _Complex_double      casinh (_Complex_double     );
+extern "C" _Complex_long_double casinhl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) asinh(const _CMPLX(_Ty)& _Left)
+	{	// return asinh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// The below code has some issues with the sign of zero. For simplicity,
+	// just use the C implementation unconditionally.
+	return _Wrapper_c_c<casinhf, casinh, casinhl>(_Left);
+#else
+	static const _Ty _Arcbig = (_Ty)0.25L
+		* _CTR(_Ty)::sqrt(_CTR(_Ty)::_Flt_max());
+	static const _Ty _Pi = (_Ty)3.1415926535897932384626433832795029L;
+
+	const _Ty _Re = real(_Left);
+	_Ty _Im = imag(_Left);
+	_Ty _Ux;
+	_Ty _Vx;
+
+	if (_CTR(_Ty)::_Isnan(_Re) || _CTR(_Ty)::_Isnan(_Im))
+		{	// at least one NaN/Inf
+		_Ux = _CTR(_Ty)::_Nanv(_Re);
+		_Vx = _Ux;
+		}
+	else if (_CTR(_Ty)::_Isinf(_Re))
+		{	// (+/-Inf, not NaN)
+		_Ux = _CTR(_Ty)::_Infv(_Re);
+
+		if (_CTR(_Ty)::_Isinf(_Im))
+			{	// (+/-Inf, +/-Inf)
+			_Ux = _Re;
+			_Vx = _Im < 0 ? -(_Ty)0.25 * _Pi : (_Ty)0.25 * _Pi;
+			}
+		else
+			{	// (+/-Inf, finite)
+			_Ux = _Re;
+			_Vx = _Im < 0 ? -(_Ty)0 : (_Ty)0;
+			}
+		}
+	else if (_CTR(_Ty)::_Isinf(_Im))
+		{	// (finite, +/-Inf)
+		_Ux = _Im;
+		_Vx = _Im < 0 ? -(_Ty)0.50 * _Pi : (_Ty)0.50 * _Pi;
+		}
+	else
+		{	// (finite, finite)
+		const _CMPLX(_Ty) _Wx = sqrt(_CMPLX(_Ty)(1 - _Im, _Re));
+		const _CMPLX(_Ty) _Zx = sqrt(_CMPLX(_Ty)(1 + _Im, -_Re));
+		const _Ty _Wr = real(_Wx);
+		const _Ty _Wi = imag(_Wx);
+		const _Ty _Zr = real(_Zx);
+		const _Ty _Zi = imag(_Zx);
+		_Ty _Alfa, _Beta;
+
+		if (_Arcbig < _Wr)
+			{	// real parts large
+			_Alfa = _Wr;
+			_Beta = _Wi * (_Zr / _Alfa) - _Zi;
+			}
+		else if (_Arcbig < _Wi)
+			{	// imag parts large
+			_Alfa = _Wi;
+			_Beta = _Zr - _Wr * (_Zi / _Alfa);
+			}
+		else if (_Wi < -_Arcbig)
+			{	// imag part of w large negative
+			_Alfa = -_Wi;
+			_Beta = _Zr - _Wr * (_Zi / _Alfa);
+			}
+		else
+			{	// shouldn't overflow
+			_Alfa = 0;
+			_Beta = _Wi * _Zr - _Wr * _Zi;	// Im(w * conj(z))
+			}
+
+		_Ux = _CTR(_Ty)::asinh(_Beta);
+		if (_Alfa == 0)
+			;
+		else if (0 <= _Ux)
+			_Ux += _CTR(_Ty)::log(_Alfa);
+		else
+			_Ux -= _CTR(_Ty)::log(_Alfa);	// asinh(a*b) = asinh(a)+log(b)
+
+		_Vx = _CTR(_Ty)::atan2(_Im, real(_Wx * _Zx));
+		}
+
+	return (_CMPLX(_Ty)(_Ux, _Vx));
+#endif
+	}
+
+		// TEMPLATE FUNCTION asin
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       casinf(_Complex_float      );
+extern "C" _Complex_double      casin (_Complex_double     );
+extern "C" _Complex_long_double casinl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) asin(const _CMPLX(_Ty)& _Left)
+	{	// return asin
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<casinf, casin, casinl>(_Left);
+#endif
+	_CMPLX(_Ty) _Asinh = _STD asinh(_CMPLX(_Ty)(-imag(_Left), real(_Left)));
+
+	return (_CMPLX(_Ty)(imag(_Asinh), -real(_Asinh)));
+	}
+
+		// TEMPLATE FUNCTION atanh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       catanhf(_Complex_float      );
+extern "C" _Complex_double      catanh (_Complex_double     );
+extern "C" _Complex_long_double catanhl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) atanh(const _CMPLX(_Ty)& _Left)
+	{	// return atanh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// Complex atanh has an unusual special case: (+/-1, +/-0). Since the
+	// normal case for this function is fairly long anyway, just wrap the C
+	// version unconditionally, rather than trying to do a fast check for its
+	// special cases (like we do with most of the other complex functions).
+	return _Wrapper_c_c<catanhf, catanh, catanhl>(_Left);
+#else
+	static const _Ty _Arcbig = (_Ty)0.25L
+		* _CTR(_Ty)::sqrt(_CTR(_Ty)::_Flt_max());
+	static const _Ty _Piby2 = (_Ty)1.5707963267948966192313216916397514L;
+
+	_Ty _Re = real(_Left);
+	_Ty _Im = imag(_Left);
+	_Ty _Ux;
+	_Ty _Vx;
+
+	if (_CTR(_Ty)::_Isnan(_Re) || _CTR(_Ty)::_Isnan(_Im))
+		{	// at least one NaN
+		_Ux = _CTR(_Ty)::_Nanv(_Re);
+		_Vx = _Ux;
+		}
+	else if (_CTR(_Ty)::_Isinf(_Re))
+		{	// (+/-Inf, not NaN)
+		_Ux = _Re < 0 ? -(_Ty)0 : (_Ty)0;
+		_Vx = _Im < 0 ? -_Piby2 : _Piby2;
+		}
+	else
+		{	// (finite, not _NaN)
+		_Ty _Magim = _Im < 0 ? -_Im : _Im;
+		bool _Neg = _Re < 0;
+
+		if (_Neg)
+			_Re = -_Re;
+		else
+			_Im = -_Im;
+
+		if (_Arcbig < _Re)
+			{	// |re| is large
+			_Ty _Fx = _Im / _Re;
+
+			_Ux = 1 / _Re / (1 + _Fx * _Fx);
+			_Vx = _Im < 0 ? -_Piby2 : _Piby2;
+			}
+		else if (_Arcbig < _Magim)
+			{	// |im| is large
+			_Ty _Fx = _Re / _Im;
+
+			_Ux = _Fx / _Im / (1 + _Fx * _Fx);
+			_Vx = _Im < 0 ? -_Piby2 : _Piby2;
+			}
+		else if (_Re != 1)
+			{	// |re| is small
+			_Ty _Refrom1 = 1 - _Re;
+			_Ty _Imeps2 = _Magim * _Magim;
+
+			_Ux = (_Ty)0.25 * _CTR(_Ty)::log1p(4 * _Re
+				/ (_Refrom1 * _Refrom1 + _Imeps2));
+			_Vx = (_Ty)0.50 * _CTR(_Ty)::atan2(2 * _Im,
+				_Refrom1 * (1 + _Re) - _Imeps2);
+			}
+		else if (_Im == 0)
+			{	// {+/-1, 0)
+			_Ux = _CTR(_Ty)::_Infv(_Re);
+			_Vx = _Im;
+			}
+		else
+			{	// {+/-1, nonzero)
+			_Ux = _CTR(_Ty)::log(
+				_CTR(_Ty)::sqrt(_CTR(_Ty)::sqrt(4 + _Im * _Im))
+					/ _CTR(_Ty)::sqrt(_Magim));
+			_Vx = (_Ty)0.50 * (_Piby2 + _CTR(_Ty)::atan2(_Magim, 2));
+			if (_Im < 0)
+				_Vx = -_Vx;
+			}
+
+		if (_Neg)
+			_Ux = -_Ux;
+		else
+			_Vx = -_Vx;
+		}
+	return (_CMPLX(_Ty)(_Ux, _Vx));
+#endif
+	}
+
+		// TEMPLATE FUNCTION atan
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       catanf(_Complex_float      );
+extern "C" _Complex_double      catan (_Complex_double     );
+extern "C" _Complex_long_double catanl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) atan(const _CMPLX(_Ty)& _Left)
+	{	// return atan
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// Complex atan is closely related to atanh, so also has an unusual special
+	// case. Again, just wrap the C version unconditionally.
+	return _Wrapper_c_c<catanf, catan, catanl>(_Left);
+#else
+	_CMPLX(_Ty) _Atanh = _STD atanh(_CMPLX(_Ty)(-imag(_Left), real(_Left)));
+
+	return (_CMPLX(_Ty)(imag(_Atanh), -real(_Atanh)));
+#endif
+	}
+
+		// TEMPLATE FUNCTION cosh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       ccoshf(_Complex_float      );
+extern "C" _Complex_double      ccosh (_Complex_double     );
+extern "C" _Complex_long_double ccoshl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) cosh(const _CMPLX(_Ty)& _Left)
+	{	// return cosh(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<ccoshf, ccosh, ccoshl>(_Left);
+#endif
+	return (_CMPLX(_Ty)(
+		_CTR(_Ty)::_Cosh(real(_Left), _CTR(_Ty)::cos(imag(_Left))),
+		_CTR(_Ty)::_Sinh(real(_Left), _CTR(_Ty)::sin(imag(_Left)))));
+	}
+
+		// TEMPLATE FUNCTION exp
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       cexpf(_Complex_float      );
+extern "C" _Complex_double      cexp (_Complex_double     );
+extern "C" _Complex_long_double cexpl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) exp(const _CMPLX(_Ty)& _Left)
+	{	// return exp(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<cexpf, cexp, cexpl>(_Left);
+#endif
+	_Ty _Real(real(_Left)), _Imag(real(_Left));
+#if defined(__ghs__)
+	_Real = _CTR(_Ty)::exp(_Real) * _CTR(_Ty)::cos(imag(_Left));
+	_Imag = _CTR(_Ty)::exp(_Imag) * _CTR(_Ty)::sin(imag(_Left));
+#else
+	_CTR(_Ty)::_Exp(&_Real, _CTR(_Ty)::cos(imag(_Left)), 0);
+	_CTR(_Ty)::_Exp(&_Imag, _CTR(_Ty)::sin(imag(_Left)), 0);
+#endif
+	return (_CMPLX(_Ty)(_Real, _Imag));
+	}
+
+		// TEMPLATE FUNCTION log
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+// To avoid collisions with the ostream std::clog, declare these functions in
+// their own namespace.
+namespace _C99_Clog {
+	extern "C" _Complex_float       clogf(_Complex_float      );
+	extern "C" _Complex_double      clog (_Complex_double     );
+	extern "C" _Complex_long_double clogl(_Complex_long_double);
+}
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) log(const _CMPLX(_Ty)& _Left)
+	{	// return log(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// The below code is slightly imprecise for some inputs where (one
+	// component of) the result should be exact. Use the C implementation
+	// instead.
+	return _Wrapper_c_c<_C99_Clog::clogf,
+	                    _C99_Clog::clog,
+	                    _C99_Clog::clogl>(_Left);
+#else
+	_Ty _Theta = _CTR(_Ty)::atan2(imag(_Left), real(_Left));	// get phase
+
+	if (_CTR(_Ty)::_Isnan(_Theta))
+		return (_CMPLX(_Ty)(_Theta, _Theta));	// real or imag is NaN
+	else
+		{	// use 1 1/2 precision to preserve bits
+		static const _Ty _Cm = (_Ty)(22713.0L / 32768.0L);
+		static const _Ty _Cl =
+			(_Ty)1.4286068203094172321214581765680755e-6L;
+		int _Leftexp;
+		_Ty _Rho = _Fabs(_Left, &_Leftexp);	// get magnitude and scale factor
+
+		_Ty _Leftn = (_Ty)_Leftexp;
+		_CMPLX(_Ty) _Tmp(
+			_Rho == 0 ? -_CTR(_Ty)::_Infv(_Rho)	// log(0) == -INF
+			: _CTR(_Ty)::_Isinf(_Rho) ? _Rho	// log(INF) == INF
+			: _CTR(_Ty)::log(_Rho) + _Leftn * _Cl + _Leftn * _Cm,
+				_Theta);
+		return (_Tmp);
+		}
+#endif
+	}
+
+		// TEMPLATE FUNCTION pow
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) _Pow(const _Ty& _Left, const _Ty& _Right)
+	{	// return real ^ real
+	if (0 <= _Left)
+		return (_CTR(_Ty)::pow(_Left, _Right));
+	else
+		return (exp(_Right * log(_CMPLX(_Ty)(_Left))));
+	}
+
+#if defined(__ghs) && !_HAS_CPP11 // PJP-N04 (copied this from V4.02)
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) pow(const _CMPLX(_Ty)& _Left, int _Right)
+	{	// return complex ^ integer
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// We can't replicate this functionality if we cast _Right to a
+	// _CMPLX(_Ty), because that can lose some low bits. So leave this one
+	// implemented in C++, rather than calling off to the C function.
+#endif
+	_CMPLX(_Ty) _Tmp = _Left;
+	unsigned int _Count = _Right;
+
+	if (_Right < 0)
+		_Count = 0 - _Count;	// safe negation as unsigned
+
+	for (_CMPLX(_Ty) _Zv = _CMPLX(_Ty)(1); ; _Tmp *= _Tmp)
+		{	// fold in _Left ^ (2 ^ _Count) as needed
+		if ((_Count & 1) != 0)
+			_Zv *= _Tmp;
+		if ((_Count >>= 1) == 0)
+			return (_Right < 0 ? _CMPLX(_Ty)(1) / _Zv : _Zv);
+		}
+	}
+#endif /* __ghs && !_HAS_CPP11 */
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) pow(const _CMPLX(_Ty)& _Left, const _Ty& _Right)
+	{	// return complex ^ real
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	_CMPLX(_Ty) _RightCmplx(_Right, _Ty(0));
+	return pow(_Left, _RightCmplx);
+#else
+	if (imag(_Left) == 0)
+		return (_Pow(real(_Left), _Right));
+	else
+		return (exp(_Right * log(_Left)));
+#endif
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) pow(const _Ty& _Left, const _CMPLX(_Ty)& _Right)
+	{	// return real ^ complex
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	_CMPLX(_Ty) _LeftCmplx(_Left, _Ty(0));
+	return pow(_LeftCmplx, _Right);
+#else
+	if (imag(_Right) == 0)
+		return (_Pow(_Left, real(_Right)));
+	else if (0 < _Left)
+		return (exp(_Right * _CTR(_Ty)::log(_Left)));
+	else
+		return (exp(_Right * log(_CMPLX(_Ty)(_Left))));
+#endif
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) pow(const _CMPLX(_Ty)& _Left,
+		const _CMPLX(_Ty)& _Right)
+	{	// return complex ^ complex
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// To allow as much inlining as possible, implement this function in C++
+	// rather than calling the (out-of-line) C function.
+	return exp(_Right * log(_Left));
+#else
+	if (imag(_Left) == 0)
+		return (pow(real(_Left), _Right));
+	else
+		return (exp(_Right * log(_Left)));
+#endif
+	}
+
+		// TEMPLATE FUNCTION sinh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       csinhf(_Complex_float      );
+extern "C" _Complex_double      csinh (_Complex_double     );
+extern "C" _Complex_long_double csinhl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) sinh(const _CMPLX(_Ty)& _Left)
+	{	// return sinh(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<csinhf, csinh, csinhl>(_Left);
+#endif
+	return (_CMPLX(_Ty)(
+		_CTR(_Ty)::_Sinh(real(_Left), _CTR(_Ty)::cos(imag(_Left))),
+		_CTR(_Ty)::_Cosh(real(_Left), _CTR(_Ty)::sin(imag(_Left)))));
+	}
+
+		// TEMPLATE FUNCTION sqrt
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       csqrtf(_Complex_float      );
+extern "C" _Complex_double      csqrt (_Complex_double     );
+extern "C" _Complex_long_double csqrtl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) sqrt(const _CMPLX(_Ty)& _Left)
+	{	// return sqrt(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<csqrtf, csqrt, csqrtl>(_Left);
+#endif
+	int _Leftexp;
+	_Ty _Rho = _Fabs(_Left, &_Leftexp);	// get magnitude and scale factor
+
+	if (_Leftexp == 0)
+		return (_CMPLX(_Ty)(_Rho, _Rho));	// argument is zero, INF, or NaN
+	else
+		{	// compute in safest quadrant
+		_Ty _Realmag = _CTR(_Ty)::ldexp(real(_Left) < 0
+			? - real(_Left) : real(_Left), -_Leftexp);
+		_Rho = _CTR(_Ty)::ldexp(_CTR(_Ty)::sqrt(
+			2 * (_Realmag + _Rho)), _Leftexp / 2 - 1);
+
+		if (0 <= real(_Left))
+			return (_CMPLX(_Ty)(_Rho, imag(_Left) / (2 * _Rho)));
+#if defined(__ghs)
+		else if (imag(_Left) < 0 ||
+                         (imag(_Left) == 0.0 && signbit(imag(_Left))))
+#else
+		else if (imag(_Left) < 0)
+#endif /* defined(__ghs) */
+			return (_CMPLX(_Ty)(-imag(_Left) / (2 * _Rho), -_Rho));
+		else
+			return (_CMPLX(_Ty)(imag(_Left) / (2 * _Rho), _Rho));
+		}
+	}
+
+		// TEMPLATE FUNCTION tanh
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       ctanhf(_Complex_float      );
+extern "C" _Complex_double      ctanh (_Complex_double     );
+extern "C" _Complex_long_double ctanhl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) tanh(const _CMPLX(_Ty)& _Left)
+	{	// return tanh(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<ctanhf, ctanh, ctanhl>(_Left);
+#endif
+	_Ty _Tv = _CTR(_Ty)::tan(imag(_Left));
+	_Ty _Sv = _CTR(_Ty)::_Sinh(real(_Left), (_Ty)(1));
+	_Ty _Bv = _Sv *((_Ty)(1) + _Tv * _Tv);
+	_Ty _Dv = (_Ty)(1) + _Bv * _Sv;
+
+	if (_CTR(_Ty)::_Isinf(_Dv))
+		return (_CMPLX(_Ty)(_Sv < (_Ty)0 ? (_Ty)(-1) : (_Ty)(1),
+			_Tv * (_Ty)(0)));
+	else
+		return (_CMPLX(_Ty)((_CTR(_Ty)::sqrt((_Ty)(1) + _Sv * _Sv))
+			* _Bv / _Dv, _Tv / _Dv));
+	}
+
+		// TEMPLATE FUNCTION arg
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" float       cargf(_Complex_float      );
+extern "C" double      carg (_Complex_double     );
+extern "C" long double cargl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_Ty arg(const _CMPLX(_Ty)& _Left)
+	{	// return phase angle of complex as real
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// The special cases for this function are the same as those for atan2.
+	// No need to go through the C complex library and add an extra level of
+	// indirection; just call atan2 directly.
+#endif
+	return (_CTR(_Ty)::atan2(imag(_Left), real(_Left)));
+	}
+
+		// TEMPLATE FUNCTION conj
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) conj(const _CMPLX(_Ty)& _Left)
+	{	// return complex conjugate
+#if defined(__ghs)
+	// Don't wrap the C version of conj. The function is trivial and there are
+	// no special cases to worry about, so it's not worth the overhead.
+#endif
+	return (_CMPLX(_Ty)(real(_Left), -imag(_Left)));
+	}
+
+		// TEMPLATE FUNCTION proj
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) proj(const _CMPLX(_Ty)& _Left)
+	{	// return complex projection
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// This function doesn't have enough special cases to be worth a call to
+	// the C complex library. The only tricky part is the sign of the imaginary
+	// component.
+#endif
+	return (_CTR(_Ty)::_Isinf(real(_Left)) || _CTR(_Ty)::_Isinf(imag(_Left))
+		? _CMPLX(_Ty)(_CTR(_Ty)::_Infv(real(_Left)),
+			signbit(imag(_Left)) ? -(_Ty)0 : (_Ty)0)
+		: _Left);
+	}
+
+		// TEMPLATE FUNCTION cos
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       ccosf(_Complex_float      );
+extern "C" _Complex_double      ccos (_Complex_double     );
+extern "C" _Complex_long_double ccosl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) cos(const _CMPLX(_Ty)& _Left)
+	{	// return cos(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<ccosf, ccos, ccosl>(_Left);
+#endif
+	return (_CMPLX(_Ty)(
+		_CTR(_Ty)::_Cosh(imag(_Left), _CTR(_Ty)::cos(real(_Left))),
+		-_CTR(_Ty)::_Sinh(imag(_Left),
+			_CTR(_Ty)::sin(real(_Left)))));
+	}
+
+		// TEMPLATE FUNCTION log10
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) log10(const _CMPLX(_Ty)& _Left)
+	{	// return log10(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	// No such function in C99; implement it here.
+#endif
+	return (log(_Left) * (_Ty)0.43429448190325182765112891891660508L);
+	}
+
+		// TEMPLATE FUNCTION norm
+_TMPLT(_Ty) inline
+	_Ty norm(const _CMPLX(_Ty)& _Left)
+	{	// return squared magnitude
+#if defined(__ghs)
+	if (_CTR(_Ty)::_Isinf(real(_Left)) || _CTR(_Ty)::_Isinf(imag(_Left)))
+		return _CTR(_Ty)::_Infv(_Ty());
+#endif
+	return (real(_Left) * real(_Left) + imag(_Left) * imag(_Left));
+	}
+
+		// TEMPLATE FUNCTION polar
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) polar(const _Ty& _Rho, const _Ty& _Theta)
+	{	// return _Rho * exp(i * _Theta) as complex
+#if defined(__ghs)
+	if (_CTR(_Ty)::_Isinf(_Rho)) {
+		// If _Rho is infinite, then handle the special cases in a manner
+		// consistent with what exp does when the real part of the input is
+		// infinite.
+		static const _Ty _Pi = (_Ty)3.1415926535897932384626433832795029L;
+		// Adjust the angle to account for negative _Rho.
+		_CMPLX(_Ty) _Exponent(_CTR(_Ty)::_Infv(_Rho),
+		                      _Theta + (signbit(_Rho) ? _Pi : _Ty(0)));
+		return (_STD exp(_Exponent));
+	} else {
+		_CMPLX(_Ty) _Exponent(_Ty(0), _Theta);
+		return _Rho * (_STD exp(_Exponent));
+	}
+#else
+	return (_CMPLX(_Ty)(_Rho * _CTR(_Ty)::cos(_Theta),
+		_Rho * _CTR(_Ty)::sin(_Theta)));
+#endif
+	}
+
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) polar(const _Ty& _Rho)
+	{	// return _Rho * exp(i * 0) as complex
+	return (_CMPLX(_Ty)(_Rho, (_Ty)0));
+	}
+
+		// TEMPLATE FUNCTION sin
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       csinf(_Complex_float      );
+extern "C" _Complex_double      csin (_Complex_double     );
+extern "C" _Complex_long_double csinl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) sin(const _CMPLX(_Ty)& _Left)
+	{	// return sin(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<csinf, csin, csinl>(_Left);
+#endif
+	return (_CMPLX(_Ty)(
+		_CTR(_Ty)::_Cosh(imag(_Left), _CTR(_Ty)::sin(real(_Left))),
+		_CTR(_Ty)::_Sinh(imag(_Left), _CTR(_Ty)::cos(real(_Left)))));
+	}
+
+		// TEMPLATE FUNCTION tan
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+extern "C" _Complex_float       ctanf(_Complex_float      );
+extern "C" _Complex_double      ctan (_Complex_double     );
+extern "C" _Complex_long_double ctanl(_Complex_long_double);
+#endif
+_TMPLT(_Ty) inline
+	_CMPLX(_Ty) tan(const _CMPLX(_Ty)& _Left)
+	{	// return tan(complex)
+#if defined(__ghs) && !defined(__GHS_NO_C99_COMPLEX_LIBS)
+	if (_IsPossibleSpecialCase(real(_Left), imag(_Left)))
+		return _Wrapper_c_c<ctanf, ctan, ctanl>(_Left);
+#endif
+	_CMPLX(_Ty) _Zv(tanh(_CMPLX(_Ty)(-imag(_Left), real(_Left))));
+	return (_CMPLX(_Ty)(imag(_Zv), -real(_Zv)));
+	}
+
+ #if _HAS_CPP11
+		// ADDITIONAL OVERLOADS
+#define _GENERIC_MATHC0X(FUN, VAL) \
+template<class _Ty> inline \
+	_CONST_FUN1 enable_if_t<is_arithmetic<_Ty>::value, \
+		typename _Promote_to_float<_Ty>::type> \
+	FUN(_Ty) \
+	{ \
+	typedef typename _Promote_to_float<_Ty>::type type; \
+	return ((type)VAL); \
+	}
+
+#define _GENERIC_MATHC1X(FUN, VAL) \
+template<class _Ty> inline \
+	_CONST_FUN1 enable_if_t<is_arithmetic<_Ty>::value, \
+		typename _Promote_to_float<_Ty>::type> \
+	FUN(_Ty _Left) \
+	{ \
+	typedef typename _Promote_to_float<_Ty>::type type; \
+	return ((type)VAL); \
+	}
+
+#if defined(__ghs__)
+#define _GENERIC_MATHC1X_CMPLX_RETURN(FUN, VAL) \
+template<class _Ty> inline \
+	_CONST_FUN1 typename enable_if<is_arithmetic<_Ty>::value, \
+		_CMPLX(typename _Promote_to_float<_Ty>::type)>::type \
+	FUN(_Ty _Left) \
+	{ \
+	typedef typename _Promote_to_float<_Ty>::type realtype; \
+	typedef _CMPLX(realtype) type; \
+	return ((type)(VAL)); \
+	}
+#endif
+
+_GENERIC_MATHC0X(imag, 0)
+_GENERIC_MATHC1X(real, _Left)
+
+#if defined(__ghs)
+template <class _Ty> inline
+	typename enable_if<is_arithmetic<_Ty>::value,
+		typename _Promote_to_float<_Ty>::type>::type
+	arg(_Ty _Val)
+	{
+	return _STD atan2(_STD imag(_Val), _STD real(_Val));
+	}
+#else
+_GENERIC_MATHC0X(arg, 0)
+#endif
+
+ #if defined(__GNUC__) && 0 < __GNUC__	/* compiler test */
+ #ifndef _CONJ_DEFINED
+  #define _CONJ_DEFINED	1	/* avoid collision between C and C++ */
+_GENERIC_MATHC1X(norm, (_Left * _Left))
+
+  #if defined(__ghs__)
+_GENERIC_MATHC1X_CMPLX_RETURN(conj, _Left)
+_GENERIC_MATHC1X_CMPLX_RETURN(proj, _CTR(realtype)::_Isinf(_Left)
+	? (_CTR(realtype)::_Infv(_Left)) : _Left)
+  #else
+_GENERIC_MATHC1X(conj, _Left)
+_GENERIC_MATHC1X(proj, _Left)
+  #endif
+
+ #else /* _CONJ_DEFINED */
+using _CSTD conj;
+using _CSTD norm;
+using _CSTD proj;
+ #endif /* _CONJ_DEFINED */
+
+ #else /* 0 < __GNUC__ */
+_GENERIC_MATHC1X(norm, (_Left * _Left))
+
+  #if defined(__ghs__)
+_GENERIC_MATHC1X_CMPLX_RETURN(conj, _Left)
+_GENERIC_MATHC1X_CMPLX_RETURN(proj, _CTR(realtype)::_Isinf(_Left)
+	? (_CTR(realtype)::_Infv(_Left)) : _Left)
+  #else
+_GENERIC_MATHC1X(conj, _Left)
+_GENERIC_MATHC1X(proj, _Left)
+  #endif
+ #endif /* 0 < __GNUC__ */
+
+		// TEMPLATE FUNCTION polar
+template<class _Ty1,
+	class _Ty2> inline
+	complex<typename _Common_float_type<_Ty1, _Ty2>::type>
+	polar(const _Ty1& _Left, const _Ty2& _Right)
+	{	// bring mixed types to a common type
+	typedef complex<typename _Common_float_type<_Ty1, _Ty2>::type> type;
+	return (_STD polar((type)_Left, (type)_Right));
+	}
+
+		// TEMPLATE FUNCTION pow
+template<class _Ty1,
+	class _Ty2> inline
+	complex<typename _Common_float_type<_Ty1, _Ty2>::type>
+	pow(const complex<_Ty1>& _Left, const complex<_Ty2>& _Right)
+	{	// bring mixed types to a common type
+	typedef complex<typename _Common_float_type<_Ty1, _Ty2>::type> type;
+	return (_STD pow(type(_Left), type(_Right)));
+	}
+
+template<class _Ty1,
+	class _Ty2> inline
+#if defined(__ghs)
+        typename enable_if<is_convertible<_Ty2, complex<typename _Common_float_type<_Ty1, _Ty2>::type> >::value,
+                           complex<typename _Common_float_type<_Ty1, _Ty2>::type> > ::type
+#else
+	complex<typename _Common_float_type<_Ty1, _Ty2>::type>
+#endif /* defined(__ghs) */
+	pow(const complex<_Ty1>& _Left, const _Ty2& _Right)
+	{	// bring mixed types to a common type
+	typedef complex<typename _Common_float_type<_Ty1, _Ty2>::type> type;
+	return (_STD pow(type(_Left), type(_Right)));
+	}
+
+template<class _Ty1,
+	class _Ty2> inline
+#if defined(__ghs)
+        typename enable_if<is_convertible<_Ty1, complex<typename _Common_float_type<_Ty1, _Ty2>::type> >::value,
+                  complex<typename _Common_float_type<_Ty1, _Ty2>::type> >::type
+#else
+	complex<typename _Common_float_type<_Ty1, _Ty2>::type>
+#endif /* defined(__ghs) */
+	pow(const _Ty1& _Left, const complex<_Ty2>& _Right)
+	{	// bring mixed types to a common type
+	typedef complex<typename _Common_float_type<_Ty1, _Ty2>::type> type;
+	return (_STD pow(type(_Left), type(_Right)));
+	}
+
+template<class _Ty1,
+	class _Ty2,
+	class = enable_if_t<is_integral<_Ty1>::value
+		&& is_integral<_Ty2>::value,
+		void> > inline
+	complex<_Ty1> pow(const complex<_Ty1>& _Left, _Ty2& _Right)
+	{	// raise Gaussian integer to an integer power
+	typedef complex<_Ty1> type;
+	type _Ans = type(1, 0);
+
+	if (_Right < 0)
+		_Ans = type(0, 0);	// ignore 1/type(0, 0) error
+	else if (0 < _Right)
+		{	// raise to a positive power
+		for (type _Factor = _Left; ; _Factor *= _Factor)
+			{	// fold in _Left^(2^N))
+			if ((_Right & 1) != 0)
+				_Ans *= _Factor;
+			if ((_Right >>= 1) == 0)
+				break;
+			}
+		}
+	return (_Ans);
+	}
+ #endif /* _HAS_CPP11 */
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

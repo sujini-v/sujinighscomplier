@@ -1,0 +1,126 @@
+// don't have the debug server intercept syscalls
+// target syscalls off
+
+target tr
+// disable IRQs and FIQs
+target rw CPSR 0xdf
+
+//
+// PBIU chip selects
+//
+
+// PB_FLASH
+target mw 0xffffe688 0x000003dd
+target mw 0xffffe68c 0xff800000
+
+// PB_UART1
+target mw 0xffffe690 0xfe8003dc
+target mw 0xffffe694 0xfffff000
+
+// PB_LSN
+target mw 0xffffe698 0xfe8503de
+target mw 0xffffe69c 0xfffff000
+
+// PB_MSN
+target mw 0xffffe6a0 0xfe8403de
+target mw 0xffffe6a4 0xfffff000
+
+// PB_ROTSW
+target mw 0xffffe6a8 0xfe8d03de
+target mw 0xffffe6ac 0xfffff000
+
+// PB_BATSTAT
+target mw 0xffffe6b0 0xfe8f03de
+target mw 0xffffe6b4 0xfffff000
+
+//
+// SDRAM configuration
+// 	for 128MB CL2 DDR SDRAM unbuffered, single bank
+//
+
+// Drive strengths
+
+target mw 0xffffe554 13
+target mw 0xffffe558 13
+target mw 0xffffe55c 34
+target mw 0xffffe560 32
+target mw 0xffffe564 48
+target mw 0xffffe568 48
+target mw 0xffffe56c 24
+target mw 0xffffe570 24
+target mw 0xffffe574 13
+target mw 0xffffe578 13
+target mw 0xffffe57c 24
+target mw 0xffffe580 24
+
+// SDCR
+target mw 0xffffe504 0x18
+
+// SDRAM Base, Bank0, Bank1 (see page 7-336)
+target mw 0xffffe508 0xa0000000
+target mw 0xffffe50c 0x14
+target mw 0xffffe510 0x14
+
+// Disable Refresh
+target mw 0xffffe550 0
+
+// Issue a NOP
+target mw 0xffffe500 5
+
+// Issue a precharge-all
+target mw 0xffffe500 4
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue an extended-mode-register-set
+target mw 0xffffe500 6
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue a mode-register-set for CL2
+target mw 0xffffe500 2
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue a precharge-all
+target mw 0xffffe500 4
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue an auto-refresh
+target mw 0xffffe500 7
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue an auto-refresh
+target mw 0xffffe500 7
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue a mode-register-set for CL2 (no DLL reset)
+target mw 0xffffe500 0
+
+// Sleep at least a little
+target mr 0xffffe500
+
+// Issue DDR normal operation
+target mw 0xffffe500 0xf
+
+// Re-enable refresh (15.6 us)
+target mw 0xffffe550 0xc00
+
+// Set DSDR
+target mw 0xffffe584 0x231
+
+// Set REDR
+target mw 0xffffe588 0x000
+
+
+// Set ECCR - single bit error correction
+target mw 0xffffe534 0x0

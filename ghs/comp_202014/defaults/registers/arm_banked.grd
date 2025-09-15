@@ -1,0 +1,284 @@
+# Converted with command: rdf2grd.pl -c -srs -sa arm_banked.rdf
+
+# ARM Banked Register Descriptions
+
+##############################################################################
+#
+# This file contains the fundamental description of ARM banked registers.
+#
+# Take care when modifying this file, especially if you are not familiar with
+# the register description file format.
+#
+##############################################################################
+
+# Bitfield definitions
+bitfield {
+    spsr_fiq_struct_bitfield {
+        "M" {
+	    loc="0..4";
+	    type="statusMode"
+	    desc = "Mode bits\n";
+	    desc += "\n";
+	    desc += "These five control bits enumerate the processor modes:\n";
+	    desc += "User -       Registers PC, R14-R0, and CPSR are accessible\n";
+	    desc += "FIQ -        Registers PC, R14_fiq-R8_fiq, R7-R0, CPSR, and SPSR_fiq are\n";
+	    desc += "             accessible\n";
+	    desc += "IRQ -        Registers PC, R14_irq-R13_irq, R12-R0, CPSR, and SPSR_irq are\n";
+	    desc += "             accessible\n";
+	    desc += "Supervisor - Registers PC, R14_svc-R13_svc, R12-R0, CPSR, and SPSR_svc are\n";
+	    desc += "             accessible\n";
+	    desc += "Abort -      Registers PC, R14_abt-R13_abt, R12-R0, CPSR, and SPSR_abt are\n";
+	    desc += "             accessible\n";
+	    desc += "Undefined -  Registers PC, R14_und-R13_und, R12-R0, CPSR, and SPSR_und are\n";
+	    desc += "             accessible\n";
+	    desc += "System -     Registers PC, R14-R0, and CPSR are accessible\n";
+	}
+        "T" {
+	    loc="5..5";
+	    type="thumbMode"
+	    desc = "Thumb mode\n";
+	    desc += "\n";
+	    desc += "The value of this bit should be zero on ARM 3 and non-Thumb ARM 4. This bit\n";
+	    desc += "controls the Thumb mode of the processor. If this bit is set on a non-Thumb\n";
+	    desc += "ARM 5 processor, the next instruction will generate an Undefined Instruction\n";
+	    desc += "exception.\n";
+	}
+        "F" {
+	    loc="6..6";
+	    type="FIQdisable"
+	    desc = "FIQ disable\n";
+	    desc += "\n";
+	    desc += "This bit disables FIQ interrupts.\n";
+	}
+        "I" {
+	    loc="7..7";
+	    type="IRQdisable"
+	    desc = "IRQ disable\n";
+	    desc += "\n";
+	    desc += "This bit disables IRQ interrupts.\n";
+	}
+%if (defined(V6_TARGET) || defined(V7_TARGET))
+        "A" {
+	    loc="8";
+	    type = "abortDisable";
+	    desc = "Imprecise abort bit\n";
+	    desc += "\n";
+	    desc += "This bit disables imprecise Data Aborts.\n";
+	}
+        "E" {
+	    loc="9";
+	    type = "eBit";
+	    desc = "Data endianess bit\n";
+	    desc += "\n";
+	    desc += "This bit controls load/store endianness.\n";
+	}
+%if (_TARGET == ARM_11MP)	
+	"DNM_RAZ10" { sn="DNM(RAZ)";
+		      loc = "10..15"; desc = "Do Not Modify (Read As Zero)" }
+%else
+	"IT2" {
+	    loc="10"
+	    desc = "IT-Mask[2]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";
+	}
+	"IT3" {
+	    loc="11"
+	    desc = "IT-Mask[3]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"IT COND" {
+	    loc="12..15";
+	    type = "itCond";
+	    desc = "IT-Condition\n";
+	    desc += "\n";
+	    desc += "Condition on which this instruction is executed,\n";
+	    desc += "based on its location in the current IT-block.\n";
+	}
+%endif
+        "GE0" {
+	    loc="16";
+	    desc = "Greater than or equal to\n";
+	    desc += "\n";
+	    desc += "Set by some of the SIMD instructions.\n";
+	}
+        "GE1" {
+	    loc="17";
+	    desc = "Greater than or equal to\n";
+	    desc += "\n";
+	    desc += "Set by some of the SIMD instructions.\n";
+	}
+        "GE2" {
+	    loc="18";
+	    desc = "Greater than or equal to\n";
+	    desc += "\n";
+	    desc += "Set by some of the SIMD instructions.\n";
+	}
+        "GE3" {
+	    loc="19";
+	    desc = "Greater than or equal to\n";
+	    desc += "\n";
+	    desc += "Set by some of the SIMD instructions.\n";
+	}
+%if (_TARGET == ARM_11MP)
+	"020" { sn="0"; loc = "20" }
+	"DNM_RAZ21" { sn="DNM(RAZ)";
+		      loc = "21..23"; desc = "Do Not Modify (Read As Zero)" }
+%endif
+        "J" {
+	    loc="24";
+	    type = "jBit";
+	    desc = "Java bit\n";
+	    desc += "\n";
+	    desc += "This bit set when the processor is in Java state.\n";
+	}
+%if (_TARGET == ARM_11MP)
+	"DNM_RAZ25" { sn="DNM(RAZ)";
+		      loc = "25..26"; desc = "Do Not Modify (Read As Zero)" }
+%else
+	"IT0" {
+	    loc="25"
+	    desc = "IT-Mask[0]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"IT1" {
+	    loc="26"
+	    desc = "IT-Mask[1]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+%endif
+%else
+	"unused" {
+	    loc="8..26"
+	}
+%endif
+	"Q" {
+	    loc="27..27"
+	    type="qBit"
+	    desc = "Q flag\n"
+	    desc += "\n";
+	    desc += "Indicates if overflow and/or saturation has occured in some of the enhanced DSP instructions\n"
+	}
+        "V" {
+	    loc="28..28";
+	    type="overflowBit"
+	    desc = "Overflow flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an overflow occurred.\n";
+	}
+        "C" {
+	    loc="29..29";
+	    type="carryBit"
+	    desc = "Carry flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation produced a carry.\n";
+	}
+        "Z" {
+	    loc="30..30";
+	    type="zeroBit"
+	    desc = "Zero flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation resulted in a zero.\n";
+	}
+        "N" {
+	    loc="31..31";
+	    type="negativeBit"
+	    desc = "Negative flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation produced a negative result.\n";
+	}
+    }
+}
+
+# Register definitions
+register {
+    r8_fiq {sn="R8_fiq"; address=49}
+    r9_fiq {sn="R9_fiq"; address=50}
+    r10_fiq {sn="R10_fiq"; address=51}
+    r11_fiq {sn="R11_fiq"; address=52}
+    r12_fiq {sn="R12_fiq"; address=53}
+    r13_fiq {sn="R13_fiq"; address=54}
+    r14_fiq {sn="R14_fiq"; address=55}
+    #spsr_fiq_struct register
+    spsr_fiq {sn="SPSR_fiq"; address=42; type="spsr_fiq_struct_bitfield"}
+    r13_svc {sn="R13_svc"; address=56}
+    r14_svc {sn="R14_svc"; address=57}
+    #spsr_svc_struct register
+    spsr_svc {sn="SPSR_svc"; address=43; type="spsr_fiq_struct_bitfield"}
+    r13_abt {sn="R13_abt"; address=58}
+    r14_abt {sn="R14_abt"; address=59}
+    #spsr_abt_struct register
+    spsr_abt {sn="SPSR_abt"; address=44; type="spsr_fiq_struct_bitfield"}
+    r13_irq {sn="R13_irq"; address=60}
+    r14_irq {sn="R14_irq"; address=61}
+    #spsr_irq_struct register
+    spsr_irq {sn="SPSR_irq"; address=45; type="spsr_fiq_struct_bitfield"}
+    r13_und {sn="R13_und"; address=62}
+    r14_und {sn="R14_und"; address=63}
+    #spsr_und_struct register
+    spsr_und {sn="SPSR_und"; address=46; type="spsr_fiq_struct_bitfield"}
+    r8_usr {sn="R8_usr"; address=168}
+    r9_usr {sn="R9_usr"; address=169}
+    r10_usr {sn="R10_usr"; address=170}
+    r11_usr {sn="R11_usr"; address=171}
+    r12_usr {sn="R12_usr"; address=172}
+    r13_usr {sn="R13_usr"; address=173}
+    r14_usr {sn="R14_usr"; address=174}
+}
+
+# Group definitions
+group {
+    fiq {
+        sn = "FIQ"
+        ln = "FIQ Registers"
+        top_level_index = 20
+        register += {"r8_fiq", "r9_fiq", "r10_fiq", "r11_fiq", "r12_fiq", "r13_fiq"}
+        register += {"r14_fiq", "spsr_fiq"}
+    }
+    svc {
+        sn = "SVC"
+        ln = "SVC Registers"
+        top_level_index = 30
+        register += {"r13_svc", "r14_svc", "spsr_svc"}
+    }
+    abt {
+        sn = "ABT"
+        ln = "ABT Registers"
+        top_level_index = 40
+        register += {"r13_abt", "r14_abt", "spsr_abt"}
+    }
+    irq {
+        sn = "IRQ"
+        ln = "IRQ Registers"
+        top_level_index = 50
+        register += {"r13_irq", "r14_irq", "spsr_irq"}
+    }
+    und {
+        sn = "UND"
+        ln = "UND Registers"
+        top_level_index = 60
+        register += {"r13_und", "r14_und", "spsr_und"}
+    }
+    usr {
+        sn = "USR"
+        ln = "USR Registers"
+        top_level_index = 15
+        register += {"r8_usr", "r9_usr", "r10_usr", "r11_usr", "r12_usr", "r13_usr"}
+        register += {"r14_usr"}
+    }
+}

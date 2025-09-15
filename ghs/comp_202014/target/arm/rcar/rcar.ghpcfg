@@ -1,0 +1,279 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "10 MHz", 
+          "etm_arch_version" : "none", 
+          "use_rtck" : "off", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "1.85", 
+          "target" : "csdap(a15*4 a7*4 etf*3 cstf*4 stm etr*2 tpiu*4 cti*5)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "verify_download" : "sparse", 
+          "rst_pulse" : "500 ms", 
+          "rst_settle" : "500 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "500 ms", 
+          "jrst_settle" : "500 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 0" : { 
+          "ignore_csyspwrupack" : "off"
+        }, 
+        "core 1" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800b0000", 
+          "cti_addr" : "0x800b8000", 
+          "endianness" : "little", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "ptm_addr" : "0x800bc000", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 2" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800b2000", 
+          "cti_addr" : "0x800b9000", 
+          "endianness" : "little", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "ptm_addr" : "0x800bd000", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 3" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800b4000", 
+          "cti_addr" : "0x800ba000", 
+          "endianness" : "little", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "ptm_addr" : "0x800be000", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 4" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800b6000", 
+          "cti_addr" : "0x800bb000", 
+          "endianness" : "little", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "ptm_addr" : "0x800bf000", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 5" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800f0000", 
+          "cti_addr" : "0x800f8000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x800fc000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 6" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800f2000", 
+          "cti_addr" : "0x800f9000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x800fd000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 7" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800f4000", 
+          "cti_addr" : "0x800fa000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x800fe000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 8" : { 
+          "apb_index" : "0x1", 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "cortex_addr" : "0x800f6000", 
+          "cti_addr" : "0x800fb000", 
+          "endianness" : "little", 
+          "etm_addr" : "0x800ff000", 
+          "memap_index" : "0x0", 
+          "memap_type" : "axi", 
+          "reset_detection" : "rcar", 
+          "tpiu_addr" : "0x800c3000", 
+          "tpiu_type" : "full", 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 9" : { 
+          "address" : "0x80001000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 10" : { 
+          "address" : "0x80081000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 11" : { 
+          "address" : "0x800c1000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 12" : { 
+          "address" : "0x80004000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 13" : { 
+          "address" : "0x8000b000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 14" : { 
+          "address" : "0x80084000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 15" : { 
+          "address" : "0x800c4000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 16" : { 
+          "address" : "0x80009000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 17" : { 
+          "address" : "0x80085000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 18" : { 
+          "address" : "0x800c5000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 19" : { 
+          "address" : "0x80003000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 20" : { 
+          "address" : "0x8000a000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 21" : { 
+          "address" : "0x80083000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 22" : { 
+          "address" : "0x800c3000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 23" : { 
+          "address" : "0x80002000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 24" : { 
+          "address" : "0x80008000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 25" : { 
+          "address" : "0x8000c000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 26" : { 
+          "address" : "0x80082000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 27" : { 
+          "address" : "0x800c2000", 
+          "ap_index" : "0x1"
+        }
+      }
+    },
+    {
+        "tserv_version_min" : [ 5, 2, 3 ],
+	"options" : {
+	    "core 0" : {
+		"coresight_timeout" : "50 ms"
+	    }
+	}
+    }
+  ]
+}
+

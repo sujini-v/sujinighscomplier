@@ -1,0 +1,5 @@
+o To use this board with the Green Hills Probe, it is recommended to use the
+  included probe configuration.  In gpadmin, choose "Load options from file"
+  from the "File" menu, and select the file probe.cfg.  Consult the Green Hills
+  Probe user's guide for more information.
+

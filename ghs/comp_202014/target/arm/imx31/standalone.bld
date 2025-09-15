@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/imx31/standalone
+	:defines=__ghs_board_is_imx31
+	:arm_cputype=arm11
+	:fputype=hard

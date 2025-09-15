@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/zc702/standalone
+        :defines=__ghs_board_is_zynq_zc702
+	:arm_cputype=cortexa9

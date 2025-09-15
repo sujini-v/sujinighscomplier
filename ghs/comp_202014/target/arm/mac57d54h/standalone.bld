@@ -1,0 +1,9 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/mac57d54h/standalone
+        :defines=__ghs_board_is_mac57d54h
+	:register_definition_file=arm_mac57d54h.grd
+        :arm_cputype=cortexa5
+	:fputype=hard

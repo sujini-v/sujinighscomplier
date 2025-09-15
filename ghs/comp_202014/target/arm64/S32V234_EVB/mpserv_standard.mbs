@@ -1,0 +1,347 @@
+define init_mmu() {
+    if ($PROGRAMMING_FLASH) {
+	return;
+    }
+    // Place a page table at 0x3e000000 which maps:
+    //   0x3e000000 1:1  32 KiB
+    //   0x3e800000 1:1   4 MiB
+    //   0x80000000 1:1 256 MiB
+    //   0x20000000 1:1  64 MiB
+    target t 1..4 rw pstate 0x000000cc
+    target t 1..4 rw sctlr_el3 0x00000000
+    target t 1..4 clop inval i * *
+    target t 1..4 clop inval d * *
+    target t 1,3  clop inval 2 * *
+    target t 1 mw 8 0x3e000000 0x0000000080000661
+    target t 1 mw 8 0x3e000008 0x0000000080200661
+    target t 1 mw 8 0x3e000010 0x0000000080400661
+    target t 1 mw 8 0x3e000018 0x0000000080600661
+    target t 1 mw 8 0x3e000020 0x0000000080800661
+    target t 1 mw 8 0x3e000028 0x0000000080a00661
+    target t 1 mw 8 0x3e000030 0x0000000080c00661
+    target t 1 mw 8 0x3e000038 0x0000000080e00661
+    target t 1 mw 8 0x3e000040 0x0000000081000661
+    target t 1 mw 8 0x3e000048 0x0000000081200661
+    target t 1 mw 8 0x3e000050 0x0000000081400661
+    target t 1 mw 8 0x3e000058 0x0000000081600661
+    target t 1 mw 8 0x3e000060 0x0000000081800661
+    target t 1 mw 8 0x3e000068 0x0000000081a00661
+    target t 1 mw 8 0x3e000070 0x0000000081c00661
+    target t 1 mw 8 0x3e000078 0x0000000081e00661
+    target t 1 mw 8 0x3e000080 0x0000000082000661
+    target t 1 mw 8 0x3e000088 0x0000000082200661
+    target t 1 mw 8 0x3e000090 0x0000000082400661
+    target t 1 mw 8 0x3e000098 0x0000000082600661
+    target t 1 mw 8 0x3e0000a0 0x0000000082800661
+    target t 1 mw 8 0x3e0000a8 0x0000000082a00661
+    target t 1 mw 8 0x3e0000b0 0x0000000082c00661
+    target t 1 mw 8 0x3e0000b8 0x0000000082e00661
+    target t 1 mw 8 0x3e0000c0 0x0000000083000661
+    target t 1 mw 8 0x3e0000c8 0x0000000083200661
+    target t 1 mw 8 0x3e0000d0 0x0000000083400661
+    target t 1 mw 8 0x3e0000d8 0x0000000083600661
+    target t 1 mw 8 0x3e0000e0 0x0000000083800661
+    target t 1 mw 8 0x3e0000e8 0x0000000083a00661
+    target t 1 mw 8 0x3e0000f0 0x0000000083c00661
+    target t 1 mw 8 0x3e0000f8 0x0000000083e00661
+    target t 1 mw 8 0x3e000100 0x0000000084000661
+    target t 1 mw 8 0x3e000108 0x0000000084200661
+    target t 1 mw 8 0x3e000110 0x0000000084400661
+    target t 1 mw 8 0x3e000118 0x0000000084600661
+    target t 1 mw 8 0x3e000120 0x0000000084800661
+    target t 1 mw 8 0x3e000128 0x0000000084a00661
+    target t 1 mw 8 0x3e000130 0x0000000084c00661
+    target t 1 mw 8 0x3e000138 0x0000000084e00661
+    target t 1 mw 8 0x3e000140 0x0000000085000661
+    target t 1 mw 8 0x3e000148 0x0000000085200661
+    target t 1 mw 8 0x3e000150 0x0000000085400661
+    target t 1 mw 8 0x3e000158 0x0000000085600661
+    target t 1 mw 8 0x3e000160 0x0000000085800661
+    target t 1 mw 8 0x3e000168 0x0000000085a00661
+    target t 1 mw 8 0x3e000170 0x0000000085c00661
+    target t 1 mw 8 0x3e000178 0x0000000085e00661
+    target t 1 mw 8 0x3e000180 0x0000000086000661
+    target t 1 mw 8 0x3e000188 0x0000000086200661
+    target t 1 mw 8 0x3e000190 0x0000000086400661
+    target t 1 mw 8 0x3e000198 0x0000000086600661
+    target t 1 mw 8 0x3e0001a0 0x0000000086800661
+    target t 1 mw 8 0x3e0001a8 0x0000000086a00661
+    target t 1 mw 8 0x3e0001b0 0x0000000086c00661
+    target t 1 mw 8 0x3e0001b8 0x0000000086e00661
+    target t 1 mw 8 0x3e0001c0 0x0000000087000661
+    target t 1 mw 8 0x3e0001c8 0x0000000087200661
+    target t 1 mw 8 0x3e0001d0 0x0000000087400661
+    target t 1 mw 8 0x3e0001d8 0x0000000087600661
+    target t 1 mw 8 0x3e0001e0 0x0000000087800661
+    target t 1 mw 8 0x3e0001e8 0x0000000087a00661
+    target t 1 mw 8 0x3e0001f0 0x0000000087c00661
+    target t 1 mw 8 0x3e0001f8 0x0000000087e00661
+    target t 1 mw 8 0x3e000200 0x0000000088000661
+    target t 1 mw 8 0x3e000208 0x0000000088200661
+    target t 1 mw 8 0x3e000210 0x0000000088400661
+    target t 1 mw 8 0x3e000218 0x0000000088600661
+    target t 1 mw 8 0x3e000220 0x0000000088800661
+    target t 1 mw 8 0x3e000228 0x0000000088a00661
+    target t 1 mw 8 0x3e000230 0x0000000088c00661
+    target t 1 mw 8 0x3e000238 0x0000000088e00661
+    target t 1 mw 8 0x3e000240 0x0000000089000661
+    target t 1 mw 8 0x3e000248 0x0000000089200661
+    target t 1 mw 8 0x3e000250 0x0000000089400661
+    target t 1 mw 8 0x3e000258 0x0000000089600661
+    target t 1 mw 8 0x3e000260 0x0000000089800661
+    target t 1 mw 8 0x3e000268 0x0000000089a00661
+    target t 1 mw 8 0x3e000270 0x0000000089c00661
+    target t 1 mw 8 0x3e000278 0x0000000089e00661
+    target t 1 mw 8 0x3e000280 0x000000008a000661
+    target t 1 mw 8 0x3e000288 0x000000008a200661
+    target t 1 mw 8 0x3e000290 0x000000008a400661
+    target t 1 mw 8 0x3e000298 0x000000008a600661
+    target t 1 mw 8 0x3e0002a0 0x000000008a800661
+    target t 1 mw 8 0x3e0002a8 0x000000008aa00661
+    target t 1 mw 8 0x3e0002b0 0x000000008ac00661
+    target t 1 mw 8 0x3e0002b8 0x000000008ae00661
+    target t 1 mw 8 0x3e0002c0 0x000000008b000661
+    target t 1 mw 8 0x3e0002c8 0x000000008b200661
+    target t 1 mw 8 0x3e0002d0 0x000000008b400661
+    target t 1 mw 8 0x3e0002d8 0x000000008b600661
+    target t 1 mw 8 0x3e0002e0 0x000000008b800661
+    target t 1 mw 8 0x3e0002e8 0x000000008ba00661
+    target t 1 mw 8 0x3e0002f0 0x000000008bc00661
+    target t 1 mw 8 0x3e0002f8 0x000000008be00661
+    target t 1 mw 8 0x3e000300 0x000000008c000661
+    target t 1 mw 8 0x3e000308 0x000000008c200661
+    target t 1 mw 8 0x3e000310 0x000000008c400661
+    target t 1 mw 8 0x3e000318 0x000000008c600661
+    target t 1 mw 8 0x3e000320 0x000000008c800661
+    target t 1 mw 8 0x3e000328 0x000000008ca00661
+    target t 1 mw 8 0x3e000330 0x000000008cc00661
+    target t 1 mw 8 0x3e000338 0x000000008ce00661
+    target t 1 mw 8 0x3e000340 0x000000008d000661
+    target t 1 mw 8 0x3e000348 0x000000008d200661
+    target t 1 mw 8 0x3e000350 0x000000008d400661
+    target t 1 mw 8 0x3e000358 0x000000008d600661
+    target t 1 mw 8 0x3e000360 0x000000008d800661
+    target t 1 mw 8 0x3e000368 0x000000008da00661
+    target t 1 mw 8 0x3e000370 0x000000008dc00661
+    target t 1 mw 8 0x3e000378 0x000000008de00661
+    target t 1 mw 8 0x3e000380 0x000000008e000661
+    target t 1 mw 8 0x3e000388 0x000000008e200661
+    target t 1 mw 8 0x3e000390 0x000000008e400661
+    target t 1 mw 8 0x3e000398 0x000000008e600661
+    target t 1 mw 8 0x3e0003a0 0x000000008e800661
+    target t 1 mw 8 0x3e0003a8 0x000000008ea00661
+    target t 1 mw 8 0x3e0003b0 0x000000008ec00661
+    target t 1 mw 8 0x3e0003b8 0x000000008ee00661
+    target t 1 mw 8 0x3e0003c0 0x000000008f000661
+    target t 1 mw 8 0x3e0003c8 0x000000008f200661
+    target t 1 mw 8 0x3e0003d0 0x000000008f400661
+    target t 1 mw 8 0x3e0003d8 0x000000008f600661
+    target t 1 mw 8 0x3e0003e0 0x000000008f800661
+    target t 1 mw 8 0x3e0003e8 0x000000008fa00661
+    target t 1 mw 8 0x3e0003f0 0x000000008fc00661
+    target t 1 mw 8 0x3e0003f8 0x000000008fe00661
+    target t 1 mf 0x3e000400 0x1400 0
+    target t 1 mw 8 0x3e001800 0x00000000200006e1
+    target t 1 mw 8 0x3e001808 0x00000000202006e1
+    target t 1 mw 8 0x3e001810 0x00000000204006e1
+    target t 1 mw 8 0x3e001818 0x00000000206006e1
+    target t 1 mw 8 0x3e001820 0x00000000208006e1
+    target t 1 mw 8 0x3e001828 0x0000000020a006e1
+    target t 1 mw 8 0x3e001830 0x0000000020c006e1
+    target t 1 mw 8 0x3e001838 0x0000000020e006e1
+    target t 1 mw 8 0x3e001840 0x00000000210006e1
+    target t 1 mw 8 0x3e001848 0x00000000212006e1
+    target t 1 mw 8 0x3e001850 0x00000000214006e1
+    target t 1 mw 8 0x3e001858 0x00000000216006e1
+    target t 1 mw 8 0x3e001860 0x00000000218006e1
+    target t 1 mw 8 0x3e001868 0x0000000021a006e1
+    target t 1 mw 8 0x3e001870 0x0000000021c006e1
+    target t 1 mw 8 0x3e001878 0x0000000021e006e1
+    target t 1 mw 8 0x3e001880 0x00000000220006e1
+    target t 1 mw 8 0x3e001888 0x00000000222006e1
+    target t 1 mw 8 0x3e001890 0x00000000224006e1
+    target t 1 mw 8 0x3e001898 0x00000000226006e1
+    target t 1 mw 8 0x3e0018a0 0x00000000228006e1
+    target t 1 mw 8 0x3e0018a8 0x0000000022a006e1
+    target t 1 mw 8 0x3e0018b0 0x0000000022c006e1
+    target t 1 mw 8 0x3e0018b8 0x0000000022e006e1
+    target t 1 mw 8 0x3e0018c0 0x00000000230006e1
+    target t 1 mw 8 0x3e0018c8 0x00000000232006e1
+    target t 1 mw 8 0x3e0018d0 0x00000000234006e1
+    target t 1 mw 8 0x3e0018d8 0x00000000236006e1
+    target t 1 mw 8 0x3e0018e0 0x00000000238006e1
+    target t 1 mw 8 0x3e0018e8 0x0000000023a006e1
+    target t 1 mw 8 0x3e0018f0 0x0000000023c006e1
+    target t 1 mw 8 0x3e0018f8 0x0000000023e006e1
+    target t 1 mw 8 0x3e001900 0x00000000240006e1
+    target t 1 mw 8 0x3e001908 0x00000000242006e1
+    target t 1 mw 8 0x3e001910 0x00000000244006e1
+    target t 1 mw 8 0x3e001918 0x00000000246006e1
+    target t 1 mw 8 0x3e001920 0x00000000248006e1
+    target t 1 mw 8 0x3e001928 0x0000000024a006e1
+    target t 1 mw 8 0x3e001930 0x0000000024c006e1
+    target t 1 mw 8 0x3e001938 0x0000000024e006e1
+    target t 1 mw 8 0x3e001940 0x00000000250006e1
+    target t 1 mw 8 0x3e001948 0x00000000252006e1
+    target t 1 mw 8 0x3e001950 0x00000000254006e1
+    target t 1 mw 8 0x3e001958 0x00000000256006e1
+    target t 1 mw 8 0x3e001960 0x00000000258006e1
+    target t 1 mw 8 0x3e001968 0x0000000025a006e1
+    target t 1 mw 8 0x3e001970 0x0000000025c006e1
+    target t 1 mw 8 0x3e001978 0x0000000025e006e1
+    target t 1 mw 8 0x3e001980 0x00000000260006e1
+    target t 1 mw 8 0x3e001988 0x00000000262006e1
+    target t 1 mw 8 0x3e001990 0x00000000264006e1
+    target t 1 mw 8 0x3e001998 0x00000000266006e1
+    target t 1 mw 8 0x3e0019a0 0x00000000268006e1
+    target t 1 mw 8 0x3e0019a8 0x0000000026a006e1
+    target t 1 mw 8 0x3e0019b0 0x0000000026c006e1
+    target t 1 mw 8 0x3e0019b8 0x0000000026e006e1
+    target t 1 mw 8 0x3e0019c0 0x00000000270006e1
+    target t 1 mw 8 0x3e0019c8 0x00000000272006e1
+    target t 1 mw 8 0x3e0019d0 0x00000000274006e1
+    target t 1 mw 8 0x3e0019d8 0x00000000276006e1
+    target t 1 mw 8 0x3e0019e0 0x00000000278006e1
+    target t 1 mw 8 0x3e0019e8 0x0000000027a006e1
+    target t 1 mw 8 0x3e0019f0 0x0000000027c006e1
+    target t 1 mw 8 0x3e0019f8 0x0000000027e006e1
+    target t 1 mw 8 0x3e001a00 0x00000000280006e1
+    target t 1 mw 8 0x3e001a08 0x00000000282006e1
+    target t 1 mw 8 0x3e001a10 0x00000000284006e1
+    target t 1 mw 8 0x3e001a18 0x00000000286006e1
+    target t 1 mw 8 0x3e001a20 0x00000000288006e1
+    target t 1 mw 8 0x3e001a28 0x0000000028a006e1
+    target t 1 mw 8 0x3e001a30 0x0000000028c006e1
+    target t 1 mw 8 0x3e001a38 0x0000000028e006e1
+    target t 1 mw 8 0x3e001a40 0x00000000290006e1
+    target t 1 mw 8 0x3e001a48 0x00000000292006e1
+    target t 1 mw 8 0x3e001a50 0x00000000294006e1
+    target t 1 mw 8 0x3e001a58 0x00000000296006e1
+    target t 1 mw 8 0x3e001a60 0x00000000298006e1
+    target t 1 mw 8 0x3e001a68 0x0000000029a006e1
+    target t 1 mw 8 0x3e001a70 0x0000000029c006e1
+    target t 1 mw 8 0x3e001a78 0x0000000029e006e1
+    target t 1 mw 8 0x3e001a80 0x000000002a0006e1
+    target t 1 mw 8 0x3e001a88 0x000000002a2006e1
+    target t 1 mw 8 0x3e001a90 0x000000002a4006e1
+    target t 1 mw 8 0x3e001a98 0x000000002a6006e1
+    target t 1 mw 8 0x3e001aa0 0x000000002a8006e1
+    target t 1 mw 8 0x3e001aa8 0x000000002aa006e1
+    target t 1 mw 8 0x3e001ab0 0x000000002ac006e1
+    target t 1 mw 8 0x3e001ab8 0x000000002ae006e1
+    target t 1 mw 8 0x3e001ac0 0x000000002b0006e1
+    target t 1 mw 8 0x3e001ac8 0x000000002b2006e1
+    target t 1 mw 8 0x3e001ad0 0x000000002b4006e1
+    target t 1 mw 8 0x3e001ad8 0x000000002b6006e1
+    target t 1 mw 8 0x3e001ae0 0x000000002b8006e1
+    target t 1 mw 8 0x3e001ae8 0x000000002ba006e1
+    target t 1 mw 8 0x3e001af0 0x000000002bc006e1
+    target t 1 mw 8 0x3e001af8 0x000000002be006e1
+    target t 1 mw 8 0x3e001b00 0x000000002c0006e1
+    target t 1 mw 8 0x3e001b08 0x000000002c2006e1
+    target t 1 mw 8 0x3e001b10 0x000000002c4006e1
+    target t 1 mw 8 0x3e001b18 0x000000002c6006e1
+    target t 1 mw 8 0x3e001b20 0x000000002c8006e1
+    target t 1 mw 8 0x3e001b28 0x000000002ca006e1
+    target t 1 mw 8 0x3e001b30 0x000000002cc006e1
+    target t 1 mw 8 0x3e001b38 0x000000002ce006e1
+    target t 1 mw 8 0x3e001b40 0x000000002d0006e1
+    target t 1 mw 8 0x3e001b48 0x000000002d2006e1
+    target t 1 mw 8 0x3e001b50 0x000000002d4006e1
+    target t 1 mw 8 0x3e001b58 0x000000002d6006e1
+    target t 1 mw 8 0x3e001b60 0x000000002d8006e1
+    target t 1 mw 8 0x3e001b68 0x000000002da006e1
+    target t 1 mw 8 0x3e001b70 0x000000002dc006e1
+    target t 1 mw 8 0x3e001b78 0x000000002de006e1
+    target t 1 mw 8 0x3e001b80 0x000000002e0006e1
+    target t 1 mw 8 0x3e001b88 0x000000002e2006e1
+    target t 1 mw 8 0x3e001b90 0x000000002e4006e1
+    target t 1 mw 8 0x3e001b98 0x000000002e6006e1
+    target t 1 mw 8 0x3e001ba0 0x000000002e8006e1
+    target t 1 mw 8 0x3e001ba8 0x000000002ea006e1
+    target t 1 mw 8 0x3e001bb0 0x000000002ec006e1
+    target t 1 mw 8 0x3e001bb8 0x000000002ee006e1
+    target t 1 mw 8 0x3e001bc0 0x000000002f0006e1
+    target t 1 mw 8 0x3e001bc8 0x000000002f2006e1
+    target t 1 mw 8 0x3e001bd0 0x000000002f4006e1
+    target t 1 mw 8 0x3e001bd8 0x000000002f6006e1
+    target t 1 mw 8 0x3e001be0 0x000000002f8006e1
+    target t 1 mw 8 0x3e001be8 0x000000002fa006e1
+    target t 1 mw 8 0x3e001bf0 0x000000002fc006e1
+    target t 1 mw 8 0x3e001bf8 0x000000002fe006e1
+    target t 1 mf 0x3e001c00 0x380 0
+    target t 1 mw 8 0x3e001f80 0x000000003e002003
+    target t 1 mf 0x3e001f88 0x18 0
+    target t 1 mw 8 0x3e001fa0 0x000000003e800661
+    target t 1 mw 8 0x3e001fa8 0x000000003ea00661
+    target t 1 mf 0x3e001fb0 0x50 0
+    target t 1 mw 8 0x3e002000 0x000000003e000663
+    target t 1 mw 8 0x3e002008 0x000000003e001663
+    target t 1 mw 8 0x3e002010 0x000000003e002663
+    target t 1 mw 8 0x3e002018 0x000000003e003663
+    target t 1 mw 8 0x3e002020 0x000000003e004663
+    target t 1 mw 8 0x3e002028 0x000000003e005663
+    target t 1 mw 8 0x3e002030 0x000000003e006663
+    target t 1 mw 8 0x3e002038 0x000000003e007663
+    target t 1 mf 0x3e002040 0xfc0 0
+    target t 1 mw 8 0x3e004000 0x000000003e001003
+    target t 1 mw 8 0x3e004008 0x0000000000000000
+    target t 1 mw 8 0x3e004010 0x000000003e000003
+    target t 1 mw 8 0x3e004018 0x0000000000000000
+    target t 1..4 rw vbar_el1 0x3e003000
+    target t 1..4 rw vbar_el2 0x3e003000
+    target t 1..4 rw vbar_el3 0x3e003000
+    target t 1 mf 0x3e003000 0x1000 0x14000000
+    target t 1..4 rw ttbr0_el3 0x3e004000
+    target t 1..4 rw tcr_el3 0x00020020
+    target t 1..4 rw mair_el3 0x000000ff
+    target t 1..4 rw sctlr_el3 0x30c51835
+}
+
+target do
+target   tr
+target   tset checker off
+// clear dpacc errors
+target   t 0 rw dpacc_ctrl 0xf4z20
+target   t 0 rw dpacc_ctrl 0xfz20
+// Disable functional reset escalation
+target   t 5 mw 1 0x40048607 0x0
+// Perform a reset via MDM-AP
+target   t 0 rw 5_4 0x14  // functional reset + M4 debug request
+target   t 0 rw 5_4 0x04  //                    M4 debug request
+target   t 0 rw 5_4 0x00  // (clear)
+// Write the reset value to MC_CGM_0_AC0_SC (CM0 clock = FIRC).
+// This otherwise only gets reset at power-on-reset.
+target   t 0 mw 0x3_4003c800 0x0
+// Disable SWT_4
+target   t 5 mw 4 0x40086000 0xff00010a
+// restore the checker
+target   tset checker on
+target dowhile(0)
+target t 5 tc
+
+wait -time 3000
+target gh 1..4
+target t 1 rw pstate 0xcc
+target t 1 rw sctlr_el3 0
+target t 1..4 rw trcoslar 0
+target t 1..4 rr trcpdsr
+
+// Turn on Cortex-M4 core
+target t 1 mw 0x3e820000 0xe7fee7fe // Write a branch-to-self instruction for the M4 to get caught in
+target t 1 mw 2 0x4004a1c6 0xf8     // MC_ME_CCTL0: Power on the M4 in all run states
+target t 1 mw 0x4004a004 0x40005af0 // MC_ME_MCTL: change_mode(4)
+target t 1 mw 0x4004a004 0x4000a50f
+target t 1 mw 0x4004a1e0 0x3e820001 // MC_ME_CADDR0: Reset M4 at next mode change
+target t 1 mw 0x4004a004 0x40005af0 // MC_ME_MCTL: change_mode(4)
+target t 1 mw 0x4004a004 0x4000a50f
+target t 5 th
+
+// Turn on Cortex-M0 core and set it up
+target t 5 mw 0x7c021000 0x20000
+target t 6 th
+target t 6 rw epsr 0x01000000
+// Only 4-byte writes work to the M0's RAM for some reason
+target t 6 ma 0x20000000 0x20004fff rw 32
+
+init_mmu()

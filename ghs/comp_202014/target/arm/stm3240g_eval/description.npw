@@ -1,0 +1,6 @@
+display_name="STMicro STM3240G-EVAL"
+
+sub_tree {
+	"stm3240g_eval,psram".display_name="PSRAM, no trace"
+	"stm3240g_eval,trace".display_name="Trace, no PSRAM"
+}

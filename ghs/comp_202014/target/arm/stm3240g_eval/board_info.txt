@@ -1,0 +1,13 @@
+STM3240G-EVAL
+-------------
+
+The STM3240G-EVAL contains 2MiB of external PSRAM.  The PSRAM is connected to
+the FSMC bus, which shares IO pads with trace.  Therefore, only one may be used
+at once.
+
+	To use trace, connect JP1 and JP2 to short pins 1 and 2.  In this
+	configuration, the PSRAM and other peripherals on the FSMC bus will not
+	be usable.
+
+	To use PSRAM, connect JP1 and JP2 to short pins 2 and 3.  In this
+	configurations, trace will not be usable.

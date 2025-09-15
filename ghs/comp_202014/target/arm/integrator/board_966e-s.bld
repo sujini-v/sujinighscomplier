@@ -1,0 +1,5 @@
+#!build
+default:
+	options_file
+	:defines=__ghs_board_is_arm_integrator966
+	:arm_cputype=arm9e

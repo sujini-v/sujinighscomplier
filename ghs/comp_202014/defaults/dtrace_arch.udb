@@ -1,0 +1,25 @@
+PPC {
+	CpuMajor = 16
+	filename = "dtrace_ppc"
+}
+
+ARM {
+	CpuMajor = 24
+	filename = "dtrace_arm"
+}
+
+ARM64 {
+	CpuMajor = 50
+	filename = "dtrace_arm64"
+	MinIDEMajorVersion = 8
+	MinIDEMinorVersion = 0
+	MinIDEMicroVersion = 0
+}
+
+X64 {
+	CpuMajor = 4
+	filename = "dtrace_x64"
+	MinIDEMajorVersion = 8
+	MinIDEMinorVersion = 0
+	MinIDEMicroVersion = 0
+}

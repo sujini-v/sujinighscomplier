@@ -1,0 +1,5 @@
+#!build
+default:
+	nobuild
+	:processor=arm64
+	:buildrevision=c2000

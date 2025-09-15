@@ -1,0 +1,2 @@
+target tr -s
+target rw epsr 0x01000000

@@ -1,0 +1,44 @@
+rzspi_chips{
+  { rems_mid=0x01; rems_did=0x19
+    page_size=512; command_set="spansion"
+    cpu_name="Spansion S25FL512S"
+    geometry {
+      { count=256; size="256 KB" }
+    }
+  }
+  { rems_mid=0x01; rems_did=0x18; sector_arch=0x00; fam_id=0x80
+    page_size=512; command_set="spansion"
+    cpu_name="Spansion S25FL256S.1"
+    geometry {
+      { count=128; size="256 KB" }
+    }
+  }
+  { rems_mid=0x01; rems_did=0x18; sector_arch=0x01; fam_id=0x80
+    page_size=256; command_set="spansion"
+    cpu_name="Spansion S25FL256S.0"
+    geometry {
+      { count=512; size="64 KB" }
+    }
+  }
+  { rems_mid=0x01; rems_did=0x18
+    page_size=256; command_set="spansion"
+    cpu_name="Spansion S25FL256S"
+    geometry {
+      { count=128; size="256 KB" }
+    }
+  }
+  { rdid_mid=0x01; rdid_did=0x2018; sector_arch=0x01; fam_id=0x80
+    page_size=256; command_set="spansion"
+    cpu_name="Spansion S25FL128S.0"
+    geometry {
+      { count=256; size="64 KB" }
+    }
+  }
+  { rdid_mid=0x20; rdid_did=0xba17
+    page_size=256; command_set="micron"; addr_bytes=3
+    cpu_name="Micron N25Q064A"
+    geometry {
+      { count=128; size="64 KB" }
+    }
+  }
+}

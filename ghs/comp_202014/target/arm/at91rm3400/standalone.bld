@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/at91rm3400/standalone
+	:defines=__ghs_board_is_arm_at91rm3400
+	:arm_cputype=arm7tm
+	:register_definition_file=arm_at91rm3400.grd

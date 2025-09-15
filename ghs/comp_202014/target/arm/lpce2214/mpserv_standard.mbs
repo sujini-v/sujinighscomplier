@@ -1,0 +1,22 @@
+// MULTI Server Script
+
+target tr d
+
+target rw cpsr 0xd3
+/* PINSEL2 - Set bit 0x8 for enabling trace*/
+target mw 0xe002c014 0x0f00092c
+/* BCFG0 */
+target mw 0xffe00000 0x1000348f
+/* BCFG1 */
+target mw 0xffe00004 0x2000040f
+/* MEMMAP */
+target mw 1 0xe01fc040 0x02
+/* MAMCR */
+target mw 1 0xe01fc000 0x01
+/* MAMTIM */
+target mw 1 0xe01fc004 0x02
+/* Configure the PLL for 3x input clock */
+target mw 0xe01fc084 0x23
+target mw 0xe01fc080 0x3
+target mw 0xe01fc08c 0xaa
+target mw 0xe01fc08c 0x55

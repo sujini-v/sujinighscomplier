@@ -1,0 +1,13 @@
+display_name="ARM Integrator"
+
+sub_tree {
+    "integrator,7tdmi".display_name="CM/7TDMI processor"
+    "integrator,926ej-s".display_name="CM/926EJ-S processor"
+    "integrator,940t".display_name="CM/940T processor"
+    "integrator,946e-s".display_name="CM/946E-S processor"
+    "integrator,966e-s".display_name="CM/966E-S processor"
+    "integrator,1136jf-s".display_name="CM/1136JF-S processor"
+    "integrator,1156t2f-s".display_name="CT/1156T2F-s processor"
+    "integrator,1176jzf-s".display_name="CM/1176-JZF-s processor"
+    "integrator,CortexR4".display_name="CM/Cortex-R4 processor"
+}

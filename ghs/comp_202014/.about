@@ -1,0 +1,3 @@
+product = "Compiler"
+version = 0x7d1
+archs = { "ARM" }

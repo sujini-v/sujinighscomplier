@@ -1,0 +1,9 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/stm32/standalone
+        :defines=__ghs_board_is_arm_stm32
+	:register_definition_file=arm_stm32.grd
+        :arm_cputype=cortexm3
+	:malloc_version=smallblock

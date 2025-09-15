@@ -1,0 +1,26 @@
+# Converted with command: rdf2grd.pl -c -srs -sa arm_fpa10.rdf
+
+# ARM floating point registers
+
+# Register definitions
+register {
+    f0 {sn="F0"; access="fpu"; width=64; address=16}
+    f1 {sn="F1"; access="fpu"; width=64; address=19}
+    f2 {sn="F2"; access="fpu"; width=64; address=22}
+    f3 {sn="F3"; access="fpu"; width=64; address=25}
+    f4 {sn="F4"; access="fpu"; width=64; address=28}
+    f5 {sn="F5"; access="fpu"; width=64; address=31}
+    f6 {sn="F6"; access="fpu"; width=64; address=34}
+    f7 {sn="F7"; access="fpu"; width=64; address=37}
+}
+
+# Group definitions
+group {
+    fpu {
+        sn = "FPU"
+        ln = "Floating Point Registers"
+        top_level_index = 100
+        register += {"f0", "f1", "f2", "f3", "f4", "f5"}
+        register += {"f6", "f7"}
+    }
+}

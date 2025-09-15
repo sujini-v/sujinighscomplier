@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/adi80200evb/standalone
+        :defines=__ghs_board_is_arm_adi80200evb
+        :arm_cputype=xscale

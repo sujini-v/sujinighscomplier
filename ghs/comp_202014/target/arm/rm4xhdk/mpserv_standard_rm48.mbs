@@ -1,0 +1,47 @@
+//MBS_OPT="early"
+
+define trace_register_setup() {
+
+    // Enable clocks to the TPIU
+    target rw tpiu_extctl_out 1
+
+    // Trace clock source/enable
+    target mw 0xffa03404 0x1
+    target mw 0xffa04404 0x1
+
+    // Speed up trace clock
+    target mw 0xffffffd0 0x0
+
+    target trace_registers on
+}
+
+
+clearhooks
+
+addhook -after connect {
+    trace_register_setup()
+}
+
+addhook -before reset {
+    target trace_registers off
+}
+
+addhook -after reset {
+    trace_register_setup()
+}
+
+addhook -before download {
+    reset
+    eval $cpsr = 0x1d3
+    
+    
+    if ($PROGRAMMING_FLASH) {
+	// Somewhat suspect...
+	eval $HCLK = 80
+    
+	//Setup EWAIT
+	target mw 0xfff87288 0x00000005
+	target mw 0xfff872b8 0x00040002 // 4 wait states
+	target mw 0xfff87288 0x00000002
+    }
+}

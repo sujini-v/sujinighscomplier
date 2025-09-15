@@ -1,0 +1,5 @@
+{
+	name="-cpu=cortexr"
+	enumLabel="ARM Cortex-R"
+	hidden=true
+}

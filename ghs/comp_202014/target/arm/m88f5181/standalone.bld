@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/m88f5181/standalone
+	:defines=__ghs_board_is_feroceon_5181
+	:arm_cputype=feroceon

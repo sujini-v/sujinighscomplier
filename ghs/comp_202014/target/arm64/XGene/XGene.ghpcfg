@@ -1,0 +1,119 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "global" : { 
+          "trace_term_enable" : "on", 
+          "trace_clock_source" : "pll", 
+          "trace_clock_delay" : "0", 
+          "adapter" : "auto", 
+          "clock" : "30 MHz", 
+          "use_rtck" : "off", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "1.7", 
+          "trace_logic_high" : "logic_high", 
+          "jtag_drive" : "auto", 
+          "target" : "csdap(armv8a*8 cstf*2 tpiu cti)", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "verify_download" : "sparse", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "15 s", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 0" : { 
+          "ignore_csyspwrupack" : "off"
+        }, 
+        "core 1" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc020000", 
+          "debug_base" : "0xfc010000", 
+          "etm_base" : "0xfc040000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 2" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc120000", 
+          "debug_base" : "0xfc110000", 
+          "etm_base" : "0xfc140000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 3" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc220000", 
+          "debug_base" : "0xfc210000", 
+          "etm_base" : "0xfc240000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 4" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc320000", 
+          "debug_base" : "0xfc310000", 
+          "etm_base" : "0xfc340000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 5" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc420000", 
+          "debug_base" : "0xfc410000", 
+          "etm_base" : "0xfc440000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 6" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc520000", 
+          "debug_base" : "0xfc510000", 
+          "etm_base" : "0xfc540000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 7" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc620000", 
+          "debug_base" : "0xfc610000", 
+          "etm_base" : "0xfc640000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 8" : { 
+          "apb_index" : "0x1", 
+          "cti_base" : "0xfc720000", 
+          "debug_base" : "0xfc710000", 
+          "etm_base" : "0xfc740000", 
+          "memap_type" : "none",
+	  "table_base" : "0x00000000"
+        }, 
+        "core 9" : { 
+          "address" : "0x80810000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 10" : { 
+          "address" : "0x80820000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 11" : { 
+          "address" : "0x80830000", 
+          "ap_index" : "0x1"
+        }, 
+        "core 12" : { 
+          "address" : "0x80800000", 
+          "ap_index" : "0x1"
+        }
+      }
+    }
+  ]
+}
+

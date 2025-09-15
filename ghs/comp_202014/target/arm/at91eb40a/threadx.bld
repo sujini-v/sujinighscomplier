@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/threadx
+	:target=arm/at91eb40/threadx
+	:defines=__ghs_board_is_arm_at91eb40
+        :arm_cputype=arm7tm

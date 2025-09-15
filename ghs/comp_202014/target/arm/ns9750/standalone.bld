@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/ns9750/standalone
+        :defines=__ghs_board_is_arm_ns9750
+        :arm_cputype=arm9e
+	:config_setting=byteorder

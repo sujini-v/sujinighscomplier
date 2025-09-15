@@ -1,0 +1,10 @@
+display_name="Renesas R-Car Gen3 evaluation board"
+sub_tree {
+    "rcar_gen3,h3_r7".display_name="H3 Salvator-X (Cortex-R7 core)"
+%if file_exists("${__DIR__}/board_m3w_r7.bld")
+    "rcar_gen3,m3w_r7".display_name="M3-W Salvator-XS (Cortex-R7 core)"
+%endif
+%if file_exists("${__DIR__}/board_v3h_r7.bld")
+    "rcar_gen3,v3h_r7".display_name="V3H Condor (Cortex-R7 core)"
+%endif
+}

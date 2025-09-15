@@ -1,0 +1,568 @@
+// MBS_OPT="early"
+
+clearhooks
+substitute eval $ghs_tid = %EVAL{__tracearchid}
+
+define debug_reset() {
+    // First do a silent JTAG Reset so we can at least try to be in sync.
+    target nofail quiet -- jr
+    // If there is still a sticky error or we fail to read didr, 
+    // reset the debug logic
+    target dpacc_ctrl = t 0 rr dpacc_ctrl
+    target testdidr = 0
+    target testdidr = t 0 rr dbgdidr
+    target if (dpacc_ctrl & 0x04000020) || (testdidr == 0)
+    target     t 0 rw dpacc_ctrl 0xf4z20
+    target     t 0 rr dpacc_ctrl
+    target     t 0 rw dpacc_ctrl 0xfz20
+    target     t 0 rr dpacc_ctrl
+    target     jr
+    target     t 0 ti
+    target endif
+}
+
+define enable_platform_trace_clock() {
+    // Called from on-connect. We don't know the PLL configuration, so use
+    // the system clock as the trace clock so that we can talk to the TPIU.
+    target a = t 0 mr 0x4006B020p
+    target a = (a & 0xfffbffff)
+    target t 0 mw 0x4006B020p 0x$$a // CCM_CSCMR2 = (clear TRACE_CLK_SEL bit)
+    target t 0 mw 0x4006B01Cp 0x04z // CCM_CSCDR3 = TRACE_EN
+}
+
+define enable_m4() {
+    // Ungate the clock on the M4
+    target t 0 rw ahb[0x4006B08C] 0x15a5a
+    // Make sure the status is in sync
+    target t 1 th
+    // Enable M4 ETM->ATB Funnel
+    target t 1 mw 0xe0043000p 0x0303
+}
+
+define enable_funnel() {
+    // (Vybrid Ref Figure 21-4)
+    // Enable A5 ETM->ATB Funnel
+    target t 0 rw apb[0xc0092000] 0x0303
+    // Enable A5 ATB->System ATB Funnel
+    target t 0 rw apb[0xc0095000] 0x0303
+}
+
+define enable_tpiu() {
+    if ($ghs_tid == 32) {
+	// Parallel trace available. Enable paths to the TPIU.
+	target t 0 rw apb[0xc0093000] 0
+	target t 0 rw apb[0xc0091020] 0 // A5 ETB: TraceCaptEn=0
+	target t 1 mw 0xe0042020 0 // M4 ETB: TraceCaptEn=0
+    } else {
+	// Only enable ETB paths.
+	target t 0 rw apb[0xc0093000] 3
+	target t 0 rw apb[0xc0094fb0] 0xc5acce55
+	target t 0 rw apb[0xc0094004] 0x08 // Set 4-bit trace output
+    }
+
+    // Manually configure SWO so that it doesn't slow down the replicator
+    target t 0 rw apb[0xc0096f00] 0x1 // Set SWO to integration test mode
+    target t 0 rw apb[0xc0096ef0] 0x1 // Set SWO ATREADYS to 1
+
+    // Enable trace port (CLK, CTL, 16 DATA)
+    // Configure for ALT1 (trace port), Speed 100MHz, Fast Slew Rate,
+    //               25 Ohm output driver, Output Buffer Enabled
+    target iomux_alt1=(1<<20)|(1<<11)|(1<<12)|(6<<6)|(1<<1)
+    target t 0 mw 0x40048014p $iomux_alt1
+    target t 0 mw 0x40048018p $iomux_alt1
+    target t 0 mw 0x4004801Cp $iomux_alt1
+    target t 0 mw 0x40048020p $iomux_alt1
+    target t 0 mw 0x40048024p $iomux_alt1
+    target t 0 mw 0x40048028p $iomux_alt1
+    target t 0 mw 0x4004802Cp $iomux_alt1
+    target t 0 mw 0x40048030p $iomux_alt1
+    target t 0 mw 0x40048034p $iomux_alt1
+    target t 0 mw 0x40048038p $iomux_alt1
+    target t 0 mw 0x4004803Cp $iomux_alt1
+    target t 0 mw 0x40048040p $iomux_alt1
+    target t 0 mw 0x40048044p $iomux_alt1
+    target t 0 mw 0x40048048p $iomux_alt1
+    target t 0 mw 0x4004804Cp $iomux_alt1
+    target t 0 mw 0x40048050p $iomux_alt1
+    target t 0 mw 0x40048054p $iomux_alt1
+    target t 0 mw 0x40048058p $iomux_alt1
+}
+
+define trace_setup() {
+    enable_funnel()
+    enable_tpiu()
+}
+
+define system_setup() {
+    // ############################################################################
+    // clock_init:
+    
+    // Select PLL as system clock
+    //target mw 0x4006B02Cp 0x00000078
+    target t 0 mw 0x4006B02Cp 0x03c00018
+    wait -time 100
+    
+    // set FXOSC as fast clock
+    target t 0 mw 0x4006b008p 0x20
+    
+    
+    //  WAIT ((Data.Long(ANC:0x400502c0))&0x7c)==0x7c;
+    wait -time 500
+    
+    //  enable all clock from CCM
+    target t 0 mw 0x4006b040p 0xaaaaaaaa
+    target t 0 mw 0x4006b044p 0xaaaaaaaa
+    target t 0 mw 0x4006b048p 0xaaaaaaaa
+    target t 0 mw 0x4006b04cp 0xaaaaaaaa
+    target t 0 mw 0x4006b050p 0xaaaaaaaa
+    target t 0 mw 0x4006b054p 0xaaaaaaaa
+    target t 0 mw 0x4006b058p 0xaaaaaaaa
+    target t 0 mw 0x4006b05cp 0xaaaaaaaa
+    target t 0 mw 0x4006b060p 0xaaaaaaaa // was 0x3fffffff
+    target t 0 mw 0x4006b064p 0xaaaaaaaa
+    target t 0 mw 0x4006b068p 0xaaaaaaaa
+    target t 0 mw 0x4006b06cp 0xaaaaaaaa
+
+    // enable CCPGRn
+    target t 0 mw 0x4006b090p 0xaaaaaaaa
+    target t 0 mw 0x4006b094p 0xaaaaaaaa
+    target t 0 mw 0x4006b098p 0xaaaaaaaa
+    target t 0 mw 0x4006b09cp 0xaaaaaaaa
+    
+    target t 0 mw 0x40050270p 0x00002001
+    wait -time 100
+    target t 0 mw 0x40050030p 0x00002001
+    wait -time 100
+    target t 0 mw 0x40050010p 0x00003040
+    wait -time 100
+    
+    // Enable all PFDs sources and set SYSCLK as PLL1 PFD3 for 396MHz
+    target t 0 mw 0x4006b008p 0x0003FF24
+    //target t 0 mw 0x4006b00cp 0x00000850
+    target t 0 mw 0x4006b00cp 0x00000810
+    
+    // ############################################################################
+    // ## DDR controller init #####################################################
+    // #ddr_iomuxc:
+    
+    target t 0 mw 0x4004821cp 0x00000180
+    target t 0 mw 0x40048220p 0x00000180
+    target t 0 mw 0x40048224p 0x00000180
+    target t 0 mw 0x40048228p 0x00000180
+    target t 0 mw 0x4004822cp 0x00000180
+    target t 0 mw 0x40048230p 0x00000180
+    target t 0 mw 0x40048234p 0x00000180
+    target t 0 mw 0x40048238p 0x00000180
+    target t 0 mw 0x4004823cp 0x00000180
+    target t 0 mw 0x40048240p 0x00000180
+    target t 0 mw 0x40048244p 0x00000180
+    target t 0 mw 0x40048248p 0x00000180
+    target t 0 mw 0x4004824cp 0x00000180
+    target t 0 mw 0x40048250p 0x00000180
+    target t 0 mw 0x40048254p 0x00000180
+    target t 0 mw 0x40048258p 0x00000180
+    target t 0 mw 0x4004825cp 0x00000180
+    target t 0 mw 0x40048260p 0x00000180
+    target t 0 mw 0x40048264p 0x00000180
+    target t 0 mw 0x40048268p 0x00000180
+    target t 0 mw 0x4004826cp 0x00000180
+    target t 0 mw 0x40048270p 0x00000180
+    target t 0 mw 0x40048274p 0x00010180
+    target t 0 mw 0x40048278p 0x00000180
+    target t 0 mw 0x4004827cp 0x00000180
+    target t 0 mw 0x40048280p 0x00000180
+    target t 0 mw 0x40048284p 0x00000180
+    target t 0 mw 0x40048288p 0x00000180
+    target t 0 mw 0x4004828cp 0x00000180
+    target t 0 mw 0x40048290p 0x00000180
+    target t 0 mw 0x40048294p 0x00000180
+    target t 0 mw 0x40048298p 0x00000180
+    target t 0 mw 0x4004829cp 0x00000180
+    target t 0 mw 0x400482a0p 0x00000180
+    target t 0 mw 0x400482a4p 0x00000180
+    target t 0 mw 0x400482a8p 0x00000180
+    target t 0 mw 0x400482acp 0x00000180
+    target t 0 mw 0x400482b0p 0x00000180
+    target t 0 mw 0x400482b4p 0x00000180
+    target t 0 mw 0x400482b8p 0x00000180
+    target t 0 mw 0x400482bcp 0x00000180
+    target t 0 mw 0x400482c0p 0x00000180
+    target t 0 mw 0x400482c4p 0x00010180
+    target t 0 mw 0x400482c8p 0x00010180
+    target t 0 mw 0x400482ccp 0x00000180
+    target t 0 mw 0x400482d0p 0x00000180
+    target t 0 mw 0x400482d4p 0x00000180
+    target t 0 mw 0x400482d8p 0x00000180
+    target t 0 mw 0x400482dcp 0x00000180
+    target t 0 mw 0x400482e0p 0x00000180
+    
+    wait -time 200
+}
+
+define ddr_setup() {
+    // ############################################################################
+    // ddr_init:
+    
+    //  Dram Device Parameters
+    target t 0 mw 0x400ae000p 0x00000600
+    target t 0 mw 0x400ae008p 0x00000020
+    //  cold boot - 1ms??? 0x61a80
+    target t 0 mw 0x400ae028p 0x0000007c
+    //  warm boot - 200ns
+    target t 0 mw 0x400ae02cp 0x00013880
+    target t 0 mw 0x400ae030p 0x0000050c
+    target t 0 mw 0x400ae034p 0x15040404
+    target t 0 mw 0x400ae038p 0x1406040F
+    target t 0 mw 0x400ae040p 0x04040000
+    target t 0 mw 0x400ae044p 0x006db00c
+    target t 0 mw 0x400ae048p 0x00000403
+    
+    //target t 0 mw 0x400ae050p 0x01000403
+    target t 0 mw 0x400ae050p 0x01000000
+    target t 0 mw 0x400ae054p 0x06060101
+    target t 0 mw 0x400ae058p 0x000b0000
+    target t 0 mw 0x400ae05cp 0x03000200
+    target t 0 mw 0x400ae060p 0x00000006
+    target t 0 mw 0x400ae064p 0x00010000
+    target t 0 mw 0x400ae068p 0x0c28002c
+    target t 0 mw 0x400ae070p 0x00000005
+    target t 0 mw 0x400ae074p 0x00000003
+    
+    target t 0 mw 0x400ae078p 0x0000000a
+    target t 0 mw 0x400ae07cp 0x00440200
+    target t 0 mw 0x400ae084p 0x00010000
+    //  pwr, srefresh_exit
+    target t 0 mw 0x400ae088p 0x00050500
+    
+    // 
+    //  Frequency change
+    // 
+    target t 0 mw 0x400ae098p 0x00000100
+    target t 0 mw 0x400ae09cp 0x04001002
+    
+    target t 0 mw 0x400ae0a4p 0x00000001
+    target t 0 mw 0x400ae0b4p 0x00000000
+    target t 0 mw 0x400ae0b8p 0x00000000
+    target t 0 mw 0x400ae0bcp 0x00000000
+    
+    // 
+    //  DRAM device Mode registers
+    // 
+    target t 0 mw 0x400ae0c0p 0x00460420
+    //  mr1, if freq < 125, dll_dis = 1, rtt = 0
+    //  if freq > 125, dll_dis = 0, rtt = 3
+    target t 0 mw 0x400ae0c4p 0x00000000
+    
+    target t 0 mw 0x400ae0ccp 0x00000000
+    target t 0 mw 0x400ae0d0p 0x00000000
+    
+    //  ECC
+    target t 0 mw 0x400ae0e4p 0x00000000
+    //  ctrl_raw, if DDR3, set 3, else 0
+    target t 0 mw 0x400ae0e8p 0x00000000
+    
+    // 
+    //  ZQ stuff
+    // 
+    target t 0 mw 0x400ae108p 0x01000200
+    target t 0 mw 0x400ae10cp 0x02000040
+    target t 0 mw 0x400ae114p 0x00000200
+    
+    target t 0 mw 0x400ae118p 0x00000040
+    target t 0 mw 0x400ae11cp 0x00000000
+    target t 0 mw 0x400ae120p 0x01000000
+    
+    // 
+    //  DRAM controller misc
+    // 
+    target t 0 mw 0x400ae124p 0x0a010300
+    target t 0 mw 0x400ae128p 0x0101ffff
+    target t 0 mw 0x400ae12cp 0x01010101
+    target t 0 mw 0x400ae130p 0x03030101
+    //  dis_rw_grp_w_bnk_conflict
+    //  w2r_split_en, cs_same_en
+    target t 0 mw 0x400ae134p 0x01000101
+    target t 0 mw 0x400ae138p 0x0000000c
+    target t 0 mw 0x400ae13cp 0x01000000
+    //  ctrller busy, in_ord_accept
+    
+    // 
+    //  ODT
+    // 
+    target t 0 mw 0x400ae15cp 0x01010000
+    target t 0 mw 0x400ae160p 0x00040000
+    //  todtl_2cmd = odtl_off = CWL + AL - 2ck
+    target t 0 mw 0x400ae164p 0x00000002
+    target t 0 mw 0x400ae16cp 0x00020000
+    target t 0 mw 0x400ae170p 0x00000000
+    
+    target t 0 mw 0x400ae180p 0x00002819
+    
+    target t 0 mw 0x400ae1a4p 0x00202000
+    target t 0 mw 0x400ae1a8p 0x20200000
+    target t 0 mw 0x400ae1b8p 0x00002020
+    target t 0 mw 0x400ae1c8p 0x00202000
+    target t 0 mw 0x400ae1ccp 0x20200000
+    
+    // 
+    //  AXI ports
+    // 
+    target t 0 mw 0x400ae1d4p 0x00000101
+    target t 0 mw 0x400ae1d8p 0x01010000
+    target t 0 mw 0x400ae1dcp 0x00000000
+    
+    //target t 0 mw 0x400ae1e0p 0x02020000
+    target t 0 mw 0x400ae1e0p 0x02020100
+    target t 0 mw 0x400ae1e4p 0x00000202
+    target t 0 mw 0x400ae1e8p 0x01010064
+    //target t 0 mw 0x400ae1ecp 0x00010101
+    target t 0 mw 0x400ae1ecp 0x00000101
+    target t 0 mw 0x400ae1f0p 0x00000064
+    
+    // 
+    //  TDFI
+    // 
+    target t 0 mw 0x400ae1f4p 0x00000000
+    target t 0 mw 0x400ae1f8p 0x00000b00
+    target t 0 mw 0x400ae1fcp 0x00000000
+    target t 0 mw 0x400ae20cp 0x00000000
+    
+    target t 0 mw 0x400ae210p 0x00000506
+    //target t 0 mw 0x400ae224p 0x00020000
+    target t 0 mw 0x400ae224p 0x02000000
+    target t 0 mw 0x400ae22cp 0x04070303
+    
+    target t 0 mw 0x400ae220p 0x00000000
+    
+    target t 0 mw 0x400ae268p 0x68200000
+    target t 0 mw 0x400ae26cp 0x00000202
+    //  axi_awcache, axi_cobuf, pad_odt: bate0, byte1
+    target t 0 mw 0x400ae278p 0x00000006
+    target t 0 mw 0x400ae27cp 0x00000006
+    
+    wait -time 100
+    
+    // ############################################################################
+    // #ddr_phy_init2:
+    
+    //  phy_dq_timing_reg freq set 0
+    target t 0 mw 0x400ae400p 0x00002613
+    target t 0 mw 0x400ae440p 0x00002613
+    target t 0 mw 0x400ae480p 0x00002613
+    target t 0 mw 0x400ae4c0p 0x00002613
+    
+    //  phy_dqs_timing_reg freq set 0
+    target t 0 mw 0x400ae404p 0x00002615
+    target t 0 mw 0x400ae444p 0x00002615
+    target t 0 mw 0x400ae484p 0x00002615
+    target t 0 mw 0x400ae4c4p 0x00002615
+    
+    //  phy_gate_lpbk_ctrl_reg freq set 0
+    target t 0 mw 0x400ae408p 0x01210080
+    target t 0 mw 0x400ae448p 0x01210080
+    target t 0 mw 0x400ae488p 0x01210080
+    target t 0 mw 0x400ae4c8p 0x01210080
+    
+    //  phy_dll_master_ctrl_reg freq set 0
+    target t 0 mw 0x400ae40cp 0x0001012a
+    target t 0 mw 0x400ae44cp 0x0001012a
+    target t 0 mw 0x400ae48cp 0x0001012a
+    target t 0 mw 0x400ae4ccp 0x0001012a
+    
+    //  phy_dll_slave_ctrl_reg freq set 0
+    target t 0 mw 0x400ae410p 0x00012020
+    target t 0 mw 0x400ae450p 0x00012020
+    target t 0 mw 0x400ae490p 0x00012020
+    target t 0 mw 0x400ae4d0p 0x00012020
+    
+    target t 0 mw 0x400ae4c8p 0x00001105
+    
+    target t 0 mw 0x400ae148p 0x1fffffff
+    target t 0 mw 0x400ae000p 0x00000601
+    
+    wait -time 200
+
+    // Now DRAM is accessible again so remove restrictions.
+    target t 0 mca
+}
+
+define clear_cache() {
+    target t 0 clop invalidate i * *
+    target t 0 clop invalidate d * *
+    target t 0 clop invalidate 2 * *
+    target t 0 rw tlbiallis 0
+}
+
+define mmu_setup() {
+    // Build a page table at 0x3f000000
+    target t 0 mf 0x3f000000 0x4000 0
+    // Map 128 MiB at 0x80000000
+    target t 0 mf 0x3f002000 64 0x80040c0e
+    target t 0 mf 0x3f002040 64 0x81040c0e
+    target t 0 mf 0x3f002080 64 0x82040c0e
+    target t 0 mf 0x3f0020c0 64 0x83040c0e
+    target t 0 mf 0x3f002100 64 0x84040c0e
+    target t 0 mf 0x3f002140 64 0x85040c0e
+    target t 0 mf 0x3f002180 64 0x86040c0e
+    target t 0 mf 0x3f0021c0 64 0x87040c0e
+    // Map 1 MiB at 0x3f000000
+    target t 0 mw 0x3f000fc0 0x3f000c0e
+    // IPS (MMIP Registers)
+    target t 0 mw 0x3f001000 0x40000c06
+    // Set up a dummy exception vector
+    target t 0 rw vbar 0x3f004000
+    target t 0 mf 0x3f004000 0x20 0xeafffffe
+    // Turn on the MMU and caches
+    target t 0 rw ttbr0 0x3f000009
+    target t 0 rw ttbcr 0x20
+    target t 0 rw dacr 0x55555555
+    clear_cache()
+    target t 0 mw 0x40006100p 1
+    target t 0 rw sctlr 0x0005187d
+}
+
+define qspi_setup() {
+    /* Set up SPI flash */
+    target t 0 mw 0x4004813cp 0x001031e2 /* PAD_PTD0 */
+    target t 0 mw 0x40048140p 0x001031e2 /* PAD_PTD1 */
+    target t 0 mw 0x40048070p 0x003031e2 /* PAD_PTB6 */
+    target t 0 mw 0x40048144p 0x001031e3 /* PAD_PTD2 */
+    target t 0 mw 0x40048148p 0x001031e3 /* PAD_PTD3 */
+    target t 0 mw 0x4004814cp 0x001031e3 /* PAD_PTD4 */
+    target t 0 mw 0x40048150p 0x001031e3 /* PAD_PTD5 */
+    target t 0 mw 0x40048170p 0x001031e2 /* PAD_PTD13 */
+    target t 0 mw 0x40048158p 0x001031e2 /* PAD_PTD7 */
+    target t 0 mw 0x4004815cp 0x001031e2 /* PAD_PTD8 */
+    target t 0 mw 0x40048160p 0x001031e3 /* PAD_PTD9 */
+    target t 0 mw 0x40048164p 0x001031e3 /* PAD_PTD10 */
+    target t 0 mw 0x40048168p 0x001031e3 /* PAD_PTD11 */
+    target t 0 mw 0x4004816cp 0x001031e3 /* PAD_PTD12 */
+    target t 0 mw 0x40048024p 0x007031e2 /* PAD_PTA19 */
+    
+    target t 0 mw 0x400502b0p 0x13585513 /* ANADIG_PLL1_PFD */
+    target t 0 mw 0x400502b0p 0x00585513
+    target t 0 mw 0x400502b0p 0x13585513 /* 500 MHz */
+    
+    /* Set up QSPI 0 clock */
+    target t 0 mw 0x4006b010p 0 /* CCM_CSCMR1 */
+    target t 0 mw 0x4006b010p 0x00c00000 /* CCM_CSCMR1 */
+    target t 0 mw 0x4006b01cp 0x04000000 /* CCM_CSCDR3 */
+    target t 0 mw 0x4006b01cp 0x0400000d /* CCM_CSCDR3 */
+    target t 0 mw 0x4006b01cp 0x0400001d /* CCM_CSCDR3 */
+    
+    /* Set up QSPI 0 */
+    target t 0 mw 0x40044000p 0x000f0080 /* MCR */
+    target t 0 mw 0x40044110p 0x0000010f /* RBCT */
+    target t 0 mw 0x40044180p 0x22000000 /* SFA1AD */
+    target t 0 mw 0x40044184p 0x22000000 /* SFA2AD */
+    target t 0 mw 0x40044188p 0x24000000 /* SFB1AD */
+    target t 0 mw 0x4004418cp 0x24000000 /* SFB2AD */
+    
+    /* Set up LUT */
+    target t 0 mw 0x40044310p 0x08200413 /* LUT0 */
+    target t 0 mw 0x40044314p 0x24001c08 /* LUT1 */
+    target t 0 mw 0x40044318p 0x00000000 /* LUT2 */
+}
+
+define do_reset() {
+    if (0) {
+	reset
+    } else {
+	target t 0 ma 0x8z 0xh -
+	target t 0 tr
+	enable_platform_trace_clock()
+	enable_m4()
+    }
+}
+
+define setup_manual() {
+    debug_reset()
+    do_reset()
+    target t 0 rw sctlr 0
+    target t 0 rw cpsr 0x1d3
+    system_setup()
+    ddr_setup()
+    //clear_cache()
+    if ($PROGRAMMING_FLASH) {
+    	qspi_setup()
+    } else {
+	mmu_setup()
+	trace_setup()
+    }
+}
+
+define setup_uboot() {
+    // NOTE: Connecting a trace probe to the Mictor is enough extra load on
+    // the SDCard pins to prevent booting from the SDCard, so this method
+    // cannot be used in that case.
+    debug_reset()
+    target t 0 tr
+    target t 0 tc
+    wait -time 1000
+    target t 0 th
+    target t 0 rw sctlr 0
+    target t 0 rw cpsr 0x1d3
+    clear_cache()
+    enable_platform_trace_clock()
+    if ($PROGRAMMING_FLASH) {
+	system_setup()
+	ddr_setup()
+    	qspi_setup()
+    } else {
+	mmu_setup()
+	trace_setup()
+    }
+}
+
+define trace_settings_setup() {
+    // This part only needs to happen once.
+    if (($assigned_defaults == 0) && (_TARGET == 0x00370018 /*Cortex-A5*/)) {
+	eval $assigned_defaults=1;
+	trace set "Prevent Overflow by" "Suppressing Data Trace"
+	trace set "Overflow Threshold" "0x30"
+	print "  NOTE: CA5 trace option defaults applied.\n"
+    }
+
+}
+
+define multi_trace_setup() {
+    target trace_registers on
+}
+
+addhook -after connect {
+    print "-- Begin 'connect' hook --"
+    debug_reset()
+    enable_platform_trace_clock()
+    enable_m4()
+    multi_trace_setup()
+    print "-- End 'connect' hook --"
+}
+
+addhook -before reset {
+    print "-- Begin 'before-reset' hook --"
+    // Restrict access to DRAM on reset since MULTI tries to access the
+    // stack and the target isn't very happy about it.
+    target t 0 ma 0x8z 0xh -
+    target trace_registers off
+    print "-- End 'before-reset' hook --"
+}
+
+addhook -after reset {
+    print "-- Begin 'after-reset' hook --"
+    // Enable the clock and then we can tell mpserv to do the callback
+    enable_platform_trace_clock()
+    enable_m4()
+    multi_trace_setup()
+    print "-- End 'after-reset' hook --"
+}
+
+addhook -before download {
+    print "-- Begin 'download' hook --"
+    target trace_registers off
+    setup_manual()
+    // Alternatively:
+    //setup_uboot()
+    multi_trace_setup()
+    trace_settings_setup()
+    print "-- End 'download' hook --"
+}

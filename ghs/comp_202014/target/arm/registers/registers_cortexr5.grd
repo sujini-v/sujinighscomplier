@@ -1,0 +1,351 @@
+%define V7_TARGET 1
+
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_default.grd"
+
+%if ((_TARGET_OS != OS_THREADX) && (_TARGET_OS != OS_INTEGRITY) && \
+	(_TARGET_OS != OS_UNIX))
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_banked.grd"
+%endif
+
+%if (_TARGET_COPROCESSOR >= 2 && _TARGET_OS != OS_THREADX)
+%define ARM_VFP_D16 1
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_vfp.grd"
+%endif
+
+# Don't include any of the coprocessor registers in run-mode or TimeMachine.
+%if ((_TIMEMACHINE != 1) && !defined(VXWORKS_OSE_CHORUS_INTEGRITY_UNIX) && \
+	!(_IS_RUN_MODE))
+
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_system_coprocessor.grd"
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_v7_types.grd"
+
+%include "${__TOOLS_DEFAULTS_DIR__}/registers/arm_v7_cpuid.grd"
+
+bitfield {
+    actlr_bitfield {
+	DICDI     { loc="31"     }
+	DIB2DI    { loc="30"     }
+	DIB1DI    { loc="29"     }
+	DIADI     { loc="28"     }
+	B1TCMPCEN { loc="27"     }
+	B0TCMPCEN { loc="26"     }
+	ATCMPCEN  { loc="25"     }
+	AXISCEN   { loc="24"     }
+	AXISCUEN  { loc="23"     }
+	DILSM     { loc="22"     }
+	DEOLP     { loc="21"     }
+	DBHE      { loc="20"     }
+	FRCDIS    { loc="19"     }
+	RSDIS     { loc="17"     }
+	BP        { loc="16..15" }
+	DBWR      { loc="14"     }
+	DLFO      { loc="13"     }
+	ERPEGc    { loc="12"     }
+	DNCH      { loc="11"     }
+	FORA      { loc="10"     }
+	FWT       { loc="9"      }
+	FDSnS     { loc="8"      }
+	sMOV      { loc="7"      }
+	DILS      { loc="6"      }
+	CEC       { loc="5..3"   }
+	B1TCMECEN { loc="2"      }
+	B0TCMECEN { loc="1"      }
+	ATCMECEN  { loc="0"      }
+    }
+    secondary_auxiliary_control_bitfield {
+	DCHE    { loc="22" }
+	DR2B    { loc="21" }
+	DF6DI   { loc="20" }
+	DF2DI   { loc="19" }
+	DDI     { loc="18" }
+	DOODPFP { loc="17" }
+	DOOFMAC { loc="16" }
+	IXC     { loc="13" }
+	OFC     { loc="12" }
+	UFC     { loc="11" }
+	IOC     { loc="10" }
+	DZC     { loc="9"  }
+	IDC     { loc="8"  }
+	BTCMECC { loc="3"  }
+	ATCMECC { loc="2"  }
+	BTCMRMW { loc="1"  }
+	ATCMRMW { loc="0"  }
+    }
+    peripheral_interface_region_bitfield {
+	BaseAddress { loc="12..31" }
+	Size        { loc="2..6"; type="tcmrr_Size"   }
+	En          { loc="0"      }
+    }
+    nval_enable_bitfield {
+	C  { loc="31" }
+	P2 { loc="2"  }
+	P1 { loc="1"  }
+	P0 { loc="0"  }
+    }
+    build_options_1_bitfield {
+	TCM_HI_INIT_ADDR { loc="12..31" }
+	FLOAT_PRECISION  { loc="1"      }
+	PP_BUS_ECC       { loc="0"      }
+    }
+    build_options_2_bitfield {
+	NUM_CPU             { loc="31"     }
+	LOCK_STEP           { loc="30"     }
+	NO_ICACHE           { loc="29"     }
+	NO_DCACHE           { loc="28"     }
+	ATCM_ES             { loc="27..26" }
+	BTCM_ES             { loc="25..24" }
+	NO_IE               { loc="23"     }
+	NO_FPU              { loc="22"     }
+	MPU_REGIONS         { loc="21..20" }
+	BREAK_POINTS        { loc="19..17" }
+	WATCH_POINTS        { loc="16..14" }
+	NO_A_TCM_INF        { loc="13"     }
+	NO_B0_TCM_INF       { loc="12"     }
+	NO_B1_TCM_INF       { loc="11"     }
+	TCMBUSPARITY        { loc="10"     }
+	NO_SLAVE            { loc="9"      }
+	ICACHE_ES           { loc="8..7"   }
+	DCACHE_ES           { loc="6..5"   }
+	NO_HARD_ERROR_CACHE { loc="4"      }
+	AXI_BUS_ECC         { loc="3"      }
+	SL                  { loc="2"      }
+	AHB_PP              { loc="1"      }
+	MICRO_SCU           { loc="0"      }
+    }
+    pin_options_bitfield {
+	DBGNOCLKSTOP   { loc="4" }
+	INTSYNCEN      { loc="3" }
+	IRQADDRVSYNCEN { loc="2" }
+	SLBTCMSB       { loc="1" }
+	PARITYLEVEL    { loc="0" }
+    }
+    correctable_fault_location_bitfield {
+	Way   { loc="26..29" }
+	Side  { loc="24..25" }
+	Index { loc="5..13"  }
+	Type  { loc="0..1"   }
+    }
+    r5_afsr_bitfield {
+	CacheWay          { loc="24..27" }
+	Side              { loc="22..23" }
+	Recoverable_error { loc="21"     }
+	SideExt           { loc="20"     }
+	Index             { loc="5..13"  }
+    }
+    slave_port_control_bitfield {
+	Privileged_access { loc="1" }
+	AXI_slave_enable  { loc="0" }
+    }
+}
+
+register {
+    JIDR  { address=17126; type="jidr_bitfield"; permission="write/none" }
+    JOSCR { address=17125; type="joscr_bitfield" }
+    JMCR  { address=17127; type="jmcr_bitfield"  }
+    
+    MIDR               { address=691;  type="midr_bitfield"        }
+    CTR                { address=692;  type="ctr_bitfield"         }
+    TCMTR              { address=693;  type="tcmtr_armv6_bitfield" }
+    MPUIR              { address=695;  type="mpuir_bitfield"       }
+    MPIDR              { address=696;  type="mpidr_bitfield"       }
+    REVIDR             { address=697   }
+    CCSIDR             { address=2739; type="ccsidr_bitfield"      }
+    CLIDR              { address=2740; type="clidr_bitfield"       }
+    AIDR               { address=2746  }
+    CSSELR             { address=4787; type="csselr_bitfield"      }
+    SCTLR              { address=819;  type="sctlr_pmsa_bitfield"  }
+    ACTLR              { address=820;  type="actlr_bitfield"       }
+    CPACR              { address=821;  type="cpacr_bitfield"       }
+    DFSR               { address=1331; type="fsr_pmsa_bitfield"    }
+    IFSR               { address=1332; type="fsr_pmsa_bitfield"    }
+    ADFSR              { address=1339; type="r5_afsr_bitfield"     }
+    AIFSR              { address=1340; type="r5_afsr_bitfield"     }
+    DFAR               { address=1459  }
+    IFAR               { address=1461  }
+    DRBAR              { address=1467  }
+    DRSR               { address=1469; type="drsr_bitfield"        }
+    DRACR              { address=1471; type="dracr_bitfield"       }
+    RGNR               { address=1475  }
+    ICIALLUIS          { address=1595; permission="read/none"      }
+    BPIALLIS           { address=1601; permission="read/none"      }
+    ICIALLU            { address=1627; permission="read/none"      }
+    ICIMVAU            { address=1628; permission="read/none"      }
+    CP15ISB            { address=1631; permission="read/none"      }
+    BPIALL             { address=1633; permission="read/none"      }
+    BPIMVA             { address=1634; permission="read/none"      }
+    DCIMVAC            { address=1636; permission="read/none"      }
+    DCISW              { address=1637; permission="read/none"      }
+    DCCMVAC            { address=1668; permission="read/none"      }
+    DCCSW              { address=1669; permission="read/none"      }
+    CP15DSB            { address=1671; permission="read/none"      }
+    CP15DMB            { address=1672; permission="read/none"      }
+    DCCMVAU            { address=1676; permission="read/none"      }
+    DCCIMVAC           { address=1700; permission="read/none"      }
+    DCCISW             { address=1701; permission="read/none"      }
+    BTCMRR             { address=1851; type="tcmrr_bitfield"       }
+    ATCMRR             { address=1852; type="tcmrr_bitfield"       }
+    TCMSR              { address=1859  }
+    PMCR               { address=1939; type="pmcr_bitfield"        }
+    PMCNTENSET         { address=1940; type="pm_event_c_bitfield"  }
+    PMCNTENCLR         { address=1941; type="pm_event_c_bitfield"  }
+    PMOVSR             { address=1942; type="pm_event_c_bitfield"  }
+    PMSWINC            { address=1943; type="pm_event_bitfield"; permission="read/none" }
+    PMSELR             { address=1944  }
+    PMCCNTR            { address=1947  }
+    PMXEVTYPER         { address=1948  }
+    PMXEVCNTR          { address=1949  }
+    PMUSERENR          { address=1955; type="pmuserenr_bitfield"   }
+    PMINTENSET         { address=1956; type="pm_event_c_bitfield"  }
+    PMINTENCLR         { address=1957; type="pm_event_c_bitfield"  }
+    Slave_Port_Control { address=2099; type="slave_port_control_bitfield"  }
+    CONTEXTIDR         { address=2356  }
+    TPIDRURW           { address=2357  }
+    TPIDRURO           { address=2358  }
+    TPIDRPRW           { address=2359  }
+
+    # The ARM Architecture Reference Manual names the TCM region registers
+    # ITCMRR and DTCMRR, while both the Cortex-R4 and Cortex-R5 Technical
+    # Reference Manual names them ATCMRR and BTCMRR.  Provide the I/D names as
+    # aliases.
+    DTCMRR             { access="synonym"; address="BTCMRR"; hide=true }
+    ITCMRR             { access="synonym"; address="ATCMRR"; hide=true }
+
+    Secondary_Auxiliary_Control             { address=2611; type="secondary_auxiliary_control_bitfield" }
+    Normal_AXI_Peripheral_Interface_Region  { address=2612; type="peripheral_interface_region_bitfield" }
+    Virtual_AXI_Peripheral_Interface_Region { address=2613; type="peripheral_interface_region_bitfield" }
+    AHB_Peripheral_Interface_Region         { address=2614; type="peripheral_interface_region_bitfield" }
+    nVAL_IRQ_Enable_Set                     { address=2619; type="nval_enable_bitfield"                 }
+    nVAL_FIQ_Enable_Set                     { address=2620; type="nval_enable_bitfield"                 }
+    nVAL_Reset_Enable_Set                   { address=2621; type="nval_enable_bitfield"                 }
+    nVAL_Debug_Request_Enable_Set           { address=2622; type="nval_enable_bitfield"                 }
+    nVAL_IRQ_Enable_Clear                   { address=2623; type="nval_enable_bitfield"                 }
+    nVAL_FIQ_Enable_Clear                   { address=2624; type="nval_enable_bitfield"                 }
+    nVAL_Reset_Enable_Clear                 { address=2625; type="nval_enable_bitfield"                 }
+    nVAL_Debug_Request_Enable_Clear         { address=2626; type="nval_enable_bitfield"                 }
+    Build_Options_1                         { address=2627; type="build_options_1_bitfield"             }
+    Build_Options_2                         { address=2628; type="build_options_2_bitfield"             }
+    Pin_Options                             { address=2634; type="pin_options_bitfield"                 }
+    Correctable_Fault_Location              { address=2635; type="correctable_fault_location_bitfield"  }
+    Invalidate_All_Data_Cache               { address=2651; permission="read/none"                      }
+    Cache_Size_Override                     { address=2723; permission="read/none"                      }
+   
+    DRBAR0  { gui_tab="Processor"; access="indirect"; address=0;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR1  { gui_tab="Processor"; access="indirect"; address=1;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR2  { gui_tab="Processor"; access="indirect"; address=2;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR3  { gui_tab="Processor"; access="indirect"; address=3;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR4  { gui_tab="Processor"; access="indirect"; address=4;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR5  { gui_tab="Processor"; access="indirect"; address=5;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR6  { gui_tab="Processor"; access="indirect"; address=6;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR7  { gui_tab="Processor"; access="indirect"; address=7;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR8  { gui_tab="Processor"; access="indirect"; address=8;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR9  { gui_tab="Processor"; access="indirect"; address=9;  address_port="RGNR"; data_port="DRBAR" }
+    DRBAR10 { gui_tab="Processor"; access="indirect"; address=10; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR11 { gui_tab="Processor"; access="indirect"; address=11; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR12 { gui_tab="Processor"; access="indirect"; address=12; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR13 { gui_tab="Processor"; access="indirect"; address=13; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR14 { gui_tab="Processor"; access="indirect"; address=14; address_port="RGNR"; data_port="DRBAR" }
+    DRBAR15 { gui_tab="Processor"; access="indirect"; address=15; address_port="RGNR"; data_port="DRBAR" }
+
+    DRACR0  { gui_tab="Processor"; access="indirect"; address=0;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR1  { gui_tab="Processor"; access="indirect"; address=1;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR2  { gui_tab="Processor"; access="indirect"; address=2;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR3  { gui_tab="Processor"; access="indirect"; address=3;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR4  { gui_tab="Processor"; access="indirect"; address=4;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR5  { gui_tab="Processor"; access="indirect"; address=5;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR6  { gui_tab="Processor"; access="indirect"; address=6;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR7  { gui_tab="Processor"; access="indirect"; address=7;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR8  { gui_tab="Processor"; access="indirect"; address=8;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR9  { gui_tab="Processor"; access="indirect"; address=9;  address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR10 { gui_tab="Processor"; access="indirect"; address=10; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR11 { gui_tab="Processor"; access="indirect"; address=11; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR12 { gui_tab="Processor"; access="indirect"; address=12; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR13 { gui_tab="Processor"; access="indirect"; address=13; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR14 { gui_tab="Processor"; access="indirect"; address=14; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    DRACR15 { gui_tab="Processor"; access="indirect"; address=15; address_port="RGNR"; data_port="DRACR"; type="dracr_bitfield" }
+    
+    DRSR0   { gui_tab="Processor"; access="indirect"; address=0;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR1   { gui_tab="Processor"; access="indirect"; address=1;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR2   { gui_tab="Processor"; access="indirect"; address=2;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR3   { gui_tab="Processor"; access="indirect"; address=3;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR4   { gui_tab="Processor"; access="indirect"; address=4;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR5   { gui_tab="Processor"; access="indirect"; address=5;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR6   { gui_tab="Processor"; access="indirect"; address=6;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR7   { gui_tab="Processor"; access="indirect"; address=7;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR8   { gui_tab="Processor"; access="indirect"; address=8;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR9   { gui_tab="Processor"; access="indirect"; address=9;  address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR10  { gui_tab="Processor"; access="indirect"; address=10; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR11  { gui_tab="Processor"; access="indirect"; address=11; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR12  { gui_tab="Processor"; access="indirect"; address=12; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR13  { gui_tab="Processor"; access="indirect"; address=13; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR14  { gui_tab="Processor"; access="indirect"; address=14; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+    DRSR15  { gui_tab="Processor"; access="indirect"; address=15; address_port="RGNR"; data_port="DRSR";  type="drsr_bitfield"  }
+}
+
+group {
+    cp15 {
+	sn = "CP15"
+	register += { "MIDR", "CTR", "TCMTR", "MPUIR", "MPIDR", "REVIDR" }
+	register += { "ID_PFR0", "ID_PFR1", "ID_DFR0", "ID_AFR0", "ID_MMFR0" }
+	register += { "ID_MMFR1", "ID_MMFR2", "ID_MMFR3", "ID_ISAR0" }
+	register += { "ID_ISAR1", "ID_ISAR2", "ID_ISAR3", "ID_ISAR4" }
+	register += { "ID_ISAR5", "CCSIDR", "CLIDR", "AIDR", "CSSELR" }
+	register += { "SCTLR", "ACTLR", "CPACR", "DFSR", "IFSR", "ADFSR" }
+	register += { "AIFSR", "DFAR", "IFAR", "DRBAR", "DRSR", "DRACR" }
+	register += { "RGNR", "ICIALLUIS", "BPIALLIS", "ICIALLU", "ICIMVAU" }
+	register += { "CP15ISB", "BPIALL", "BPIMVA", "DCIMVAC", "DCISW" }
+	register += { "DCCMVAC", "DCCSW", "CP15DSB", "CP15DMB", "DCCMVAU" }
+	register += { "DCCIMVAC", "DCCISW", "TLBIALLIS", "TLBIMVAIS" }
+	register += { "TLBIASIDIS", "TLBIMVAAIS", "TLBIMVAA", "BTCMRR" }
+	register += { "ATCMRR", "TCMSR", "PMCR", "PMCNTENSET", "PMCNTENCLR" }
+	register += { "PMOVSR", "PMSWINC", "PMSELR", "PMCCNTR", "PMXEVTYPER" }
+	register += { "PMXEVCNTR", "PMUSERENR", "PMINTENSET", "PMINTENCLR" }
+	register += { "Slave_Port_Control", "CONTEXTIDR", "TPIDRURW" }
+	register += { "TPIDRURO", "TPIDRPRW" }
+    }
+    cp15_mpu {
+	sn = "CP15 MPU Region Registers"
+	register += { "DRBAR0",  "DRACR0",  "DRSR0"  }
+	register += { "DRBAR1",  "DRACR1",  "DRSR1"  }
+	register += { "DRBAR2",  "DRACR2",  "DRSR2"  }
+	register += { "DRBAR3",  "DRACR3",  "DRSR3"  }
+	register += { "DRBAR4",  "DRACR4",  "DRSR4"  }
+	register += { "DRBAR5",  "DRACR5",  "DRSR5"  }
+	register += { "DRBAR6",  "DRACR6",  "DRSR6"  }
+	register += { "DRBAR7",  "DRACR7",  "DRSR7"  }
+	register += { "DRBAR8",  "DRACR8",  "DRSR8"  }
+	register += { "DRBAR9",  "DRACR9",  "DRSR9"  }
+	register += { "DRBAR10", "DRACR10", "DRSR10" }
+	register += { "DRBAR11", "DRACR11", "DRSR11" }
+	register += { "DRBAR12", "DRACR12", "DRSR12" }
+	register += { "DRBAR13", "DRACR13", "DRSR13" }
+	register += { "DRBAR14", "DRACR14", "DRSR14" }
+	register += { "DRBAR15", "DRACR15", "DRSR15" }
+    }
+    cp15_c15 {
+	sn = "CP15 C15"
+	register += { "Secondary_Auxiliary_Control" }
+	register += { "Normal_AXI_Peripheral_Interface_Region" }
+	register += { "Virtual_AXI_Peripheral_Interface_Region" }
+	register += { "AHB_Peripheral_Interface_Region" }
+	register += { "nVAL_IRQ_Enable_Set" }
+	register += { "nVAL_FIQ_Enable_Set" }
+	register += { "nVAL_Reset_Enable_Set" }
+	register += { "nVAL_Debug_Request_Enable_Set" }
+	register += { "nVAL_IRQ_Enable_Clear" }
+	register += { "nVAL_FIQ_Enable_Clear" }
+	register += { "nVAL_Reset_Enable_Clear" }
+	register += { "nVAL_Debug_Request_Enable_Clear" }
+	register += { "Build_Options_1" }
+	register += { "Build_Options_2" }
+	register += { "Pin_Options" }
+	register += { "Correctable_Fault_Location" }
+	register += { "Invalidate_All_Data_Cache" }
+	register += { "Cache_Size_Override" }
+    }
+    Jazelle {
+	sn = "Jazelle"
+	register += { "JIDR", "JOSCR", "JMCR" }
+    }
+}
+
+%endif

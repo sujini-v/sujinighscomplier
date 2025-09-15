@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm64/standalone
+	:target=arm64/XGene/standalone
+        :defines=__ghs_board_is_arm64_XGene
+	:arm64_cputype=cortexa57

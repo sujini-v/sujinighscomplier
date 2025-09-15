@@ -1,0 +1,2072 @@
+#
+# ST Micro STR710 Board Register Definitions
+#
+
+# General information
+general {
+	version = 1;
+}
+
+# Bitfield definitions
+bitfield {
+
+# ========= Bitfield definition for APB Bridge Registers =========
+
+   APB1_CKDIS_bitfield {
+        "Peripheral clock disable" {
+	    loc = "0..14";
+	    desc = "Peripheral clock disable\n";
+	    desc += "\n";	    
+	}
+        "reserved" {loc = "15..31"; desc = "reserved\n";}
+   }
+   APB1_SWRES_bitfield {
+        "Peripheral reset" {loc = "0..14"; desc = "Peripheral reset\n";}
+        "reserved" {loc = "15..31"; desc = "reserved\n";}
+   }
+   
+# ========= Bitfield definition for I2C Interface Module =========
+
+   I2C_CR_bitfield {
+        "ITE" {
+	    loc = "0";
+	    desc = "Interrupt enable\n";
+	    desc += "0: Interrupts disabled\n";
+	    desc += "1: Interrupts enabled\n";	    
+	}
+        "STOP" {
+	    loc = "1";
+	    desc = "Generation of a Stop condition\n";
+	    desc += "In master mode:\n0: No stop generation\n";
+	    desc += "1: Stop generation after the current byte\n";	    
+	    desc += "transfer or after the current Start condition\n"
+	    desc += "is sent.
+	    desc += "In slave mode:\n0: No stop generation\n";
+	    desc += "1: Release the SCL and SDA lines after the current\n";	    
+	    desc += "byte transfer (BTF=1)\n"
+	}
+        "ACK" {
+	    loc = "2";
+	    desc = "Acknowledge enable\n";	    
+	    desc += "0: No acknowledge returned\n";
+	    desc += "1: Acknowledge returned after an address\n";
+	    desc += "byte or a data byte is received\n";
+	}
+        "START" {
+	    loc = "3";
+	    desc = "Generation of a Start condition\n";
+   	    desc += "This bit is set and cleared by software.\n";
+	    desc += "In master mode:\n0: No start generation\n";
+	    desc += "1: Repeated start generation\n";	    
+	    desc += "In slave mode:\n0: No start generation\n";
+	    desc += "1: Start generation when the bus is free\n";
+	}
+        "ENGC" {
+	    loc = "4";
+	    desc = "Enable General Call\n";
+   	    desc += "This bit is set and cleared by software.\n";
+	    desc += "0: General Call disabled\n";
+	    desc += "1: General Call enabled\n";	    
+	}
+        "PE" {
+	    loc = "5";
+	    desc = "Peripheral Enable\n";
+   	    desc += "This bit is set and cleared by software.\n";
+	    desc += "0: Peripheral disabled\n";
+	    desc += "1: Master/Slave capability\n";	 	    
+	}
+        "reserved" {loc = "6..7"; desc = "reserved\n";}
+   }
+   I2C_SR1_bitfield {
+        "SB" {
+	    loc = "0";
+	    desc = "Start bit (master mode)\n";
+	    desc += "0: No start condition\n";
+	    desc += "1: Start condition generated\n";
+	}
+        "MSL" {
+	    loc = "1";
+	    desc = "Master/Slave\n";
+	    desc += "0: Slave mode\n";
+	    desc += "1: Master mode\n";
+	}
+        "ADSL" {
+	    loc = "2";
+	    desc = "Address matched (slave mode)\n";
+	    desc += "0: Address mismatched or not received\n";
+	    desc += "1: Received address matched\n";
+	}
+        "BTF" {
+	    loc = "3";
+	    desc = "Byte transfer finished\n";
+	    desc += "0: Byte transfer not done\n";
+	    desc += "1: Byte transfer succeeded\n";
+	}	
+        "BUSY" {
+	    loc = "4";
+	    desc = "Bus busy\n";
+	    desc += "0: No communication on the bus\n";
+	    desc += "1: Communication ongoing on the bus\n";
+	}
+        "TRA" {
+	    loc = "5";
+	    desc = "Transmitter/Receiver\n";
+	    desc += "0: Data byte received (if BTF=1)\n";
+	    desc += "1: Data byte transmitted\n";
+	}
+        "ADD10" {
+	    loc = "6";
+	    desc = "10-bit addressing in Master mode\n";
+	    desc += "0: No ADD10 event occured\n";
+	    desc += "1: Master has sent first address byte (header)\n";
+	}
+        "EVF" {
+	    loc = "7";
+	    desc = "Event flag\n";
+	    desc += "0: No event\n";
+	    desc += "1: Event has occured\n";
+	}
+   }   
+   I2C_SR2_bitfield {
+        "GCAL" {
+	    loc = "0";
+	    desc = "General Call (slave mode)\n";
+	    desc += "0: No general call address detected on bus\n";
+	    desc += "1: General call address detected on bus\n";
+	}
+        "BERR" {
+	    loc = "1";
+	    desc = "Bus error\n";
+	    desc += "0: No misplaced start or stop condition\n";
+	    desc += "1: Misplaced start or stop condition\n";
+	}
+        "ARLO" {
+	    loc = "2";
+	    desc = "Arbitration lost\n";
+	    desc += "0: No arbitration lost detected\n";
+	    desc += "1: Arbitration lost detected\n";
+	}
+        "STOPF" {
+	    loc = "3";
+	    desc = "Stop detection (slave mode)\n";
+	    desc += "0: No stop condition detected\n";
+	    desc += "1: Stop condition detected\n";
+	}
+        "AF" {
+	    loc = "4";
+	    desc = "Acknowledge failure\n";
+	    desc += "0: No acknowledge failure\n";
+	    desc += "1: Acknowledge failure\n";
+	}
+        "ENDAD" {
+	    loc = "5";
+	    desc = "End of address transmission\n";
+	    desc += "0: No end of address transmission\n";
+	    desc += "1: End of address transmission\n";
+	}
+        "reserved" {loc = "6..7"; desc = "reserved\n";}
+   }
+   I2C_CCR_bitfield {
+	"CCX" {loc = "0..6";desc = "12-bit Clock Divider\n";}
+	"FMSM" {
+	    loc = "7";
+	    desc = "Fast/Standard I2C mode\n";
+	    desc += "0: Standard I2C mode\n";
+	    desc += "1: Fast I2C mode\n";
+	}	
+   }
+   I2C_OAR1_bitfield {
+        "ADD0" {
+	    loc = "0";
+	    desc = "In 7-bit addressing mode, address direction bit\n";    
+	}
+        "ADDX" {loc = "1..7";desc = "In 7-bit addressing mode, interface address\n";}	
+   }
+   I2C_OAR2_bitfield {
+        "reserved" {loc = "0"; desc = "reserved\n";}
+        "ADD8" {loc = "1"; desc = "Interface address\n";}	
+        "ADD9" {loc = "2"; desc = "Interface address\n";}
+        "reserved" {loc = "3..4"; desc = "reserved\n";}
+	"FR0" {loc = "5"; desc = "Frequency bit\n";}
+	"FR1" {loc = "6"; desc = "Frequency bit\n";}
+	"FR2" {loc = "7"; desc = "Frequency bit\n";}	
+   }  
+   I2C_DR_bitfield {
+        "DX" {loc = "0..7"; desc = "8-bit Data Register\n";}
+   }  
+   I2C_ECCR_bitfield {
+        "CCX" {loc = "0..4"; desc = "12-bit clock divider\n";}
+        "reserved" {loc = "5..7"; desc = "reserved\n";}
+   }
+   
+# ========= Bitfield definition for UARTs =========
+
+   UART_BR_bitfield {
+        "UARTBaudRate" {loc = "0..15"; desc = "UART Baudrate\n";}
+   }
+   UART_TxBUFR_bitfield {
+        "UART_TxBuffer" {loc = "0..8"; desc = "Transmit buffer data\n";}
+	"reserved" {loc = "9..15"; desc = "reserved\n";}
+   }
+   UART_RxBUFR_bitfield {
+        "UART_RxBuffer" {loc = "0..8"; desc = "Receive buffer data\n";}
+	"reserved" {loc = "9..15"; desc = "reserved\n";}
+   }
+   UART_CR_bitfield {
+        "Mode" {
+	    loc = "0..2";
+	    desc = "UART Mode control\n";
+   	    desc = "000: reserved\n";
+   	    desc = "001: 8 bit data\n";
+   	    desc = "010: reserved\n";
+   	    desc = "011: 7 bit data + parity\n";
+   	    desc = "100: 9 bit data\n";
+   	    desc = "101: 8 bit data + wake up bit\n";	    
+   	    desc = "110: reserved\n";
+   	    desc = "111: 8 bit data + parity\n";
+	}
+        "StopBits" {
+	    loc = "3..4";
+	    desc = "Number of stop bits selection\n";
+	    desc = "00: 0.5 stop bits\n";
+	    desc = "01: 1 stop bit\n";
+	    desc = "10: 1.5 stop bits\n";
+	    desc = "11: 2 stop bits\n";	    
+	}
+        "ParityOdd" {
+	    loc = "5";
+	    desc = "Parity selection\n";
+	    desc += "0: Even parity (parity bit set on odd number of '1's in data)\n";	    
+	    desc += "1: Odd parity (parity bit set on even number of '1's in data)\n";  	    
+	}
+        "LoopBack" {
+	    loc = "6";
+	    desc = "LoopBack mode enable\n";
+	    desc += "0: Standard transmit/receive mode\n";	    
+	    desc += "1: Loopback mode enabled\n";      
+	}
+        "Run" {
+	    loc = "7";
+	    desc = "Baudrate generator Run bit\n";
+	    desc += "0: Baud rate generator disabled (UART inactive)\n";	    
+	    desc += "1: Baud rate generator enabled\n";    
+	}
+        "RxEnable" {
+	    loc = "8";
+	    desc = "Receiver Enable\n";
+	    desc += "0: Receiver disabled\n";	    
+	    desc += "1: Receiver enabled\n";	    
+	}
+        "SCEnable" {
+	    loc = "9";
+	    desc = "Reserved to SmartCard: Mode Enable\n";
+	    desc += "0: SmartCard mode disabled\n";	    
+	    desc += "1: SmartCard mode enabled\n";	    
+	}
+        "FifoEnable" {
+	    loc = "10";
+	    desc = "FIFO Enable\n";
+	    desc += "0: FIFO mode disabled\n";	    
+	    desc += "1: FIFO mode enabled\n";
+	}
+        "reserved" {loc = "11..15"; desc = "reserved\n";}	
+   }
+   UART_IER_bitfield {
+        "RxBufFullIE" {
+	    loc = "0";
+	    desc = "Receiver Buffer Full Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "TxEmptyIE" {
+	    loc = "1";
+	    desc = "Transmitter Empty Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "TxHalfEmptyIE" {
+	    loc = "2";
+	    desc = "Transmitter buffer Half Empty Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "ParityErrorIE" {
+	    loc = "3";
+	    desc = "Parity Error Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "FrameErrorIE" {
+	    loc = "4";
+	    desc = "Framing Error Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "OverrunErrorIE" {
+	    loc = "5";
+	    desc = "Overrun Error Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "TimeoutNotEmptyIE" {
+	    loc = "6";
+	    desc = "Timeout Not Empty Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}
+        "TimeoutIdleIE" {
+	    loc = "7";
+	    desc = "Timeout Idle Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}	
+        "RxHalfFullIE" {
+	    loc = "8";
+	    desc = "Receiver buffer Half Full Interrupt Enable\n";	    
+	    desc += "0: Interrupt disabled\n";	    
+	    desc += "1: Interrupt enabled\n";
+	}	
+	"reserved" {loc = "9..15"; desc = "reserved\n";}	
+   }
+   UART_SR_bitfield {
+        "RxBufFull" {loc = "0"; desc = "Rx Buffer Full\n";}
+        "TxEmpty" {loc = "1"; desc = "TxFIFO Empty\n";}
+        "TxHalfEmpty" {loc = "2"; desc = "TxFIFO Half Empty\n";}
+        "ParityError" {loc = "3"; desc = "Parity Error\n";}
+        "FrameError" {loc = "4"; desc = "Frame Error\n";}
+        "OverrunError" {loc = "5"; desc = "Overrun Error\n";}
+        "TimeoutNotEmpty" {loc = "6"; desc = "Timeout Not Empty\n";}	
+        "TimeoutIdle" {loc = "7"; desc = "Timeout Idle\n";}
+        "RxHalfFull" {loc = "8"; desc = "RxFIFO Half Full\n";}
+        "TxFull" {loc = "9"; desc = "TxFIFO Full\n";}
+	"reserved" {loc = "10..15"; desc = "reserved\n";}
+   }
+   UART_GTR_bitfield {
+        "UART_GuardTime" {
+	    loc = "0..7";
+	    desc = "Number of baud clocks to delay assertion of TxEmpty\n";	    
+	}
+        "reserved" {loc = "8..15"; desc = "reserved\n";}
+   }
+   UART_TOR_bitfield {
+        "UART_Timeout" {
+	    loc = "0..7";
+	    desc = "Timeout period in baud rate ticks\n";	    
+	}
+        "reserved" {loc = "8..15"; desc = "reserved\n";}
+   }
+   UART_TxRSTR_bitfield {
+        "UART_TxReset" {
+	    loc = "0..15";
+	    desc = "A write to this register empties the TxFIFO\n";	    
+	}
+   }
+   UART_RxRSTR_bitfield {
+        "UART_RxReset" {
+	    loc = "0..15";
+	    desc = "A write to this register empties the RxFIFO\n";	    
+	}
+   }
+
+# ========= Bitfield definition for USB Slave Interface =========
+
+   USB_EPnR_bitfield {
+        "CTR_RX" {
+	    loc = "15";
+	    desc = "Correct Transfer for reception\n";	    
+	}
+        "DTOG_RX" {
+	    loc = "14";
+	    desc = "Data Toggle, for reception transfers\n";	    
+	}
+        "STAT_RX" {
+	    loc = "12..13";
+	    desc = "Status bits, for reception transfers\n";	    
+	}
+        "SETUP" {
+	    loc = "11";
+	    desc = "Setup transaction completed\n";	    
+	}
+        "EP_TYPE" {
+	    loc = "9..10";
+	    desc = "Endpoint Type\n";	    
+	}	
+        "EP_KIND" {
+	    loc = "8";
+	    desc = "Endpoint Kind\n";	    
+	}
+        "CTR_TX" {
+	    loc = "7";
+	    desc = "Correct Transfer for transmission\n";	    
+	}
+        "DTOG_TX" {
+	    loc = "6";
+	    desc = "Data Toggle, for transmission transfers\n";	    
+	}
+        "STAT_TX" {
+	    loc = "4..5";
+	    desc = "Status bits, for transmission transfers\n";	    
+	}
+        "EA" {
+	    loc = "0..3";
+	    desc = "Endpoint address\n";	    
+	}
+   }
+   USB_CNTR_bitfield {
+        "CTRM" {loc = "15"; desc = "Correct Transfer Interrupt Mask\n"}
+        "DOVRM" {loc = "14"; desc = "DMA overrun/underrun Interrupt Mask\n"}
+        "ERRM" {loc = "13"; desc = "Error Interrupt Mask\n"}
+        "WKUPM" {loc = "12"; desc = "Wake-up Interrupt Mask\n"}
+        "SUSPM" {loc = "11"; desc = "Suspend mode Interrupt Mask\n"}
+        "RESETM" {loc = "10"; desc = "USB Reset Interrupt Mask\n"}
+        "SOFM" {loc = "9"; desc = "Start of Frame Interrupt Mask\n"}
+        "ESOFM" {loc = "8"; desc = "Expected Start of Frame Interrupt Mask\n"}
+        "reserved" {loc = "5..7"; desc = "reserved\n"}
+        "RESUME" {loc = "4"; desc = "Resume request\n"}
+        "FSUSP" {loc = "3"; desc = "Force suspend\n"}
+        "LPMODE" {loc = "2"; desc = "Low-power mode\n"}
+        "PDWN" {loc = "1"; desc = "Power down\n"}
+        "FRES" {loc = "0"; desc = "Force USB Reset\n"}
+   }
+   USB_ISTR_bitfield {
+        "CTR" {loc = "15"; desc = "Correct Transfer\n"}
+        "DOVR" {loc = "14"; desc = "DMA overrun/underrun\n"}
+        "ERR" {loc = "13"; desc = "Error\n"}
+        "WKUP" {loc = "12"; desc = "Wake-up\n"}
+        "SUSP" {loc = "11"; desc = "Suspend mode request\n"}
+        "RESET" {loc = "10"; desc = "USB Reset request\n"}
+        "SOF" {loc = "9"; desc = "Start of Frame\n"}
+        "ESOF" {loc = "8"; desc = "Expected Start of Frame\n"}
+        "reserved" {loc = "5..7"; desc = "reserved\n"}
+        "DIR" {loc = "4"; desc = "Direction of transaction\n"}
+        "EP_ID" {loc = "0..3"; desc = "Endpoint Identifier\n"}
+   }
+   USB_FNR_bitfield {
+        "RXDP" {loc = "15"; desc = "Receive Data + Line Status\n"}
+        "RXDM" {loc = "14"; desc = "Receive Data - Line Status\n"}
+        "LCK" {loc = "13"; desc = "Locked\n"}
+        "LSOF" {loc = "11..12"; desc = "Lost SOF\n"}
+        "FN" {loc = "0..10"; desc = "Frame Number\n"}
+   }
+   USB_DADDR_bitfield {
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+        "EF" {loc = "7"; desc = "Enable Function\n"}
+        "ADD" {loc = "0..6"; desc = "Device Address\n"}
+   }   
+   USB_BTABLE_bitfield {
+        "BTABLE" {loc = "3..15"; desc = "Buffer Table\n"}
+        "reserved" {loc = "0..2"; desc = "reserved\n"}
+   }
+   
+# ========= Bitfield definition for CAN Controller =========
+
+   CAN_CR_bitfield {
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+        "Test" {loc = "7"; desc = "Test Mode Enable\n"}
+        "CCE" {loc = "6"; desc = "Configuration Change Enable\n"}
+        "DAR" {loc = "5"; desc = "Disable Automatic Retransmission\n"}
+        "reserved" {loc = "4"; desc = "reserved\n"}
+        "EIE" {loc = "3"; desc = "Error Interrupt Enable\n"}
+        "SIE" {loc = "2"; desc = "Status Change Interrupt Enable\n"}
+        "IE" {loc = "1"; desc = "Module Interrupt Enable\n"}
+        "Init" {loc = "0"; desc = "Initialization\n"}
+   }   
+   CAN_SR_bitfield {
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+        "BOff" {loc = "7"; desc = "Bus off Status\n"}
+        "EWarn" {loc = "6"; desc = "Warning Status\n"}
+        "EPass" {loc = "5"; desc = "Error Passive\n"}
+        "RxOk" {loc = "4"; desc = "Received a Message Successfully\n"}
+        "TxOk" {loc = "3"; desc = "Transmitted a Message Successfully\n"}
+        "LEC" {loc = "0..2"; desc = "Last Error Code\n"}
+   }
+   CAN_ERR_bitfield {
+        "RP" {loc = "15"; desc = "Receive Error Passive\n"}
+        "REC" {loc = "8..14"; desc = "Receive Error Counter\n"}
+        "TEC" {loc = "0..7"; desc = "Transmit Error Counter\n"}
+   }
+   CAN_BTR_bitfield {	
+        "reserved" {loc = "15"; desc = "reserved\n"}
+        "TSeg2" {loc = "12..14"; desc = "Time segment after sample point\n"}
+        "TSeg1" {loc = "8..11"; desc = "Time segment before sample point\n"}
+        "SJW" {loc = "6..7"; desc = "Synchronisation Jump Width\n"}
+        "BRP" {loc = "0..5"; desc = "Baud Rate Prescaler\n"}
+   }
+   CAN_IDR_bitfield {
+        "IntId" {loc = "15..0"; desc = "Interrupt Identifier\n"}
+   }
+   CAN_TESTR_bitfield {
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+        "Rx" {loc = "7"; desc = "Current value of CAN_RX Pin\n"}
+        "Tx1" {loc = "6"; desc = "CAN_TX pin control\n"}
+        "Tx0" {loc = "5"; desc = "CAN_TX pin control\n"}
+        "LBack" {loc = "4"; desc = "Loop Back Mode\n"}
+        "Silent" {loc = "3"; desc = "Silent Mode\n"}
+        "Basic" {loc = "2"; desc = "Basic Mode\n"}
+        "reserved" {loc = "0..1"; desc = "reserved\n"}	
+   }
+   CAN_BRPR_bitfield {
+        "reserved" {loc = "0..2"; desc = "reserved\n"}
+   }
+   CAN_IF1_CR_bitfield {
+        "reserved" {loc = "0..2"; desc = "reserved\n"}
+   }
+   CAN_IF1_CMR_bitfield {	
+        "reserved" {loc = "0..2"; desc = "reserved\n"}
+   }
+   CAN_IF1_M1R_bitfield {
+        "Msk15-0" {loc = "0..15"; desc = "Identifier Mask\n"}
+   }
+   CAN_IF1_M2R_bitfield {
+        "MXtd" {loc = "15"; desc = "Mask Extended Identifier\n"}
+        "MDir" {loc = "14"; desc = "Mask Message Direction\n"}
+        "reserved" {loc = "13"; desc = "reserved\n"}
+        "Msk28-16" {loc = "0..12"; desc = "Identifier Mask\n"}
+   }
+   CAN_IF1_A1R_bitfield {
+        "ID" {loc = "0..15"; desc = "ID 15-0\n"}
+   }
+   CAN_IF1_A2R_bitfield {
+        "MsgVal" {loc = "15"; desc = "Message Valid\n"}
+        "Xtd" {loc = "14"; desc = "Extended Identifier\n"}
+        "Dir" {loc = "13"; desc = "Message Direction\n"}
+        "ID" {loc = "0..12"; desc = "ID 28-16\n"}
+   }
+   CAN_IF1_MCR_bitfield {
+        "NewDat" {loc = "15"; desc = "New Data\n"}
+        "MsgLst" {loc = "14"; desc = "Message Lost\n"}
+        "IntPnd" {loc = "13"; desc = "Interrupt Pending\n"}
+        "UMask" {loc = "12"; desc = "Use Acceptance Mask\n"}
+        "TxIE" {loc = "11"; desc = "Transmit Interrupt Enable\n"}
+        "RxIE" {loc = "10"; desc = "Receive Interrupt Enable\n"}
+        "RmtEn" {loc = "9"; desc = "Remote Enable\n"}
+        "TxRqst" {loc = "8"; desc = "Transmit Request\n"}	
+        "EoB" {loc = "7"; desc = "End of Buffer\n"}	
+        "reserved" {loc = "4..6"; desc = "reserved\n"}	
+        "DLC3-0" {loc = "0..3"; desc = "Data Length Code\n"}	
+   }
+   CAN_IF1_DA1R_bitfield {
+        "Data" {loc = "0..15"; desc = "Data\n"}
+   }  
+
+
+# ========= Bitfield definition for Buffered SPI =========
+
+   BSPI_RXR_bitfield {
+        "RX" {loc = "0..15"; desc = "Received data\n"}
+   }
+   BSPI_TXR_bitfield {
+        "TX" {loc = "0..15"; desc = "Transmit data\n"}
+   }
+   BSPI_CSR1_bitfield {
+        "RFE" {loc = "12..15"; desc = "Receive FIFO Enable\n"}
+        "WL" {loc = "10..11"; desc = "Word Length\n"}	
+        "CPHA" {loc = "9"; desc = "Clock Phase Select\n"}	
+        "CPOL" {loc = "8"; desc = "Clock Polarity Select\n"}	
+        "BEIE" {loc = "7"; desc = "Bus Error Interrupt Enable\n"}	
+        "reserved" {loc = "5..6"; desc = "reserved\n"}
+        "REIE" {loc = "4"; desc = "Receive Error Interrupt Enable\n"}	
+        "REI" {loc = "2..3"; desc = "Receive Interrupt Enable bits\n"}		
+        "MSTR" {loc = "1"; desc = "Master/Slave Select\n"}
+        "BSPE" {loc = "0"; desc = "BSPI System Enable\n"}
+   }
+   BSPI_CSR2_bitfield {
+        "TIE" {loc = "14..15"; desc = "Transmit Interrupt Enable\n"}	
+        "TFE" {loc = "10..13"; desc = "Transmit FIFO Enable\n"}	
+        "TFNE" {loc = "9"; desc = "Transmit FIFO Not Empty\n"}
+        "TFF" {loc = "8"; desc = "Transmit FIFO Full\n"}	
+        "TUFL" {loc = "7"; desc = "Transmit Underflow\n"}
+        "TFE" {loc = "6"; desc = "Transmit FIFO Empty\n"}	
+        "ROFL" {loc = "5"; desc = "Receiver Overflow\n"}	
+        "RFF" {loc = "4"; desc = "Receive FIFO Full\n"}
+        "RFNE" {loc = "3"; desc = "Receive FIFO Not Empty\n"}
+        "BERR" {loc = "2"; desc = "Bus Error\n"}
+        "reserved" {loc = "1"; desc = "reserved\n"}
+        "DFIFO" {loc = "0"; desc = "Disable for the FIFO\n"}
+   }
+   BSPI_CLK_bitfield {
+        "reserved" {loc = "8..15"; desc = "reserved\n"}	
+        "DIV" {loc = "0..7"; desc = "Divide factor bits\n"}	
+   }
+
+# ========= Bitfield definition for High Level Data Link Controller =========
+
+   HDLC_PARH_bitfield {
+        "PAB3" {loc = "8..15"; desc = "PAB3\n"}	
+        "PAB2" {loc = "0..7"; desc = "PAB2\n"}	
+   }
+   HDLC_PARL_bitfield {
+        "PAB1" {loc = "8..15"; desc = "PAB1\n"}	
+        "PAB0" {loc = "0..7"; desc = "PAB0\n"}	
+   }
+   HDLC_PAMH_bitfield {
+        "PAMB3" {loc = "8..15"; desc = "PAMB3\n"}	
+        "PAMB2" {loc = "0..7"; desc = "PAMB2\n"}	
+   }
+   HDLC_PAML_bitfield {
+        "PAMB1" {loc = "8..15"; desc = "PAMB1\n"}	
+        "PAMB0" {loc = "0..7"; desc = "PAMB0\n"}	
+   }
+   HDLC_GA1_bitfield {
+        "BA" {loc = "8..15"; desc = "BA\n"}	
+        "GA2" {loc = "0..7"; desc = "GA2\n"}	
+   }   
+   HDLC_GA0_bitfield {
+        "GA1" {loc = "8..15"; desc = "GA1\n"}	
+        "GA0" {loc = "0..7"; desc = "GA0\n"}	
+   }
+   HDLC_GAM1_bitfield {
+        "BAM" {loc = "8..15"; desc = "BAM\n"}	
+        "GAM2" {loc = "0..7"; desc = "GAM2\n"}	
+   }
+   HDLC_GAM0_bitfield {
+        "GAM1" {loc = "8..15"; desc = "GAM1\n"}	
+        "GAM0" {loc = "0..7"; desc = "GAM0\n"}	
+   }
+   HDLC_PRES_bitfield {
+        "PRESEQ" {loc = "0..15"; desc = "PRESEQ\n"}	
+   }   
+   HDLC_POSS_bitfield {
+        "POSS" {loc = "0..15"; desc = "POSS\n"}
+   } 
+   HDLC_TCTL_bitfield {
+        "HTEN" {loc = "15"; desc = "HTEN\n"}
+        "SOC" {loc = "14"; desc = "SOC\n"}
+        "ITF" {loc = "13"; desc = "ITF\n"}
+        "TCRCI" {loc = "12"; desc = "TCRCI\n"}	
+        "TCOD" {loc = "10..11"; desc = "TCOD\n"}
+        "PREE" {loc = "9"; desc = "PREE\n"}
+        "POSE" {loc = "8"; desc = "POSE\n"}
+        "NPREB" {loc = "4..7"; desc = "NPREB\n"}
+        "NPOSB" {loc = "0..3"; desc = "NPOSB\n"}
+   } 
+   HDLC_RCTL_bitfield {
+        "reserved" {loc = "13..15"; desc = "reserved\n"}
+        "RCME" {loc = "12"; desc = "RCME\n"}
+        "DPLLE" {loc = "11"; desc = "DPLLE\n"}
+        "PAE" {loc = "10"; desc = "PAE\n"}	
+        "BAE" {loc = "9"; desc = "BAE\n"}
+        "GA2E" {loc = "8"; desc = "GA2E\n"}
+        "GA1E" {loc = "7"; desc = "GA1E\n"}
+        "GA0E" {loc = "6"; desc = "GA0E\n"}
+        "AEN" {loc = "5"; desc = "AEN\n"}
+        "LBEN" {loc = "4"; desc = "LBEN\n"}
+        "SIC" {loc = "3"; desc = "SIC\n"}
+        "RCRCI" {loc = "2"; desc = "RCRCI\n"}
+        "RCOD" {loc = "0..1"; desc = "RCOD\n"}
+   } 
+   HDLC_BRR_bitfield {
+        "reserved" {loc = "13..15"; desc = "reserved\n"}
+        "TCKS" {loc = "12"; desc = "TCKS\n"}
+        "BRG" {loc = "0..11"; desc = "BRG\n"}
+   } 
+   HDLC_PRSR_bitfield {
+        "reserved" {loc = "10..15"; desc = "reserved\n"}
+        "RCKS" {loc = "8..9"; desc = "RCKS\n"}
+        "PSR" {loc = "0..7"; desc = "PSR\n"}
+   } 
+   HDLC_PSR_bitfield {
+        "reserved" {loc = "4..15"; desc = "reserved\n"}
+        "RBR" {loc = "3"; desc = "RBR\n"}
+        "TBR" {loc = "2"; desc = "TBR\n"}
+        "RLS" {loc = "0..1"; desc = "RLS\n"}
+   } 
+   HDLC_FSBR_bitfield {
+        "reserved" {loc = "4..15"; desc = "reserved\n"}
+        "RBC" {loc = "3"; desc = "RBC\n"}
+        "RDO" {loc = "2"; desc = "RDO\n"}
+        "CRC" {loc = "1"; desc = "CRC\n"}
+        "RAB" {loc = "0"; desc = "RAB\n"}
+   } 
+   HDLC_TFBCR_bitfield {
+        "TFBC" {loc = "0..15"; desc = "TFBC\n"}
+   } 
+   HDLC_RFBCR_bitfield {
+        "RFBC" {loc = "0..15"; desc = "RFBC\n"}
+   } 	
+   HDLC_PCR_bitfield {
+        "reserved" {loc = "2..15"; desc = "reserved\n"}
+        "TEN" {loc = "1"; desc = "TEN\n"}
+        "REN" {loc = "0"; desc = "REN\n"}   	
+   } 
+   HDLC_ISR_bitfield {
+        "reserved" {loc = "7..15"; desc = "reserved\n"}
+        "TMC" {loc = "6"; desc = "TMC\n"}
+        "TBE" {loc = "5"; desc = "TBE\n"}   
+        "TBU" {loc = "4"; desc = "TBU\n"}
+        "RBF" {loc = "3"; desc = "RBF\n"}
+        "RFO" {loc = "2"; desc = "RFO\n"}
+        "RMC" {loc = "1"; desc = "RMC\n"}
+        "RME" {loc = "0"; desc = "RME\n"}
+   } 
+   HDLC_IMR_bitfield {
+        "reserved" {loc = "7..15"; desc = "reserved\n"}
+        "TMCM" {loc = "6"; desc = "TMCM\n"}
+        "TBEM" {loc = "5"; desc = "TBEM\n"}   
+        "TBUM" {loc = "4"; desc = "TBUM\n"}
+        "RBFM" {loc = "3"; desc = "RBFM\n"}
+        "RFOM" {loc = "2"; desc = "RFOM\n"}
+        "RMCM" {loc = "1"; desc = "RMCM\n"}
+        "RMEM" {loc = "0"; desc = "RMEM\n"}
+   } 
+
+# ========= Bitfield definition for Timers =========
+
+   TIMER_ICAR_bitfield {
+        "ICAR" {loc = "0..15"; desc = "Input Capture A\n"}
+   }
+   TIMER_ICBR_bitfield {
+        "ICBR" {loc = "0..15"; desc = "Input Capture B\n"}
+   }
+   TIMER_OCAR_bitfield {
+        "OCAR" {loc = "0..15"; desc = "Output Capture A\n"}
+   }
+   TIMER_OCBR_bitfield {
+        "OCBR" {loc = "0..15"; desc = "Output Capture B\n"}
+   }
+   TIMER_CNTR_bitfield {
+        "CNTR" {loc = "0..15"; desc = "Counter Value\n"}
+   }
+   TIMER_CR1_bitfield {
+        "EN" {loc = "15"; desc = "Timer Count Enable\n"}
+        "PWMI" {loc = "14"; desc = "Pulse Width Modulation Input\n"}
+        "reserved" {loc = "12..13"; desc = "reserved\n"}
+        "FOLVB" {loc = "11"; desc = "Forced Output Compare B\n"}
+        "FOLVA" {loc = "10"; desc = "Forced Output Compare A\n"}
+        "OLVLB" {loc = "9"; desc = "Output Level B\n"}
+        "OLVLA" {loc = "8"; desc = "Output Level A\n"}
+        "OCBE" {loc = "7"; desc = "Output Compare B Enable\n"}
+        "OCAE" {loc = "6"; desc = "Output Compare A Enable\n"}
+        "OPM" {loc = "5"; desc = "One Pulse Mode\n"}	
+        "PWM" {loc = "4"; desc = "Pulse Width Modulation\n"}	
+        "IEDGB" {loc = "3"; desc = "Input Edge B\n"}
+        "IEDGA" {loc = "2"; desc = "Input Edge A\n"}	
+        "EXEDG" {loc = "1"; desc = "External Clock Edge\n"}	
+        "ECKEN" {loc = "0"; desc = "External Clock Enable\n"}		
+   }
+   TIMER_CR2_bitfield {
+        "ICAIE" {loc = "15"; desc = "Input Capture A Interrupt Enable\n"}
+        "OCAIE" {loc = "14"; desc = "Output Compare A Interrupt Enable\n"}
+        "TOIE" {loc = "13"; desc = "Timer Overflow Interrupt Enable\n"}
+        "ICBIE" {loc = "12"; desc = "Input Capture B Interrupt Enable\n"}
+        "OCBIE" {loc = "11"; desc = "Output Compare B Interrupt Enable\n"}
+        "reserved" {loc = "8..10"; desc = "reserved\n"}
+        "CC" {loc = "0..7"; desc = "Prescaler division factor\n"}
+   }
+   TIMER_SR_bitfield {
+        "ICFA" {loc = "15"; desc = "Input Capture Flag A\n"}
+        "OCFA" {loc = "14"; desc = "Output Compare Flag A\n"}
+        "TOF" {loc = "13"; desc = "Timer Overflow\n"}
+        "ICFB" {loc = "12"; desc = "Input Capture B Flag\n"}
+        "OCFB" {loc = "11"; desc = "Output Compare Flag B\n"}
+        "reserved" {loc = "0..10"; desc = "reserved\n"}	
+   }
+
+
+# ========= Bitfield definition for Real Time Clock =========
+
+     RTC_CRH_bitfield {
+        "reserved" {loc = "4..15"; desc = "reserved\n"}
+        "GEN" {loc = "3"; desc = "Global interrupt Enable\n"}
+        "OWEN" {loc = "2"; desc = "Overflow interrupt Enable\n"}
+        "AEN" {loc = "1"; desc = "Alarm interrupt Enable\n"}
+        "SEN" {loc = "0"; desc = "Second interrupt Enable\n"}	
+     }
+     RTC_CRL_bitfield {
+        "reserved" {loc = "6..15"; desc = "reserved\n"}
+        "RTOFF" {loc = "5"; desc = "RTC operation OFF\n"}
+        "CNF" {loc = "4"; desc = "Configuration Flag\n"}
+        "GIR" {loc = "3"; desc = "Global Interrupt Request\n"}
+        "OWIR" {loc = "2"; desc = "Overflow Interrupt Request\n"}
+        "AIR" {loc = "1"; desc = "Alarm Interrupt Request\n"}	
+        "SIR" {loc = "0"; desc = "Second Interrupt Request\n"}	
+     }
+     RTC_PRLH_bitfield {
+        "reserved" {loc = "13"; desc = "reserved\n"}
+        "PRSL" {loc = "0..3"; desc = "RTC Prescaler Reload value high\n"}
+     }
+     RTC_PRLL_bitfield {
+        "PRSL" {loc = "0..15"; desc = "RTC Prescaler Reload value low\n"}     
+     }
+     RTC_DIVH_bitfield {
+        "reserved" {loc = "4..15"; desc = "reserved\n"}
+        "DIV" {loc = "0..3"; desc = "RTC Clock Divider High\n"}
+     }
+     RTC_DIVL_bitfield {		
+        "DIV" {loc = "0..15"; desc = "RTC Clock Divider Low\n"}
+     }
+     RTC_CNTH_bitfield {	
+        "CNTH" {loc = "0..15"; desc = "RTC Counter High\n"}
+     }
+     RTC_CNTL_bitfield {
+        "CNTL" {loc = "0..15"; desc = "RTC Counter Low\n"}     
+     }
+     RTC_ALRH_bitfield {
+        "ALARMH" {loc = "0..15"; desc = "RTC Alarm High\n"}
+     }
+     RTC_ALRL_bitfield {	
+        "ALARML" {loc = "0..15"; desc = "RTC Alarm Low\n"}
+     }
+
+# ========= Bitfield definition for Watchdog Timer =========
+	
+     WDG_CR_bitfield {
+        "reserved" {loc = "2..15"; desc = "reserved\n"}
+        "SC" {loc = "1"; desc = "Start Counting bit\n"}	
+        "WE" {loc = "0"; desc = "Watchdog Enable bit\n"}
+     }
+     WDG_PR_bitfield {
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+        "PR" {loc = "0..7"; desc = "Prescaler value\n"}
+     }
+     WDG_VR_bitfield {
+        "TV" {loc = "0..15"; desc = "Timer Pre-load value\n"}
+     }
+     WDG_CNT_bitfield {
+        "CNT" {loc = "0..15"; desc = "Timer Counter value\n"}    
+     }
+     WDG_SR_bitfield {
+        "reserved" {loc = "1..15"; desc = "reserved\n"}     
+        "EC" {loc = "0"; desc = "End of Count pending bit\n"}   
+     }
+     WDG_MR_bitfield {
+        "reserved" {loc = "1..15"; desc = "reserved\n"}     
+        "MEC" {loc = "0"; desc = "End of Count Mask bit\n"}      
+     }
+     WDG_KR_bitfield {	
+        "K" {loc = "0..15"; desc = "Key value\n"}     
+     }
+
+# ======== Bitfield definition for Internal Flash ========
+
+     FLASH_CR0_bitfield {
+        "WMS" {loc = "31"; desc = "Write Mode Start\n"}
+        "SUSP" {loc = "30"; desc = "Suspend Current Command\n"}
+        "WPG" {loc = "29"; desc = "Word Program\n"}
+        "DWPG" {loc = "28"; desc = "Double-Word Program\n"}
+        "SER" {loc = "27"; desc = "Sector Erase\n"}
+        "reserved" {loc = "25..26"; desc = "reserved\n"}
+        "SPR" {loc = "24"; desc = "Set Protection\n"}
+        "reserved" {loc = "22..23"; desc = "reserved\n"}
+        "INTM" {loc = "21"; desc = "End-Of-Write Interrupt Mask\n"}
+        "INTP" {loc = "20"; desc = "End-Of-Write Interrupt Pending\n"}
+        "reserved" {loc = "16.19"; desc = "reserved\n"}
+        "PWD" {loc = "15"; desc = "Power Down\n"}
+        "reserved" {loc = "5..14"; desc="reserved\n"}
+	"LOCK" {loc = "4"; desc = "Locked bit\n"}
+	"reserved" {loc = "3"; desc="reserved\n"}
+	"BSY1" {loc = "2"; desc = "Bank 1 Busy\n"}
+	"BSY0" {loc = "1"; desc = "Bank 0 Busy\n"}
+        "reserved" {loc = "0"; desc="reserved\n"}
+     }
+
+     FLASH_CR1_bitfield {
+        "reserved" {loc = "26..31"; desc = "reserved\n"}
+	"B1S" {loc = "25"; desc = "Bank 1 Status\n"}
+	"B0S" {loc = "24"; desc = "Bank 0 Status\n"}
+        "reserved" {loc = "18..23"; desc = "reserved\n"}
+	"B1F" {loc = "16..17"; desc = "Bank 1 Sectors Status\n"}
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+	"B1F" {loc = "0..7"; desc = "Bank 0 Sectors Status\n"}
+     }
+
+     FLASH_ER_bitfield {
+        "reserved" {loc = "9..31"; desc = "reserved\n"}
+	"WPF" {loc = "8"; desc = "Write Protection Flag\n"}
+	"RESER" {loc = "7"; desc = "Resume Error\n"}
+	"SEQER" {loc = "6"; desc = "Sequence Error\n"}
+	"reserved" {loc = "4..5"; desc = "reserved\n"}
+	"10ER" {loc = "3"; desc = "1 over 0 Error\n"}
+	"PGER" {loc = "2"; desc = "Program Error\n"}
+	"ERER" {loc = "1"; desc = "Erase Error\n"}
+	"ERR" {loc = "0"; desc = "Write Error\n"}
+     }
+
+     FLASH_NVWPAR_bitfield {
+        "reserved" {loc = "18..31"; desc = "reserved\n"}
+	"W1P" {loc = "16..17"; desc = "Bank 1 Write Protection Status\n"}
+        "reserved" {loc = "8..15"; desc = "reserved\n"}
+	"W0P" {loc = "0..7"; desc = "Bank 0 Write Protection Status\n"}
+     }
+
+     FLASH_NVAPR0_bitfield {
+        "reserved" {loc = "2..31"; desc = "reserved\n"}
+	"DBGP" {loc = "1"; desc = "Debug Protection\n"}
+	"reserved" {loc = "0"; desc = "reserved\n"}
+     }
+
+     FLASH_NVAPR1_bitfield {
+        "PEN" {loc = "16..31"; desc = "Protection Enable Flags\n"}
+	"PDN" {loc = "0..1"; desc = "Protection Disable Flags\n"}
+     }
+}
+
+# Register definitions
+register {
+
+# ========= Register definition for Internal Flash Registers =====
+     FLASH_CR0 {desc="Flash Control Register 0";
+        hk="Flash Control Register 0"; access="memorymapped"; address=0x40100000;
+	byte_endian="little"; type="FLASH_CR0_bitfield"}
+
+     FLASH_CR1 {desc="Flash Control Register 1";
+        hk="Flash Control Register 1"; access="memorymapped"; address=0x40100004;
+	byte_endian="little"; type="FLASH_CR1_bitfield"}
+
+     FLASH_DR0 {desc="Flash Data Register 0";
+        hk="Flash Data Register 0"; access="memorymapped"; address=0x40100008;
+	byte_endian="little"}
+
+     FLASH_DR1 {desc="Flash Data Register 1";
+        hk="Flash Data Register 1"; access="memorymapped"; address=0x4010000C;
+	byte_endian="little"}
+
+     FLASH_AR {desc="Flash Address Register";
+        hk="Flash Address Register"; access="memorymapped"; address=0x40100010;
+	byte_endian="little"}
+
+     FLASH_ER {desc="Flash Error Register";
+        hk="Flash Error Register"; access="memorymapped"; address=0x40100014;
+	byte_endian="little"; type="FLASH_ER_bitfield"}
+
+     FLASH_NVWPAR {desc="Flash Non-Volatile Write-Protection Access Register";
+        hk="Flash Protection Register 0"; access="memorymapped";
+	address=0x4010DFB0; byte_endian="little"; type="FLASH_NVWPAR_bitfield"}
+
+     FLASH_NVAPR0 {desc="Flash Non-Volatile Protection Register 0";
+        hk="Flash Write-Protection Register"; access="memorymapped";
+	address=0x4010DFB8; byte_endian="little"; type="FLASH_NVAPR0_bitfield"}
+
+     FLASH_NVAPR0 {desc="Flash Non-Volatile Protection Register 1";
+        hk="Flash Protection Register 1"; access="memorymapped";
+	address=0x4010DFBC; byte_endian="little"; type="FLASH_NVAPR1_bitfield"}
+
+# ========= Register definition for APB Bridge Registers =========
+
+     APB1_CKDIS {desc="APB1 Clock Disable Register";
+        hk="APB1 Clock Disable Register"; access="memorymapped"; address=0xC0000010;
+        byte_endian="little"; type="APB1_CKDIS_bitfield"}
+
+     APB1_SWRES {desc="APB1 Software Reset Register";
+        hk="APB1 Software Reset Register"; access="memorymapped"; address=0xC0000014;
+        byte_endian="little"; type="APB1_SWRES_bitfield"}
+
+# ========= Register definition for I2C Interface Module =========
+
+     I2C0_CR {desc="I2C0 Control Register";
+        hk="I2C0 Control Register"; access="memorymapped"; address=0xC0001000;
+        byte_endian="little"; type="I2C_CR_bitfield"}
+
+     I2C0_SR1 {desc="I2C0 Status Register 1";
+        hk="I2C0 Status Register 1"; access="memorymapped"; address=0xC0001004;
+        byte_endian="little"; type="I2C_SR1_bitfield"}
+
+     I2C0_SR2 {desc="I2C0 Status Register 2";
+        hk="I2C0 Status Register 2"; access="memorymapped"; address=0xC0001008;
+        byte_endian="little"; type="I2C_SR2_bitfield"}
+
+     I2C0_CCR {desc="I2C0 Clock Control Register";
+        hk="I2C0 Clock Control Register"; access="memorymapped"; address=0xC000100C;
+        byte_endian="little"; type="I2C_CCR_bitfield"}
+
+     I2C0_OAR1 {desc="I2C0 Own Address Register 1";
+        hk="I2C0 Own Address Register 1"; access="memorymapped"; address=0xC0001010;
+        byte_endian="little"; type="I2C_OAR1_bitfield"}
+
+     I2C0_OAR2 {desc="I2C0 Own Address Register 2";
+        hk="I2C0 Own Address Register 2"; access="memorymapped"; address=0xC0001014;
+        byte_endian="little"; type="I2C_OAR2_bitfield"}
+
+     I2C0_DR {desc="I2C0 Data Register";
+        hk="I2C0 Data Register"; access="memorymapped"; address=0xC0001018;
+        byte_endian="little"; type="I2C_DR_bitfield"}	
+
+     I2C0_ECCR {desc="I2C0 Extended Clock Control Register";
+        hk="I2C0 Extended Clock Control Register"; access="memorymapped"; address=0xC000101C;
+        byte_endian="little"; type="I2C_ECCR_bitfield"}
+
+     I2C1_CR {desc="I2C1 CR Register";
+        hk="I2C1 CR Register"; access="memorymapped"; address=0xC0002000;
+        byte_endian="little"; type="I2C_CR_bitfield"}
+
+     I2C1_SR1 {desc="I2C1 SR1 Register";
+        hk="I2C1 SR1 Register"; access="memorymapped"; address=0xC0002004;
+        byte_endian="little"; type="I2C_SR1_bitfield"}
+
+     I2C1_SR2 {desc="I2C1 SR2 Register";
+        hk="I2C1 SR2 Register"; access="memorymapped"; address=0xC0002008;
+        byte_endian="little"; type="I2C_SR2_bitfield"}
+
+     I2C1_CCR {desc="I2C1 Clock Control Register";
+        hk="I2C1 Clock Control Register"; access="memorymapped"; address=0xC000200C;
+        byte_endian="little"; type="I2C_CCR_bitfield"}
+
+     I2C1_OAR1 {desc="I2C1 Own Address Register 1";
+        hk="I2C1 Own Address Register 1"; access="memorymapped"; address=0xC0002010;
+        byte_endian="little"; type="I2C_OAR1_bitfield"}
+
+     I2C1_OAR2 {desc="I2C1 Own Address Register 2";
+        hk="I2C1 Own Address Register 2"; access="memorymapped"; address=0xC0002014;
+        byte_endian="little"; type="I2C_OAR2_bitfield"}
+
+     I2C1_DR {desc="I2C1 Data Register";
+        hk="I2C1 Data Register"; access="memorymapped"; address=0xC0002018;
+        byte_endian="little"; type="I2C_DR_bitfield"}	
+
+     I2C1_ECCR {desc="I2C1 Extended Clock Control Register";
+        hk="I2C1 Extended Clock Control Register"; access="memorymapped"; address=0xC000201C;
+        byte_endian="little"; type="I2C_ECCR_bitfield"}
+	
+# ========= Register definition for UARTs =========
+
+     UART0_BR{desc="UART0 Baud Rate Register";
+        hk="UART0 Baud Rate Register"; access="memorymapped"; address=0xC0004000;
+        byte_endian="little"; type="UART_BR_bitfield"}
+
+     UART0_TxBUFR{desc="UART0 TxBuffer Register";
+        hk="UART0 TxBuffer Register"; access="memorymapped"; address=0xC0004004;
+        byte_endian="little"; type="UART_TxBUFR_bitfield"}
+
+     UART0_RxBUFR{desc="UART0 RxBuffer Register";
+        hk="UART0 RxBuffer Register"; access="memorymapped"; address=0xC0004008;
+        byte_endian="little"; type="UART_RxBUFR_bitfield"}	
+
+     UART0_CR{desc="UART0 Control Register";
+        hk="UART0 Control Register"; access="memorymapped"; address=0xC000400C;
+        byte_endian="little"; type="UART_CR_bitfield"}
+
+     UART0_IER{desc="UART0 Int Enable Register";
+        hk="UART0 Int Enable Register"; access="memorymapped"; address=0xC0004010;
+        byte_endian="little"; type="UART_IER_bitfield"}
+	
+     UART0_SR{desc="UART0 Status Register";
+        hk="UART0 Status Register"; access="memorymapped"; address=0xC0004014;
+        byte_endian="little"; type="UART_SR_bitfield"}
+	
+     UART0_GTR{desc="UART0 Guard Time Register";
+        hk="UART0 Guard Time Register"; access="memorymapped"; address=0xC0004018;
+        byte_endian="little"; type="UART_GTR_bitfield"}
+
+     UART0_TOR{desc="UART0 Timeout Register";
+        hk="UART0 Timeout Register"; access="memorymapped"; address=0xC000401C;
+        byte_endian="little"; type="UART_TOR_bitfield"}
+
+     UART0_TxRSTR{desc="UART0 TxReset Register";
+        hk="UART0 TxReset Register"; access="memorymapped"; address=0xC0004020;
+        byte_endian="little"; type="UART_TxRSTR_bitfield"}
+	
+     UART0_RxRSTR{desc="UART0 RxReset Register";
+        hk="UART0 RxReset Register"; access="memorymapped"; address=0xC0004024;
+        byte_endian="little"; type="UART_RxRSTR_bitfield"}
+	
+     UART1_BR{desc="UART1 Baud Rate Register";
+        hk="UART1 Baud Rate Register"; access="memorymapped"; address=0xC0005000;
+        byte_endian="little"; type="UART_BR_bitfield"}
+
+     UART1_TxBUFR{desc="UART1 TxBuffer Register";
+        hk="UART1 TxBuffer Register"; access="memorymapped"; address=0xC0005004;
+        byte_endian="little"; type="UART_TxBUFR_bitfield"}
+
+     UART1_RxBUFR{desc="UART1 RxBuffer Register";
+        hk="UART1 RxBuffer Register"; access="memorymapped"; address=0xC0005008;
+        byte_endian="little"; type="UART_RxBUFR_bitfield"}	
+
+     UART1_CR{desc="UART1 Control Register";
+        hk="UART1 Control Register"; access="memorymapped"; address=0xC000500C;
+        byte_endian="little"; type="UART_CR_bitfield"}
+
+     UART1_IER{desc="UART1 Int Enable Register";
+        hk="UART1 Int Enable Register"; access="memorymapped"; address=0xC0005010;
+        byte_endian="little"; type="UART_IER_bitfield"}
+	
+     UART1_SR{desc="UART1 Status Register";
+        hk="UART1 Status Register"; access="memorymapped"; address=0xC0005014;
+        byte_endian="little"; type="UART_SR_bitfield"}
+	
+     UART1_GTR{desc="UART1 Guard Time Register";
+        hk="UART1 Guard Time Register"; access="memorymapped"; address=0xC0005018;
+        byte_endian="little"; type="UART_GTR_bitfield"}
+
+     UART1_TOR{desc="UART1 Timeout Register";
+        hk="UART1 Timeout Register"; access="memorymapped"; address=0xC000501C;
+        byte_endian="little"; type=" UART_TOR_bitfield"}
+
+     UART1_TxRSTR{desc="UART1 TxReset Register";
+        hk="UART1 TxReset Register"; access="memorymapped"; address=0xC0005020;
+        byte_endian="little"; type="UART_TxRSTR_bitfield"}
+	
+     UART1_RxRSTR{desc="UART1 RxReset Register";
+        hk="UART1 RxReset Register"; access="memorymapped"; address=0xC0005024;
+        byte_endian="little"; type="UART_RxRSTR_bitfield"}
+
+     UART2_BR{desc="UART2 Baud Rate Register";
+        hk="UART2 Baud Rate Register"; access="memorymapped"; address=0xC0006000;
+        byte_endian="little"; type="UART_BR_bitfield"}
+
+     UART2_TxBUFR{desc="UART2 TxBuffer Register";
+        hk="UART2 TxBuffer Register"; access="memorymapped"; address=0xC0006004;
+        byte_endian="little"; type="UART_TxBUFR_bitfield"}
+
+     UART2_RxBUFR{desc="UART2 RxBuffer Register";
+        hk="UART2 RxBuffer Register"; access="memorymapped"; address=0xC0006008;
+        byte_endian="little"; type="UART_RxBUFR_bitfield"}	
+
+     UART2_CR{desc="UART2 Control Register";
+        hk="UART2 Control Register"; access="memorymapped"; address=0xC000600C;
+        byte_endian="little"; type="UART_CR_bitfield"}
+
+     UART2_IER{desc="UART2 Int Enable Register";
+        hk="UART2 Int Enable Register"; access="memorymapped"; address=0xC0006010;
+        byte_endian="little"; type="UART_IER_bitfield"}
+	
+     UART2_SR{desc="UART2 Status Register";
+        hk="UART2 Status Register"; access="memorymapped"; address=0xC0006014;
+        byte_endian="little"; type="UART_SR_bitfield"}
+	
+     UART2_GTR{desc="UART2 Guard Time Register";
+        hk="UART2 Guard Time Register"; access="memorymapped"; address=0xC0006018;
+        byte_endian="little"; type="UART_GTR_bitfield"}
+
+     UART2_TOR{desc="UART2 Timeout Register";
+        hk="UART2 Timeout Register"; access="memorymapped"; address=0xC000601C;
+        byte_endian="little"; type="UART_TOR_bitfield"}
+
+     UART2_TxRSTR{desc="UART2 TxReset Register";
+        hk="UART2 TxReset Register"; access="memorymapped"; address=0xC0006020;
+        byte_endian="little"; type="UART_TxRSTR_bitfield"}
+	
+     UART2_RxRSTR{desc="UART2 RxReset Register";
+        hk="UART2 RxReset Register"; access="memorymapped"; address=0xC0006024;
+        byte_endian="little"; type="UART_RxRSTR_bitfield"}
+
+# ========= Register definition for USB RAM Interface =========
+
+     USB_RAM{desc="USB RAM Register";
+        hk="USB RAM Register"; access="memorymapped"; address=0xC0008000;
+        byte_endian="little"}
+
+# ========= Register definition for USB Slave Interface =========
+
+     USB_EP0R{desc="USB_EP0R Register";
+        hk="USB_EP0R Register"; access="memorymapped"; address=0xC0008800;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP1R{desc="USB_EP1R Register";
+        hk="USB_EP1R Register"; access="memorymapped"; address=0xC0008804;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP2R{desc="USB_EP2R Register";
+        hk="USB_EP2R Register"; access="memorymapped"; address=0xC0008808;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP3R{desc="USB_EP3R Register";
+        hk="USB_EP3R Register"; access="memorymapped"; address=0xC000880C;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP4R{desc="USB_EP4R Register";
+        hk="USB_EP4R Register"; access="memorymapped"; address=0xC0008810;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+	
+     USB_EP5R{desc="USB_EP5R Register";
+        hk="USB_EP5R Register"; access="memorymapped"; address=0xC0008814;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP6R{desc="USB_EP6R Register";
+        hk="USB_EP6R Register"; access="memorymapped"; address=0xC0008818;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP7R{desc="USB_EP7R Register";
+        hk="USB_EP7R Register"; access="memorymapped"; address=0xC000881C;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP8R{desc="USB_EP8R Register";
+        hk="USB_EP8R Register"; access="memorymapped"; address=0xC0008820;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP9R{desc="USB_EP9R Register";
+        hk="USB_EP9R Register"; access="memorymapped"; address=0xC0008824;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP10R{desc="USB_EP10R Register";
+        hk="USB_EP10R Register"; access="memorymapped"; address=0xC0008828;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP11R{desc="USB_EP11R Register";
+        hk="USB_EP11R Register"; access="memorymapped"; address=0xC000882C;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP12R{desc="USB_EP12R Register";
+        hk="USB_EP12R Register"; access="memorymapped"; address=0xC0008830;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP13R{desc="USB_EP13R Register";
+        hk="USB_EP13R Register"; access="memorymapped"; address=0xC0008834;
+        byte_endian="little"; type="USB_EPnR_bitfield"}	
+
+     USB_EP14R{desc="USB_EP14R Register";
+        hk="USB_EP14R Register"; access="memorymapped"; address=0xC0008838;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_EP15R{desc="USB_EP15R Register";
+        hk="USB_EP15R Register"; access="memorymapped"; address=0xC000883C;
+        byte_endian="little"; type="USB_EPnR_bitfield"}
+
+     USB_CNTR{desc="USB_CNTR Register";
+        hk="USB_CNTR Register"; access="memorymapped"; address=0xC0008840;
+        byte_endian="little"; type="USB_CNTR_bitfield"}
+
+     USB_ISTR{desc="USB_ISTR Register";
+        hk="USB_ISTR Register"; access="memorymapped"; address=0xC0008844;
+        byte_endian="little"; type="USB_ISTR_bitfield"}
+	
+     USB_FNR{desc="USB_FNR Register";
+        hk="USB_FNR Register"; access="memorymapped"; address=0xC0008848;
+        byte_endian="little"; type="USB_FNR_bitfield"}
+
+     USB_DADDR{desc="USB_DADDR Register";
+        hk="USB_DADDR Register"; access="memorymapped"; address=0xC000884C;
+        byte_endian="little"; type="USB_DADDR_bitfield"}
+
+     USB_BTABLE{desc="USB_BTABLE Register";
+        hk="USB_BTABLE Register"; access="memorymapped"; address=0xC0008850;
+        byte_endian="little"; type="USB_BTABLE_bitfield"}
+
+# ========= Register definition for CAN Controller =========
+
+     CAN_CR{desc="CAN Control Register";
+        hk="CAN Control Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_CR_bitfield"}
+
+     CAN_SR{desc="CAN Status Register";
+        hk="CAN Status Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_SR_bitfield"}
+
+     CAN_ERR{desc="CAN Error Counter Register";
+        hk="CAN Error Counter Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_ERR_bitfield"}
+
+     CAN_BTR{desc="CAN Bit Timing Register";
+        hk="CAN Bit Timing Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_BTR_bitfield"}	
+
+     CAN_IDR{desc="CAN Interrupt Identifier Register";
+        hk="CAN Interrupt Identifier Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IDR_bitfield"}
+
+     CAN_TESTR{desc="CAN Test Register";
+        hk="CAN Test Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_TESTR_bitfield"}
+
+     CAN_BRPR{desc="CAN BRP Extension Register";
+        hk="CAN BRP Extension Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_BRPR_bitfield"}
+
+     CAN_IF1_CR{desc="CAN IF1 Command Request Register";
+        hk="CAN IF1 Command Request Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_CR_bitfield"}
+
+     CAN_IF1_CMR{ desc="CAN IF1 Command Mask Register";
+        hk="CAN IF1 Command Mask Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_CMR_bitfield"}	
+
+     CAN_IF1_M1R {desc="CAN IF1 Message Mask 1 Register";
+        hk="CAN IF1 Message Mask 1 Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_M1R_bitfield"}
+
+     CAN_IF1_M2R {desc="CAN IF1 Message Mask 2 Register";
+        hk="CAN IF1 Message Mask 2 Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_M2R_bitfield"}	
+
+     CAN_IF1_A1R {desc="CAN IF1 Message Arbitration 1 Register";
+        hk="CAN IF1 Message Arbitration 1 Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_A1R_bitfield"}	
+
+     CAN_IF1_A2R {desc="CAN IF1 Message Arbitration 2 Register";
+        hk="CAN IF1 Message Arbitration 2 Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_A2R_bitfield"}	
+
+     CAN_IF1_MCR {desc="CAN IF1 Message Control Register";
+        hk="CAN IF1 Message Control Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_MCR_bitfield"}	
+
+     CAN_IF1_DA1R {desc="CAN IF1 Data A 1 Register";
+        hk="CAN IF1 Data A 1 Register"; access="memorymapped"; address=0xC0009000;
+        byte_endian="little"; type="CAN_IF1_DA1R_bitfield"}	
+
+# ========= Register definition for Buffered SPI =========
+
+     BSPI0_RXR {desc="BSPI0_RXR Register";
+        hk="BSPI0_RXR Register"; access="memorymapped"; address=0xC000A000;
+        byte_endian="little"; type="BSPI_RXR_bitfield"}
+
+     BSPI0_TXR {desc="BSPI0_TXR Register";
+        hk="BSPI0_TXR Register"; access="memorymapped"; address=0xC000A004;
+        byte_endian="little"; type="BSPI_TXR_bitfield"}
+
+     BSPI0_CSR1 {desc="BSPI0_CSR1 Register";
+        hk="BSPI0_CSR1 Register"; access="memorymapped"; address=0xC000A008;
+        byte_endian="little"; type="BSPI_CSR1_bitfield"}
+
+     BSPI0_CSR2 {desc="BSPI0_CSR2 Register";
+        hk="BSPI0_CSR2 Register"; access="memorymapped"; address=0xC000A00C;
+        byte_endian="little"; type="BSPI_CSR2_bitfield"}
+
+     BSPI0_CLK {desc="BSPI0_CLK Register";
+        hk="BSPI0_CLK Register"; access="memorymapped"; address=0xC000A010;
+        byte_endian="little"; type="BSPI_CLK_bitfield"}
+
+     BSPI1_RXR {desc="BSPI1_RXR Register";
+        hk="BSPI1_RXR Register"; access="memorymapped"; address=0xC000B000;
+        byte_endian="little"; type="BSPI_RXR_bitfield"}
+
+     BSPI1_TXR {desc="BSPI1_TXR Register";
+        hk="BSPI1_TXR Register"; access="memorymapped"; address=0xC000B004;
+        byte_endian="little"; type="BSPI_TXR_bitfield"}
+
+     BSPI1_CSR1 {desc="BSPI1_CSR1 Register";
+        hk="BSPI1_CSR1 Register"; access="memorymapped"; address=0xC000B008;
+        byte_endian="little"; type="BSPI_CSR1_bitfield"}
+
+     BSPI1_CSR2 {desc="BSPI1_CSR2 Register";
+        hk="BSPI1_CSR2 Register"; access="memorymapped"; address=0xC000B00C;
+        byte_endian="little"; type="BSPI_CSR2_bitfield"}
+
+     BSPI1_CLK {desc="BSPI1_CLK Register";
+        hk="BSPI1_CLK Register"; access="memorymapped"; address=0xC000B010;
+        byte_endian="little"; type="BSPI_CLK_bitfield"}
+
+# ========= Register definition for High Level Data Link Controller =========
+
+     HDLC_PARH {desc="HDLC Private Address Register High";
+        hk="HDLC Private Address Register High"; access="memorymapped"; address=0xC000E000;
+        byte_endian="little"; type="HDLC_PARH_bitfield"}
+
+     HDLC_PARL {desc="HDLC Private Address Register Low";
+        hk="HDLC Private Address Register Low"; access="memorymapped"; address=0xC000E004;
+        byte_endian="little"; type="HDLC_PARL_bitfield"}
+
+     HDLC_PAMH {desc="HDLC Private Address Mask Register High";
+        hk="HDLC Private Address Mask Register High"; access="memorymapped"; address=0xC000E008;
+        byte_endian="little"; type="HDLC_PAMH_bitfield"}	
+
+     HDLC_PAML {desc="HDLC Private Address Mask Register Low";
+        hk="HDLC Private Address Mask Register Low"; access="memorymapped"; address=0xC000E00C;
+        byte_endian="little"; type="HDLC_PAML_bitfield"}
+
+     HDLC_GA1 {desc="HDLC Group Address Register 1";
+        hk="HDLC Group Address Register 1"; access="memorymapped"; address=0xC000E010;
+        byte_endian="little"; type="HDLC_GA1_bitfield"}
+
+     HDLC_GA0 {desc="HDLC Group Address Register 0";
+        hk="HDLC Group Address Register 0"; access="memorymapped"; address=0xC000E014;
+        byte_endian="little"; type="HDLC_GA0_bitfield"}
+
+     HDLC_GAM1 {desc="HDLC Group Address Mask Register 1";
+        hk="HDLC Group Address Mask Register 1"; access="memorymapped"; address=0xC000E018;
+        byte_endian="little"; type="HDLC_GAM1_bitfield"}
+
+     HDLC_GAM0 {desc="HDLC Group Address Mask Register 0";
+        hk="HDLC Group Address Mask Register 0"; access="memorymapped"; address=0xC000E01C;
+        byte_endian="little"; type="HDLC_GAM0_bitfield"}
+
+     HDLC_PRES {desc="HDLC Preamble Sequence Register";
+        hk="HDLC Preamble Sequence Register"; access="memorymapped"; address=0xC000E020;
+        byte_endian="little"; type="HDLC_PRES_bitfield"}	
+
+     HDLC_POSS {desc="HDLC Postamble Sequence Register";
+        hk="HDLC Postamble Sequence Register"; access="memorymapped"; address=0xC000E024;
+        byte_endian="little"; type="HDLC_POSS_bitfield"}	
+
+     HDLC_TCTL {desc="HDLC Transmission Control Register";
+        hk="HDLC Transmission Control Register"; access="memorymapped"; address=0xC000E028;
+        byte_endian="little"; type="HDLC_TCTL_bitfield"}
+
+     HDLC_RCTL {desc="HDLC Receive Control Register";
+        hk="HDLC Receive Control Register"; access="memorymapped"; address=0xC000E02C;
+        byte_endian="little"; type="HDLC_RCTL_bitfield"}
+
+     HDLC_BRR {desc="HDLC Baud Rate Register";
+        hk="HDLC Baud Rate Register"; access="memorymapped"; address=0xC000E030;
+        byte_endian="little"; type="HDLC_BRR_bitfield"}	
+
+     HDLC_PRSR {desc="HDLC Prescalar Register";
+        hk="HDLC Prescalar Register"; access="memorymapped"; address=0xC000E034;
+        byte_endian="little"; type="HDLC_PRSR_bitfield"}
+
+     HDLC_PSR {desc="HDLC Peripheral Status Register";
+        hk="HDLC Peripheral Status Register"; access="memorymapped"; address=0xC000E038;
+        byte_endian="little"; type="HDLC_PSR_bitfield"}	
+
+     HDLC_FSBR {desc="HDLC Frame Status Byte Register";
+        hk="HDLC Frame Status Byte Register"; access="memorymapped"; address=0xC000E03C;
+        byte_endian="little"; type="HDLC_FSBR_bitfield"}
+
+     HDLC_TFBCR {desc="HDLC Transmission Frame Byte Count Register";
+        hk="HDLC Transmission Frame Byte Count Register"; access="memorymapped"; address=0xC000E040;
+        byte_endian="little"; type="HDLC_TFBCR_bitfield"}
+
+     HDLC_RFBCR {desc="HDLC Receive Frame Byte Count Register";
+        hk="HDLC Receive Frame Byte Count Register"; access="memorymapped"; address=0xC000E044;
+        byte_endian="little"; type="HDLC_RFBCR_bitfield"}
+	
+     HDLC_PCR {desc="HDLC Peripheral Command Register";
+        hk="HDLC Peripheral Command Register"; access="memorymapped"; address=0xC000E048;
+        byte_endian="little"; type="HDLC_PCR_bitfield"}
+
+     HDLC_ISR {desc="HDLC Interrupt Status Register";
+        hk="HDLC Interrupt Status Register"; access="memorymapped"; address=0xC000E04C;
+        byte_endian="little"; type="HDLC_ISR_bitfield"}
+
+     HDLC_IMR {desc="HDLC Interrupt Mask Register";
+        hk="HDLC Interrupt Mask Register"; access="memorymapped"; address=0xC000E050;
+        byte_endian="little"; type="HDLC_IMR_bitfield"}
+	
+     HDLC_RAM {desc="HDLC RAM Register";
+        hk="HDLC RAM Register"; access="memorymapped"; address=0xC000E800;
+        byte_endian="little"}
+
+# ========= Register definition for Interrupts =========
+
+     XTI_SR {desc="XTI Software Interrupt Register";
+        hk="XTI Software Interrupt Register"; access="memorymapped"; address=0xE000101C;
+        byte_endian="little"}
+
+     XTI_CTRL {desc="XTI Wake-up Control Register";
+        hk="XTI Wake-up Control Register"; access="memorymapped"; address=0xE0001024;
+        byte_endian="little"}
+
+     XTI_MRH {desc="XTI Mask High Register";
+        hk="XTI Mask High Register"; access="memorymapped"; address=0xE0001028;
+        byte_endian="little"}	
+	
+     XTI_MRL {desc="XTI Mask Low Register";
+        hk="XTI Mask Low Register"; access="memorymapped"; address=0xE000102C;
+        byte_endian="little"}
+
+     XTI_TRH {desc="XTI Trigger Polarity High Register";
+        hk="XTI Trigger Polarity High Register"; access="memorymapped"; address=0xE0001030;
+        byte_endian="little"}
+	
+     XTI_TRL {desc="XTI Trigger Polarity Low Register";
+        hk="XTI Trigger Polarity Low Register"; access="memorymapped"; address=0xE0001034;
+        byte_endian="little"}
+
+     XTI_PRH {desc="XTI Pending High Register";
+        hk="XTI Pending High Register"; access="memorymapped"; address=0xE0001038;
+        byte_endian="little"}	
+
+     XTI_PRL{desc="XTI Pending Low Register";
+        hk="XTI Pending Low Register"; access="memorymapped"; address=0xE000103C;
+        byte_endian="little"}
+
+# ========= Register definition for I/O Ports =========
+
+     IOPORT0_PC0 {desc="IOPORT0 PC0 Register";
+        hk="IOPORT0 PC0 Register"; access="memorymapped"; address=0xE0003000;
+        byte_endian="little"}
+
+     IOPORT0_PC1 {desc="IOPORT0 PC1 Register";
+        hk="IOPORT0 PC1 Register"; access="memorymapped"; address=0xE0003004;
+        byte_endian="little"}	
+
+     IOPORT0_PC2 {desc="IOPORT0 PC2 Register";
+        hk="IOPORT0 PC1 Register"; access="memorymapped"; address=0xE0003008;
+        byte_endian="little"}	
+
+     IOPORT0_PD {desc="IOPORT0 PCD Register";
+        hk="IOPORT0 PC1 Register"; access="memorymapped"; address=0xE000300C;
+        byte_endian="little"}	
+
+     IOPORT1_PC0 {desc="IOPORT1 PC0 Register";
+        hk="IOPORT1 PC0 Register"; access="memorymapped"; address=0xE0004000;
+        byte_endian="little"}
+
+     IOPORT1_PC1 {desc="IOPORT1 PC1 Register";
+        hk="IOPORT1 PC1 Register"; access="memorymapped"; address=0xE0004004;
+        byte_endian="little"}	
+
+     IOPORT1_PC2 {desc="IOPORT1 PC2 Register";
+        hk="IOPORT1 PC1 Register"; access="memorymapped"; address=0xE0004008;
+        byte_endian="little"}	
+
+     IOPORT1_PD {desc="IOPORT1 PCD Register";
+        hk="IOPORT1 PC1 Register"; access="memorymapped"; address=0xE000400C;
+        byte_endian="little"}
+	
+     IOPORT2_PC0 {desc="IOPORT2 PC0 Register";
+        hk="IOPORT2 PC0 Register"; access="memorymapped"; address=0xE0005000;
+        byte_endian="little"}
+
+     IOPORT2_PC1 {desc="IOPORT2 PC1 Register";
+        hk="IOPORT2 PC1 Register"; access="memorymapped"; address=0xE0005004;
+        byte_endian="little"}	
+
+     IOPORT2_PC2 {desc="IOPORT2 PC2 Register";
+        hk="IOPORT2 PC1 Register"; access="memorymapped"; address=0xE0005008;
+        byte_endian="little"}	
+
+     IOPORT2_PD {desc="IOPORT2 PCD Register";
+        hk="IOPORT2 PC1 Register"; access="memorymapped"; address=0xE000500C;
+        byte_endian="little"}
+
+# ========= Register definition for A/D Converter =========
+
+     ADC_DATA0 {desc="ADC Data Register 0";
+        hk="ADC Data Register 0"; access="memorymapped"; address=0xE0007000;
+        byte_endian="little"}     
+
+     ADC_DATA1 {desc="ADC Data Register 1";
+        hk="ADC Data Register 1"; access="memorymapped"; address=0xE0007008;
+        byte_endian="little"}
+
+     ADC_DATA2 {desc="ADC Data Register 2";
+        hk="ADC Data Register 2"; access="memorymapped"; address=0xE0007010;
+        byte_endian="little"}
+
+     ADC_DATA3 {desc="ADC Data Register 3";
+        hk="ADC Data Register 3"; access="memorymapped"; address=0xE0007018;
+        byte_endian="little"}     
+
+     ADC_CSR {desc="ADC Control/Status Register";
+        hk="ADC Control/Status Register"; access="memorymapped"; address=0xE0007020;
+        byte_endian="little"}
+
+     ADC_CPR {desc="ADC Clock Prescaler Register";
+        hk="ADC Clock Prescaler Register"; access="memorymapped"; address=0xE0007030;
+        byte_endian="little"}
+
+# ========= Register definition for CLKOUT =========
+
+# ========= Register definition for Timers =========
+
+     TIMER0_ICAR {desc="TIMER0 Input Capture A Register";
+        hk="TIMER0 Input Capture A Register"; access="memorymapped"; address=0xE0009000;
+        byte_endian="little"; type="TIMER_ICAR_bitfield"}
+
+     TIMER0_ICBR {desc="TIMER0 Input Capture B Register";
+        hk="TIMER0 Input Capture B Register"; access="memorymapped"; address=0xE0009004;
+        byte_endian="little"; type="TIMER_ICBR_bitfield"}
+
+     TIMER0_OCAR {desc="TIMER0 Output Capture A Register";
+        hk="TIMER0 Output Capture A Register"; access="memorymapped"; address=0xE0009008;
+        byte_endian="little"; type="TIMER_OCAR_bitfield"}
+
+     TIMER0_OCBR {desc="TIMER0 Output Capture B Register";
+        hk="TIMER0 Output Capture B Register"; access="memorymapped"; address=0xE000900C;
+        byte_endian="little"; type="TIMER_OCBR_bitfield"}
+	
+     TIMER0_CNTR {desc="TIMER0 Counter Register";
+        hk="TIMER0 Counter Register"; access="memorymapped"; address=0xE0009010;
+        byte_endian="little"; type="TIMER_CNTR_bitfield"}
+
+     TIMER0_CR1 {desc="TIMER0 Control Register 1";
+        hk="TIMER0 Control Register 1"; access="memorymapped"; address=0xE0009014;
+        byte_endian="little"; type="TIMER_CR1_bitfield"}
+	
+     TIMER0_CR2 {desc="TIMER0 Control Register 2";
+        hk="TIMER0 Control Register 2"; access="memorymapped"; address=0xE0009018;
+        byte_endian="little"; type="TIMER_CR2_bitfield"}
+
+     TIMER0_SR {desc="TIMER0 Status Register";
+        hk="TIMER0 Status Register"; access="memorymapped"; address=0xE000901C;
+        byte_endian="little"; type="TIMER_SR_bitfield"}
+
+     TIMER1_ICAR {desc="TIMER1 Input Capture A Register";
+        hk="TIMER1 Input Capture A Register"; access="memorymapped"; address=0xE000A000;
+        byte_endian="little"; type="TIMER_ICAR_bitfield"}
+
+     TIMER1_ICBR {desc="TIMER1 Input Capture B Register";
+        hk="TIMER1 Input Capture B Register"; access="memorymapped"; address=0xE000A004;
+        byte_endian="little"; type="TIMER_ICBR_bitfield"}
+
+     TIMER1_OCAR {desc="TIMER1 Output Capture A Register";
+        hk="TIMER1 Output Capture A Register"; access="memorymapped"; address=0xE000A008;
+        byte_endian="little"; type="TIMER_OCAR_bitfield"}
+
+     TIMER1_OCBR {desc="TIMER1 Output Capture B Register";
+        hk="TIMER1 Output Capture B Register"; access="memorymapped"; address=0xE000A00C;
+        byte_endian="little"; type="TIMER_OCBR_bitfield"}
+	
+     TIMER1_CNTR {desc="TIMER1 Counter Register";
+        hk="TIMER1 Counter Register"; access="memorymapped"; address=0xE000A010;
+        byte_endian="little"; type="TIMER_CNTR_bitfield"}
+
+     TIMER1_CR1 {desc="TIMER1 Control Register 1";
+        hk="TIMER1 Control Register 1"; access="memorymapped"; address=0xE000A014;
+        byte_endian="little"; type="TIMER_CR1_bitfield"}
+	
+     TIMER1_CR2 {desc="TIMER1 Control Register 2";
+        hk="TIMER1 Control Register 2"; access="memorymapped"; address=0xE000A018;
+        byte_endian="little"; type="TIMER_CR2_bitfield"}
+
+     TIMER1_SR {desc="TIMER1 Status Register";
+        hk="TIMER1 Status Register"; access="memorymapped"; address=0xE000A01C;
+        byte_endian="little"; type="TIMER_SR_bitfield"}
+
+     TIMER2_ICAR {desc="TIMER2 Input Capture A Register";
+        hk="TIMER2 Input Capture A Register"; access="memorymapped"; address=0xE000B000;
+        byte_endian="little"; type="TIMER_ICAR_bitfield"}
+
+     TIMER2_ICBR {desc="TIMER2 Input Capture B Register";
+        hk="TIMER2 Input Capture B Register"; access="memorymapped"; address=0xE000B004;
+        byte_endian="little"; type="TIMER_ICBR_bitfield"}
+
+     TIMER2_OCAR {desc="TIMER2 Output Capture A Register";
+        hk="TIMER2 Output Capture A Register"; access="memorymapped"; address=0xE000B008;
+        byte_endian="little"; type="TIMER_OCAR_bitfield"}
+
+     TIMER2_OCBR {desc="TIMER2 Output Capture B Register";
+        hk="TIMER2 Output Capture B Register"; access="memorymapped"; address=0xE000B00C;
+        byte_endian="little"; type="TIMER_OCBR_bitfield"}
+	
+     TIMER2_CNTR {desc="TIMER2 Counter Register";
+        hk="TIMER2 Counter Register"; access="memorymapped"; address=0xE000B010;
+        byte_endian="little"; type="TIMER_CNTR_bitfield"}
+
+     TIMER2_CR1 {desc="TIMER2 Control Register 1";
+        hk="TIMER2 Control Register 1"; access="memorymapped"; address=0xE000B014;
+        byte_endian="little"; type="TIMER_CR1_bitfield"}
+	
+     TIMER2_CR2 {desc="TIMER2 Control Register 2";
+        hk="TIMER2 Control Register 2"; access="memorymapped"; address=0xE000B018;
+        byte_endian="little"; type="TIMER_CR2_bitfield"}
+
+     TIMER2_SR {desc="TIMER2 Status Register";
+        hk="TIMER2 Status Register"; access="memorymapped"; address=0xE000B01C;
+        byte_endian="little"; type="TIMER_SR_bitfield"}
+
+     TIMER3_ICAR {desc="TIMER3 Input Capture A Register";
+        hk="TIMER3 Input Capture A Register"; access="memorymapped"; address=0xE000C000;
+        byte_endian="little"; type="TIMER_ICAR_bitfield"}
+
+     TIMER3_ICBR {desc="TIMER3 Input Capture B Register";
+        hk="TIMER3 Input Capture B Register"; access="memorymapped"; address=0xE000C004;
+        byte_endian="little"; type="TIMER_ICBR_bitfield"}
+
+     TIMER3_OCAR {desc="TIMER3 Output Capture A Register";
+        hk="TIMER3 Output Capture A Register"; access="memorymapped"; address=0xE000C008;
+        byte_endian="little"; type="TIMER_OCAR_bitfield"}
+
+     TIMER3_OCBR {desc="TIMER3 Output Capture B Register";
+        hk="TIMER3 Output Capture B Register"; access="memorymapped"; address=0xE000C00C;
+        byte_endian="little"; type="TIMER_OCBR_bitfield"}
+	
+     TIMER3_CNTR {desc="TIMER3 Counter Register";
+        hk="TIMER3 Counter Register"; access="memorymapped"; address=0xE000C010;
+        byte_endian="little"; type="TIMER_CNTR_bitfield"}
+
+     TIMER3_CR1 {desc="TIMER3 Control Register 1";
+        hk="TIMER3 Control Register 1"; access="memorymapped"; address=0xE000C014;
+        byte_endian="little"; type="TIMER_CR1_bitfield"}
+	
+     TIMER3_CR2 {desc="TIMER3 Control Register 2";
+        hk="TIMER3 Control Register 2"; access="memorymapped"; address=0xE000C018;
+        byte_endian="little"; type="TIMER_CR2_bitfield"}
+
+     TIMER3_SR {desc="TIMER3 Status Register";
+        hk="TIMER3 Status Register"; access="memorymapped"; address=0xE000C01C;
+        byte_endian="little"; type="TIMER_SR_bitfield"}
+
+# ========= Register definition for Real Time Clock =========
+
+     RTC_CRH {desc="RTC Control Register High";
+        hk="RTC Control Register High"; access="memorymapped"; address=0xE000D000;
+        byte_endian="little"; type="RTC_CRH_bitfield"}
+
+     RTC_CRL {desc="RTC Control Register Low";
+        hk="RTC Control Register Low"; access="memorymapped"; address=0xE000D004;
+        byte_endian="little"; type="RTC_CRL_bitfield"}
+
+     RTC_PRLH {desc="RTC Prescaler Load Register High";
+        hk="RTC Prescaler Load Register High"; access="memorymapped"; address=0xE000D008;
+        byte_endian="little"; type="RTC_PRLH_bitfield"}
+
+     RTC_PRLL {desc="RTC Prescaler Load Register Low";
+        hk="RTC Prescaler Load Register Low"; access="memorymapped"; address=0xE000D00C;
+        byte_endian="little"; type="RTC_PRLL_bitfield"}	
+
+     RTC_DIVH {desc="RTC Prescaler Divider Register High";
+        hk="RTC Prescaler Divider Register High"; access="memorymapped"; address=0xE000D010;
+        byte_endian="little"; type="RTC_DIVH_bitfield"}
+
+     RTC_DIVL {desc="RTC Prescaler Divider Register Low";
+        hk="RTC Prescaler Divider Register Low"; access="memorymapped"; address=0xE000D014;
+        byte_endian="little"; type="RTC_DIVL_bitfield"}		
+
+     RTC_CNTH {desc="RTC Counter Register High";
+        hk="RTC Counter Register High"; access="memorymapped"; address=0xE000D018;
+        byte_endian="little"; type="RTC_CNTH_bitfield"}	
+
+     RTC_CNTL {desc="RTC Counter Register Low";
+        hk="RTC Counter Register Low"; access="memorymapped"; address=0xE000D01C;
+        byte_endian="little"; type="RTC_CNTL_bitfield"}
+
+     RTC_ALRH {desc="RTC Alarm Register High";
+        hk="RTC Alarm Register High"; access="memorymapped"; address=0xE000D020;
+        byte_endian="little"; type="RTC_ALRH_bitfield"}
+
+     RTC_ALRL {desc="RTC Alarm Register Low";
+        hk="RTC Alarm Register Low"; access="memorymapped"; address=0xE000D024;
+        byte_endian="little"; type="RTC_ALRL_bitfield"}	
+
+# ========= Register definition for Watchdog Timer =========
+	
+     WDG_CR {desc="Watchdog Timer Control Register";
+        hk="Watchdog Timer Control Register"; access="memorymapped"; address=0xE000E000;
+        byte_endian="little"; type="WDG_CR_bitfield"}
+
+     WDG_PR {desc="Watchdog Timer Prescaler Register";
+        hk="Watchdog Timer Prescaler Register"; access="memorymapped"; address=0xE000E004;
+        byte_endian="little"; type="WDG_PR_bitfield"}
+
+     WDG_VR {desc="Watchdog Timer Preload Value Register";
+        hk="Watchdog Timer Preload Value Register"; access="memorymapped"; address=0xE000E008;
+        byte_endian="little"; type="WDG_VR_bitfield"}
+
+     WDG_CNT {desc="Watchdog Timer Counter Register";
+        hk="Watchdog Timer Counter Register"; access="memorymapped"; address=0xE000E00C;
+        byte_endian="little"; type="WDG_CNT_bitfield"}
+
+     WDG_SR {desc="Watchdog Timer Status Register";
+        hk="Watchdog Timer Status Register"; access="memorymapped"; address=0xE000E010;
+        byte_endian="little"; type="WDG_SR_bitfield"}	
+
+     WDG_MR {desc="Watchdog Timer Mask Register";
+        hk="Watchdog Timer Mask Register"; access="memorymapped"; address=0xE000E014;
+        byte_endian="little"; type="WDG_MR_bitfield"}
+
+     WDG_KR {desc="Watchdog Timer Key Register";
+        hk="Watchdog Timer Key Register"; access="memorymapped"; address=0xE000E018;
+        byte_endian="little"; type="WDG_KR_bitfield"}	
+
+# ========= Register definition for Interrupt Controller =========
+
+     EIC_ICR {desc="Interrupt Control Register";
+        hk="Interrupt Control Register"; access="memorymapped"; address=0xE000F800;
+        byte_endian="little"}
+
+     EIC_CICR {desc="Current Interrupt Channel Register";
+        hk="Current Interrupt Channel Register"; access="memorymapped"; address=0xE000F804;
+        byte_endian="little"}	
+
+     EIC_CIPR {desc="Current Interrupt Priority Register";
+        hk="Current Interrupt Priority Register"; access="memorymapped"; address=0xE000F808;
+        byte_endian="little"}	
+
+     EIC_IVR {desc="Interrupt Vector Register";
+        hk="Interrupt Vector Register"; access="memorymapped"; address=0xE000F818;
+        byte_endian="little"}	
+
+     EIC_FIR {desc="Fast Interrupt Register";
+        hk="Fast Interrupt Register"; access="memorymapped"; address=0xE000F81C;
+        byte_endian="little"}	
+
+     EIC_IER {desc="Interrupt Enable Register";
+        hk="Interrupt Enable Register"; access="memorymapped"; address=0xE000F820;
+        byte_endian="little"}	
+
+     EIC_IPR {desc="Interrupt Pending Register";
+        hk="Interrupt Pending Register"; access="memorymapped"; address=0xE000F840;
+        byte_endian="little"}	
+
+     EIC_SIR0 {desc="Source Interrupt Register 0";
+        hk="Source Interrupt Register 0"; access="memorymapped"; address=0xE000F860;
+        byte_endian="little"}	
+
+     EIC_SIR1 {desc="Source Interrupt Register 1";
+        hk="Source Interrupt Register 1"; access="memorymapped"; address=0xE000F864;
+        byte_endian="little"}
+
+     EIC_SIR2 {desc="Source Interrupt Register 2";
+        hk="Source Interrupt Register 2"; access="memorymapped"; address=0xE000F868;
+        byte_endian="little"}		
+
+     EIC_SIR3 {desc="Source Interrupt Register 3";
+        hk="Source Interrupt Register 3"; access="memorymapped"; address=0xE000F86C;
+        byte_endian="little"}	
+
+     EIC_SIR4 {desc="Source Interrupt Register 4";
+        hk="Source Interrupt Register 4"; access="memorymapped"; address=0xE000F870;
+        byte_endian="little"}	
+
+     EIC_SIR5 {desc="Source Interrupt Register 5";
+        hk="Source Interrupt Register 5"; access="memorymapped"; address=0xE000F874;
+        byte_endian="little"}	
+
+     EIC_SIR6 {desc="Source Interrupt Register 6";
+        hk="Source Interrupt Register 6"; access="memorymapped"; address=0xE000F878;
+        byte_endian="little"}
+
+     EIC_SIR7 {desc="Source Interrupt Register 7";
+        hk="Source Interrupt Register 7"; access="memorymapped"; address=0xE000F87C;
+        byte_endian="little"}	
+
+     EIC_SIR8 {desc="Source Interrupt Register 8";
+        hk="Source Interrupt Register 8"; access="memorymapped"; address=0xE000F880;
+        byte_endian="little"}
+
+     EIC_SIR9 {desc="Source Interrupt Register 9";
+        hk="Source Interrupt Register 9"; access="memorymapped"; address=0xE000F884;
+        byte_endian="little"}		
+
+     EIC_SIR10 {desc="Source Interrupt Register 10";
+        hk="Source Interrupt Register 10"; access="memorymapped"; address=0xE000F888;
+        byte_endian="little"}	
+
+     EIC_SIR11 {desc="Source Interrupt Register 11";
+        hk="Source Interrupt Register 11"; access="memorymapped"; address=0xE000F88C;
+        byte_endian="little"}
+
+     EIC_SIR12 {desc="Source Interrupt Register 12";
+        hk="Source Interrupt Register 12"; access="memorymapped"; address=0xE000F890;
+        byte_endian="little"}		
+
+     EIC_SIR13 {desc="Source Interrupt Register 13";
+        hk="Source Interrupt Register 13"; access="memorymapped"; address=0xE000F894;
+        byte_endian="little"}	
+
+     EIC_SIR14 {desc="Source Interrupt Register 14";
+        hk="Source Interrupt Register 14"; access="memorymapped"; address=0xE000F898;
+        byte_endian="little"}	
+
+     EIC_SIR15 {desc="Source Interrupt Register 15";
+        hk="Source Interrupt Register 15"; access="memorymapped"; address=0xE000F89C;
+        byte_endian="little"}	
+
+     EIC_SIR16 {desc="Source Interrupt Register 16";
+        hk="Source Interrupt Register 16"; access="memorymapped"; address=0xE000F8A0;
+        byte_endian="little"}
+
+     EIC_SIR17 {desc="Source Interrupt Register 17";
+        hk="Source Interrupt Register 17"; access="memorymapped"; address=0xE000F8A4;
+        byte_endian="little"}	
+
+     EIC_SIR18 {desc="Source Interrupt Register 18";
+        hk="Source Interrupt Register 18"; access="memorymapped"; address=0xE000F8A8;
+        byte_endian="little"}
+
+     EIC_SIR19 {desc="Source Interrupt Register 19";
+        hk="Source Interrupt Register 19"; access="memorymapped"; address=0xE000F8AC;
+        byte_endian="little"}	
+
+     EIC_SIR20 {desc="Source Interrupt Register 20";
+        hk="Source Interrupt Register 20"; access="memorymapped"; address=0xE000F8B0;
+        byte_endian="little"}	
+
+     EIC_SIR21 {desc="Source Interrupt Register 21";
+        hk="Source Interrupt Register 21"; access="memorymapped"; address=0xE000F8B4;
+        byte_endian="little"}
+
+     EIC_SIR22 {desc="Source Interrupt Register 22";
+        hk="Source Interrupt Register 22"; access="memorymapped"; address=0xE000F8B8;
+        byte_endian="little"}		
+
+     EIC_SIR23 {desc="Source Interrupt Register 23";
+        hk="Source Interrupt Register 23"; access="memorymapped"; address=0xE000F8BC;
+        byte_endian="little"}	
+
+     EIC_SIR24 {desc="Source Interrupt Register 24";
+        hk="Source Interrupt Register 24"; access="memorymapped"; address=0xE000F8C0;
+        byte_endian="little"}	
+
+     EIC_SIR25 {desc="Source Interrupt Register 25";
+        hk="Source Interrupt Register 25"; access="memorymapped"; address=0xE000F8C4;
+        byte_endian="little"}	
+
+     EIC_SIR26 {desc="Source Interrupt Register 26";
+        hk="Source Interrupt Register 26"; access="memorymapped"; address=0xE000F8C8;
+        byte_endian="little"}
+
+     EIC_SIR27 {desc="Source Interrupt Register 27";
+        hk="Source Interrupt Register 27"; access="memorymapped"; address=0xE000F8CC;
+        byte_endian="little"}	
+
+     EIC_SIR28 {desc="Source Interrupt Register 28";
+        hk="Source Interrupt Register 28"; access="memorymapped"; address=0xE000F8D0;
+        byte_endian="little"}
+
+     EIC_SIR29 {desc="Source Interrupt Register 29";
+        hk="Source Interrupt Register 29"; access="memorymapped"; address=0xE000F8D4;
+        byte_endian="little"}	
+
+     EIC_SIR30 {desc="Source Interrupt Register 30";
+        hk="Source Interrupt Register 30"; access="memorymapped"; address=0xE000F8D8;
+        byte_endian="little"}	
+
+     EIC_SIR31 {desc="Source Interrupt Register 31";
+        hk="Source Interrupt Register 31"; access="memorymapped"; address=0xE000F8DC;
+        byte_endian="little"}
+
+}
+
+# Group Definitions
+group {
+
+# ========= Group definition for Timers and Clocks =========
+	timers_clocks {
+		sn = "Timer_Clk"
+		ln = "Timers and Clocks"
+		hk = "Timers and Clocks"
+		register += {"TIMER0_ICAR", "TIMER0_ICBR","TIMER0_OCAR", "TIMER0_OCBR"}
+		register += {"TIMER0_CNTR", "TIMER0_CR1", "TIMER0_CR2", "TIMER0_SR"}
+     		register += {"TIMER1_ICAR", "TIMER1_ICBR", "TIMER1_OCAR", "TIMER1_OCBR"}
+		register += {"TIMER1_CNTR", "TIMER1_CR1", "TIMER1_CR2", "TIMER1_SR"}
+		register += {"TIMER2_ICAR", "TIMER2_ICBR", "TIMER2_OCAR", "TIMER2_OCBR"}
+		register += {"TIMER2_CNTR", "TIMER2_CR1", "TIMER2_CR2", "TIMER2_SR"}
+		register += {"TIMER3_ICAR", "TIMER3_ICBR", "TIMER3_OCAR", "TIMER3_OCBR"}
+		register += {"TIMER3_CNTR", "TIMER3_CR1", "TIMER3_CR2", "TIMER3_SR"}
+		register += {"RTC_CRH", "RTC_CRL", "RTC_PRLH", "RTC_PRLL"} 
+		register += {"RTC_DIVH", "RTC_DIVL", "RTC_CNTH", "RTC_CNTL"}
+		register += {"RTC_ALRH", "RTC_ALRL"}
+		register += {"WDG_CR", "WDG_PR", "WDG_VR", "WDG_CNT"} 
+		register += {"WDG_SR", "WDG_MR", "WDG_KR"}	
+	}
+
+# ========= Group definition for Interrupt Controller =========
+	eic {
+		sn = "EIC"
+		ln = "Interrupt Controller"
+		hk = "Interrupt Controller"
+		register += {"EIC_ICR", "EIC_CICR", "EIC_CIPR", "EIC_IVR"} 
+		register += {"EIC_FIR", "EIC_IER", "EIC_IPR", "EIC_SIR0"}	
+		register += {"EIC_SIR1", "EIC_SIR2", "EIC_SIR3", "EIC_SIR4"} 	
+		register += {"EIC_SIR5", "EIC_SIR6", "EIC_SIR7", "EIC_SIR8"} 
+		register += {"EIC_SIR9", "EIC_SIR10", "EIC_SIR11", "EIC_SIR12"} 	
+		register += {"EIC_SIR13", "EIC_SIR14", "EIC_SIR15", "EIC_SIR16"} 
+		register += {"EIC_SIR17", "EIC_SIR18", "EIC_SIR19", "EIC_SIR20"}
+		register += {"EIC_SIR21", "EIC_SIR22", "EIC_SIR23", "EIC_SIR24"} 
+		register += {"EIC_SIR25", "EIC_SIR26", "EIC_SIR27", "EIC_SIR28"} 
+		register += {"EIC_SIR29", "EIC_SIR30", "EIC_SIR31"}
+	}
+
+# ========= Group definition for Interrupts =========
+     	xti {
+  	   	sn = "XTI"
+		ln = "Interrupts"
+		hk = "Interrupts"
+		register += {"XTI_SR", "XTI_CTRL", "XTI_MRH", "XTI_MRL"}
+		register += {"XTI_TRH", "XTI_TRL", "XTI_PRH", "XTI_PRL"}
+     	}
+
+# ========= Group definition for UARTs =========
+	uart {
+		sn = "UART"
+		ln = "UART"
+		hk = "UART"
+		register += {"UART0_BR", "UART0_TxBUFR", "UART0_RxBUFR", "UART0_CR"} 
+		register += {"UART0_IER", "UART0_SR", "UART0_GTR", "UART0_TOR"} 
+		register += {"UART0_TxRSTR", "UART0_RxRSTR", "UART1_BR", "UART1_TxBUFR"} 
+		register += {"UART1_RxBUFR", "UART1_CR", "UART1_IER", "UART1_SR"} 
+		register += {"UART1_GTR", "UART1_TOR", "UART1_TxRSTR", "UART1_RxRSTR"} 
+		register += {"UART2_BR", "UART2_TxBUFR", "UART2_RxBUFR", "UART2_CR"} 
+		register += {"UART2_IER", "UART2_SR", "UART2_GTR", "UART2_TOR"} 
+		register += {"UART2_TxRSTR", "UART2_RxRSTR"}
+	}
+
+# ========= Group definition for I/O Ports =========
+	ioport {
+		sn = "IOPORT"
+		ln = "I/O Ports"
+		hk = "I/O Ports"
+		register += {"IOPORT0_PC0", "IOPORT0_PC1", "IOPORT0_PC2", "IOPORT0_PD"} 
+		register += {"IOPORT1_PC0", "IOPORT1_PC1", "IOPORT1_PC2", "IOPORT1_PD"}	
+		register += {"IOPORT2_PC0", "IOPORT2_PC1", "IOPORT2_PC2", "IOPORT2_PD"}
+	}
+
+
+# ========= Group definition for High Level Data Link Controller =========
+	hdlc {
+		sn = "HDLC"
+		ln = "High Level Data Link Controller"
+		hk = "High Level Data Link Controller"
+		register += {"HDLC_PARH", "HDLC_PARL", "HDLC_PAMH", "HDLC_PAML"} 
+		register += {"HDLC_GA1", "HDLC_GA0", "HDLC_GAM1", "HDLC_GAM0"} 
+		register += {"HDLC_PRES", "HDLC_POSS", "HDLC_TCTL", "HDLC_RCTL"} 
+		register += {"HDLC_BRR", "HDLC_PRSR", "HDLC_PSR", "HDLC_FSBR"} 
+		register += {"HDLC_TFBCR", "HDLC_RFBCR", "HDLC_PCR", "HDLC_ISR"}  
+		register += {"HDLC_IMR", "HDLC_RAM"}
+	}
+
+# ========= Group definition for USB Slave Interface =========
+	usb {
+		sn = "USB"
+		ln = "USB Slave Interface"
+		hk = "USB Slave Interface"
+		register += {"USB_EP0R", "USB_EP1R", "USB_EP2R"}
+		register += {"USB_EP3R", "USB_EP4R", "USB_EP5R", "USB_EP6R"}
+		register += {"USB_EP7R", "USB_EP8R", "USB_EP9R", "USB_EP10R"}
+		register += {"USB_EP11R", "USB_EP12R", "USB_EP13R", "USB_EP14R"} 
+		register += {"USB_EP15R", "USB_CNTR", "USB_ISTR", "USB_FNR"} 
+		register += {"USB_DADDR", "USB_BTABLE", "USB_RAM"}
+	}
+
+# ========= Group definition for CAN Controller =========
+	can {
+		sn = "CAN"
+		ln = "CAN Controller"
+		hk = "CAN Controller"
+		register += {"CAN_CR", "CAN_SR", "CAN_ERR", "CAN_BTR"} 
+		register += {"CAN_IDR", "CAN_TESTR", "CAN_BRPR", "CAN_IF1_CR"} 
+		register += {"CAN_IF1_CMR", "CAN_IF1_M1R", "CAN_IF1_M2R", "CAN_IF1_A1R"} 	
+		register += {"CAN_IF1_A2R", "CAN_IF1_MCR", "CAN_IF1_DA1R"}	
+	}
+
+# ========= Group definition for Buffered SPI =========
+	bspi {
+		sn = "BSPI"
+		ln = "Buffered SPI"
+		hk = "Buffered SPI"
+		register += {"BSPI0_RXR", "BSPI0_TXR", "BSPI0_CSR1", "BSPI0_CSR2"} 
+		register += {"BSPI0_CLK", "BSPI1_RXR", "BSPI1_TXR", "BSPI1_CSR1"}
+		register += {"BSPI1_CSR2", "BSPI1_CLK"}
+	}
+
+# ========= Group definition for A/D Converter =========
+	adc {
+		sn = "ADC"
+		ln = "A/D Converter"
+		hk = "A/D Converter"
+		register += {"ADC_DATA0", "ADC_DATA1", "ADC_DATA2"}
+		register += {"ADC_DATA3", "ADC_CSR", "ADC_CPR"}
+	}
+
+# ========= Group definition for I2C Interface Module =========
+	i2c {
+		sn = "I2C"
+		ln = "I2C Interface Module"
+		hk = "I2C Interface Module"
+		register += {"I2C0_CR", "I2C0_SR1", "I2C0_SR2", "I2C0_CCR"} 
+		register += {"I2C0_OAR1", "I2C0_OAR2", "I2C0_DR", "I2C0_ECCR"}  
+		register += {"I2C1_CR", "I2C1_SR1", "I2C1_SR2", "I2C1_CCR"} 
+		register += {"I2C1_OAR1", "I2C1_OAR2", "I2C1_DR", "I2C1_ECCR"}
+	}
+
+# ========= Group definition for APB Bridge Registers =========
+	apb {
+		sn = "APB"
+		ln = "APB Bridge Registers"
+		hk = "APB Bridge Registers"
+		register += {"APB1_CKDIS", "APB1_SWRES"}
+	}
+
+# ========= Group definition for Internal Flash Registers =====
+	flash {
+		sn = "FLASH"
+		ln = "Internal Flash Registers"
+		hk = "Internal Flash Registers"
+		register += {"FLASH_CR0", "FLASH_CR1", "FLASH_DR0", "FLASH_DR1"}
+		register += {"FLASH_AR", "FLASH_ER", "FLASH_NVWPAR"}
+		register += {"FLASH_NVAPR0", "FLASH_NVAPR1"}
+	}
+
+# ========= Top-level Group definition =========
+	str710 {
+		ln = "STR710"
+		desc = "ST Micro STR710 Registers"
+		hk = "ST Micro STR710 Registers"
+		top_level_index = 100
+		group += {"timers_clocks", "eic", "xti", "uart"}
+		group += {"ioport", "hdlc", "usb", "can"}
+		group += {"bspi", "adc", "i2c", "apb", "flash"}
+	}
+}

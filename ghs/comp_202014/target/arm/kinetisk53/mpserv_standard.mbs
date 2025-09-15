@@ -1,0 +1,205 @@
+define clock_setup() {
+    echo "--------------------  Setup Core Clock  ----------------------------"
+
+    // The "probe" setup script will configure the clocks when trace is in use.
+    // This enables trace from reset through normal system usage. If the MCG is
+    // not in "PLL mode" then we need to setup the clocks. It is possible to
+    // have the clocks already setup if we connect to a running target.
+    //
+    // *** KEEP THE PROBE SCRIPT LOGIC IN SYNC WITH THE APPLICATION CODE ***
+    // *** KEEP THE PROBE SCRIPT LOGIC IN SYNC WITH THE APPLICATION CODE ***
+    // *** KEEP THE PROBE SCRIPT LOGIC IN SYNC WITH THE APPLICATION CODE ***
+    //
+    if (((*((volatile unsigned char*)0x40064006)) & 0x0c) != 0xc) { // MCG_S[CLKST]
+
+	// Clock setup
+	eval $c2val = 0xa0
+	eval $frdiv = 0x28
+	eval $prdiv = 0x04
+	eval $vdiv = 0x18
+
+	// End K70 specific clock setup
+
+	// The MCG comes out of reset using internal slow 32kHz oscillator
+	// making a 20Mhz-25Mhz core/system clock (state FEI). We'll switch to:
+
+	// prepare the clock dividers so as to not overclock anyting
+	// core/system is PLL output divided by 1 = 96Mhz (OUTDIV1)
+	// bus clock is PLL output divided by 2 = 48Mhz (OUTDIV2)
+	// FlexBus clock is PLL output divided by 2 = 48 Mhz (OUTDIV3)
+	// flash clock is PLL output divided by 4 = 24Mhz (OUTDIV4)
+	//
+	//SIM_CLKDIV1 = SIM_CLKDIV1_OUTDIV1(0) |
+	//              SIM_CLKDIV1_OUTDIV2(1) |
+	//              SIM_CLKDIV1_OUTDIV3(1) |
+	//              SIM_CLKDIV1_OUTDIV4(2);
+	target mw 0x40048044 0x04150000;
+
+	// prepare the clock dividers so as to not overclock anyting
+	// I2S clock is PLL output divided by 2 = 48Mhz
+	// USB OTG clock is PLL output divided by 2 = 48Mhz
+	//
+	// SIM_CLKDIV2 = SIM_CLKDIV2_USBDIV(1) | SIM_CLKDIV2_I2SDIV(1);
+	target mw 0x40048048 0x00100002;
+
+	// from FEI to FBE
+	//
+	// MCG_C2 = C2VAL;
+	substitute target tmp = %EVAL{$c2val}
+	target mw 1 0x40064001 $tmp
+	// MCG_C1 = MCG_C1_CLKS(2) | FRDIV;
+	substitute target tmp = 0x80 | %EVAL{$frdiv}
+	target mw 1 0x40064000 $tmp
+
+	// while(MCG_S & MCG_S_IREFST_MASK);
+	while (((*((volatile unsigned char*)0x40064006)) & 0x10) == 0x10) {
+	}
+	// while(((MCG_S & MCG_S_CLKST_MASK) >> MCG_S_CLKST_SHIFT) != 2);
+	while (((*((volatile unsigned char*)0x40064006)) & 0x0c) != 0x08) {
+	}
+	// MCG_C5 = PRDIV;
+	substitute target tmp = %EVAL{$prdiv}
+	target mw 1 0x40064004 $tmp
+	
+
+	// from FBE to PBE
+        //
+	// MCG_C6 = MCG_C6_PLLS_MASK | VDIV;
+	//******substitute target tmp = 0x40 | %EVAL{$vdiv}
+        target mw 1 0x40064005 0x68
+	// while(!(MCG_S & MCG_S_PLLST_MASK));
+	while (((*((volatile unsigned char*)0x40064006)) & 0x20) != 0x20) {
+	}
+	// while(!(MCG_S & MCG_S_LOCK_MASK));
+	while (((*((volatile unsigned char*)0x40064006)) & 0x40) != 0x40) {
+	}
+
+	// from PBE to PEE
+	//
+	// MCG_C1 = FRDIV;
+	substitute target tmp = %EVAL{$frdiv}
+        target mw 1 0x40064000 $tmp
+	// while (((MCG_S & MCG_S_CLKST_MASK) >> MCG_S_CLKST_SHIFT) != 3);
+	while (((*((volatile unsigned char*)0x40064006)) & 0x0c) != 0x0c) {
+	}
+
+
+	// I2S clock source is PLL divided down
+	// USB OTG clock souurce is PLL divided down
+	// PLL is chosen clock source (vs FLL)
+	// debug trace clock source is core clock
+	//
+	// SIM_SOPT2 = SIM_SOPT2_SDHCSRC(2) |
+	//             SIM_SOPT2_I2SSRC(1) |
+	//             SIM_SOPT2_USBSRC_MASK |
+	//             SIM_SOPT2_PLLFLLSEL_MASK |
+	//             SIM_SOPT2_TRACECLKSEL_MASK;
+	target mw 0x40048004 0x44001004;
+
+	// ethernet timestamp clock source is external crystal/osc (50Mhz)
+	//
+	// SIM_SOPT2 = SIM_SOPT2 | SIM_SOPT2_TIMESRC(2);
+	//******eval $tmp = *(0x40048004)
+	//******eval $tmp = $tmp | 0x00200000
+	//******substitute target mw 0x40048004 %EVAL{$tmp}
+
+	// ensure the systick timer uses the core clock
+	//
+	// SYST_CSR |= SysTick_CSR_CLKSOURCE_MASK;
+	//******eval $tmp = *(0xe000e010)
+	//******eval $tmp = $tmp | 0x00000004
+	//******substitute target mw 0xe000e010 %EVAL{$tmp}
+    }
+
+    echo "-------------------- Clock Setup Complete --------------------------"
+}
+
+define trace_setup() {
+    substitute if(%EVAL{__tracearchid} >= 0) {
+        eval $tracing = 1
+    } else {
+        eval $tracing = 0
+    }
+
+    if ( $tracing == 1) {
+        // supertrace probe in use along with a target that supports trace
+
+        //clock_setup()
+	/*
+	 *Reading registers form regs.txt
+	 *Resetting target
+	 *Reading initial register values
+	 *Running
+	 *Reading final register values
+	 *0x40048044 0x00110000 -> 0x00310000 (0x00200000)
+	 *0x40064000 0x00000004 -> 0x0000001a (0x0000001e)
+	 *0x40064004 0x00000000 -> 0x00000018 (0x00000018)
+	 *0x40064005 0x00000000 -> 0x00000040 (0x00000040)
+	 *0x40048004 0x00001000 -> 0x00051300 (0x00050300)
+	 *0xe000e010 0x00000000 -> 0x00010007 (0x00010007)
+	 */
+
+        echo "---------------------- Configure Trace Pins ------------------------"
+
+        // Turn on the PortA clock:  set SIM_SCGC5[PORTA]
+        eval $tmp = *(0x40048038)
+        eval $tmp = $tmp | 0x00000200
+        substitute target mw 0x40048038 %EVAL{$tmp}
+
+        // Turn on the trace data output:
+        //   set PORTA_PCRx[DSE] for high drive strength
+        //   set PORTA_PCRx[MUX] to select alt7 (trace functionality)
+        target mw 0x40049018 0x00000740   // PORTA_PCR6  (TRACE_CLKOUT)
+        target mw 0x4004901c 0x00000740   // PORTA_PCR7  (TRACE_D3)
+        target mw 0x40049020 0x00000740   // PORTA_PCR8  (TRACE_D2)
+        target mw 0x40049024 0x00000740   // PORTA_PCR9  (TRACE_D1)
+        target mw 0x40049028 0x00000740   // PORTA_PCR10 (TRACE_D0)
+
+        // Enable DWT (Data Watchpoint and Trace) cycle count and sync tap bit 24
+        target mw 0xe0001004 0x00ffff00 // DWT_CYCCNT
+        target mw 0xe0001000 0x00000401 // DWT_CTRL[CYCCNTENA] | DWT_CTRL[SYNCTAP]
+
+	echo "-------------------- Trace Setup Complete --------------------------"
+    } else {
+        echo "---------------------- Trace Not Active ----------------------------"
+    }
+}
+
+
+// reset the target
+echo "------------------------- Target Reset -----------------------------"
+target tr
+
+echo "---------------------- Disabling Watchdog --------------------------"
+// download a small program to disable the watchdog
+target mw   0x1fffff00 0x0000f242  // movw r0,0x2000
+target mw   0x1fffff04 0x0005f2c4  // movt r0,0x4005   ; r0 = watchdog base addr
+target mw   0x1fffff08 0x5120f24c  // movw r1,0xc520   ; r1 = 1st unlock code
+target mw   0x1fffff0c 0x1228f64d  // movw r2,0xd928   ; r2 = 2nd unlock code
+target mw 2 0x1fffff10 0x81c1      // strh r1,[r0,0xe] ; 1st code to WDOG_UNLOCK
+target mw 2 0x1fffff12 0x81c2      // strh r2,[r0,0xe] ; 2nd code to WDOG_UNLOCK
+target mw   0x1fffff14 0x13d2f240  // movw r3,0x1d2    ; r3 = default & !enabled
+target mw 2 0x1fffff18 0x8003      // strh r3,[r0,0x0] ; write to WDOG_STCTRLH
+target mw 2 0x1fffff1a 0xbf00      // loop: nop
+target mw 2 0x1fffff1c 0xbf00      //       nop
+target mw 2 0x1fffff1e 0xbf00      //       nop
+target mw 2 0x1fffff20 0xbf00      //       nop
+target mw 2 0x1fffff22 0xe7fa      // b loop
+
+// run our little program
+target rw pc 0x1fffff00
+target rw epsr 0x01000000
+target tc
+target sleep 1
+
+// halt the program (it's been stuck in the loop at the end)
+target th
+
+// we now have the watchdog disabled
+echo "----------------------- Watchdog Disabled --------------------------"
+
+// perform setup required to use trace on K70 demo boards
+echo "---------------- Configuring for K70 Demo Board --------------------"
+trace_setup()
+
+

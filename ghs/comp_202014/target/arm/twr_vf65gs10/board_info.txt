@@ -1,0 +1,54 @@
+Flashing a program to the TWR-VF65GS10 board 
+=============================================
+
+The TWR-VF65GS10 has two NOR flash memory chips connected to QuadSPI0. These
+are accessible in the memory region starting at 0x20000000. The setup script
+configures the IO pins and QuadSPI module to access this memory when it is
+run from the flash programmer. The first chip can be accessed at 0x20000000,
+and the second at 0x22000000. To program these chips, the SPI driver must
+be activated by adding a driver parameter to the base address in the flash
+dialog. For example, to program the first chip, set the base address to
+"0x20000000&driver=vybspi".
+
+The flash programmer will verify that the data was programmed correctly.
+After programming SPI flash, it will reset the target CPU, which will clear
+the SPI controller configuration. You will be able to read from flash in
+the debugger only after manually reconfiguring the SPI controller.
+
+The TWR-VF65GS10 can be configured to boot from SPI flash. Please refer to
+the reference manual for instructions on changing the boot device.
+
+Trace support
+=============
+
+MULTI supports tracing of either the A5 or M4 core to its corresponding ETB.
+Additionally, if you have a SuperTrace Probe, you can route trace to the probe
+by way of the TPIU. Choose the "Trace Sink" option value in the trace options
+dialog according to your use case:
+
+  Core       "Trace Sink" option value
+  ----       -------------------------
+  Both       SuperTrace Probe (TPIU @ 0xc0094000, AP=1)
+  Cortex-A5  [CortexA5] On-Chip Buffer (ETB @ 0xc0091000, AP=1)
+  Cortex-M4  [CortexM4] On-Chip Buffer (ETB @ 0xe0042000, AP=3)
+
+Because of how the ATB replicators and funnels are set up on VF6xx, trace
+to the ETBs may be slowed down artifically by parallel paths that route out
+to the TPIU. To ensure optimal throughput when using either ETB as a trace,
+sink, you should set the Platform Trace Control register to explcitly disable
+paths to the TIPU.
+
+  When "Trace Sink" is either ETB:
+    target t 0 mw 0x40093000 0x3
+
+  When "Trace Sink" is the TPIU:
+    target t 0 mw 0x40093000 0x0
+
+
+Trace Triggers
+==============
+
+The Vybrid CPU does not provide a way to connect the ETM trigger output to
+either the ETB or TPIU trigger input. This means that it is possible to set
+a trigger and it will show up in the trace list but it will not notify the
+trace tools to stop capturing or download trace.

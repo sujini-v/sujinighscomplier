@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/threadx
+	:target=arm/iq80310/threadx
+	:defines=__ghs_board_is_arm_iq80310
+        :arm_cputype=xscale

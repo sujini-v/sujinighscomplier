@@ -1,0 +1,62 @@
+substitute eval $trace_probe = (%EVAL{__tracearchid} == 39)
+eval $trace_state = -1
+if ($trace_probe) {
+    substitute eval $trace_state = %EVAL{target trace_state}
+    if ($trace_state) {
+        trace off -no_retrieve
+    }
+}
+
+target tr r
+wait -time 11000
+target t 0..1 th
+target t 0..1 rw cpsr 0x1d3
+
+// Set up dummy exception vectors
+target t 0..1 rw vbar 0
+target mf 0x0i 0x20 0xeafffffe
+
+// Set up a page table
+target mf 0xfffc0000 0x4000 0
+target mf 0xfffc0000 64 0x00050c0e
+target mf 0xfffc0040 64 0x01050c0e
+target mf 0xfffc0080 64 0x02050c0e
+target mf 0xfffc00c0 64 0x03050c0e
+target mf 0xfffc0100 64 0x04050c0e
+target mf 0xfffc0140 64 0x05050c0e
+target mf 0xfffc0180 64 0x06050c0e
+target mf 0xfffc01c0 64 0x07050c0e
+target mf 0xfffc0200 64 0x08050c0e
+target mf 0xfffc0240 64 0x09050c0e
+target mf 0xfffc0280 64 0x0a050c0e
+target mf 0xfffc02c0 64 0x0b050c0e
+target mf 0xfffc0300 64 0x0c050c0e
+target mf 0xfffc0340 64 0x0d050c0e
+target mf 0xfffc0380 64 0x0e050c0e
+target mf 0xfffc03c0 64 0x0f050c0e
+
+// Turn on the MMU
+target t 0..1 rw ttbase0 0xfffc0009
+target t 0..1 rw ttbase_ctrl 0x20
+target t 0..1 rw dactl 0x55555555
+target t 0..1 rw actlr 0x41
+target t 0..1 clop invalidate i * *
+target t 0..1 clop invalidate d * *
+target clop invalidate 2 * *
+target t 0..1 rw tlbiallis 0
+target mw 0xf8f02100p 1
+target t 0..1 rw control 0x0005187d
+
+// Enable trace at the funnel
+target rw apb[0x80004000] 0x303
+
+// Enable the CTI
+target t 0..1 rw cti_control 1
+target t 0..1 rw cti_inen6 1 // Core 0-1 PTM trigger to CTI channel 0
+target t 2 rw cti_control 1
+target t 2 rw cti_outen1 1 // Channel 0 to ETB trigger in
+target t 2 rw cti_outen3 1 // Channel 0 to TPIU trigger in
+
+if ($trace_probe && $trace_state) {
+    trace on
+}

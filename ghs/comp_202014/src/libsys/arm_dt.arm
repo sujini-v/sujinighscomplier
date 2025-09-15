@@ -1,0 +1,61 @@
+
+#if 0
+/*
+ *   Copyright 2013 by Green Hills Software,Inc.
+ *
+ *  This program is the property of Green Hills Software, Inc,
+ *  its contents are proprietary information and no part of it
+ *  is to be disclosed to anyone except employees of Green Hills
+ *  Software, Inc., or as agreed in writing signed by the President
+ *  of Green Hills Software, Inc.
+ */
+#endif
+#ifndef _ARM_DT_H
+#define _ARM_DT_H
+
+#ifdef __THUMB2_AWARE__
+#define __HAS_MOVWT
+#endif
+
+#if !defined(__LANGUAGE_ASM)
+#pragma asm
+#endif /* !defined(__LANGUAGE_ASM) */
+
+#if defined(__GHS_DTRACE_INSTRUMENTATION)
+#  include "arm_itm.arm"
+#else
+#  define beqtail beq
+	.macro stack_entry
+	.endm
+	.macro block_entry
+	.endm
+	.macro stack_exit
+	.endm
+	.macro explicit_stack_depth_clobber
+	.endm
+	.macro preimage_8 a, b
+	.endm
+	.macro preimage_16 a, b
+	.endm
+	.macro preimage_32 a, b
+	.endm
+	.macro dtrace_stamp a
+	.endm
+	.macro logvld a
+	.endm
+	.macro check_not_dtrace
+	.endm
+	.macro check_dtrace
+	.endm
+	.macro spin_if_dtrace
+	.endm
+#endif
+
+#if !defined(__LANGUAGE_ASM)
+#pragma endasm
+#endif /* __LANGUAGE_ASM */
+
+
+#undef __HAS_MOVWT
+
+#endif

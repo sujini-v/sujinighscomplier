@@ -1,0 +1,8 @@
+display_name="TI TMS570"
+
+sub_tree {
+    "tms570,mcb".display_name="Keil MCBTMS570 (TMS570LS20216)"
+    "tms570,ls31xhdk".display_name="TI TMS570LS31x Hercules Development Kit (TMS570LS3137)"
+    "tms570,ls12xhdk".display_name="TI TMS570LS12x Hercules Development Kit (TMS570LS1227)"
+    "tms570,ls04xhdk".display_name="TI TMS570LS04x Hercules Development Kit (TMS570LS0432)"
+}

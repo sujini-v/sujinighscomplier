@@ -1,0 +1,10 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/lpc1114/standalone
+        :defines=__ghs_board_is_arm_lpc1114
+        :arm_cputype=cortexm0
+        :e_option=nofast_malloc
+	:optimizestrategy=space
+	:elxr_option=delete

@@ -1,0 +1,8 @@
+#!gbuild
+macro CFG=release
+macro DOUBLECHECK_LEVEL=low
+macro DOUBLECHECK_DEFAULT_NONE=none
+macro DEBUG_LEVEL=-gs
+
+[Build Configuration]
+    # configuration controlled by macros listed above

@@ -1,0 +1,26 @@
+Configuring power_detect on S6J326CL boards
+===========================================
+The S6J326CL board has two debug connectors: an ARM20 and a Mictor. The probe
+is able to sense target power through the ARM20 connector, but can only
+sense target power through the Mictor connector if R96 is populated.
+Unfortunately, this resistor is not populated by default. 
+
+You should set the probe's power_detect option to match your board. If the
+probe is connected to the ARM20 header, or if the probe is connected to the
+Mictor and you have populated the power sense resistor, set power_detect to
+"on". Otherwise set power_detect to "off".
+
+MULTI generates two corresponding probe configuration (.ghpcfg) files when you
+create a new project targeting the S6J326CL board:
+
+  * traveo_amberp.ghpcfg
+  * traveo_amberp_power_detect_on.ghpcfg
+
+The first file is included in default.con and sets power_detect to "off". The
+second file sets power_detect to "on". Make sure to select the appropriate
+config file in the "Probe Config" tab of the mpserv Connection Editor when
+first connecting to your board.
+
+For more information about the power_detect option or .ghpcfg files, see the
+Green Hills Debug Probes User's Guide.
+

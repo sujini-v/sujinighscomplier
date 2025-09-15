@@ -1,0 +1,440 @@
+/*
+*
+*                Board Initialization Library
+*
+*       Copyright 2004-2006 Green Hills Software,Inc.
+*
+*  This program is the property of Green Hills Software, Inc,
+*  its contents are proprietary information and no part of it
+*  is to be disclosed to anyone except employees of Green Hills
+*  Software, Inc., or as agreed in writing signed by the President
+*  of Green Hills Software, Inc.
+*
+*/
+	.section ".vector", "awx"
+	.weak __ghs_rambootcodestart
+	.weak __ghs_rombootcodestart
+        .weak __ghs_rombootcodeend
+
+entRESET::
+	b	go_to_start
+entUNDEF::
+	b	entUNDEF	; loop forever
+entSWI::
+	b	entSWI		; loop forever
+entIABRT::
+	b	entIABRT	; loop forever
+entDABRT::
+	b	entDABRT	; loop forever
+entUNUSED::
+	b	entUNUSED	; loop forever
+entIRQ::
+        ; Branch to the handler in AIC_IVR (address 0xfffff100)
+	ldr     pc, [pc, -0xf20]
+entFIQ::
+	b	entFIQ		; loop forever
+
+go_to_start:
+	ldr	r4, pool_start
+	ldr	r8, pool_text
+	ldr	r9, pool_rtext
+	cmp	r8, 0
+	bxeq	r4
+InRam:
+	sub	r4, r4, r8
+	add	r4, r4, r9
+	bx	r4
+         
+pool_start:
+	.data.w	_start
+pool_text:
+	.data.w	__ghs_rambootcodestart
+pool_rtext:
+	.data.w	__ghs_rombootcodestart
+
+
+	.section ".text", "ax"
+__ghsautoimport_ghs_board_memory_init::
+__ghs_board_memory_init::
+        ; If running from RAM, return.
+        ldr     r1, pool_romstart
+        ldr     r2, pool_romend
+        cmp     lr, r1
+        bxlo    lr
+        cmp     lr, r2
+        bxhs    lr
+
+	; Turn on trace as early as practicle.
+	ldr     r1, =0xfffffa00
+	ldr     r0, =0xffffff80
+	/* Disable PIO driver for pins, enabling control by ETM (via PIO_PDR). */
+	str     r0, [r1, 0x04]
+	/* Enable PIO outputs on pins (via Output Enable Register, PIO_OER).   */
+	str     r0, [r1, 0x10]
+	/* Select Peripheral B (via PIO_BSR).                                  */
+	str     r0, [r1, 0x74]
+
+        ldr     r1, pmc_base_reg
+
+        ; Set Main Oscillator Register (CKGR_MOR) to 0xff01, allowing
+        ; the maximum oscillator startup time.
+        mov     r0, 0xff00
+        add     r0, r0, 1
+        add     r3, r1, 0x20
+        str     r0, [r3]
+
+        ; Wait for Main Clock Frequency Register (CKGR_MCFR) MAINRDY bit.
+        add     r3, r1, 0x24
+loop0:  ldr     r0, [r3]
+        tst     r0, 0x10000
+        beq     loop0
+
+        ; Check Main Clock Frequency Register (CKGR_MCFR) MAINF field
+        ; to decide whether this is a Cogent or Thunder target.
+        mov     r2, 0x800
+        mov     r0, r0 lsl 16   ; zero high 16 bits, leaving MAINF field
+        mov     r0, r0 lsr 16
+        subs    r0, r0, r2
+        ldrmi   r5, cogent_apmc_plla
+        ldrmi   r4, cogent_apmc_pllb
+        ldrpl   r5, thunder_apmc_plla
+        ldrpl   r4, thunder_apmc_pllb
+
+        ; Check if Master Clock Register (PMC_MCKR) is zero
+        add     r3, r1, 0x30
+        ldr     r0, [r3]
+        cmp     r0, 0
+        beq     b2
+
+        ; Master Clock Register (PMC_MCKR) is nonzero.
+        ; Note: This logic does not seem to enforce the restriction
+        ; that values written to PMC_MCKR must differ from the previous
+        ; value.
+        bic     r0, r0, 0x1c    ; zero bits 2-5 - the Master Clock Prescaler field.
+        str     r0, [r3]        ; this uses the unscaled selected clock
+        ldr     r0, [r3]
+        bic     r0, r0, 0x03    ; zero bits 0-1 - the Master Clock Selection field
+        str     r0, [r3]        ; this selects the Slow Clock
+
+        ; Short busy loop
+b2:     mov     r2, 150
+loop1:  subs    r2, r2, 1
+        bne     loop1
+
+        ; Set Main Oscillator Register (CKGR_MOR, 0xfffffc20) to 0x0001.
+        mov     r0, 1
+        add     r3, r1, 0x20
+        str     r0, [r3]
+        
+        ; Short busy loop
+        mov     r0, 150
+loop2:  subs    r0, r0, 1
+        bne     loop2
+
+        add     r3, r1, 0x28
+        str     r0, [r3]        ;  Zero out CKGR_PLLAR
+        str     r5, [r3]        ;  Set CKGR_PLLAR
+
+	
+        add     r3, r1, 0x2c
+        str     r0, [r3]        ;  Zero out CKGR_PLLBR
+        str     r4, [r3]        ;  Set CKGR_PLLBR
+	
+        ; wait for LOCKA in Status Register (PMC_SR, 0xfffffc68)
+        add     r3, r1, 0x68
+WaitLockA:
+        ldr     r0, [r3]
+        tst     r0, 2
+        beq     WaitLockA
+#if 1
+        ; SMC Chip Select 0 (SMC_CS0, 0xffffff70) = 0x1100318a
+        ; 8 wait states, 16 bits, 1 clock address and strobe delay
+        ldr     r0, cs0_value
+        mvn     r3, 0x8f
+        str     r0, [r3]
+#endif
+        ; Set Master Clock Register (PMC_MCKR, 0xfffffc30) to zero.
+        add     r3, r1, 0x30
+        mov     r0, 0
+        str     r0, [r3]
+
+        ; Short busy loop
+        mov     r0, 150
+loop3:  subs    r0, r0, 1
+        bne     loop3
+
+        ; Set Master Clock Register (PMC_MCKR, 0xfffffc30)
+        ; CSS field to 0x2 (select PLLA) and MDIV to 0x2 (3x)
+        ldr     r0, pmc_mckr_val        ; 0x202
+        str     r0, [r3]
+
+Wait_MCKR4:     
+        add     r3, r1, 0x68
+        ldr     r4, [r3]
+        tst     r4, 0x8
+        beq     Wait_MCKR4
+
+        ; PMC_SCER (0xfffffc00) = 0xff00. Enable the programmable clocks PCK3..PCK0
+        mov     r0, 0xff00
+	add 	r0, r0, 0x10
+        str     r0, [r1]
+
+        ; PMC_PCER (0xfffffc10) = 0xffffffff. Enable all peripheral clocks
+        mvn     r0, 0x0
+        add     r3, r1, 0x10
+        str     r0, [r3]
+
+        ; Programmable Clock 0 Register (PMC_PCK0, 0xfffffc40) = 0xa (PLLA divided by 4)
+        mov     r0, 0xa
+        add     r3, r1, 0x40
+        str     r0, [r3]
+
+        ; Write Remap Control Register (MC_RCR, 0xffffff00), to remap page 0 memory devices.
+        mov     r0, 1
+        mvn     r3, 0xff
+        str     r0, [r3]
+
+        ; SMC Chip Select 0 (SMC_CS0, 0xffffff70) = 0x1100318a
+        ; 8 wait states, 16 bit wide devices, 1 clock address and strobe delay
+        mov     r3, 0xffffff70
+        ldr     r0, cs0_value
+        str     r0, [r3]
+
+        ldr     r0, f870_value
+        ldr     r3, f870_reg
+        str     r0, [r3]
+
+        ldr     r3, f804_reg
+        str     r0, [r3]
+
+        ldr     r0, f800_value
+        ldr     r3, f800_reg
+        str     r0, [r3]
+
+        mov     r0, 0xffffffff
+        ldr     r3, f814_reg
+        str     r0, [r3]
+#if 1
+        ; Enable ethernet and DTXD/DRXD on Port A 
+        ldr     r1, f400_reg
+
+        ; Peripheral A Select Register (PIOA_PASR, 0xfffff470) = 0xc001ff80
+        ldr     r0, f470_value
+        add     r3, r1, 0x70
+        str     r0, [r3]
+
+        ; Disable interrupts: PIOA_PDR (0xfffff404) = 0xc001ff80
+        add     r3, r1, 0x04
+        str     r0, [r3]
+
+        ; PIO_PDR: PB27-12 = Ethernet
+        ldr     r1, f600_reg
+        
+        ; Peripheral B Select Register (PIOB_PASR, 0xfffff604 = 0x080ff000
+        ldr     r0, f604_value
+        add     r3, r1, 0x4
+        str     r0, [r3]
+
+        ; PIO Enable Register (PIOB_PER, 0xfffff600) = 0xf7f00ffff
+        ldr     r0, f600_value
+        str     r0, [r1]
+
+        ; Peripheral A Select Register (PIOB_PASR, 0xfffff670) = 0x08000000
+        ldr     r0, f670_value
+        add     r3, r1, 0x70
+        str     r0, [r3]
+
+        ; Peripheral B Select Register (PIOB_PBSR, 0xfffff674) = 0x000ff000
+        ldr     r0, f674_value
+        add     r3, r1, 0x74
+        str     r0, [r3]
+
+        ; PIO Output Enable Register (PIOB_OER, 0xfffff610) = 0x00000007
+        mov     r0, 0x7
+        add     r3, r1, 0x10
+        str     r0, [r3]
+
+        ; PIO Set Output Data Register (PIOB_SODR, 0xfffff630) = 0x00000007
+        add     r3, r1, 0x30
+        str     r0, [r3]
+        
+        ; PIO Clear Output Data Register (PIOB_CODR, 0xfffff634) = 0x00000004
+        add     r3, r1, 0x34
+        mov     r0, 0x4
+        str     r0, [r3]
+#endif
+
+        ; Set CS1A in EBI Chip Select Assignment Register
+        ; (EBI_CSA, 0xffffff60) = 0x000000002
+        ;    Chip Select 0 is assigned to the Static Memory Controller.
+        ;    Chip Select 1 is assigned to the SDRAM Controller.
+        mov     r3, 0xffffff60
+	mov     r0, 0x12
+        str     r0, [r3]
+
+        ; SDRAM Controller Configuration Register SDRAMC_CR,
+        ;    0xffffff98 = 0x2188b155
+        ;    TXSR = 0b0100 (4.5 cycles)
+        ;    TRAS = 0b0011
+        ;    TRCD = 0b0001
+        ;    TRP  = 0b0001
+        ;    TRC  = 0b0110
+        ;    TWR  = 0b0010 ()
+        ;    CAS  = 0b10   (CAS latency = 2)
+        ;     NB  = 1      (number of banks = 4)
+        ;     NR  = 0b01   (number of row bits = 12)
+        ;     NC  = 0b01   (number of column bits = 9)
+        mov     r3, 0xffffff98
+        ldr     r0, sdramc_cr_val
+        str     r0, [r3]
+
+        ; SDRAM Controller Mode Register SDRAMC_MR, 0xffffff90 = 0x00000001
+        ; Issues NOP when SDRAM accessed.
+        mov     r3, 0xffffff90
+        mov     r0, 0x00000001
+        str     r0, [r3]
+        ; Two accesses:
+        mov     r2, 0x20000000
+        str     r0, [r2]
+        str     r0, [r2]
+        ; Issues All Banks Precharge when SDRAM accessed.
+        mov     r0, 0x00000002
+        str     r0, [r3]
+        ; Two accesses:
+        str     r0, [r2]
+        str     r0, [r2]
+        ; Issues Refresh when SDRAM accessed.
+        mov     r0, 0x00000004
+        str     r0, [r3]
+        ; 8 refresh cycles:
+        str     r0, [r2]
+        str     r0, [r2]
+        str     r0, [r2]
+        str     r0, [r2]
+        str     r0, [r2]
+        str     r0, [r2]
+        str     r0, [r2]
+        str     r0, [r2]
+        ; Issues Load Mode Register SDRAM command when SDRAM accessed.
+        ; The offset of 0x80 represents the mode.
+        mov     r0, 0x00000003
+        add     r2, r2, 0x80
+        str     r0, [r3]
+        str     r0, [r2]
+
+        ; Set normal mode in SDRAMC_MC, 0xffffff90.
+        mov     r0, 0x00000000
+        str     r0, [r3]
+
+        ; SDRAM Controller Mode Register SDRAMC_TR, 0xffffff94 = 0x00000200
+        ; Set refresh rate to 14 usec.
+        mov     r3, 0xffffff94
+        mov     r0, 0x00000200
+        str     r0, [r3]
+        ldr     r0, [r2]
+
+        bx      lr
+	.type	__ghs_board_memory_init, $function
+	.size	__ghs_board_memory_init, . - __ghs_board_memory_init
+        .fsize  __ghs_board_memory_init, 0
+
+pmc_base_reg:
+        .data.w 0xfffffc00
+apmc_mor_reg:
+        .data.w 0xfffffc20
+apmc_mcfr_reg:
+        .data.w 0xfffffc24
+cogent_apmc_plla:
+        .data.w 0x20633e02      ; Cogent Board Setup PLLA for 184.32 MHz PCK
+thunder_apmc_plla:
+        .data.w 0x20263e04      ; Atmel Thunder Board Setup PLLA for 184.32 MHz PCK
+cogent_apmc_pllb:
+        .data.w 0x12703e18      ; Cogent Board Setup PLLB for 48 MHz USB clock
+thunder_apmc_pllb:
+        .data.w 0x107c3e18      ; Atmel Thunder Board Setup PLLB for 48 MHz USB clock
+apmc_pllar_reg:
+        .data.w 0xfffffc28
+thunder_clock_ticks:
+        .data.w 0x00002320
+sdramc_cr_val:
+        .data.w 0x2188b155
+pmc_mckr_val:
+        .data.w 0x202
+;pool_rtext:
+pool_romstart:
+        .data.w __ghs_rombootcodestart
+pool_romend:
+        .data.w __ghs_rombootcodeend
+;pool_romstart:
+;        .data.w __ghsbegin_romstart
+;pool_romend:
+;        .data.w __ghsbegin_romend
+cs0_value:
+        .data.w 0x1100318a
+f870_reg:
+        .data.w 0xfffff870
+f870_value:
+        .data.w 0xffff0040
+f800_reg:
+        .data.w 0xfffff800
+f804_reg:
+        .data.w 0xfffff804
+f814_reg:
+        .data.w 0xfffff814
+f800_value:
+        .data.w 0x0000ffbf
+f400_reg:
+        .data.w 0xfffff400
+f470_value:
+        .data.w 0xc001ff80
+f600_reg:
+        .data.w 0xfffff600
+f604_value:
+        .data.w 0x080ff000
+f600_value:
+        .data.w 0xf7f00fff
+f670_value:
+        .data.w 0x08000000
+f674_value:
+        .data.w 0x000ff000
+
+        .section ".text", "ax"
+        .globl __ghs_board_devices_init_asm
+__ghs_board_devices_init_asm:
+        ; Set up an IRQ stack
+        mrs     r1, CPSR      ; Save current mode
+;        mov     r3, sp        ; Save current stack pointer as IRQ stack pointer
+;        sub     sp, sp, 0x200 ; Carve off 512 bytes for IRQ stack
+        mov     r0, 0x80 | 0x40 | 0x12   ; Set I, F, and IRQ mode
+        msr     CPSR, r0      ; Switch to IRQ mode
+        nop
+        nop
+        ldr     sp, pool_stack_start
+        add     sp, sp, 0x200 ; Carve off 512 bytes for IRQ stack
+	msr     CPSR, r1      ; Revert to SVC mode.
+        nop
+        nop
+
+        ; Clear exception location base address value, forcing exceptions
+        ; to address 0x00000000
+        mrc     p15, 0, r0, c1, c0, 0   ; Retrieve control register
+        nop
+        nop
+        nop
+        mov     r1, r0                  ; Copy control register value
+        mvn     r2, 0x2000
+        and     r1, r1, r2              ; Clear 
+	orr	r1, r1, 0x40000000
+	mcr     p15, 0, r1, c1, c0, 0   ; Store modified control register value
+        nop
+        nop
+        nop        
+        bx      lr
+        .type   __ghs_board_devices_init_asm, $function
+        .size   __ghs_board_devices_init_asm, . - __ghs_board_devices_init_asm
+        .fsize  __ghs_board_devices_init_asm, 0
+
+pool_stack_start:
+        .data.w __ghsbegin_stack
+        .type pool_stack_start,$object
+        .size pool_stack_start,4

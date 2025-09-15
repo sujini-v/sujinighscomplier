@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/rm4xhdk/standalone
+        :defines=__ghs_board_is_rm4xhdk
+        :arm_cputype=cortexr4
+	:fputype=hard

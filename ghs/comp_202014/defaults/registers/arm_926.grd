@@ -1,0 +1,148 @@
+# ARM926EJ-S Coprocessor 15 (system coprocessor) registers
+
+# Register definitions
+register {
+    id {
+	sn="id"
+	ln="ID Code Register c0"
+	address=280
+	type="id_bitfield"
+	permission = "write/none"
+    }
+    cachetype {
+	sn="cachetype"
+	ln="Cache Type Register c0"
+	address=281
+	type="cachetype_bitfield"
+	permission = "write/none"
+    }
+    tcmstatus {
+	sn="tcmstatus"
+	ln="TCM Status Register c0"
+	address=282
+	type="tcmstatus_bitfield"
+	permission = "write/none"
+    }
+    control {
+	sn="control"
+	ln="Control Register c1"
+	address=283
+	type="control_bitfield"
+    }
+    ttbase {
+	sn="ttbase"
+	ln="Translation Table Base Register c2"
+	address=284
+	type="ttbase_bitfield"
+    }
+    dactl {
+	sn="dactl"
+	ln="Domain Access Control Register c3"
+	address=285
+	type="dactl_bitfield"
+    }
+    dfsr {
+	sn="dfsr"
+	ln="Data Fault Status Register c5"
+	address=286
+	type="faultstatus_bitfield"
+    }
+    ifsr {
+	sn="ifsr"
+	ln="Instruction Fault Status Register c5"
+	address=287
+	type="faultstatus_bitfield"
+    }
+    far {
+	sn="far"
+	ln="Fault Address Register c6"
+	desc="Contains the Modified Virtual Address of the access being attempted when a Data Abort occurred."
+	address=288
+    }
+    icache_lock {
+	sn="icache_lock"
+	ln="Instruction Cache Lockdown Register c9"
+	address=289
+	type="cachelock_bitfield"
+    }
+    dcache_lock {
+	sn="dcache_lock"
+	ln="Data Cache Lockdown Register c9"
+	address=290
+	type="cachelock_bitfield"
+    }
+    dtcmregion {
+	sn="dtcmregion"
+	ln="Data TCM Region Register c9"
+	address=291
+	type="tcmregion_bitfield"
+    }
+    itcmregion {
+	sn="itcmregion"
+	ln="Instruction TCM Region Register c9"
+	address=292
+	type="tcmregion_bitfield"
+    }
+    tlb_lock {
+	sn="tlb_lock"
+	ln="TLB Lockdown Register c10"
+	address=293
+	type="tlblock_bitfield"
+    }
+    pid {
+	sn="pid"
+	ln="Fast Context Switch Extension (FCSE) Process Identifier (PID) Register c13"
+	address=294
+	type="pid_bitfield"
+    }
+    contextid {
+	sn="contextid"
+	ln="Context ID Register c13"
+	address=295
+    }
+    dbg_override {
+	sn="dbg_override"
+	ln="Debug Override Register c15"
+	address=296
+	type="dbgoverride_bitfield"
+    }
+    dbg_testaddr {
+	sn="dbg_testaddr"
+	ln="Debug and Test Address Register c15"
+	address=297
+    }
+    trace_ctrl {
+	sn="trace_ctrl"
+	ln="Trace Control Register c15"
+	address=298
+	type="tracectrl_bitfield"
+    }
+    cache_dcr {
+	sn="cache_dcr"
+	ln="Cache Debug Control Register c15"
+	address=299
+	type="cachedcr_bitfield"
+    }
+    mmu_dcr {
+	sn="mmu_dcr"
+	ln="MMU Debug Control Register c15"
+	address=300
+	type="mmudcr_bitfield"
+    }
+}
+
+
+# Group definitions
+group {
+    arm926_CP15 {
+        sn = "CP15"
+        top_level_index = 200
+        register += {"id", "cachetype", "tcmstatus", "control"}
+	register += {"ttbase", "dactl", "dfsr", "ifsr", "far"}
+	register += {"icache_lock", "dcache_lock", "dtcmregion", "itcmregion"}
+	register += {"tlb_lock", "pid", "contextid"}
+	register += {"dbg_override", "dbg_testaddr", "trace_ctrl"}
+	register += {"cache_dcr", "mmu_dcr"}
+    }
+}
+

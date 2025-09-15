@@ -1,0 +1,45 @@
+%include "../standalone.npw"
+
+%if !defined(__BSP_VARIANT_NAME__)
+	%define __BSP_VARIANT_NAME__ leo
+%endif
+
+%if file_exists("${__DIR__}/board_info.txt")
+board_readme_file="${__DIR__}/board_info.txt"
+%endif
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.enabled=true
+%if defined(__BSP_VARIANT_NAME__) && file_exists("${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs")
+	mpserv.setup_script="${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs"
+%endif
+
+%if defined(__BSP_VARIANT_NAME__) && !streq(__BSP_VARIANT_NAME__, "amberp")
+	mpserv.required_args += " -no_trace_registers"
+%endif
+%endif
+}
+
+target_connection {
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+}
+
+exports.TOO_SMALL_FOR_STD_CXX="1"
+exports.TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+exports.TOO_SMALL_FOR_CXX_PROFILE="1"
+
+board_attributes {
+    target_resources {
+	%if defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__,"amberp")
+	%if file_exists("${__DIR__}/traveo_amberp_power_detect_on.ghpcfg")
+	copy_files += {"${__DIR__}/traveo_amberp_power_detect_on.ghpcfg"}
+	%endif
+	%endif
+    }
+}
+

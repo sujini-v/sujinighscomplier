@@ -1,0 +1,111 @@
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt"
+
+target_connection {
+%if defined(__BSP_VARIANT_NAME__)
+%if streq(__BSP_VARIANT_NAME__,"7tdmi")
+    rdiserv_multiice.required_args+=" -cpu ARM7TDMI"
+%elseif streq(__BSP_VARIANT_NAME__,"926ej-s")
+    rdiserv_multiice.required_args+=" -cpu ARM9E"
+    rdiserv_adp.required_args+=" -cpu ARM9E"
+    rdiserv_armulator.required_args+=" -cpu ARM9E"
+%elseif streq(__BSP_VARIANT_NAME__,"940t")
+    rdiserv_multiice.required_args+=" -cpu ARM940T"
+    rdiserv_adp.required_args+=" -cpu ARM940T"
+    rdiserv_armulator.required_args+=" -cpu ARM940T"
+%elseif streq(__BSP_VARIANT_NAME__,"946e-s")
+    rdiserv_adp.required_args+=" -cpu Arm946E-S"
+    rdiserv_armulator.required_args+=" -cpu Arm946E-S"
+    rdiserv_multiice.required_args+=" -cpu Arm946E-S"
+%elseif streq(__BSP_VARIANT_NAME__,"966e-s")
+    rdiserv_adp.required_args+=" -cpu Arm966E-S"
+    rdiserv_armulator.required_args+=" -cpu Arm966E-S"
+    rdiserv_multiice.required_args+=" -cpu Arm966E-S"
+%endif
+%endif
+    # ocdserv
+%if defined(__BSP_VARIANT_NAME__)
+%if streq(__BSP_VARIANT_NAME__,"7tdmi")
+    ocdarm.enabled=true
+    ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+%endif
+%endif
+    # mpserv
+%define SUPPORTING_MPSERV
+%if !defined(__BSP_VARIANT_NAME__)
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+%elif defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__,"1136jf-s")
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard_1136.mbs"
+%elif defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__,"946e-s")
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard_946.mbs"
+%elif defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__,"1176jzf-s")
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard_1176.mbs"
+%elif defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__,"1156t2f-s")
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard_1156.mbs"
+%elif defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__,"CortexR4")
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard_cr4.mbs"
+%else
+    mpserv.enabled=true
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+%endif
+    # rdiserv
+%if !defined(__BSP_VARIANT_NAME__)
+    rdiserv_multiice.enabled=true
+    rdiserv_multiice.setup_script="${__DIR__}/rdiserv_multiice_standard.mbs"
+    rdiserv_adp.enabled=true
+    rdiserv_adp.setup_script="${__DIR__}/rdiserv_adp_standard.mbs"
+%elseif !streq(__BSP_VARIANT_NAME__,"1136jf-s")
+    rdiserv_multiice.enabled=true
+    rdiserv_multiice.setup_script="${__DIR__}/rdiserv_multiice_standard.mbs"
+    rdiserv_adp.enabled=true
+    rdiserv_adp.setup_script="${__DIR__}/rdiserv_adp_standard.mbs"
+%endif
+}
+
+%if defined(__BSP_VARIANT_NAME__)
+%if streq(__BSP_VARIANT_NAME__,"7tdmi") || streq(__BSP_VARIANT_NAME__,"926ej-s") || streq(__BSP_VARIANT_NAME__,"946e-s") || streq(__BSP_VARIANT_NAME__,"966e-s") || streq(__BSP_VARIANT_NAME__,"1136jf-s") || streq(__BSP_VARIANT_NAME__,"1176jzf-s") || streq(__BSP_VARIANT_NAME__,"1156t2f-s") || streq(__BSP_VARIANT_NAME__,"CortexR4")
+%define SUPPORTING_TRACE
+%endif
+%endif
+
+target_connection {
+%if defined(SUPPORTING_TRACE) && defined(SUPPORTING_MPSERV) && defined(PRJ_REQUIRES_TRACE)
+    # This board has an ETM.
+    # Enable mpserv for the trace demo.
+    mpserv.disabled_for_current_project=false;
+%endif
+}
+
+%if !defined(__BSP_VARIANT_NAME__)
+# due to memory limitations, we should default to eec++ instead of stdc++
+exports.TOO_SMALL_FOR_STD_CXX="1"
+%elseif !streq(__BSP_VARIANT_NAME__,"1156t2f-s")
+# due to memory limitations, we should default to eec++ instead of stdc++
+exports.TOO_SMALL_FOR_STD_CXX="1"
+%endif
+
+# Board initialization library
+%if !defined(__BSP_VARIANT_NAME__) || (!streq(__BSP_VARIANT_NAME__, "1156t2f-s") && !streq(__BSP_VARIANT_NAME__, "1176jzf-s") && !streq(__BSP_VARIANT_NAME__, "CortexR4"))
+board_libraries {
+    libboardinit {
+        library_name="libboardinit"
+	files={"libboardinit.gpj","integrator_spd.arm"}
+    }
+}
+component.libboardinit.disabled = false;
+component.stdlib_boardinit.disabled = false;
+%endif
+
+# Some of the boards don't have flash
+%if defined(__BSP_VARIANT_NAME__) && (streq(__BSP_VARIANT_NAME__, "1156t2f-s") || streq(__BSP_VARIANT_NAME__, "1176jzf-s") || streq(__BSP_VARIANT_NAME__, "CortexR4"))
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"
+%endif

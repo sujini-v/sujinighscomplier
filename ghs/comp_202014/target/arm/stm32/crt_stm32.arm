@@ -1,0 +1,36 @@
+/*
+This file contains a basic the vector table for the cortexM3.
+Notice that the only non-zero value in this vector table is the "reset routine location".
+The "reset routine location" specifies the address of the first instruction that the processor is to execute out of reset.
+Depending on the project this table is used in the other fileds may need to be set to non-zero values.
+This vector table is based on section 5-20 of the cortexM3 RM.
+*/
+
+	.file	"crt_stm32.arm"
+
+	// __ghs_rombootcodeTstart isn't defined for the pic and pid
+	// configurations.  This startup code doesn't make a lot of sense in
+	// those configruations; make the symbol weak so that its treated as 0
+	// if not otherwise defined.
+	.weak __ghs_rombootcodeTstart
+
+	.section "M3vectorTable", "a"
+__ghsalwaysimport.M3vectorTable::
+	.data.w __ghsend_stack			;stack top address
+	.data.w	__ghs_rombootcodeTstart		;reset routine location
+	.data.w	DummyFaultHandler		;NMI ISR location
+	.data.w	DummyFaultHandler		;Hard Fault IST location
+
+         .text
+__ghsautoimport_ghs_board_devices_init::
+__ghs_board_devices_init::
+        ldr r0, =__ghsalwaysimport.M3vectorTable
+        ldr r1, =0xE000ED08  ;VTOR
+        str r0, [r1]
+        ret 
+.endf __ghs_board_devices_init
+
+
+DummyFaultHandler:
+	b .
+.endf DummyFaultHandler

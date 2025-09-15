@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/kinetisk60/standalone
+        :arm_cputype=cortexm4
+	:defines=__ghs_board_is_arm_kinetisk60
+	:register_definition_file=arm_kinetisk60.grd

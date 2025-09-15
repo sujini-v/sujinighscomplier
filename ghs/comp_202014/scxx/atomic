@@ -1,0 +1,2252 @@
+// atomic standard header
+#ifndef _ATOMIC_
+#define _ATOMIC_
+#include <yvals.h>
+
+ #if _CLANG
+  #define _Atomic	_Atomicx
+ #endif /* _CLANG */
+
+ #if _HAS_CPP11
+ #include <type_traits>
+
+ #else /* _HAS_CPP11 */
+ #error This header requires compiler support for C++11.
+#endif /* _HAS_CPP11 */
+
+#if defined(__ghs)
+# include <cstddef>
+# include <cstdint>
+# include <cstdlib>
+# include <climits>
+#else
+# include <stddef.h>
+# include <stdint.h>
+# include <stdlib.h>
+# include <limits.h>
+#endif /* defined(__ghs) */
+
+#if defined(_Inline)
+#error _Inline already defined
+#elif defined(__ghs)
+#define _Inline inline __attribute__((always_inline))
+#else
+#define _Inline inline
+#endif
+
+#if defined(__ghs) && _HAS_CPP17
+#define __cpp_lib_atomic_is_always_lock_free 201603L
+#endif /* defined(__ghs) && _HAS_CPP17 */
+
+#include <xatomic.h>
+
+		// LOCK-FREE PROPERTY
+#define ATOMIC_CHAR_LOCK_FREE		_ATOMIC_CHAR_LOCK_FREE
+#define ATOMIC_CHAR16_T_LOCK_FREE	_ATOMIC_CHAR16_T_LOCK_FREE
+#define ATOMIC_CHAR32_T_LOCK_FREE	_ATOMIC_CHAR32_T_LOCK_FREE
+#define ATOMIC_WCHAR_T_LOCK_FREE	_ATOMIC_WCHAR_T_LOCK_FREE
+#define ATOMIC_SHORT_LOCK_FREE		_ATOMIC_SHORT_LOCK_FREE
+#define ATOMIC_INT_LOCK_FREE		_ATOMIC_INT_LOCK_FREE
+#define ATOMIC_LONG_LOCK_FREE		_ATOMIC_LONG_LOCK_FREE
+#define ATOMIC_LLONG_LOCK_FREE		_ATOMIC_LLONG_LOCK_FREE
+
+#if defined(__ghs)
+struct _Atomic_dont_construct    { };
+struct _Atomic_default_construct { };
+#endif /* defined(__ghs) */
+
+_STD_BEGIN
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+	// DECLARATIONS
+template<class _Ty>
+	class weak_ptr;
+template<class _Ty>
+	class shared_ptr;
+
+_Inline memory_order _Get_memory_order(memory_order _Order)
+	{	// get second memory_order argument for cas functions
+		// that take only one memory_order argument
+	return (_Order == memory_order_acq_rel ? memory_order_acquire
+		: _Order == memory_order_release ? memory_order_relaxed
+		: _Order);
+	}
+
+		// TEMPLATE FUNCTION kill_dependency
+template<class _Ty>
+	_Inline _Ty kill_dependency(_Ty _Arg) _NOEXCEPT
+	{	// magic template that kills dependency ordering when called
+	return (_Arg);
+	}
+
+		// GENERAL OPERATIONS ON ATOMIC TYPES (FORWARD DECLARATIONS)
+template<class _Ty>
+	struct atomic;
+template<class _Ty>
+	_Inline bool atomic_is_lock_free(const volatile atomic<_Ty> *) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_is_lock_free(const atomic<_Ty> *) _NOEXCEPT;
+template<class _Ty>
+	_Inline void atomic_init(volatile atomic<_Ty> *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline void atomic_init(atomic<_Ty> *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline void atomic_store(volatile atomic<_Ty> *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline void atomic_store(atomic<_Ty> *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline void atomic_store_explicit(volatile atomic<_Ty> *, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline void atomic_store_explicit(atomic<_Ty> *, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_load(const volatile atomic<_Ty> *) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_load(const atomic<_Ty> *) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_load_explicit(const volatile atomic<_Ty> *,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_load_explicit(const atomic<_Ty> *,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_exchange(volatile atomic<_Ty> *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_exchange(atomic<_Ty> *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_exchange_explicit(volatile atomic<_Ty> *, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_exchange_explicit(atomic<_Ty> *, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak(volatile atomic<_Ty> *,
+		_Ty *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak(atomic<_Ty> *,
+		_Ty *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak_explicit(
+		volatile atomic<_Ty> *, _Ty *, _Ty,
+			memory_order, memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak_explicit(
+		atomic<_Ty> *, _Ty *, _Ty,
+			memory_order, memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong(volatile atomic<_Ty> *,
+		_Ty *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong(atomic<_Ty> *,
+		_Ty *, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong_explicit(
+		volatile atomic<_Ty> *, _Ty *, _Ty,
+			memory_order, memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong_explicit(
+		atomic<_Ty> *, _Ty *, _Ty,
+			memory_order, memory_order) _NOEXCEPT;
+
+		// TEMPLATED OPERATIONS ON ATOMIC TYPES (DECLARED BUT NOT DEFINED)
+template<class _Ty>
+	_Inline _Ty atomic_fetch_add(volatile atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_add(atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_add_explicit(volatile atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_add_explicit(atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_sub(volatile atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_sub(atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_sub_explicit(volatile atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_sub_explicit(atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_and(volatile atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_and(atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_and_explicit(volatile atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_and_explicit(atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_or(volatile atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_or(atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_or_explicit(volatile atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_or_explicit(atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_xor(volatile atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_xor(atomic<_Ty>*, _Ty) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_xor_explicit(volatile atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+template<class _Ty>
+	_Inline _Ty atomic_fetch_xor_explicit(atomic<_Ty>*, _Ty,
+		memory_order) _NOEXCEPT;
+
+		// STRUCT atomic_flag
+#define ATOMIC_FLAG_INIT	{0}
+typedef struct atomic_flag
+	{	// structure for managing flag with test-and-set semantics
+	bool test_and_set(memory_order _Order = memory_order_seq_cst)
+		volatile _NOEXCEPT;
+	bool test_and_set(memory_order _Order = memory_order_seq_cst) _NOEXCEPT;
+	void clear(memory_order _Order = memory_order_seq_cst)
+		volatile _NOEXCEPT;
+	void clear(memory_order _Order = memory_order_seq_cst) _NOEXCEPT;
+
+	_Atomic_flag_t _My_flag;
+
+	atomic_flag() _NOEXCEPT = default;
+	atomic_flag(const atomic_flag&) = delete;
+	atomic_flag& operator=(const atomic_flag&) = delete;
+	atomic_flag& operator=(const atomic_flag&) volatile = delete;
+
+	atomic_flag(_XSTD initializer_list<int>)
+		: _My_flag(0)
+		{	// initialize flag
+		}
+	} atomic_flag;
+
+_Inline bool atomic_flag::test_and_set(memory_order _Order)
+		volatile _NOEXCEPT
+	{	// atomically set *this to true and return previous value
+	return (_ATOMIC_FLAG_TEST_AND_SET(&_My_flag, _Order));
+	}
+
+_Inline bool atomic_flag::test_and_set(memory_order _Order) _NOEXCEPT
+	{	// atomically set *this to true and return previous value
+	return (_ATOMIC_FLAG_TEST_AND_SET(&_My_flag, _Order));
+	}
+
+_Inline void atomic_flag::clear(memory_order _Order)
+	volatile _NOEXCEPT
+	{	// atomically clear *this
+	_ATOMIC_FLAG_CLEAR(&_My_flag, _Order);
+	}
+
+_Inline void atomic_flag::clear(memory_order _Order) _NOEXCEPT
+	{	// atomically clear *this
+	_ATOMIC_FLAG_CLEAR(&_My_flag, _Order);
+	}
+
+_Inline bool atomic_flag_test_and_set(volatile atomic_flag *_Flag) _NOEXCEPT
+	{	// atomically set *_Flag to true and return previous value
+	return (_ATOMIC_FLAG_TEST_AND_SET(&_Flag->_My_flag, memory_order_seq_cst));
+	}
+
+_Inline bool atomic_flag_test_and_set(atomic_flag *_Flag) _NOEXCEPT
+	{	// atomically set *_Flag to true and return previous value
+	return (_ATOMIC_FLAG_TEST_AND_SET(&_Flag->_My_flag, memory_order_seq_cst));
+	}
+
+_Inline bool atomic_flag_test_and_set_explicit(
+	volatile atomic_flag *_Flag, memory_order _Order) _NOEXCEPT
+	{	// atomically set *_Flag to true and return previous value
+	return (_ATOMIC_FLAG_TEST_AND_SET(&_Flag->_My_flag, _Order));
+	}
+
+_Inline bool atomic_flag_test_and_set_explicit(
+	atomic_flag *_Flag, memory_order _Order) _NOEXCEPT
+	{	// atomically set *_Flag to true and return previous value
+	return (_ATOMIC_FLAG_TEST_AND_SET(&_Flag->_My_flag, _Order));
+	}
+
+_Inline void atomic_flag_clear(volatile atomic_flag *_Flag) _NOEXCEPT
+	{	// atomically clear *_Flag
+	_ATOMIC_FLAG_CLEAR(&_Flag->_My_flag, memory_order_seq_cst);
+	}
+
+_Inline void atomic_flag_clear(atomic_flag *_Flag) _NOEXCEPT
+	{	// atomically clear *_Flag
+	_ATOMIC_FLAG_CLEAR(&_Flag->_My_flag, memory_order_seq_cst);
+	}
+
+_Inline void atomic_flag_clear_explicit(
+	volatile atomic_flag *_Flag, memory_order _Order) _NOEXCEPT
+	{	// atomically clear *_Flag
+	_ATOMIC_FLAG_CLEAR(&_Flag->_My_flag, _Order);
+	}
+
+_Inline void atomic_flag_clear_explicit(
+	atomic_flag *_Flag, memory_order _Order) _NOEXCEPT
+	{	// atomically clear *_Flag
+	_ATOMIC_FLAG_CLEAR(&_Flag->_My_flag, _Order);
+	}
+
+/* ---------------------------------- */
+/* Setup helper macros that expand a function name 'foo' into 'foo_locking'
+   if we do not have atomic instructions for the given size.  If we do have
+   atomic instructions for the given size, the name is left as-is. */
+#define _ATOMIC_NAME_CONCAT(x, y) x##y
+#define _LOCKING_VARIANT_OF_FUNC(x) _ATOMIC_NAME_CONCAT(x, _locking)
+
+/* ---------------------------------- */
+/* atomic base for arithmetic types   */
+
+template <typename _Ty, unsigned int _Sz>
+struct _Atomic_base_arith_align_helper;
+
+template <typename _Ty, unsigned int _Sz>
+struct _Atomic_base_arith;
+
+/* =================================================================== */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _SPEC_SIZE                      1
+#define _ATOMIC_UNDERLYING_TYPE         _Uint1_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_1()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 1 || (_ATOMIC_MINBYTES_LOCK_FREE > 1)
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _1))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_PADDING_BYTES_TO_4   3   /* 4-1 */
+#  undef  _ATOMIC_UNDERLYING_TYPE
+#  undef  _IS_ATOMIC_LOCK_FREE
+#  define _ATOMIC_UNDERLYING_TYPE      _Uint4_t
+#  define _ATOMIC_UNDERLYING_VAL_TYPE  _Uint1_t
+#  define _IS_ATOMIC_LOCK_FREE()       _Atomic_is_lock_free_4()
+#  define _ATOMIC_FUNC(x, ...)         _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#  define _ATOMIC_PADDED_FUNC(x, ...)  _ATOMIC_NAME_CONCAT(x, _4_1)(__VA_ARGS__)
+# endif
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _1)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic1>
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+/* =================================================================== */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _SPEC_SIZE                      2
+#define _ATOMIC_UNDERLYING_TYPE         _Uint2_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_2()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 2 || (_ATOMIC_MINBYTES_LOCK_FREE > 2)
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _2))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_PADDING_BYTES_TO_4   2   /* 4-2 */
+#  undef  _ATOMIC_UNDERLYING_TYPE
+#  undef  _IS_ATOMIC_LOCK_FREE
+#  define _ATOMIC_UNDERLYING_TYPE      _Uint4_t
+#  define _ATOMIC_UNDERLYING_VAL_TYPE  _Uint2_t
+#  define _IS_ATOMIC_LOCK_FREE()       _Atomic_is_lock_free_4()
+#  define _ATOMIC_FUNC(x, ...) 	       _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#  define _ATOMIC_PADDED_FUNC(x, ...)  _ATOMIC_NAME_CONCAT(x, _4_2)(__VA_ARGS__)
+# endif
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _2)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic1>
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+/* =================================================================== */
+#define _SPEC_SIZE                      4
+#define _ATOMIC_UNDERLYING_TYPE         _Uint4_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_4()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+# define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _4))(&_My_flag, __VA_ARGS__)
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic1>
+
+/* =================================================================== */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _SPEC_SIZE                      8
+#define _ATOMIC_UNDERLYING_TYPE         _Uint8_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_8()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 8 || (_ATOMIC_MINBYTES_LOCK_FREE > 8)
+# define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _8))(&_My_flag, __VA_ARGS__)
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _8)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic1>
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+/* =================================================================== */
+
+/* ---------------------------------- */
+/* atomic base for non-arithmetic types   */
+
+template <typename _Ty, unsigned int _Sz>
+	struct _Atomic_base_gen
+	{
+public:
+	// Constructors
+	_Atomic_base_gen() _NOEXCEPT = default;
+	_Atomic_base_gen(const _Atomic_base_gen &other) = delete;
+	_CONST_FUN _Atomic_base_gen(_Ty _Val) _NOEXCEPT
+		: _My_val(_Val),
+		  _My_flag(0) 
+		{ /* Empty */ }
+
+	// Assignment operators
+	_Atomic_base_gen& operator=(const _Atomic_base_gen&) volatile = delete;
+	_Atomic_base_gen& operator=(const _Atomic_base_gen&) = delete;
+
+        union _TempStorageUnion {
+          _TempStorageUnion(_Atomic_dont_construct) : _Buffer() { /* Empty */ }
+          alignas(_Ty) char _Buffer[_Sz];
+          _Ty _Val;
+        };
+
+	_Inline _Ty operator=(_Ty _Value) volatile _NOEXCEPT
+	        {
+	        this->store(_Value);
+		return (_Value);
+	        }
+
+	_Inline _Ty operator=(_Ty _Value) _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	// Misc
+	_Inline bool is_lock_free() const volatile _NOEXCEPT
+		{
+		return (false);
+		}
+
+	_Inline bool is_lock_free() const _NOEXCEPT
+		{
+		return (false);
+		}
+  
+	// Load, store, etc..
+	_Inline _Ty load(memory_order _Order = memory_order_seq_cst) const volatile _NOEXCEPT
+		{       // return value held in *this
+          	_TempStorageUnion _ResultBuf(_Atomic_dont_construct{});
+		_Atomic_copy(&_My_flag, sizeof(_Ty), (void *)&_ResultBuf._Val, (const void *)&_My_val, _Order);
+		return _ResultBuf._Val;
+		}
+
+	_Inline _Ty load(memory_order _Order = memory_order_seq_cst) const _NOEXCEPT
+		{       // return value held in *this
+		_TempStorageUnion _ResultBuf(_Atomic_dont_construct{});
+		_Atomic_copy(&_My_flag, sizeof(_Ty), (void *)&_ResultBuf._Val, (const void *)&_My_val, _Order);
+		return _ResultBuf._Val;
+		}
+
+	_Inline void store(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+	        {	// store _Value into *this
+	        _Atomic_copy(&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Value, _Order);
+	        }
+    
+	_Inline void store(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+	        {	// store _Value into *this
+		_Atomic_copy(&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Value, _Order);
+	        }
+
+	// Exchange
+	_Inline _Ty exchange(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+	        {       // exchange value stored in *this with _Value
+	        _Atomic_exchange(&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Value, _Order);
+		return _Value;
+	        }
+
+	_Inline _Ty exchange(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+	        {       // exchange value stored in *this with _Value
+	        _Atomic_exchange(&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Value, _Order);
+		return _Value;
+	        }
+
+	// 4-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired, memory_order _Order1,
+				   memory_order _Order2) volatile _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_weak(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order1, _Order2));
+		}
+  
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired, memory_order _Order1,
+                             memory_order _Order2) _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_weak(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order1, _Order2));
+		}
+
+	// 3-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired,
+                             memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_weak(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order, _Get_memory_order(_Order)));
+		}
+
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired,
+                             memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_weak(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order, _Get_memory_order(_Order)));
+		}
+	
+	// 4-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+                               memory_order _Order1, memory_order _Order2) volatile _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_strong(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order1, _Order2));
+		}
+
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+                               memory_order _Order1, memory_order _Order2) _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_strong(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order1, _Order2));
+		}
+
+	// 3-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+                               memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_strong(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order, _Get_memory_order(_Order)));
+		}
+
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+                               memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{	// lock and compare/exchange
+		return (_Atomic_compare_exchange_strong(
+			&_My_flag, sizeof(_Ty), (void *)&_My_val, (void *)&_Exp, (void *)&_Desired, _Order, _Get_memory_order(_Order)));
+		}
+
+        // Conversion operators
+	_Inline operator _Ty() const volatile _NOEXCEPT
+	        {       // return value held in *this
+	        return this->load();
+	        }
+
+	_Inline operator _Ty() const _NOEXCEPT
+	        {       // return value held in *this
+	        return this->load();
+	        }
+private:
+	// Member variables
+	_Ty _My_val;
+	mutable _Atomic_flag_t _My_flag;
+
+	};
+
+
+
+/* =================================================================== */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _SPEC_SIZE                      1
+#define _ATOMIC_UNDERLYING_TYPE         _Uint1_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_1()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 1 || (_ATOMIC_MINBYTES_LOCK_FREE > 1)
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _1))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_PADDING_BYTES_TO_4   3   /* 4-1 */
+#  undef  _ATOMIC_UNDERLYING_TYPE
+#  undef  _IS_ATOMIC_LOCK_FREE
+#  define _ATOMIC_UNDERLYING_TYPE      _Uint4_t
+#  define _ATOMIC_UNDERLYING_VAL_TYPE  _Uint1_t
+#  define _IS_ATOMIC_LOCK_FREE()       _Atomic_is_lock_free_4()
+#  define _ATOMIC_FUNC(x, ...)         _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#  define _ATOMIC_PADDED_FUNC(x, ...)  _ATOMIC_NAME_CONCAT(x, _4_1)(__VA_ARGS__)
+# endif
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _1)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic2>
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+/* =================================================================== */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _SPEC_SIZE                      2
+#define _ATOMIC_UNDERLYING_TYPE         _Uint2_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_2()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 2 || (_ATOMIC_MINBYTES_LOCK_FREE > 2)
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _2))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_PADDING_BYTES_TO_4   2   /* 4-2 */
+#  undef  _ATOMIC_UNDERLYING_TYPE
+#  undef  _IS_ATOMIC_LOCK_FREE
+#  define _ATOMIC_UNDERLYING_TYPE      _Uint4_t
+#  define _ATOMIC_UNDERLYING_VAL_TYPE  _Uint2_t
+#  define _IS_ATOMIC_LOCK_FREE()       _Atomic_is_lock_free_4()
+#  define _ATOMIC_FUNC(x, ...)         _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#  define _ATOMIC_PADDED_FUNC(x, ...)  _ATOMIC_NAME_CONCAT(x, _4_2)(__VA_ARGS__)
+# endif
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _2)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic2>
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+
+/* =================================================================== */
+#define _SPEC_SIZE                      4
+#define _ATOMIC_UNDERLYING_TYPE         _Uint4_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_4()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+# define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _4))(&_My_flag, __VA_ARGS__)
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic2>
+
+/* =================================================================== */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _SPEC_SIZE                      8
+#define _ATOMIC_UNDERLYING_TYPE         _Uint8_t
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_8()
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 8 || (_ATOMIC_MINBYTES_LOCK_FREE > 8)
+# define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _8))(&_My_flag, __VA_ARGS__)
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _8)(__VA_ARGS__)
+#endif
+/* ----- */
+
+#include <xxatomic2>
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+/* =================================================================== */
+
+
+		// TEMPLATE CLASS atomic
+template<class _Ty>
+	struct atomic
+#if defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+        ;
+#else
+		: _Atomic_base_gen<_Ty, sizeof (_Ty)>
+	{	// template that manages values of _Ty atomically
+	_STATIC_ASSERT2(is_trivially_copyable<_Ty>::value,
+		"atomic<T> requires T to be trivially copyable.");
+
+ #if _HAS_CPP17
+	typedef _Ty value_type;
+	static constexpr bool is_always_lock_free =
+	                                  _SIZE_LOCK_FREE_MINBYTES(sizeof(_Ty));
+ #endif /* _HAS_CPP17 */
+
+	typedef _Atomic_base_gen<_Ty, sizeof (_Ty)> _My_base;
+
+ #if _HAS_FUNCTION_DELETE
+	atomic() _NOEXCEPT = default;
+	atomic(const atomic&) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+
+ #else /* _HAS_FUNCTION_DELETE */
+	atomic() _NOEXCEPT
+		{	// default constructor
+		}
+
+private:
+	atomic(const atomic&);	// not defined
+	atomic& operator=(const atomic&);	// not defined
+	atomic& operator=(const atomic&) volatile;	// not defined
+
+public:
+ #endif /* _HAS_FUNCTION_DELETE */
+
+	_CONST_FUN atomic(_Ty _Val) _NOEXCEPT
+		: _My_base(_Val)
+		{	// construct from _Val
+		}
+
+	_Inline _Ty operator=(_Ty _Right) volatile _NOEXCEPT
+		{	// assign from _Right
+		return (_My_base::operator=(_Right));
+		}
+
+	_Inline _Ty operator=(_Ty _Right) _NOEXCEPT
+		{	// assign from _Right
+		return (_My_base::operator=(_Right));
+		}
+	};
+
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+/* ------------------------------------------------------------------------- */
+
+/*
+... of the specialization for fundamental types ...
+  
+These specializations have standard layout, trivial default constructors, and
+trivial destructors. They support aggregate initialization syntax. Besides the
+operations provided for all atomic types, these specializations have additional
+atomic operations appropriate to integer types such as fetch_add, fetch_sub,
+fetch_and, fetch_or, fetch_xor.
+*/
+
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+template <>
+struct atomic<char> : public _Atomic_base_arith<char, sizeof(char)> {
+        typedef char _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef char difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<signed char> : public _Atomic_base_arith<signed char, sizeof(signed char)> {
+        typedef signed char _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef signed char difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<unsigned char> : public _Atomic_base_arith<unsigned char, sizeof(unsigned char)> {
+        typedef unsigned char _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef unsigned char difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<char16_t> : public _Atomic_base_arith<char16_t, sizeof(char16_t)> {
+        typedef char16_t _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef char16_t difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<char32_t> : public _Atomic_base_arith<char32_t, sizeof(char32_t)> {
+        typedef char32_t _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef char32_t difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<wchar_t> : public _Atomic_base_arith<wchar_t, sizeof(wchar_t)> {
+        typedef wchar_t _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef wchar_t difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<short> : public _Atomic_base_arith<short, sizeof(short)> {
+        typedef short _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef short difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<unsigned short> : public _Atomic_base_arith<unsigned short, sizeof(unsigned short)> {
+        typedef unsigned short _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef unsigned short difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+
+template <>
+struct atomic<int> : public _Atomic_base_arith<int, sizeof(int)> {
+        typedef int _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef int difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<unsigned int> : public _Atomic_base_arith<unsigned int, sizeof(unsigned int)> {
+        typedef unsigned int _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef unsigned int difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+template <>
+struct atomic<long> : public _Atomic_base_arith<long, sizeof(long)> {
+        typedef long _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef long difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<unsigned long> : public _Atomic_base_arith<unsigned long, sizeof(unsigned long)> {
+        typedef unsigned long _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef unsigned long difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+template <>
+struct atomic<long long> : public _Atomic_base_arith<long long, sizeof(long long)> {
+        typedef long long _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef long long difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+
+
+template <>
+struct atomic<unsigned long long> : public _Atomic_base_arith<unsigned long long, sizeof(unsigned long long)> {
+        typedef unsigned long long _MyAtomicType;
+	typedef _Atomic_base_arith _Mybase;
+
+#if _HAS_CPP17
+	typedef unsigned long long difference_type;
+#endif /* _HAS_CPP17 */
+
+	atomic() _NOEXCEPT = default;
+	_CONST_FUN atomic(_MyAtomicType _Val) _NOEXCEPT : _Mybase(_Val) { /* Empty */ }
+	atomic(const atomic &other) = delete;
+	atomic& operator=(const atomic&) = delete;
+	atomic& operator=(const atomic&) volatile = delete;
+	using _Mybase::operator=;
+};
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+
+
+/* ------------------------------------------------------------------------- */
+/* std::atomic<bool>                                                         */
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+#define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_1()
+#define _ATOMIC_UNDERLYING_TYPE         _Uint1_t
+
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < 1 || (_ATOMIC_MINBYTES_LOCK_FREE > 1)
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _1))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_PADDING_BYTES_TO_4   3   /* 4-1 */
+#  undef  _ATOMIC_UNDERLYING_TYPE
+#  undef  _IS_ATOMIC_LOCK_FREE
+#  define _ATOMIC_UNDERLYING_TYPE      _Uint4_t
+#  define _ATOMIC_UNDERLYING_VAL_TYPE  _Uint1_t
+#  define _IS_ATOMIC_LOCK_FREE()       _Atomic_is_lock_free_4()
+#  define _ATOMIC_FUNC(x, ...)         _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+#  define _ATOMIC_PADDED_FUNC(x, ...)  _ATOMIC_NAME_CONCAT(x, _4_1)(__VA_ARGS__)
+# endif
+#else
+# define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _1)(__VA_ARGS__)
+#endif
+
+
+struct _Atomic_bool_align_helper {
+  // Helper class for ensuring that atomic<bool> has the proper
+  // alignment.  It must be at least as aligned as _ATOMIC_UNDERLYING_TYPE, but
+  // a simple alignas(_ATOMIC_UNDERLYING_TYPE) is incorrect because that may
+  // be less than the default alignment on certain targets.  For example, under
+  // the Tricore EABI all structs with a size greater than one byte have a
+  // minimum alignment of two, even if the members only have one-byte alignment.
+  _ATOMIC_UNDERLYING_TYPE _Dummy1;
+
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) && \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE < 1) || (_ATOMIC_MINBYTES_LOCK_FREE > 1))
+  // Keep this in sync with atomic<bool>::_My_flag
+  _Atomic_flag_t _Dummy2;
+#endif  
+};       
+
+
+template <>
+struct alignas(_Atomic_bool_align_helper) atomic<bool>
+{
+        typedef _ATOMIC_UNDERLYING_TYPE _UnderlyingType;
+  
+        static_assert(sizeof(bool) == 1, "Boolean size mismatch");
+
+#if _HAS_CPP17
+	typedef bool value_type;
+	static constexpr bool is_always_lock_free =
+	                                 _SIZE_LOCK_FREE_MINBYTES(sizeof(bool));
+#endif /* _HAS_CPP17 */
+
+        // Constructors
+        atomic() = default;
+	atomic(const atomic &other) = delete;
+	_CONST_FUN atomic(bool _Val) : _My_val(_Val)
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE < 1) || (_ATOMIC_MINBYTES_LOCK_FREE > 1))
+                                      , _My_flag(0) 
+#endif
+	        { /* Empty */ }
+
+	_Inline void _Init(bool _Value) volatile _NOEXCEPT
+	        {
+	        _My_val = _Value;
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE < 1) || (_ATOMIC_MINBYTES_LOCK_FREE > 1))
+		_My_flag = 0;
+#endif    
+	        }
+
+	_Inline void _Init(bool _Value) _NOEXCEPT
+		{
+		_My_val = _Value;
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE < 1) || (_ATOMIC_MINBYTES_LOCK_FREE > 1))
+		_My_flag = 0;
+#endif    
+		}
+
+	// Assignment operators
+	atomic& operator=(const atomic&) volatile = delete;
+	atomic& operator=(const atomic&) = delete;
+  
+	_Inline bool operator=(bool _Value) volatile _NOEXCEPT
+	        {
+		this->store(_Value);
+		return (_Value);
+	        }	
+
+	_Inline bool operator=(bool _Value) _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	// Misc
+	_Inline bool is_lock_free() const volatile _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	_Inline bool is_lock_free() const _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	// Load, store, etc..
+	_Inline bool load(memory_order _Order = memory_order_seq_cst) const volatile _NOEXCEPT
+		{       // return value held in *this
+		return ((bool)(_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order)));
+		}
+
+	_Inline bool load(memory_order _Order = memory_order_seq_cst) const _NOEXCEPT
+		{       // return value held in *this
+		return ((bool)(_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order)));
+		}
+
+	_Inline void store(bool _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+  
+	_Inline void store(bool _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	// Exchange
+	_Inline bool exchange(bool _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+		return (bool)_ATOMIC_FUNC(_Atomic_exchange,
+				    (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline bool exchange(bool _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+		return (bool)_ATOMIC_FUNC(_Atomic_exchange,
+				    (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	// 4-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(bool& _Exp, bool _Desired, memory_order _Order1,
+					   memory_order _Order2) volatile _NOEXCEPT
+		{
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+		return _ATOMIC_PADDED_FUNC(_Atomic_compare_exchange_weak,
+					   (_UnderlyingType*)&this->_My_val,
+					   (_ATOMIC_UNDERLYING_VAL_TYPE*)&_Exp, _Desired, _Order1, _Order2);
+#else
+		return _ATOMIC_FUNC(_Atomic_compare_exchange_weak,
+				    (_UnderlyingType*)&this->_My_val,
+				    (_UnderlyingType*)&_Exp, _Desired, _Order1, _Order2);
+#endif	  
+		}
+
+	_Inline bool compare_exchange_weak(bool& _Exp, bool _Desired, memory_order _Order1,
+					   memory_order _Order2) _NOEXCEPT
+		{
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+		return _ATOMIC_PADDED_FUNC(_Atomic_compare_exchange_weak,
+					   (_UnderlyingType*)&this->_My_val,
+					   (_ATOMIC_UNDERLYING_VAL_TYPE*)&_Exp, _Desired, _Order1, _Order2);
+#else
+		return _ATOMIC_FUNC(_Atomic_compare_exchange_weak,
+				    (_UnderlyingType*)&this->_My_val,
+				    (_UnderlyingType*)&_Exp, _Desired, _Order1, _Order2);
+#endif
+		}
+
+	// 3-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(bool& _Exp, bool _Desired,
+					   memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_weak(bool& _Exp, bool _Desired,
+					   memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// 4-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(bool& _Exp, bool _Desired,
+					     memory_order _Order1, memory_order _Order2) volatile _NOEXCEPT
+		{
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+		return _ATOMIC_PADDED_FUNC(_Atomic_compare_exchange_strong,
+				    (_UnderlyingType*)&this->_My_val,
+				    (_ATOMIC_UNDERLYING_VAL_TYPE*)&_Exp, _Desired, _Order1, _Order2);
+#else
+		return _ATOMIC_FUNC(_Atomic_compare_exchange_strong,
+				    (_UnderlyingType*)&this->_My_val,
+				    (_UnderlyingType*)&_Exp, _Desired, _Order1, _Order2);
+#endif
+		}
+
+	_Inline bool compare_exchange_strong(bool& _Exp, bool _Desired,
+					     memory_order _Order1, memory_order _Order2) _NOEXCEPT
+		{
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+		return _ATOMIC_PADDED_FUNC(_Atomic_compare_exchange_strong,
+					   (_UnderlyingType*)&this->_My_val,
+					   (_ATOMIC_UNDERLYING_VAL_TYPE*)&_Exp, _Desired, _Order1, _Order2);
+#else
+		return _ATOMIC_FUNC(_Atomic_compare_exchange_strong,
+				    (_UnderlyingType*)&this->_My_val,
+				    (_UnderlyingType*)&_Exp, _Desired, _Order1, _Order2);
+#endif
+		}
+
+	// 3-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(bool& _Exp, bool _Desired,
+					     memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_strong(bool& _Exp, bool _Desired,
+					     memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// Conversion operators
+	_Inline operator bool() const volatile _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+	_Inline operator bool() const _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+private:
+	// Member variables
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+        union {
+	        _UnderlyingType _My_val;
+		struct {
+# ifdef __BIG_ENDIAN__
+		      _UnderlyingType :_ATOMIC_PADDING_BYTES_TO_4*8;
+		      bool             _Val;
+# else
+		      bool             _Val;
+		      _UnderlyingType :_ATOMIC_PADDING_BYTES_TO_4*8;
+# endif
+		} _Val;
+	};
+#else /* !defined(_ATOMIC_PADDING_BYTES_TO_4) */
+	bool       _My_val;
+#endif
+	
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) && \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE < 1) || (_ATOMIC_MINBYTES_LOCK_FREE > 1))
+        // Keep this in sync with _Atomic_bool_align_helper
+	mutable _Atomic_flag_t _My_flag;
+#endif
+};
+
+template<>
+        _Inline void atomic_init(volatile atomic<bool> *_Atom,
+                bool _Value) _NOEXCEPT
+        {
+        _Atom->_Init(_Value);
+        }
+
+template<>
+        _Inline void atomic_init(atomic<bool> *_Atom,
+                bool _Value) _NOEXCEPT
+        {
+        _Atom->_Init(_Value);
+        }
+
+#undef _ATOMIC_UNDERLYING_TYPE
+#undef _ATOMIC_UNDERLYING_VAL_TYPE
+#undef _IS_ATOMIC_LOCK_FREE
+#undef _ATOMIC_FUNC
+#undef _ATOMIC_PADDING_BYTES_TO_4
+#undef _ATOMIC_PADDED_FUNC
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+
+
+/* ------------------------------------------------------------------------- */
+/* std::atomic<_Ty*>                                                         */
+
+#if (__PTR_BIT == 32)
+# define _SPEC_SIZE                      4
+# define _ATOMIC_UNDERLYING_TYPE         _Uint4_t
+# define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_4()
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 4 || (_ATOMIC_MINBYTES_LOCK_FREE > 4)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _4))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _4)(__VA_ARGS__)
+# endif
+
+#elif (__PTR_BIT == 64)
+# define _SPEC_SIZE                      8
+# define _ATOMIC_UNDERLYING_TYPE         _Uint8_t
+# define _IS_ATOMIC_LOCK_FREE()          _Atomic_is_lock_free_8()
+# if (_ATOMIC_MAXBYTES_LOCK_FREE) < 8 || (_ATOMIC_MINBYTES_LOCK_FREE > 8)
+#  define _ATOMIC_FUNC(x, ...) _LOCKING_VARIANT_OF_FUNC(_ATOMIC_NAME_CONCAT(x, _8))(&_My_flag, __VA_ARGS__)
+# else
+#  define _ATOMIC_FUNC(x, ...) _ATOMIC_NAME_CONCAT(x, _8)(__VA_ARGS__)
+# endif
+#else
+# error "Pointer size (__PTR_BIT) must be 32 or 64 bits"
+#endif
+
+/* ----- */
+
+template <typename _Ty>
+        struct atomic<_Ty*>
+{
+        static_assert(sizeof(_Ty*) == _SPEC_SIZE, "Pointer type size mismatch");
+
+	typedef _ATOMIC_UNDERLYING_TYPE _UnderlyingType;
+
+#if _HAS_CPP17
+	typedef _Ty *value_type;
+	typedef _STD ptrdiff_t difference_type;
+	static constexpr bool is_always_lock_free =
+	                                _SIZE_LOCK_FREE_MINBYTES(sizeof(_Ty *));
+#endif /* _HAS_CPP17 */
+
+	// The following union casts between _Ty* and _UnderlyingType for aliasing
+	typedef union _Union {
+	    _Union() _NOEXCEPT = default;
+	    _Union(const _Union &) = delete;
+	    constexpr _Union(_Ty *_v) _NOEXCEPT
+		: _Val(_v)
+		        { /* Empty */ }
+
+	    _Ty		       *_Val;
+	    _UnderlyingType	_My_ut_val;
+	} _TmpType;
+	
+#define _My_val		_u._My_ut_val
+#define _Tmp2Ty(x)	x._Val
+#define _Tmp2Ut(x)	x._My_ut_val
+	
+	// Constructors
+	atomic() = default;
+	atomic(const atomic &other) = delete;
+	_CONST_FUN atomic(_Ty* _Val) : _u(_Val)
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE)
+                                      , _My_flag(0) 
+#endif
+	        { /* Empty */ }
+
+	_Inline void _Init(_Ty* _Value) volatile _NOEXCEPT
+	        {
+	        _My_val = (_UnderlyingType)_Value;
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE)
+		_My_flag = 0;
+#endif    
+	        }
+
+	_Inline void _Init(_Ty* _Value) _NOEXCEPT
+		{
+		_My_val = (_UnderlyingType)_Value;
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE)
+		_My_flag = 0;
+#endif    
+		}
+
+	// Assignment operators
+	atomic& operator=(const atomic&) volatile = delete;
+	atomic& operator=(const atomic&) = delete;
+
+	_Inline _Ty* operator=(_Ty* _Value) volatile _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	_Inline _Ty* operator=(_Ty* _Value) _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	// Misc
+	_Inline bool is_lock_free() const volatile _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	_Inline bool is_lock_free() const _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	// Load, store, etc..
+	_Inline _Ty* load(memory_order _Order = memory_order_seq_cst) const volatile _NOEXCEPT
+		{       // return value held in *this
+		return ((_Ty*)(_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order)));
+		}
+
+	_Inline _Ty* load(memory_order _Order = memory_order_seq_cst) const _NOEXCEPT
+		{       // return value held in *this
+		return ((_Ty*)(_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order)));
+		}
+
+	_Inline void store(_Ty* _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value, _Order);
+		}
+
+	_Inline void store(_Ty* _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value, _Order);
+		}
+
+	// Exchange
+	_Inline _Ty* exchange(_Ty* _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+		return (_Ty*)_ATOMIC_FUNC(_Atomic_exchange,
+					  (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value, _Order);
+		}
+
+	_Inline _Ty* exchange(_Ty* _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+		return (_Ty*)_ATOMIC_FUNC(_Atomic_exchange,
+					  (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value, _Order);
+		}
+
+	// 4-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty*& _Exp, _Ty* _Desired, memory_order _Order1,
+				   memory_order _Order2) volatile _NOEXCEPT
+		{
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+	        bool _Ret = _ATOMIC_FUNC(_Atomic_compare_exchange_weak,
+				    (_UnderlyingType*)&this->_My_val,
+				    &_Tmp2Ut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	_Inline bool compare_exchange_weak(_Ty*& _Exp, _Ty* _Desired, memory_order _Order1,
+					   memory_order _Order2) _NOEXCEPT
+		{
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+	        bool _Ret = _ATOMIC_FUNC(_Atomic_compare_exchange_weak,
+				    (_UnderlyingType*)&this->_My_val,
+				    &_Tmp2Ut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	// 3-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty*& _Exp, _Ty* _Desired,
+					   memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_weak(_Ty*& _Exp, _Ty* _Desired,
+					   memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// 4-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty*& _Exp, _Ty* _Desired,
+					     memory_order _Order1, memory_order _Order2) volatile _NOEXCEPT
+		{
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+	        bool _Ret = _ATOMIC_FUNC(_Atomic_compare_exchange_strong,
+				    (_UnderlyingType*)&this->_My_val,
+				    &_Tmp2Ut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	_Inline bool compare_exchange_strong(_Ty*& _Exp, _Ty* _Desired,
+					     memory_order _Order1, memory_order _Order2) _NOEXCEPT
+		{
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+	        bool _Ret = _ATOMIC_FUNC(_Atomic_compare_exchange_strong,
+				    (_UnderlyingType*)&this->_My_val,
+				    &_Tmp2Ut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+	        }
+
+	// 3-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty*& _Exp, _Ty* _Desired,
+					     memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_strong(_Ty*& _Exp, _Ty* _Desired,
+					     memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// Conversion operators
+	_Inline operator _Ty*() const volatile _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+	_Inline operator _Ty*() const _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+	// Arithmetic
+	_Inline _Ty* operator++(int) volatile _NOEXCEPT
+		{       
+		return this->fetch_add(1);
+		}
+
+	_Inline _Ty* operator++(int) _NOEXCEPT 
+		{       
+		return this->fetch_add(1);
+		}
+
+	_Inline _Ty* operator--(int) volatile _NOEXCEPT 
+		{       
+		return this->fetch_sub(1);
+		}
+
+	_Inline _Ty* operator--(int) _NOEXCEPT 
+		{       
+		return this->fetch_sub(1);
+		}
+
+	_Inline _Ty* operator++() volatile _NOEXCEPT 
+		{       
+		return (this->fetch_add(1) + 1);
+		}
+
+	_Inline _Ty* operator++() _NOEXCEPT 
+		{       
+		return (this->fetch_add(1) + 1);
+		}
+
+	_Inline _Ty* operator--() volatile _NOEXCEPT 
+		{       
+		return (this->fetch_sub(1) - 1);
+		}
+
+	_Inline _Ty* operator--() _NOEXCEPT 
+		{       
+		return (this->fetch_sub(1) - 1);    
+		}
+
+
+#if defined(_ATOMIC_PADDING_BYTES_TO_4) && defined(_ATOMIC_OPS_ARE_CAS)
+# define _ATOMIC_OP_FUNC  _ATOMIC_PADDED_FUNC
+#else
+# define _ATOMIC_OP_FUNC  _ATOMIC_FUNC
+#endif
+	_Inline _Ty* fetch_add(std::ptrdiff_t _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // add _Value to value stored in *this
+		return (_Ty*)_ATOMIC_OP_FUNC(_Atomic_fetch_add, (_UnderlyingType*)&_My_val, (_UnderlyingType)_Value*sizeof(_Ty), _Order);
+		}
+
+	_Inline _Ty* fetch_add(std::ptrdiff_t _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // add _Value to value stored in *this
+		return (_Ty*)_ATOMIC_OP_FUNC(_Atomic_fetch_add, (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value*sizeof(_Ty), _Order);
+		}
+
+	_Inline _Ty* fetch_sub(std::ptrdiff_t _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // subtract _Value from value stored in *this
+		return (_Ty*)_ATOMIC_OP_FUNC(_Atomic_fetch_sub, (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value*sizeof(_Ty), _Order);
+		}
+
+	_Inline _Ty* fetch_sub(std::ptrdiff_t _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // subtract _Value from value stored in *this
+		return (_Ty*)_ATOMIC_OP_FUNC(_Atomic_fetch_sub, (_UnderlyingType*)&this->_My_val, (_UnderlyingType)_Value*sizeof(_Ty), _Order);
+		}
+
+	_Inline _Ty* operator+=(std::ptrdiff_t _Right) volatile _NOEXCEPT 
+		{
+		return (this->fetch_add(_Right) + _Right);
+		}
+
+	_Inline _Ty* operator+=(std::ptrdiff_t _Right) _NOEXCEPT 
+		{       
+		return (this->fetch_add(_Right) + _Right);
+		}
+
+	_Inline _Ty* operator-=(std::ptrdiff_t _Right) volatile _NOEXCEPT 
+		{       
+		return (this->fetch_sub(_Right) - _Right);
+		}
+
+	_Ty* operator-=(std::ptrdiff_t _Right) _NOEXCEPT 
+		{       
+		return (this->fetch_sub(_Right) - _Right);
+		}
+
+#undef _My_val
+#undef _Tmp2Ty
+#undef _Tmp2Ut
+#undef _ATOMIC_OP_FUNC
+
+private:
+	// Member variables
+	_Union _u;
+#if (_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE)
+	mutable _Atomic_flag_t _My_flag;
+#endif
+};
+
+template<typename _Ty>
+        _Inline void atomic_init(volatile atomic<_Ty*> *_Atom,
+                _Ty* _Value) _NOEXCEPT
+        {
+        _Atom->_Init(_Value);
+        }
+
+template<typename _Ty>
+        _Inline void atomic_init(atomic<_Ty*> *_Atom,
+                _Ty* _Value) _NOEXCEPT
+        {
+        _Atom->_Init(_Value);
+        }
+
+/* ----- */
+#undef _SPEC_SIZE
+#undef _ATOMIC_UNDERLYING_TYPE
+#undef _IS_ATOMIC_LOCK_FREE
+#undef _ATOMIC_FUNC
+
+
+
+/* ------------------------------------------------------------------------- */
+
+
+#if defined(__ghs) && defined(__ghs_max_pack_value)
+#pragma pack(pop)
+#endif
+#if defined(__GHS_PRAGMAS)
+#pragma ghs enddata
+#endif
+#define ATOMIC_VAR_INIT(_Val)	{ _Val }
+
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+
+#define _ITYPE	char
+#include <xxatomic0>
+
+#define _ITYPE signed char
+#include <xxatomic0>
+
+#define _ITYPE unsigned char
+#include <xxatomic0>
+
+ #if _HAS_CHAR16_T_LANGUAGE_SUPPORT
+#define _ITYPE char16_t
+#include <xxatomic0>
+
+#define _ITYPE char32_t
+#include <xxatomic0>
+ #endif /* _HAS_CHAR16_T_LANGUAGE_SUPPORT */
+
+#define _ITYPE wchar_t
+#include <xxatomic0>
+
+#define _ITYPE short
+#include <xxatomic0>
+
+#define _ITYPE unsigned short
+#include <xxatomic0>
+
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+
+#define _ITYPE int
+#include <xxatomic0>
+
+#define _ITYPE unsigned int
+#include <xxatomic0>
+
+#if !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS)
+
+#define _ITYPE long
+#include <xxatomic0>
+
+#define _ITYPE unsigned long
+#include <xxatomic0>
+
+#define _ITYPE long long
+#include <xxatomic0>
+
+#define _ITYPE unsigned long long
+#include <xxatomic0>
+
+#endif /* !defined(__GHS_USE_ATOMIC_SUBSET_FOR_LIBS) */
+
+#if defined(__GHS_PRAGMAS)
+#pragma ghs startdata
+#endif
+#if defined(__ghs) && defined(__ghs_max_pack_value)
+#pragma pack (push, __ghs_max_pack_value)
+#endif
+		// GENERAL OPERATIONS ON ATOMIC TYPES
+template<class _Ty>
+	_Inline bool atomic_is_lock_free(
+		const volatile atomic<_Ty> *_Atom) _NOEXCEPT
+	{
+	return (_Atom->is_lock_free());
+	}
+
+template<class _Ty>
+	_Inline bool atomic_is_lock_free(
+		const atomic<_Ty> *_Atom) _NOEXCEPT
+	{
+	return (_Atom->is_lock_free());
+	}
+
+template<class _Ty>
+	_Inline void atomic_init(
+		volatile atomic<_Ty> *_Atom, _Ty _Value) _NOEXCEPT
+	{
+	*_Atom = _Value;
+	}
+
+template<class _Ty>
+	_Inline void atomic_init(
+		atomic<_Ty> *_Atom, _Ty _Value) _NOEXCEPT
+	{
+	*_Atom = _Value;
+	}
+
+template<class _Ty>
+	_Inline void atomic_store(volatile atomic<_Ty> *_Atom,
+		_Ty _Value) _NOEXCEPT
+	{
+	_Atom->store(_Value);
+	}
+
+template<class _Ty>
+	_Inline void atomic_store(atomic<_Ty> *_Atom,
+		_Ty _Value) _NOEXCEPT
+	{
+	_Atom->store(_Value);
+	}
+
+template<class _Ty>
+	_Inline void atomic_store_explicit(
+		volatile atomic<_Ty> *_Atom, _Ty _Value,
+			memory_order _Order) _NOEXCEPT
+	{
+	_Atom->store(_Value, _Order);
+	}
+
+template<class _Ty>
+	_Inline void atomic_store_explicit(
+		atomic<_Ty> *_Atom, _Ty _Value,
+			memory_order _Order) _NOEXCEPT
+	{
+	_Atom->store(_Value, _Order);
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_load(const volatile atomic<_Ty> *_Atom) _NOEXCEPT
+	{
+	return (_Atom->load());
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_load(const atomic<_Ty> *_Atom) _NOEXCEPT
+	{
+	return (_Atom->load());
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_load_explicit(
+		const volatile atomic<_Ty> *_Atom,
+			memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->load(_Order));
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_load_explicit(
+		const atomic<_Ty> *_Atom,
+			memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->load(_Order));
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_exchange(volatile atomic<_Ty> *_Atom,
+		_Ty _Value) _NOEXCEPT
+	{
+	return (_Atom->exchange(_Value));
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_exchange(atomic<_Ty> *_Atom,
+		_Ty _Value) _NOEXCEPT
+	{
+	return (_Atom->exchange(_Value));
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_exchange_explicit(volatile atomic<_Ty> *_Atom,
+		_Ty _Value, memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->exchange(_Value, _Order));
+	}
+
+template<class _Ty>
+	_Inline _Ty atomic_exchange_explicit(atomic<_Ty> *_Atom, _Ty _Value,
+		memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->exchange(_Value, _Order));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak(
+		volatile atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_weak(*_Exp, _Value));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak(
+		atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_weak(*_Exp, _Value));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak_explicit(
+		volatile atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value,
+		memory_order _Order1, memory_order _Order2) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_weak(*_Exp, _Value, _Order1, _Order2));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_weak_explicit(
+		atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value,
+		memory_order _Order1, memory_order _Order2) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_weak(*_Exp, _Value, _Order1, _Order2));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong(
+		volatile atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_strong(*_Exp, _Value));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong(
+		atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_strong(*_Exp, _Value));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong_explicit(
+		volatile atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value,
+		memory_order _Order1, memory_order _Order2) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_strong(*_Exp, _Value, _Order1, _Order2));
+	}
+
+template<class _Ty>
+	_Inline bool atomic_compare_exchange_strong_explicit(
+		atomic<_Ty> *_Atom, _Ty *_Exp, _Ty _Value,
+		memory_order _Order1, memory_order _Order2) _NOEXCEPT
+	{
+	return (_Atom->compare_exchange_strong(*_Exp, _Value, _Order1, _Order2));
+	}
+
+		// OVERLOADS FOR POINTERS
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_add(volatile atomic<_Ty*> *_Atom,
+		ptrdiff_t _Value) _NOEXCEPT
+	{
+	return (_Atom->fetch_add(_Value));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_add(atomic<_Ty*> *_Atom,
+		ptrdiff_t _Value) _NOEXCEPT
+	{
+	return (_Atom->fetch_add(_Value));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_add_explicit(
+		volatile atomic<_Ty *> *_Atom, ptrdiff_t _Value,
+			memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->fetch_add(_Value, _Order));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_add_explicit(
+		atomic<_Ty *> *_Atom, ptrdiff_t _Value,
+			memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->fetch_add(_Value, _Order));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_sub(volatile atomic<_Ty*> *_Atom,
+		ptrdiff_t _Value) _NOEXCEPT
+	{
+	return (_Atom->fetch_sub(_Value));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_sub(atomic<_Ty*> *_Atom,
+		ptrdiff_t _Value) _NOEXCEPT
+	{
+	return (_Atom->fetch_sub(_Value));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_sub_explicit(
+		volatile atomic<_Ty *> *_Atom, ptrdiff_t _Value,
+			memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->fetch_sub(_Value, _Order));
+	}
+
+template<class _Ty>
+	_Inline _Ty *atomic_fetch_sub_explicit(
+		atomic<_Ty *> *_Atom, ptrdiff_t _Value,
+			memory_order _Order) _NOEXCEPT
+	{
+	return (_Atom->fetch_sub(_Value, _Order));
+	}
+
+		// FENCES
+extern "C" _Inline void atomic_thread_fence(memory_order _Order) _NOEXCEPT
+	{	// force memory visibility and inhibit compiler reordering
+	return (_ATOMIC_THREAD_FENCE(_Order));
+	}
+
+extern "C" _Inline void atomic_signal_fence(memory_order _Order) _NOEXCEPT
+	{	// force memory visibility and inhibit compiler reordering
+	return (_ATOMIC_SIGNAL_FENCE(_Order));
+	}
+
+		// ATOMIC TYPEDEFS
+typedef atomic<bool> atomic_bool;
+
+typedef atomic<char> atomic_char;
+typedef atomic<signed char> atomic_schar;
+typedef atomic<unsigned char> atomic_uchar;
+typedef atomic<short> atomic_short;
+typedef atomic<unsigned short> atomic_ushort;
+typedef atomic<int> atomic_int;
+typedef atomic<unsigned int> atomic_uint;
+typedef atomic<long> atomic_long;
+typedef atomic<unsigned long> atomic_ulong;
+typedef atomic<long long> atomic_llong;
+typedef atomic<unsigned long long> atomic_ullong;
+typedef atomic<char16_t> atomic_char16_t;
+typedef atomic<char32_t> atomic_char32_t;
+typedef atomic<wchar_t> atomic_wchar_t;
+
+typedef atomic<int8_t> atomic_int8_t;
+typedef atomic<uint8_t> atomic_uint8_t;
+typedef atomic<int16_t> atomic_int16_t;
+typedef atomic<uint16_t> atomic_uint16_t;
+typedef atomic<int32_t> atomic_int32_t;
+typedef atomic<uint32_t> atomic_uint32_t;
+typedef atomic<int64_t> atomic_int64_t;
+typedef atomic<uint64_t> atomic_uint64_t;
+
+typedef atomic<int_least8_t> atomic_int_least8_t;
+typedef atomic<uint_least8_t> atomic_uint_least8_t;
+typedef atomic<int_least16_t> atomic_int_least16_t;
+typedef atomic<uint_least16_t> atomic_uint_least16_t;
+typedef atomic<int_least32_t> atomic_int_least32_t;
+typedef atomic<uint_least32_t> atomic_uint_least32_t;
+typedef atomic<int_least64_t> atomic_int_least64_t;
+typedef atomic<uint_least64_t> atomic_uint_least64_t;
+
+typedef atomic<int_fast8_t> atomic_int_fast8_t;
+typedef atomic<uint_fast8_t> atomic_uint_fast8_t;
+typedef atomic<int_fast16_t> atomic_int_fast16_t;
+typedef atomic<uint_fast16_t> atomic_uint_fast16_t;
+typedef atomic<int_fast32_t> atomic_int_fast32_t;
+typedef atomic<uint_fast32_t> atomic_uint_fast32_t;
+typedef atomic<int_fast64_t> atomic_int_fast64_t;
+typedef atomic<uint_fast64_t> atomic_uint_fast64_t;
+
+typedef atomic<intptr_t> atomic_intptr_t;
+typedef atomic<uintptr_t> atomic_uintptr_t;
+typedef atomic<size_t> atomic_size_t;
+typedef atomic<ptrdiff_t> atomic_ptrdiff_t;
+typedef atomic<intmax_t> atomic_intmax_t;
+typedef atomic<uintmax_t> atomic_uintmax_t;
+
+ #if _HAS_CPP17 && !defined(__ghs)
+namespace experimental {
+	namespace concurrency_v1 {
+struct _Atomic_spin_lock
+	{	// class to manage a spin lock for atomic operations
+	_Atomic_spin_lock()
+		{	// lock the spin lock
+		_Lock_shared_ptr_spin_lock();
+		}
+
+	~_Atomic_spin_lock() _NOEXCEPT
+		{	// unlock the spin lock
+		_Unlock_shared_ptr_spin_lock();
+		}
+	};
+
+template<class _Ty>
+	struct atomic_shared_ptr
+	{	// class for atomic reference counted resource management
+	typedef atomic_shared_ptr<_Ty> _Myt;
+	typedef shared_ptr<_Ty> _Mysp;
+
+	atomic_shared_ptr(_Mysp _Ptr) _NOEXCEPT
+		: _Myptr()
+		{	// construct from shared_pointer
+		_Atomic_spin_lock _Lock;
+		_Myptr.swap(_Ptr);
+		}
+
+	_CONST_FUN atomic_shared_ptr() _NOEXCEPT = default;
+	atomic_shared_ptr(const _Myt&) = delete;
+
+	_Myt& operator=(_Mysp _Ptr) _NOEXCEPT
+		{	// assign shared_ptr
+		_Atomic_spin_lock _Lock;
+		_Myptr.swap(_Ptr);
+		return (*this);
+		}
+	_Myt& operator=(const _Myt&) = delete;
+
+	bool is_lock_free() const _NOEXCEPT
+		{	// test if shared_ptr is lock free
+		return (false);
+		}
+
+	void store(_Mysp _Ptr, memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// store shared_ptr
+		_Atomic_spin_lock _Lock;
+		_Myptr.swap(_Ptr);
+		}
+
+	_Mysp load(memory_order = memory_order_seq_cst) const _NOEXCEPT
+		{	// store shared_ptr
+		_Atomic_spin_lock _Lock;
+		return (_Myptr);
+		}
+
+	operator _Mysp() const _NOEXCEPT
+		{	// store shared_ptr
+		_Atomic_spin_lock _Lock;
+		return (_Myptr);
+		}
+
+	_Mysp exchange(_Mysp _Ptr, memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// exchange shared_ptr
+		_Atomic_spin_lock _Lock;
+		_Ptr.swap(_Myptr);
+		return (_Ptr);
+		}
+
+	bool compare_exchange_weak(_Mysp& _Ptr1, const _Mysp& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange weak
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_weak(_Mysp& _Ptr1, _Mysp&& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange weak
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_weak(_Mysp& _Ptr1, const _Mysp& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange weak
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_weak(_Mysp& _Ptr1, _Mysp&& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange weak, moving _Ptr2
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mysp& _Ptr1, const _Mysp& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange strong
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mysp& _Ptr1, _Mysp&& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange strong, moving _Ptr2
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mysp& _Ptr1, const _Mysp& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange strong
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mysp& _Ptr1, _Mysp&& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange strong
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool _Compare_exchange(_Mysp& _Ptr1, _Mysp _Ptr2) _NOEXCEPT
+		{	// compare and exchange weak/strong, moving _Ptr2
+		_Mysp _Old_exp;	// destroyed outside spin lock
+		_Atomic_spin_lock _Lock;
+		bool _Success = _Myptr.get() == _Ptr1.get()
+			&& !_Myptr.owner_before(_Ptr1)
+			&& !_Ptr1.owner_before(_Myptr);
+		if (_Success)
+			_Myptr.swap(_Ptr2);
+		else
+			{	// match failed
+			_Ptr1.swap(_Old_exp);
+			_Ptr1 = _Myptr;
+			}
+		return (_Success);
+		}
+
+private:
+	_Mysp _Myptr;
+	};
+
+template<class _Ty>
+	struct atomic_weak_ptr
+	{	// class for atomic pointer to reference counted resource
+	typedef atomic_weak_ptr<_Ty> _Myt;
+	typedef weak_ptr<_Ty> _Mywp;
+
+	atomic_weak_ptr(_Mywp _Ptr) _NOEXCEPT
+		: _Myptr()
+		{	// construct from weak_pointer
+		_Atomic_spin_lock _Lock;
+		_Myptr.swap(_Ptr);
+		}
+
+	_CONST_FUN atomic_weak_ptr() _NOEXCEPT = default;
+	atomic_weak_ptr(const _Myt&) = delete;
+
+	_Myt& operator=(_Mywp _Ptr) _NOEXCEPT
+		{	// assign weak_ptr
+		_Atomic_spin_lock _Lock;
+		_Myptr.swap(_Ptr);
+		return (*this);
+		}
+	_Myt& operator=(const _Myt&) = delete;
+
+	bool is_lock_free() const _NOEXCEPT
+		{	// test if weak_ptr is lock free
+		return (false);
+		}
+
+	void store(_Mywp _Ptr, memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// store weak_ptr
+		_Atomic_spin_lock _Lock;
+		_Myptr.swap(_Ptr);
+		}
+
+	_Mywp load(memory_order = memory_order_seq_cst) const _NOEXCEPT
+		{	// store weak_ptr
+		_Atomic_spin_lock _Lock;
+		return (_Myptr);
+		}
+
+	operator _Mywp() const _NOEXCEPT
+		{	// store weak_ptr
+		_Atomic_spin_lock _Lock;
+		return (_Myptr);
+		}
+
+	_Mywp exchange(_Mywp _Ptr, memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// exchange weak_ptr
+		_Atomic_spin_lock _Lock;
+		_Ptr.swap(_Myptr);
+		return (_Ptr);
+		}
+
+	bool compare_exchange_weak(_Mywp& _Ptr1, const _Mywp& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange weak
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_weak(_Mywp& _Ptr1, _Mywp&& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange weak
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_weak(_Mywp& _Ptr1, const _Mywp& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange weak
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_weak(_Mywp& _Ptr1, _Mywp&& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange weak, moving _Ptr2
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mywp& _Ptr1, const _Mywp& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange strong
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mywp& _Ptr1, _Mywp&& _Ptr2,
+		memory_order, memory_order) _NOEXCEPT
+		{	// compare and exchange strong, moving _Ptr2
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mywp& _Ptr1, const _Mywp& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange strong
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool compare_exchange_strong(_Mywp& _Ptr1, _Mywp&& _Ptr2,
+		memory_order = memory_order_seq_cst) _NOEXCEPT
+		{	// compare and exchange strong
+		return (_Compare_exchange(_Ptr1, _Ptr2));
+		}
+
+	bool _Compare_exchange(_Mywp& _Ptr1, _Mywp _Ptr2) _NOEXCEPT
+		{	// compare and exchange weak/strong, moving _Ptr2
+		typedef shared_ptr<_Ty> _Mysp;
+		_Mysp _SMyptr(_Myptr);
+		_Mysp _SPtr1(_Ptr1);
+		return (atomic_shared_ptr<_Ty>(_SMyptr)._Compare_exchange(
+			_SPtr1, _Mysp(_Ptr2)));
+		}
+
+private:
+	_Mywp _Myptr;
+	};
+		} //namespace concurrency_v1
+	} // namespace experimental
+using namespace experimental::concurrency_v1;
+ #endif /* _HAS_CPP17 && !defined(__ghs) */
+
+#if defined(__ghs)
+# undef _Inline
+#endif
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+_STD_END
+#endif /* _ATOMIC_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

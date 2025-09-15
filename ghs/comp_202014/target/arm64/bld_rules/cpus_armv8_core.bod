@@ -1,0 +1,5 @@
+{
+	name="-cpu=armv8"
+	enumLabel="ARM v8"
+	primarySort="0010100"
+}

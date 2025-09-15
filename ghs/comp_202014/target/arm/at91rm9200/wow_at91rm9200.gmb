@@ -1,0 +1,27 @@
+version = "4"
+show_information = false
+
+workspace {
+    "MULTI Wow Demo" {
+        0 {
+            task = "Start INTEGRITY Kernel";
+            action = "DebugProgram";
+            argument += {"kernel_sockemu"};
+        }
+        1 {
+            task = "Start INTEGRITY Kernel";
+            action = "Connection";
+            argument += {"setup=at91rm9200.mbs mpserv -usb"};
+        }
+        2 {
+            task = "Start INTEGRITY Kernel";
+            action = "DebuggerCommand";
+            argument += {"r"};
+        }
+        3 {
+            task = "Start Run-Mode connection";
+            action = "Connection";
+            argument += {"rtserv -port udp@localhost"};
+        }
+    }
+}

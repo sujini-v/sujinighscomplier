@@ -1,0 +1,10 @@
+%include "../standalone.npw"
+
+target_connection {
+    mpserv.setup_script+="${__DIR__}/mpserv_standard.mbs"
+    mpserv.enabled=true
+    rdiserv_multiice.required_args += " -cpu ARM926EJ-S"
+    rdiserv_multiice.enabled=true
+    rdiserv_adp.enabled=false
+    rdiserv_armulator.enabled=false
+}

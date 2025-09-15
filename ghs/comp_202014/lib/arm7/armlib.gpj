@@ -1,0 +1,11 @@
+#!gbuild
+macro DO_FHARD=true
+macro DO_FSINGLE=true
+macro DO_FLOATSINGLE=true
+macro HARDWARE_SQRT=true
+[Project]
+	-cpu=cortexr4
+	--no_hardware_divide
+	-arm_branch_self_errata
+	{!isdefined(USE_PICPID) && !isdefined(GHS_DATATRACE)} -no_data_in_text
+../arm4/armlib.gpj	[Project]

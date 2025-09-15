@@ -1,0 +1,39 @@
+%include "../standalone.npw"
+
+%if file_exists("${__DIR__}/board_info.txt")
+board_readme_file="${__DIR__}/board_info.txt"
+%endif
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.required_args+=" -no_trace_registers"
+	mpserv.enabled=true
+%endif
+}
+
+target_connection {
+    ocdarm.enabled=false
+    rdiserv_multiice.enabled=false
+}
+
+component.demo_pathanalyzer_advanced.disabled = true
+
+%if defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__, "m0")
+exports {
+    TOO_SMALL_FOR_STD_CXX="1"
+    TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+    TOO_SMALL_FOR_GFLASH="1"
+    NO_INSTRUMENTED_CODE="1"
+    TOO_SMALL_FOR_CXX="1"
+    TOO_SMALL_FOR_RTEC="1"
+    TOO_SMALL_FOR_CXX_PROFILE="1"
+    NO_TIMING_PROFILING="1"
+    NO_MEMCHECKING="1"
+}
+%endif
+
+
+exports.NO_ROMCOPY_LAYOUT="1"

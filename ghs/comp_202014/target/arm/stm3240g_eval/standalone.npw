@@ -1,0 +1,48 @@
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt"
+
+%if !defined(__BSP_VARIANT_NAME__) || streq(__BSP_VARIANT_NAME__, "trace")
+exports.TOO_SMALL_FOR_CXX="1"
+exports.TOO_SMALL_FOR_CATALOG_DEMO = "1"
+exports.TOO_SMALL_FOR_RTEC = "1"
+exports.TOO_SMALL_FOR_STD_CXX="1"
+exports.TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+exports.TOO_SMALL_FOR_GFLASH="1"
+exports.TOO_SMALL_FOR_CXX="1"
+exports.TOO_SMALL_FOR_RTEC="1"
+exports.TOO_SMALL_FOR_CXX_PROFILE="1"
+exports.NO_MEMCHECKING="1"
+%else
+exports.SUPPORTS_TRACE_DEMO="0"
+%endif
+exports.BOARD_INIT_LIBRARY="${__DIR__}/libboardinit.bld"                                                                                                                                                                                            
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.enabled=true
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+%if defined(__BSP_VARIANT_NAME__) && file_exists("${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs")
+	mpserv.setup_script="${__DIR__}/mpserv_standard_${__BSP_VARIANT_NAME__}.mbs"
+%endif
+%endif
+    ocdarm.enabled = false
+    rdiserv_adp.enabled=false
+    rdiserv_multiice.enabled=false
+    rdiserv_armulator.enabled=false
+    rdiserv.enabled=false
+}
+
+# Support for the board-specific initilization library.
+board_libraries {
+    libboardinit {
+        library_name="libboardinit"
+        files={"libboardinit.gpj","stm3240g_eval.arm"}
+    }
+}
+component.libboardinit.disabled = false;
+component.stdlib_boardinit.disabled = false;
+
+component.demo_pathanalyzer_advanced.disabled = true

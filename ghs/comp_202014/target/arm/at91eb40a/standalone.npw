@@ -1,0 +1,42 @@
+%include "../standalone.npw"
+
+target_connection {
+    rdiserv_adp.setup_script="${__DIR__}/rdiserv_standard.mbs"
+    ocdarm.setup_script="${__DIR__}/ocdserv_standard.mbs"
+    mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+    simarm.required_args += " -flash AT49BV162A,16x1,0x01000000"
+}
+
+target_connection {
+    rdiserv_multiice.enabled=true
+    rdiserv_adp.enabled=true
+}
+
+exports {
+    # This next line enables the Atmel demos as the
+    # the eb40 is part of the at91 series.
+    ATMEL_DEMO_FILE_DIR="${__DIR__}"
+
+    ATMEL_BOARD_CODE="eb40a"
+    ATMEL_BOARD_CSTARTUP_ARM_DIR="targets/eb40a"
+
+    # board-specific library for the Atmel demos
+    ATMEL_BOARD_PARTS_CODE="r40008"
+    ATMEL_BOARD_LIBRARY="parts/r40008/ghs/optm_none/r40008_lib16.a"
+
+    ATMEL_BOARD_HAS_EXAMPLE_TERMINAL="1"
+    ATMEL_BOARD_HAS_LED_SWING="1"
+
+    # This board can't hold the catalog demo even when we revert to eec++.  
+    # So we define this variable to make that entry go away.
+    TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+
+    CUSTOM_GFLASH_EXTRA_OPT="-thumb_lib"
+
+    ROMDEBUG_DEMO_FILE_DIR="${__DIR__}"
+}
+
+# due to memory limitations, we should default to eec++ instead of stdc++
+exports.TOO_SMALL_FOR_STD_CXX="1"
+
+exports.TOO_SMALL_FOR_GFLASH="1"

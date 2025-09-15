@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_board_is_rcar_h3r7
+	:arm_cputype=cortexr7
+	:fputype=hard

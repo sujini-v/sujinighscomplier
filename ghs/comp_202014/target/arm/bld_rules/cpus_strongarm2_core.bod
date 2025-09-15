@@ -1,0 +1,5 @@
+{
+	name="-cpu=strongarm2"
+	enumLabel="ARM StrongARM2"
+	hidden=true
+}

@@ -1,0 +1,148 @@
+{ 
+  "fw_version_min" : [4, 6],
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "core 1" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x00a02000", 
+          "l2_cache_present" : "on"
+        }, 
+        "core 2" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x00a02000", 
+          "l2_cache_present" : "on"
+        }, 
+        "core 3" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x00a02000", 
+          "l2_cache_present" : "on"
+        }, 
+        "core 4" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_reset" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "l2_cache_address" : "0x00a02000", 
+          "l2_cache_present" : "on"
+        }, 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "5 MHz", 
+          "etm_arch_version" : "PTM1.1", 
+          "logic_high" : "3.3", 
+          "target" : "other(9,0x1ff,2) mx6.4", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "900 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "200 ms", 
+          "jrst_settle" : "200 ms", 
+          "target_reset_pin" : "resets_tap"
+        }
+      }
+    },
+    {
+      "tserv_version_min" : [5,3,0],
+      "options" : {
+        "core 1" : { 
+          "tpiu_supp_port_size" : "0xffff", 
+          "etm_config" : "0x8d294004", 
+          "etm_config_ext" : "0x8ea", 
+          "etm_control" : "0x1000", 
+          "etm_fifolev" : "0x0", 
+          "etm_id" : "0x411cf301", 
+          "etm_syscfg" : "0x0"
+	},
+        "core 2" : { 
+          "tpiu_supp_port_size" : "0xffff", 
+          "etm_config" : "0x8d294004", 
+          "etm_config_ext" : "0x8ea", 
+          "etm_control" : "0x1000", 
+          "etm_fifolev" : "0x0", 
+          "etm_id" : "0x411cf301", 
+          "etm_syscfg" : "0x0"
+	},
+        "core 3" : { 
+          "tpiu_supp_port_size" : "0xffff", 
+          "etm_config" : "0x8d294004", 
+          "etm_config_ext" : "0x8ea", 
+          "etm_control" : "0x1000", 
+          "etm_fifolev" : "0x0", 
+          "etm_id" : "0x411cf301", 
+          "etm_syscfg" : "0x0"
+	},
+        "core 4" : { 
+          "tpiu_supp_port_size" : "0xffff", 
+          "etm_config" : "0x8d294004", 
+          "etm_config_ext" : "0x8ea", 
+          "etm_control" : "0x1000", 
+          "etm_fifolev" : "0x0", 
+          "etm_id" : "0x411cf301", 
+          "etm_syscfg" : "0x0"
+	},
+        "core 6" : { 
+          "ramdepth" : "0x1000"
+	}
+      }
+    },
+    {
+      "fw_version_min" : [ 5, 1 ],
+      "options" : {
+        "global" : {
+          "debug_type" : "JTAG"
+        }, 
+        "core 1" : { 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 2" : { 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 3" : { 
+          "vfp_type" : "vfp_d32"
+        }, 
+        "core 4" : { 
+          "vfp_type" : "vfp_d32"
+        }
+      }
+    },
+    {
+      "fw_version_max" : [ 5, 0 ],
+      "options" : {
+        "global" : {
+          "use_swd" : "off"
+        }
+      }
+    }
+  ]
+}

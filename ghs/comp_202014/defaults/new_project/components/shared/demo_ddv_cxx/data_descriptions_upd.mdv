@@ -1,0 +1,76 @@
+demo_profile {
+    profile_name = "Device_Bus_Profile"
+    
+    data_descriptions {
+	device {
+	    signature = {"Device"}
+	    type = "graph"
+    
+    	    # The Data Description for std::string changed to a
+	    # replace_self=true alias after the 2017.1 compiler release so
+	    # we no longer need to access the actual string stored in the
+	    # std::string via a virtual field of the same name.
+	    node_text = "if($_TOOLS_SEQ > 1702) {\
+	                     mprintf(\"%s\nDevice ID: %d\", &(self.deviceName), self.deviceID);\
+			 } else {\
+			     mprintf(\"%s\nDevice ID: %d\", self.deviceName.deviceName, self.deviceID);\
+			 }"
+	    children {
+		outputs {
+		    value = "return self._outputs"
+		    is_container = true;
+		}
+	    }
+	    
+	    parents {
+		inputs {
+		    value = "return self._inputs"
+		    is_container = true;
+		}
+	    }
+	}
+	
+	bus {
+	    signature = {"Bus"}
+	    type = "graph"
+    
+            # The Data Description for std::string changed to a
+	    # replace_self=true alias after the 2017.1 compiler release so
+	    # we no longer need to access the actual string stored in the
+	    # std::string via a virtual field of the same name.
+	    node_text = "if($_TOOLS_SEQ > 1702) {\
+	                     mprintf(\"%s\nBus ID: %d\nInputs: %d\nOutputs: %d\",\
+		             &(self.busName), self.busID, self._inputs.size(), self._outputs.size());\
+	                 } else {\
+			     mprintf(\"%s\nBus ID: %d\nInputs: %d\nOutputs: %d\",\
+	                             self.busName.busName, self.busID, self._inputs.size(), self._outputs.size());\
+		         }"
+    
+	    children {
+		outputs {
+		    value = "return self._outputs"
+		    is_container = true;
+		}
+	    }
+    
+	    parents {
+		inputs {
+		    value = "return self._inputs"
+		    is_container = true;
+		}
+	    }
+	}
+    }
+}
+
+demo_view {
+    initial_pane = "only_pane"
+    default_root = "main#deviceA"
+    tab_name = "Device Graph"
+    
+    panes {
+	only_pane {
+	    profile_name = "Device_Bus_Profile"
+	}
+    }
+}

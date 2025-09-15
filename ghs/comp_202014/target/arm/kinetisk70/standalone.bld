@@ -1,0 +1,9 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/kinetisk70/standalone
+        :arm_cputype=cortexm4
+	:fputype=single
+	:defines=__ghs_board_is_arm_kinetisk70
+	:register_definition_file=arm_kinetisk70.grd

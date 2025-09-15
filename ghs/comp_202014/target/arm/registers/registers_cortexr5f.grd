@@ -1,0 +1,4 @@
+# The Cortex-R5 and Cortex-R5F registers are identical, since the R5 register
+# file still checks _TARGET_COPROCESSOR to determine whether or not to load
+# FPU registers.
+%include "registers_cortexr5.grd"

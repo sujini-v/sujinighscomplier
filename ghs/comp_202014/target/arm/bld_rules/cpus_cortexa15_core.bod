@@ -1,0 +1,5 @@
+{
+	name="-cpu=cortexa15"
+	enumLabel="ARM Cortex-A15"
+	primarySort="0020000"
+}

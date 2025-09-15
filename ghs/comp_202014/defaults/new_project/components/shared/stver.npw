@@ -1,0 +1,28 @@
+# Sets -dloVersion and -dnmVersion for cross-release compatibility.
+%if !defined(__DISTRIBUTION_TYPE__) || streq(__DISTRIBUTION_TYPE__, "TOOLS")
+
+component.top_level_project.actions {
+    add.intermediate {
+%if defined(__GHS_IDE_MAX_DLO_VERSION)
+	1 += {"defineGlobal __GHS_IDE_MAX_DLO_VERSION ${__GHS_IDE_MAX_DLO_VERSION}"}
+%endif
+%if defined(__GHS_IDE_MAX_DNM_VERSION)
+	1 += {"defineGlobal __GHS_IDE_MAX_DNM_VERSION ${__GHS_IDE_MAX_DNM_VERSION}"}
+%endif
+    }
+
+    add.standard {
+	2 += { "python ${__DIR__}/stver.py force_dbo_and_dnm_versions" }
+    }
+
+    readin.standard {
+%if defined(__GHS_IDE_MAX_DLO_VERSION)
+	1 += {"defineGlobal __GHS_IDE_MAX_DLO_VERSION ${__GHS_IDE_MAX_DLO_VERSION}"}
+%endif
+%if defined(__GHS_IDE_MAX_DNM_VERSION)
+	1 += {"defineGlobal __GHS_IDE_MAX_DNM_VERSION ${__GHS_IDE_MAX_DNM_VERSION}"}
+%endif
+    }
+}
+
+%endif

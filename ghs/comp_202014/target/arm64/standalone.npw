@@ -1,0 +1,34 @@
+lib_build_options="-DEMBEDDED :select=a64 :select=cxx :select=cc :select=c"
+asm_extension="a64"
+
+exports {
+    ASM_EXTENSION="a64"
+    SUPPORTS_TRACE_DEMO="1"
+}
+
+%if defined (__TOOLS_DEFAULTS_DIR__)
+%define DEFN_DIR ${__TOOLS_DEFAULTS_DIR__}/target_server
+%else
+%define DEFN_DIR ${__MULTI_DEFAULTS_DIR__}/target_server
+%endif
+
+target_connection {
+    simarm64 {
+	required_args=""
+	replaceable_args=""
+	suggested_args=""
+	enabled=true
+    }
+    mpserv {
+	required_args+=""
+	replaceable_args=""
+	suggested_args=""
+	enabled=true
+%if !file_exists("${DEFN_DIR}/mpserv.npw")
+	disabled_on_current_host=true
+%endif
+%if defined(PRJ_REQUIRES_TRACE)
+        disabled_for_current_project=true;
+%endif
+    }    
+}

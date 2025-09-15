@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/stm3240g_eval/standalone
+        :arm_cputype=cortexm4
+	:fputype=single
+	:defines=__ghs_board_is_arm_stm3240g_eval

@@ -1,0 +1,5 @@
+{
+	name="-cpu=cortexav8"
+	enumLabel="ARM Cortex-A v8"
+	hidden=true
+}

@@ -1,0 +1,570 @@
+// charconv header
+#ifndef _CHARCONV_
+#define _CHARCONV_
+
+#if defined(__ghs)
+ #include <yvals.h>
+ #if !_HAS_CPP17
+  #error This file requires ISO C++17 support in the compiler
+ #endif /* _HAS_CPP17 */
+#endif /* __ghs */
+
+#if defined(__ghs) && _HAS_CPP17
+ #define __cpp_lib_to_chars 201611L
+#endif /* defined(__ghs) && _HAS_CPP17 */
+
+#include <system_error>
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+_STD_BEGIN
+	//	FUNCTION to_chars
+struct to_chars_result
+	{	// specifies text output
+	char *ptr;
+	errc ec;
+	};
+
+	// INTEGER to_chars
+char _Base_digit(int _Val)
+	{	// convert [2, 36) to extended hex
+	return (_Val < 10 ? '0' + _Val : 'a' + (_Val - 10));
+	}
+
+template<class _Type,
+	class = enable_if_t<is_integral<_Type>::value,
+#if defined(__ghs)
+		void>,
+	class = enable_if_t<!is_same<_Type, char16_t>::value &&
+                            !is_same<_Type, char32_t>::value &&
+                            !is_same<_Type, wchar_t>::value,
+#endif
+		void> >
+	to_chars_result to_chars(char *_First, char *_Last,
+		_Type _Val, int _Base = 10)
+	{	// convert integral value to text
+	if (_Base < 2 || 36 < _Base
+		|| _Last <= _First || _Val < 0 && _Last <= _First + 2)
+#if defined(__ghs)
+		return (to_chars_result{_Last, errc::value_too_large});
+#else
+		return (to_chars_result{_Last, errc::invalid_argument});
+#endif
+	char *_Next = _First;
+	char *_Next0 = _Next;
+#if defined(__ghs)
+	bool _FirstDigit = true;
+#endif /* __ghs */
+	if (_Val < 0)
+		{	// convert negative to positive
+		*_Next++ = '-';
+		_Next0 = _Next;
+#if defined(__ghs)
+		*_Next++ = _Base_digit(-(_Val % _Base));
+		_Val = -(_Val / _Base);
+		_FirstDigit = false;
+#else
+		*_Next++ = _Base_digit(-_Val % _Base);
+		_Val = -_Val / _Base;
+#endif
+		}
+#if defined(__ghs)
+	for (; (_FirstDigit || 0 < _Val) && _Next < _Last; ++_Next)
+#else
+	for (; 0 < _Val && _Next < _Last; ++_Next)
+#endif /* __ghs */
+		{	// convert a digit
+		*_Next = _Base_digit(_Val % _Base);
+		_Val /= _Base;
+#if defined(__ghs)
+		_FirstDigit = false;
+#endif /* __ghs */
+		}
+
+	if (0 < _Val)
+		return (to_chars_result{_Last, errc::value_too_large});
+	else
+		{	// reverse digits and report success
+		char *_Next1 = _Next - 1;
+		for (size_t _Nswap = (_Next - _Next0) / 2; 0 < _Nswap; --_Nswap)
+			_STD swap(*_Next0++, *_Next1--);
+		return (to_chars_result{_Next, (errc)0});
+		}
+	}
+
+	// FLOATING to_chars
+enum class chars_format
+	{	// specifies display format
+	scientific = 1,
+	fixed = 2,
+	hex = 4,
+	general = fixed | scientific
+	};
+
+#if defined(__ghs)
+// the order of _Default_prec should be sync with chars_format definition,
+// and the max value of chars_format should be the same as _Default_prec size
+static const int _Default_prec[] = {0, 6, 6, 6, -1, 0, 0, 0};
+
+	_STD chars_format
+	operator^(_STD chars_format _Left, _STD chars_format _Right)
+	{
+	    return (_STD chars_format)((long)_Left ^ (long)_Right);
+	}
+
+	_STD chars_format
+	operator&(_STD chars_format _Left, _STD chars_format _Right)
+	{
+	    return (_STD chars_format)((long)_Left & (long)_Right);
+	}
+
+	_STD chars_format
+	operator|(_STD chars_format _Left, _STD chars_format _Right)
+	{
+	    return (_STD chars_format)((long)_Left | (long)_Right);
+	}
+	
+	_STD chars_format&
+	operator^=(_STD chars_format& _Left, _STD chars_format _Right)
+	{
+	    _Left = _Left ^ _Right;
+	    return _Left;
+	}
+
+	_STD chars_format&
+	operator&=(_STD chars_format& _Left, _STD chars_format _Right)
+	{
+	    _Left = _Left & _Right;
+	    return _Left;
+	}
+
+	_STD chars_format&
+	operator|=(_STD chars_format& _Left, _STD chars_format _Right)
+	{
+	    _Left = _Left | _Right;
+	    return _Left;
+	}
+	
+	_STD chars_format
+	operator~(_STD chars_format _Value)
+	{
+	    long _Tmp = (long)_Value;
+	    return (_STD chars_format)~_Tmp;
+	}
+#endif
+
+template<class _Ftype>
+	to_chars_result _Flt_to_chars(char *_First, char *_Last,
+		_Ftype _Val,
+		const char *_Fmt_spec[],
+		chars_format _Fmt,
+		int _Prec)
+	{	// convert floating-point
+	if (_Last <= _First || _Val < 0 && _Last <= _First + 2
+		|| (int)_Fmt < 1 || 4 < (int)_Fmt
+#if defined(__ghs)
+		|| 40 < _Prec)
+		return (to_chars_result{_Last, errc::value_too_large});
+#else
+		|| _Prec < 0 || 40 < _Prec)
+		return (to_chars_result{_Last, errc::invalid_argument});
+#endif
+	char _Format[50];
+#if defined(__ghs)
+	snprintf(_Format, sizeof (_Format) - 1, "%%.*%s",
+		_Fmt_spec[(int)_Fmt]);
+
+	size_t _BufLen = _Last - _First + 1;
+	if (_Fmt == chars_format::hex)
+		{
+		// Use a fixed-sized intermediate buffer for the output so we
+	        // can  remove the leading "Ox" without having to dynamically
+	        // allocate memory.  _TempBuf needs to be large enough to hold
+	        // all non-zero digits for any possible input value; however, it
+	        // may not be large enough to hold all trailing zeros if the
+	        // user selects an arbitrarily high precision (past any useful
+	        // precision) - we return errc::value_too_large in that case;
+	        // this is a reasonable trade-off in order to keep this function
+	        // quick.
+		char _TempBuf[sizeof(long double) * 8 * 2];
+		size_t _Len = _CSTD snprintf(_TempBuf, sizeof(_TempBuf), _Format, _Prec, _Val);
+		// Remove the leading 0x from printf("%a", ...);
+		if ((_Len-2) >= _BufLen)
+			return (to_chars_result{_Last, errc::value_too_large});
+		else
+			{
+			if (_TempBuf[0] == '-')
+				{
+				_First[0] = '-';
+				strncpy(_First+1, _TempBuf+3, _BufLen-1);
+				}
+			else
+				strncpy(_First,   _TempBuf+2, _BufLen);
+			return (to_chars_result{_First + _Len - 2, (errc)0});
+			}
+		}
+	else
+		{
+		size_t _BufLen = _Last - _First + 1;
+		size_t _Len = _CSTD snprintf(_First, _BufLen, _Format, _Prec, _Val);
+		if (_Len >= _BufLen)
+			return (to_chars_result{_Last, errc::value_too_large});
+		else
+			return (to_chars_result{_First + _Len, (errc)0});
+		}
+#else
+	sprintf_s(_Format, sizeof (_Format) - 1, "%%.%d%s", _Prec,
+		_Fmt_spec[(int)_Fmt]);
+
+	size_t _Len = _CSTD sprintf_s(_First, _Last - _First + 1,
+		_Format, _Val);
+	if (_Len == 0)
+		return (to_chars_result{_Last, errc::value_too_large});
+	else
+		return (to_chars_result{_First + _Len, (errc)0});
+#endif
+	}
+
+#if defined(__ghs)
+to_chars_result to_chars(char *_First, char *_Last, float _Val)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, chars_format::general,
+		_Default_prec[(int)chars_format::general]));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, double _Val)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, chars_format::general,
+		_Default_prec[(int)chars_format::general]));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, long double _Val)
+	{	// convert long double
+	static const char *_Flt_spec[] =
+		{0, "Le", "Lf", "Lg", "La", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val,_Flt_spec,  chars_format::general,
+		_Default_prec[(int)chars_format::general]));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, float _Val,
+	chars_format _Fmt)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, _Fmt,
+		_Default_prec[(int)_Fmt]));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, double _Val,
+	chars_format _Fmt)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, _Fmt,
+		_Default_prec[(int)_Fmt]));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, long double _Val,
+	chars_format _Fmt)
+	{	// convert long double
+	static const char *_Flt_spec[] =
+		{0, "Le", "Lf", "Lg", "La", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val,_Flt_spec,  _Fmt,
+		_Default_prec[(int)_Fmt]));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, float _Val,
+	chars_format _Fmt, int _Prec)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, _Fmt, _Prec));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, double _Val,
+	chars_format _Fmt, int _Prec)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, _Fmt, _Prec));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, long double _Val,
+	chars_format _Fmt, int _Prec)
+	{	// convert long double
+	static const char *_Flt_spec[] =
+		{0, "Le", "Lf", "Lg", "La", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val,_Flt_spec,  _Fmt, _Prec));
+	}
+#else
+to_chars_result to_chars(char *_First, char *_Last, double _Val,
+	chars_format _Fmt = chars_format::general,
+	int _Prec = 16)
+	{	// convert float/double
+	static const char *_Flt_spec[] =
+		{0, "e", "f", "g", "a", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val, _Flt_spec, _Fmt, _Prec));
+	}
+
+to_chars_result to_chars(char *_First, char *_Last, long double _Val,
+	chars_format _Fmt = chars_format::general,
+	int _Prec = 16)
+	{	// convert long double
+	static const char *_Flt_spec[] =
+		{0, "Le", "Lf", "Lg", "La", 0, 0, 0};
+	return (_Flt_to_chars(_First, _Last, _Val,_Flt_spec,  _Fmt, _Prec));
+	}
+#endif
+
+	//	FUNCTION from_chars
+struct from_chars_result
+	{	// specifies text input
+	const char *ptr;
+	errc ec;
+	};
+
+	// INTEGER from_chars
+#if defined(__ghs)
+template<class _Type,
+	class = enable_if_t<is_integral<_Type>::value,
+		void>,
+	class = enable_if_t<!is_same<_Type, char16_t>::value &&
+                            !is_same<_Type, char32_t>::value &&
+                            !is_same<_Type, wchar_t>::value,
+		void> >
+	from_chars_result from_chars(const char *_First, const char *_Last,
+		_Type& _Value, int _Base = 10)
+	{	// convert text to integral value
+	const char *_OrigFirst = _First;
+	if (_Base < 2 || 36 < _Base || _Last <= _First)
+		return (from_chars_result{_First, errc::invalid_argument});
+	bool _Neg = false;
+	if (_First == _Last)
+		;
+	else if (is_signed<_Type>::value && *_First == '-')
+		{	// remember negative sign
+		_Neg = true;
+		++_First;
+		} 
+
+	bool _Matched = false;
+	bool _Overflowed = false;
+
+	unsigned long long _Val = 0, _Val0 = 0;
+	for (; _First != _Last; ++_First)
+		{	// convert another digit
+		const char *_Digits = "0123456789"
+			"abcdefghijklmnopqrstuvwxyz"
+			"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		const char *_Match = _CSTD strchr(_Digits, *_First);
+		if (_Match == nullptr)
+			break;
+		int _Dig = _Match - _Digits;
+		if (36 <= _Dig)
+			_Dig -= 26;
+		// Check if the digit is representable in the current base
+		if (_Dig >= _Base)
+		    break;
+		_Matched = true;
+		_Val0 = _Val * _Base + _Dig;
+		if (_Val0 < _Val)
+			_Overflowed = true;
+		_Val = _Val0;
+		}
+
+	if (_Overflowed)
+		return (from_chars_result{_First, errc::result_out_of_range});
+	if (!_Matched)
+		return (from_chars_result{_OrigFirst, errc::invalid_argument});
+	if (_Neg)
+		{
+		if (_Val > -(unsigned long long)numeric_limits<_Type>::min())
+		    return (from_chars_result{_First, errc::result_out_of_range});
+	        _Value = -_Val;
+	        }
+	else
+	        {
+		if (_Val >  (unsigned long long)numeric_limits<_Type>::max())
+		    return (from_chars_result{_First, errc::result_out_of_range});
+	        _Value = _Val;
+	        }
+	return (from_chars_result{_First, (errc)0});
+	}
+#else
+template<class _Type,
+	class = enable_if_t<is_integral<_Type>::value,
+		void> >
+	from_chars_result from_chars(const char *_First, const char *_Last,
+		_Type& _Value, int _Base = 10)
+	{	// convert text to integral value
+	if (_Base < 2 || 36 < _Base || _Last <= _First)
+		return (from_chars_result{_Last, errc::invalid_argument});
+	bool _Neg = false;
+	if (_First == _Last)
+		;
+	else if (*_First == '+')
+		++_First;
+	else if (*_First == '-')
+		{	// remember negative sign
+		_Neg = true;
+		++_First;
+		} 
+	if (_First == _Last)
+		return (from_chars_result{_Last, errc::illegal_byte_sequence});
+	
+	unsigned long long _Val = 0, _Val0 = 0;
+	for (; _First != _Last; ++_First)
+		{	// convert another digit
+		const char *_Digits = "0123456789"
+			"abcdefghijklmnopqrstuvwxyz"
+			"ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		const char *_Match = _CSTD strchr(_Digits, *_First);
+		if (_Match == nullptr)
+			break;
+		int _Dig = _Match - _Digits;
+		if (36 <= _Dig)
+			_Dig -= 26;
+		_Val0 = _Val * _Base + _Dig;
+		if (_Base <= _Dig || _Val0 < _Val)
+			return (from_chars_result{_Last, errc::value_too_large});
+		_Val = _Val0;
+		}
+
+	if (_Neg)
+		{	// negate and check for signed overflow
+		_Val = -_Val;
+		if (_Type(-1) < 0 && 0 < _Val)
+			return (from_chars_result{_Last, errc::value_too_large});
+		}
+	_Value = _Val;
+	return (from_chars_result{_First, (errc)0});
+	}
+#endif
+
+	// FLOATING from_chars
+template<class _Ftype>
+	from_chars_result _Flt_from_chars(const char *_First, const char *_Last,
+		_Ftype& _Val,
+		const char *_Fmt_spec[],
+		chars_format _Fmt = chars_format::general)
+	{	// convert text to floating-point
+	if (_Last <= _First
+		|| (int)_Fmt < 1 || 4 < (int)_Fmt
+		|| *_First == '+')
+		return (from_chars_result{_Last, errc::invalid_argument});
+	size_t _Len = _Last - _First + 1;
+	if (_Fmt == chars_format::hex)
+		_Len += 2;
+#if defined(__ghs)
+	// Use a fixed-sized intermediate buffer for the output so that we can
+	// add the leading "Ox" without having to dynamically allocate memory.
+	// _TempBuf needs to be large enough to hold all non-zero digits for
+	// any possible input value; however, it may not be large enough to
+	// hold all trailing zeros if the user selects an arbitrarily high
+	// precision (past any useful precision) - we return
+	// errc::value_too_large in that case; this is a reasonable trade-off
+	// in order to keep this function quick.
+	char _TempBuf[sizeof(long double) * 8 * 2];
+	const char *_Next = _First;
+	if (_Fmt == chars_format::hex)
+		{
+		if (_Len > sizeof(_TempBuf))
+			return (from_chars_result{_Last, errc::value_too_large});
+		char *_NextBuf = _TempBuf;
+		if (*_First == '-')
+			{
+			*_NextBuf = '-';
+			++_NextBuf;
+			++_First;
+			--_Len;
+			}
+		_Next = _NextBuf;
+		_CSTD memcpy(_NextBuf, "0x", 2);
+		_NextBuf += 2;
+		strncpy(_NextBuf, _First, _Len-2);
+		}
+#else
+	char *_Buf = (char *)::operator new(_Len);
+	if (_Buf == nullptr)
+		return (from_chars_result{_Last, errc::not_enough_memory});
+	char *_Next = _Buf;
+	if (_Fmt == chars_format::hex)
+		{	// add "0x" prefix for hex
+		_CSTD memcpy(_Next, "0x", 2);
+		_Next += 2;
+		}
+	_CSTD memcpy(_Next, _First, _Last - _First);
+	_Next[_Last - _First] = '\0';
+#endif
+
+	bool _Hasexp = strchr(_Next, 'e') || strchr(_Next, 'E');
+	if ((_Fmt == chars_format::fixed) && _Hasexp
+		|| (_Fmt == chars_format::scientific) && !_Hasexp)
+		return (from_chars_result{_Last, errc::invalid_argument});
+#if defined(__ghs)
+	int _Nused = sscanf((_Fmt == chars_format::hex) ? _TempBuf : _First,
+		            _Fmt_spec[(int)_Fmt], &_Val);
+	if (_Nused == 1)
+		return (from_chars_result{_Last, (errc)0});
+	else
+		return (from_chars_result{_First, errc::invalid_argument});
+#else
+	int _Nused = sscanf(_Buf, _Fmt_spec[(int)_Fmt], &_Val);
+	::operator delete((void *)_Buf);
+	if (_Nused == 1)
+		return (from_chars_result{_First, (errc)0});
+	else
+		return (from_chars_result{_Last, errc::invalid_argument});
+#endif
+	}
+#if !defined(__ghs)
+from_chars_result from_chars(const char *_First, const char *_Last,
+	float& _Value, chars_format _Fmt = chars_format::general)
+	{	// convert float
+	static const char *_Flt_spec[] =
+		{0, "%e", "%f", "%g", "%a", 0, 0, 0};
+	return (_Flt_from_chars(_First, _Last, _Value, _Flt_spec, _Fmt));
+	}
+
+from_chars_result from_chars(const char *_First, const char *_Last,
+	double& _Value, chars_format _Fmt = chars_format::general)
+	{	// convert float
+	static const char *_Flt_spec[] =
+		{0, "%le", "%lf", "%lg", "%la", 0, 0, 0};
+	return (_Flt_from_chars(_First, _Last, _Value, _Flt_spec, _Fmt));
+	}
+
+from_chars_result from_chars(const char *_First, const char *_Last,
+	long double& _Value, chars_format _Fmt = chars_format::general)
+	{	// convert float
+	static const char *_Flt_spec[] =
+		{0, "%Le", "%Lf", "%Lg", "%La", 0, 0, 0};
+	return (_Flt_from_chars(_First, _Last, _Value, _Flt_spec, _Fmt));
+	}
+#endif
+_STD_END
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+#endif /* _CHARCONV_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

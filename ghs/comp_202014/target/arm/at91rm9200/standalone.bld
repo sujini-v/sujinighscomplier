@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/at91rm9200/standalone
+	:defines=__ghs_board_is_arm_at91rm9200
+	:arm_cputype=arm9

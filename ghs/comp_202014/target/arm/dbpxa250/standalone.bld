@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/dbpxa250/standalone
+        :defines=__ghs_board_is_arm_dbpxa250
+        :arm_cputype=xscale

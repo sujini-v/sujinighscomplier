@@ -1,0 +1,237 @@
+lib_build_options="-DEMBEDDED :select=arm :select=cxx :select=cc :select=c"
+asm_extension="arm"
+
+exports {
+    ASM_EXTENSION="arm"
+    SUPPORTS_TRACE_DEMO="1"
+
+%if strpref(__CPU_NAME__,"cortexm") || streq(__CPU_NAME__,"armv6m")
+    NO_INSTRUMENTED_CODE="1"
+    NO_TIMING_PROFILING="1"
+%endif
+}
+
+%if streq(__OS_NAME__, "standalone")
+top_level_options += { "-align8" }
+%endif
+
+%if defined (__TOOLS_DEFAULTS_DIR__)
+%define DEFN_DIR ${__TOOLS_DEFAULTS_DIR__}/target_server
+%else
+%define DEFN_DIR ${__MULTI_DEFAULTS_DIR__}/target_server
+%endif
+
+%if defined (__TARGET_DIR__)
+% define ARCH_DIR ${__TARGET_DIR__}/${__ARCH_NAME__}
+%else
+% define ARCH_DIR ${__MULTI_TARGET_DIR__}/${__ARCH_NAME__}
+%endif
+%define BSP_DIR  ${ARCH_DIR}/${__BSP_NAME__}
+
+target_connection {
+    simarm {
+	required_args=""
+	replaceable_args=""
+	suggested_args=""
+	enabled=true
+    }
+    mpserv {
+	required_args+=""
+	replaceable_args=""
+	suggested_args=""
+	enabled=true
+%if !file_exists("${DEFN_DIR}/mpserv.npw")
+	disabled_on_current_host=true
+%endif
+    }    
+    ocdarm {
+        required_args=""
+	replaceable_args=""
+	suggested_args=""
+	setup_script=""
+	enabled=false
+	disabled_on_current_host=true
+    }
+    rdiserv_armulator {
+        required_args=""
+	replaceable_args=""
+	suggested_args=""
+	setup_script=""
+	enabled=false
+%if !file_exists("${DEFN_DIR}/rdiserv_armulator.npw")
+	disabled_on_current_host=true
+%endif
+    }
+    rdiserv_adp {
+        required_args="-adp"
+	replaceable_args=""
+	suggested_args=""
+	setup_script=""
+	enabled=false
+%if !file_exists("${DEFN_DIR}/rdiserv_adp.npw")
+	disabled_on_current_host=true
+%endif
+    }
+    rdiserv_multiice {
+        required_args="-ice"
+	replaceable_args=""
+	suggested_args=""
+	setup_script=""
+	enabled=false
+%if !file_exists("${DEFN_DIR}/rdiserv_multiice.npw")
+	disabled_on_current_host=true
+%endif
+    }
+    tiserv {
+	required_args=""
+	replaceable_args=""
+	suggested_args=""
+	setup_script=""
+	enabled=false
+%if !streq(__MULTI_HOST__,"win32","win64") || !file_exists("${DEFN_DIR}/tiserv.npw")
+	disabled_on_current_host=true
+%endif
+    }    
+    tiservmgr {
+	required_args=""
+	replaceable_args=""
+	suggested_args=""
+	setup_script=""
+	enabled=false
+%if !streq(__MULTI_HOST__,"win32","win64") || !file_exists("${DEFN_DIR}/tiservmgr.npw")
+	disabled_on_current_host=true
+%endif
+	disabled=true
+    }    
+}
+
+target_connection {
+
+#
+# Make decisions based on cpu type
+#
+%if !defined(__CPU_NAME__)
+    # If the user has not picked a cpu type, assume that these
+    # are supported and let the user go thru the appropriate TC gui.
+    # The compiler driver defaults to ARM7
+    ocdarm.enabled=true
+    rdiserv_armulator.enabled=true
+    rdiserv_adp.enabled=true
+    rdiserv_multiice.enabled=true
+%elif file_exists("${__TARGET_DIR__}/arm/new_project/cpus_${__CPU_NAME__}.npw")
+%include "${__TARGET_DIR__}/arm/new_project/cpus_${__CPU_NAME__}.npw"
+%elif streq(__CPU_NAME__,"arm7tm")
+    ocdarm.enabled=true
+%if defined(IS_NETARM)
+    ocdarm.required_args+=" -cpu netarm"
+%else
+    ocdarm.required_args+=" -cpu arm7t"
+%endif
+    rdiserv_adp.required_args+=" -cpu ARM7TDMI"
+    rdiserv_armulator.required_args+=" -cpu ARM7TDMI"
+    rdiserv_multiice.required_args+=" -cpu ARM7TDMI"
+    rdiserv_armulator.enabled=true
+    rdiserv_adp.enabled=true
+    rdiserv_multiice.enabled=true
+%elif streq(__CPU_NAME__,"arm8")
+    mpserv.enabled=false
+    rdiserv_adp.required_args+=" -cpu ARM8"
+    rdiserv_armulator.required_args+=" -cpu ARM8"
+    rdiserv_armulator.enabled=false
+%elif streq(__CPU_NAME__,"arm9")
+    rdiserv_adp.required_args+=" -cpu ARM9TDMI"
+    rdiserv_armulator.required_args+=" -cpu ARM9TDMI"
+    rdiserv_multiice.required_args+=" -cpu ARM9TDMI"
+    rdiserv_armulator.enabled=true
+    rdiserv_adp.enabled=true
+    rdiserv_multiice.enabled=true
+%elif streq(__CPU_NAME__,"arm9e")
+    rdiserv_adp.required_args+=" -cpu ARM9E"
+    rdiserv_armulator.required_args+=" -cpu ARM9E"
+    rdiserv_multiice.required_args+=" -cpu ARM9E-S"
+    rdiserv_armulator.enabled=true
+    rdiserv_adp.enabled=true
+    rdiserv_multiice.enabled=true
+%elif streq(__CPU_NAME__,"arm10")
+    rdiserv_armulator.enabled=true
+    rdiserv_armulator.required_args+=" -cpu ARM10E"
+%elif streq(__CPU_NAME__,"arm11")
+    rdiserv_armulator.enabled=false
+%elif streq(__CPU_NAME__,"strongarm")
+    mpserv.enabled=false
+    rdiserv_adp.required_args+=" -cpu StrongARM"
+    rdiserv_armulator.required_args+=" -cpu StrongARM1"
+    rdiserv_armulator.enabled=true
+    rdiserv_adp.enabled=true
+%elif streq(__CPU_NAME__,"xscale")
+    ocdarm.enabled=true
+    ocdarm.required_args+=" -cpu xscale"
+    rdiserv_adp.required_args+=" -cpu XScale"
+    rdiserv_armulator.required_args+=" -cpu XScale"
+    rdiserv_multiice.required_args+=" -cpu XScale"
+    rdiserv_armulator.enabled=true
+    rdiserv_multiice.enabled=true
+%endif
+
+%if defined(__CPU_NAME__)
+    simarm.required_args+=" -cpu=${__CPU_NAME__}"
+%endif
+
+#
+# Make decisions based on endianness.
+#
+%if defined(__BigEndian)
+    ocdarm.required_args+=" -big"
+    rdiserv_adp.required_args+=" -bigendian"
+    rdiserv_armulator.required_args+=" -bigendian"
+    rdiserv_multiice.required_args+=" -bigendian"
+%elif defined(__LittleEndian)
+    ocdarm.required_args+=" -little"
+    rdiserv_adp.required_args+=" -littleendian"
+    rdiserv_armulator.required_args+=" -littleendian"
+    rdiserv_multiice.required_args+=" -littleendian"
+%endif
+
+#
+# Make decisions based on project type.
+#
+%if defined(PRJ_REQUIRES_REAL_HARDWARE)
+    # The LED demo et. al. will not work on a simulator.
+    simarm.disabled_for_current_project=true;
+    rdiserv_armulator.disabled_for_current_project=true;
+%endif
+%if defined(PRJ_REQUIRES_TRACE)
+    # Trace is not supported by these servers.
+    ocdarm.disabled_for_current_project=true;
+    rdiserv_adp.disabled_for_current_project=true;
+    rdiserv_multiice.disabled_for_current_project=true;
+    tiserv.disabled_for_current_project=true;
+    tiservmgr.disabled_for_current_project=true;
+    # Trace is supported by these servers, but requires hardware trace support
+    # Disable globally and enable for individual boards that support trace.
+    mpserv.disabled_for_current_project=true;
+%endif
+%if defined(PRJ_REQUIRES_MPSERV)
+    # Projects that require MPserv have all other debug servers disabled.
+    simarm.disabled_for_current_project=true;
+    rdiserv_armulator.disabled_for_current_project=true;
+    ocdarm.disabled_for_current_project=true;
+    rdiserv_adp.disabled_for_current_project=true;
+    rdiserv_multiice.disabled_for_current_project=true;
+    tiserv.disabled_for_current_project=true;
+    tiservmgr.disabled_for_current_project=true;
+%endif
+
+#
+# Make decisions based on host.
+#
+%if streq(__MULTI_HOST__,"solaris2")
+    rdiserv_multiice.disabled_on_current_host=true
+    tiserv.disabled_on_current_host=true
+    tiservmgr.disabled_on_current_host=true
+%elif streq(__MULTI_HOST__,"linux86","linux86_64")
+    rdiserv_multiice.disabled_on_current_host=true
+%elif streq(__MULTI_HOST__,"win32","win64")
+%endif
+}
+

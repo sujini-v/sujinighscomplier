@@ -1,0 +1,429 @@
+# ARM v7M registers
+
+# Exclude from timemachine mode. We don't support register reconstruction at all
+# on v7m and the memorymapped pvr_info0 register can cause MULTI 6 to spew
+# errors when entering TimeMachine mode (see T:40959)
+%if (_TIMEMACHINE != 1)
+
+# General information
+general {
+    version = 3
+    pvr_info0 {
+	# MPU_TYPE
+	access = "memorymapped"
+	address = "0xe000ed90"
+    }
+}
+
+# Enum definitions
+enum {
+    "thumbMode" {
+        "ARM" {value=0}
+        "Thumb" {value=1}
+    }
+    "itCond" {
+	 "eq" {value=0}
+	 "ne" {value=1}
+	 "cs" {value=2}
+	 "cc" {value=3}
+	 "mi" {value=4}
+	 "pl" {value=5}
+	 "vs" {value=6}
+	 "vc" {value=7}
+	 "hi" {value=8}
+	 "ls" {value=9}
+	 "ge" {value=10}
+	 "lt" {value=11}
+	 "gt" {value=12}
+	 "le" {value=13}
+	 "al" {value=14}
+	 "nv" {value=15}
+    }
+    "qBit" {
+         "none" {value=0}
+         "saturated" {value=1}
+    }
+    "overflowBit" {
+        "none" {value=0}
+        "overflow" {value=1}
+    }
+    "carryBit" {
+        "none" {value=0}
+        "carry" {value=1}
+    }
+    "zeroBit" {
+        "none" {value=0}
+        "zero" {value=1}
+    }
+    "negativeBit" {
+        "none" {value=0}
+        "negative" {value=1}
+    }
+    "overrideBit" {
+        "default" {value=0}
+        "override" {value=1}
+    }
+    "usermodeBit" {
+        "privileged" {value=0}
+        "user" {value=1}
+    }
+    "pspstackBit" {    
+        "MSP" {value=0}
+        "PSP" {value=1}
+    }
+}
+
+# Bitfield definitions
+bitfield {
+    xpsr_struct_bitfield {
+        "ISR" {
+	    loc="0..8";
+	    desc = "ISR Number\n";
+	    desc += "\n";
+	    desc += "If zero, this field indicates thread mode execution.  All other\n";
+	    desc += "values indicate the number of the current exception handler.\n";
+	}
+	"reserved" {
+	    loc="9..9"
+	}
+	"IT2" {
+	    loc="10"
+	    desc = "IT-Mask[2]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";
+	}
+	"IT3" {
+	    loc="11"
+	    desc = "IT-Mask[3]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"IT COND" {
+	    loc="12..15";
+	    type = "itCond";
+	    desc = "IT-Condition\n";
+	    desc += "\n";
+	    desc += "Condition on which this instruction is executed,\n";
+	    desc += "based on its location in the current IT-block.\n";
+	}
+	"reserved" {
+	    loc="16..23"
+	}
+        "T" {
+	    loc="24..24";
+	    type="thumbMode"
+	    desc = "Thumb mode\n";
+	    desc += "\n";
+	    desc += "This bit controls the Thumb mode of the processor. If this\n";
+	    desc += "bit is cleared on a Thumb-only v7m processor, the next\n";
+	    desc += "instruction will generate an INVSTATE exception.\n";
+	}	
+	"IT0" {
+	    loc="25"
+	    desc = "IT-Mask[0]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"IT1" {
+	    loc="26"
+	    desc = "IT-Mask[1]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"Q" {
+	    loc="27..27";
+	    type = "qBit";
+	    desc = "Q flag\n";
+	    desc += "\n";
+	    desc += "Indicates saturation and/or overflow on enhanced DSP instructions\n";
+	}
+        "V" {
+	    loc="28..28";
+	    type="overflowBit"
+	    desc = "Overflow flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an overflow occurred.\n";
+	}
+        "C" {
+	    loc="29..29";
+	    type="carryBit"
+	    desc = "Carry flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation produced a carry.\n";
+	}
+        "Z" {
+	    loc="30..30";
+	    type="zeroBit"
+	    desc = "Zero flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation resulted in a zero.\n";
+	}
+        "N" {
+	    loc="31..31";
+	    type="negativeBit"
+	    desc = "Negative flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation produced a negative result.\n";
+	}
+    }
+    epsr_struct_bitfield {
+	"reserved" {
+	    loc="0..9"
+	}
+	"IT2" {
+	    loc="10"
+	    desc = "IT-Mask[2]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";
+	}
+	"IT3" {
+	    loc="11"
+	    desc = "IT-Mask[3]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"IT COND" {
+	    loc="12..15";
+	    type = "itCond";
+	    desc = "IT-Condition\n";
+	    desc += "\n";
+	    desc += "Condition on which this instruction is executed,\n";
+	    desc += "based on its location in the current IT-block.\n";
+	}
+	"reserved" {
+	    loc="16..23"
+	}
+        "T" {
+	    loc="24..24";
+	    type="thumbMode"
+	    desc = "Thumb mode\n";
+	    desc += "\n";
+	    desc += "This bit controls the Thumb mode of the processor. If this\n";
+	    desc += "bit is cleared on a Thumb-only v7m processor, the next\n";
+	    desc += "instruction will generate an INVSTATE exception.\n";
+	}	
+	"IT0" {
+	    loc="25"
+	    desc = "IT-Mask[0]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"IT1" {
+	    loc="26"
+	    desc = "IT-Mask[1]\n";
+	    desc += "\n";
+	    desc += "IT[3:0] encodes the number of instructions that are\n";
+	    desc += "due to be conditionally executed, and whether the condition\n";
+	    desc += "for each is the base condition code or its inverse.\n";
+	    desc += "All four bits are zero when no IT block is active.\n";	    
+	}
+	"reserved" {
+	    loc="27..31"
+	}
+    }
+    apsr_struct_bitfield {
+	"reserved" {
+	    loc="0..27"
+	}
+	"Q" {
+	    loc="27..27";
+	    type = "qBit";
+	    desc = "Q flag\n";
+	    desc += "\n";
+	    desc += "Indicates saturation and/or overflow on enhanced DSP instructions\n";
+	}
+        "V" {
+	    loc="28..28";
+	    type="overflowBit"
+	    desc = "Overflow flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an overflow occurred.\n";
+	}
+        "C" {
+	    loc="29..29";
+	    type="carryBit"
+	    desc = "Carry flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation produced a carry.\n";
+	}
+        "Z" {
+	    loc="30..30";
+	    type="zeroBit"
+	    desc = "Zero flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation resulted in a zero.\n";
+	}
+        "N" {
+	    loc="31..31";
+	    type="negativeBit"
+	    desc = "Negative flag\n";
+	    desc += "\n";
+	    desc += "This condition code flag is set if an operation produced a negative result.\n";
+	}
+    }
+    ipsr_struct_bitfield {
+        "ISR" {
+	    loc="0..8";
+	    desc = "ISR Number\n";
+	    desc += "\n";
+	    desc += "If zero, this field indicates thread mode execution.  All other\n";
+	    desc += "values indicate the number of the current exception handler.\n";
+	}
+	"reserved" {
+	    loc="9..31"
+	}
+    }    
+    primask_struct_bitfield {
+        "PM" {
+	    loc="0..0";
+	    type="overrideBit"
+	    desc = "Priority Mask\n";
+	    desc += "\n";
+	    desc += "If set, reduces current priority to 0.\n"
+	}
+	"reserved" {
+	    loc="1..31"
+	}
+    }
+    faultmask_struct_bitfield {
+        "FM" {
+	    loc="0..0";
+	    type="overrideBit"
+	    desc = "Fault Mask\n";
+	    desc += "\n";
+	    desc += "If set, reduces current priority to -1.\n"
+	}
+	"reserved" {
+	    loc="1..31"
+	}
+    }
+    basepri_struct_bitfield {
+        "FM" {
+	    loc="0..7";
+	    desc = "Base Priority\n";
+	    desc += "\n";
+	    desc += "If non-zero, overrides default thread mode priority.\n"
+	}
+	"reserved" {
+	    loc="8..31"
+	}
+    }
+    control_struct_bitfield {
+        "TP" {
+	    loc="0..0";
+	    type="usermodeBit"
+	    desc = "Thread Mode Privilege\n";
+	    desc += "\n";
+	    desc += "If set, thread mode executes in unprivileged User mode.\n"
+	}
+        "TS" {
+	    loc="1..1";
+	    type="pspstackBit"
+	    desc = "Thread Mode Stack\n";
+	    desc += "\n";
+	    desc += "If set, thread mode uses PSP isntead of MSP.\n"
+	}
+	"reserved" {
+	    loc="2..31"
+	}
+    }
+}
+
+# Register definitions
+register {
+    xpsr {
+	sn="XPSR";
+	ln="Special-purpose Program Status Registers";
+	address=528;
+	type="xpsr_struct_bitfield"
+    }
+    epsr {
+	sn="EPSR";
+	ln="Execution Program Status Register";
+	address=529;
+	type="epsr_struct_bitfield"
+    }
+    apsr {
+	sn="APSR";
+	ln="Application Program Status Register";
+	address=530;
+	type="apsr_struct_bitfield"
+    }
+    ipsr {
+	sn="IPSR";
+	ln="Interrupt Program Status Register";
+	address=531;
+	type="ipsr_struct_bitfield"
+    }
+    msp {
+    	sn="MSP";
+	ln="Main Stack Pointer";
+	address=526
+    }
+    psp {
+    	sn="PSP";
+	ln="Process Stack Pointer";
+	address=527
+    }
+    primask {
+    	sn="PRIMASK";
+	ln="Exception Mask";
+	address = 687;
+	type="primask_struct_bitfield"
+    }
+    faultmask {
+    	sn="FAULTMASK";
+	ln="Fault Escalation Mask";
+	address = 688;
+	type="faultmask_struct_bitfield"
+    }
+    basepri {
+    	sn="BASEPRI";
+	ln="Base Priority Mask";
+	address = 689;
+	type="basepri_struct_bitfield"
+    }
+    control {
+    	sn="CONTROL";
+	ln="Special-Purpose Control";
+	address = 690;
+	type="control_struct_bitfield"
+    }
+    cpsr {sn="CPSR"; access="synonym"; address="xpsr"; hide=true}
+}
+
+# Group definitions
+group {
+    system {
+        sn = "System"
+        ln = "System Registers"
+	register += {"xpsr","epsr","apsr","ipsr","msp","psp"}
+	register += {"primask","faultmask","basepri","control"}
+    }
+}
+
+%include "arm_v7m_nvic.grd"
+%include "arm_v7m_mpu.grd"
+
+%endif # (_TIMEMACHINE != 1)

@@ -1,0 +1,1630 @@
+# Copyright 1996-2001 Green Hills Software.
+# Product Distribution List
+# Created:  Mon Apr 27 00:12:03 2020
+# Host:     win64-comp
+# Products: arm_compiler_full
+a   defaults/dbl_chk{,_int}.dcc         	DoubleCheck function mark list
+g   gsar                                	GHS Source Analysis Reporting Tool
+g+l+w-6 uldemux                             	Unified Log demuxer (32-bit)
+g+l+w-3 64_uldemux                          	Unified Log demuxer (64-bit)
+g+w-6 ulfindelf.so                        	Unified Log ELF file finder (Windows)
+g+w-3 64_ulfindelf.so                     	Unified Log ELF file finder (Windows)
+a   defaults/services/uldemux.gsv       	uldemux service configuration file
+g   gfunsize                            	GHS function size utility
+g   gdump                               	GHS object file ASCII dump utility
+g   gasmlist                            	GHS object file source interleaved dump utility
+g   ghide                               	GHS symbol hiding utility
+g   gnm                                 	GHS object file name list utility
+g   gsize                               	GHS section size utility
+g   gsrec                               	GHS S-Record utility
+g   gstrip                              	GHS symbol table strip utility
+g   gstack                              	GHS static stack size calculation utility
+g   gcompare                            	Compares object, library, or executable files
+g   gbincmp                             	Binary compare.
+g   gwhat                               	Get info about exe.
+g   gelf2cof                            	Elf to coff converter.
+g   gmemfile                            	GHS executable to binary image utility
+g   gbin2c                              	GHS binary to c array conversion utility
+g   gaddr2line                          	Address to line tool
+g   gcolor                              	ANSI colorizing filter
+a   defaults/colors/build.rul           	Builder rules file
+a   defaults/colors/wbuild.rul          	GUI builder rules file
+a   copyright/libpcre.txt               	Copyright notices for libpcre.
+a   defaults/gutils.udb                 	List of gutils for the Graphical Utility Launcher (wgutils)
+G   demangle_gnu.so
+G-h demangle_ghs.so
+a   copyright/demangle_gnu.txt          	Copyright notice for demangle_gnu.so
+a   defaults/syntax_coloring/ada.gsc    	Ada
+a   defaults/syntax_coloring/c_keywords_internal.gsc	C keywords only
+a   defaults/syntax_coloring/c_lib_ac.gsc	C-library functions for auto-completion
+a   defaults/syntax_coloring/clib_ac_internal.gsc	ANSI C-library functions and prototypes
+a   defaults/syntax_coloring/clib_cust_internal.gsc	C-library functions, types, constants etc.
+a   defaults/syntax_coloring/c_style_preprocessors_internal.gsc	C preprocessors
+a   defaults/syntax_coloring/c.gsc      	C
+a   defaults/syntax_coloring/cpp.gsc    	C++
+a   defaults/syntax_coloring/java.gsc   	Java
+a   defaults/syntax_coloring/adi_linker.gsc	Analog Devices' linkmap syntax
+a   defaults/syntax_coloring/adi_bf.gsc 	Blackfin assembly syntax
+a   defaults/syntax_coloring/ghs_builder.gsc	GHS Builder (legacy projects)
+a   defaults/syntax_coloring/ghs_project.gsc	GHS Project
+a   defaults/syntax_coloring/ghs_builder_rule.gsc	GHS Builder Rules
+a   defaults/syntax_coloring/ghs_linker.gsc	GHS Linker source
+a   defaults/syntax_coloring/ghs_directive.gsc	GHS assembly directives
+a   defaults/syntax_coloring/ghs_arm.gsc	ARM assembly
+a   defaults/syntax_coloring/ghs_fr.gsc 	FR assembly
+a   defaults/syntax_coloring/ghs_m68.gsc	Motorola 68K assembly
+a   defaults/syntax_coloring/ghs_mips.gsc	MIPS assembly
+a   defaults/syntax_coloring/ghs_ppc.gsc	PowerPC assembly
+a   defaults/syntax_coloring/ghs_sh.gsc 	SH assembly
+a   defaults/syntax_coloring/ghs_sparc.gsc	Sparc assembly
+a   defaults/syntax_coloring/ghs_tricore.gsc	TriCore assembly
+a   defaults/syntax_coloring/ghs_v8xx.gsc	NEC V8xx assembly
+a   defaults/syntax_coloring/ghs_x86.gsc	Intel x86 assembly
+a   defaults/syntax_coloring/ghs_firefly.gsc	FireFly Assembly Language
+a   defaults/syntax_coloring/metaware_arc.gsc	ARC MetaWare assembly
+G   dwarf2dbo
+a   defaults/bld_rules/ghs_common_options.bod
+a   defaults/bld_rules/ghs_compiler_options.bod
+a   defaults/bld_rules/ghs_target_options.bod
+a   defaults/bld_rules/ghs_project_options.bod
+a   defaults/bld_rules/ghs_optimization_options.bod
+a   defaults/bld_rules/ghs_debugging_options.bod
+a   defaults/bld_rules/ghs_c_options.bod
+a   defaults/bld_rules/ghs_toolchain_options.bod
+a   defaults/bld_rules/ghs_message_options.bod
+a   defaults/bld_rules/ghs_os_options.bod
+a   defaults/bld_rules/ghs_contract_options.bod
+a   defaults/bld_rules/ghs_internal_options.bod
+a   defaults/bld_rules/ghs_legacy_options.bod
+a   defaults/bld_rules/ghs_optionguis.bod
+a   defaults/bld_rules/html_compiler_options.bod
+a   defaults/bld_rules/ghs_filetypes.bod
+a   defaults/bld_rules/special_options.bod
+a   defaults/bld_rules/tools_features.bod
+g   ax                                  	GHS archive utility
+g   dblink                              	MULTI incremental debug information translator
+g   gfile                               	GHS file identification utility
+g   gbin2src                            	# deprecated
+g   gbuild                              	New Project Builder 
+g   gpjmodify                           	Project Build File Modifier
+g   gproxy                              	GHS network proxy
+g   protrans                            	MULTI Profiler utility
+g   ginstall_comp                       	Installer/uninstaller for Compiler
+g   update                              	Modifies license info for GHS Licensing
+g   up_date                             	Modifies license info for GHS Licensing
+G-6 ghs_lclient.so                      	# New license client shared library
+G-3-s 64_ghs_lclient.so                   	# New license client shared library
+g   lic_lls                             	Local License Server
+a   defaults/bld_rules/gbldconvert.bod
+a   defaults/services/svc_gbuild.gsv
+a   defaults/.comp_sequence
+a   defaults/.ide_compatible            	List of compatible IDE sequence numbers
+G   elxr                                	GHS ELF-only Linker
+a   ansi/_readme_
+a   ansi/alloca.h
+a   ansi/assert.h
+a   ansi/complex.h
+a   ansi/ctype.h
+a   ansi/errno.h
+a   ansi/fenv.h
+a   ansi/float.h
+a   ansi/ghs_annex_k.h
+a   ansi/ghs_atomic.h
+a   ansi/ghs_barrier.h
+a   ansi/ghs_fpclassify.h
+a   ansi/ghs_malloc.h
+a   ansi/ghs_mem.h
+a   ansi/ghs_null.h
+a   ansi/ghs_rnerr.h
+a   ansi/ghs_str.h
+a   ansi/ghs_valist.h
+a   ansi/ghs_wchar.h
+a   ansi/inline.h
+a   ansi/interrupt.h
+a   ansi/inttypes.h
+a   ansi/iso646.h
+a   ansi/limits.h
+a   ansi/locale.h
+a   ansi/math.h
+a   ansi/setjmp.h
+a   ansi/signal.h
+a   ansi/stdarg.h
+a   ansi/stdatomic.h
+a   ansi/stdbool.h
+a   ansi/stddef.h
+a   ansi/stdint.h
+a   ansi/stdio.h
+a   ansi/stdlib.h
+a   ansi/stdnoreturn.h
+a   ansi/string.h
+a   ansi/strings.h
+a   ansi/tgmath.h
+a   ansi/threads.h
+a   ansi/time.h
+a   ansi/uchar.h
+a   ansi/wchar.h
+a   ansi/wctype.h
+a   defaults/registers/os_constants.grd 	Register definition constants
+a   defaults/registers/os_constants_internal.grd	Register definition constants
+a   defaults/python/ghs_target_constants.gpy	Python module for MULTI target constants, like CPU Ids, OS types etc.
+a-s defaults/registers/arm64.grd        	ARM64 register definition file
+a-s defaults/registers/arm64_default.grd	ARM64 register definition file
+gL+w-6 cpudetect                           	CPU auto-detection library
+gL+w-3 64_cpudetect                        	CPU auto-detection library
+a   defaults/services/svc_cpu.gsv
+a   defaults/libdirs.odb                	MULTI target library directory location database
+a   defaults/pjp_v310.mdv               	PJP STL visualization
+a   defaults/pjp_v402.mdv               	PJP STL visualization
+a   defaults/pjp_v644.mdv               	PJP STL visualization
+a   defaults/stlport_v45.mdv            	STLPort STL visualization
+a   defaults/gcc_v{32,34}.mdv           	GCC STL visualization
+a   defaults/caches.odb                 	Cache configuration file
+a   defaults/flash_drivers.txt          	MULTI Flash GUI support file
+a   defaults/event_analyzer/codemapping.gec
+a   defaults/dtrace_arch.udb            	DTrace Architecture configuration file
+G-s-6 svc_cpu_arm64_so.so                 	ARM64 Service (Shared Object)
+G-s-3 64_svc_cpu_arm64_so.so              	ARM64 Service (Shared Object)
+a   defaults/arm64_cpus.txt             	MULTI ARM64 CPU name list
+G-s-6 trace_cpu_arm64.so                  	ARM64 Trace CPU Plugin
+G-s-3 64_trace_cpu_arm64.so               	64-bit host ARM64 Trace CPU Plugin
+a-s defaults/trace/plugins/arm64_cpu_plugin.udb	ARM64 Trace CPU Plugin description file
+a-s target/arm64/standalone.bld         	Builder settings for ARM64
+a-s target/arm64/standalone_config.ld   	Standalone config file
+a-s target/arm64/standalone_{ram,romcopy,romrun}.ld	Standalone layout files
+a-s target/arm64/description.npw        	New Project Wizard info
+a-s target/arm64/standalone.npw         	New Project Wizard info
+a-s target/arm64/{generic,S32V234_EVB,XGene,rcar_gen3}/standalone.bld	Builder settings for Board
+a-s target/arm64/{generic,S32V234_EVB,XGene,rcar_gen3}/memory.ld	Board Specific layout Files
+a-s target/arm64/{generic,S32V234_EVB,XGene,rcar_gen3}/description.npw	New Project Wizard info
+a-s target/arm64/{generic,S32V234_EVB,XGene,rcar_gen3}/standalone.npw	New Project Wizard info
+a-s target/arm64/{S32V234_EVB}/board_info.txt
+a-s target/arm64/{S32V234_EVB}/standalone_config.ld
+a-s target/arm64/rcar_gen3/board_h3_a53.bld
+a-s target/arm64/rcar_gen3/board_h3_a57.bld
+h-s manuals/build_arm64                 	ARM64 dev guide (online)
+p-s manuals/build_arm64.pdf             	ARM64 dev guide (pdf)
+h-s manuals/release_notes_arm64         	ARM64 release notes (online)
+p-s manuals/release_notes_arm64.pdf     	ARM64 release notes (pdf)
+h-s manuals/connect_arm64               	Target Connection Users Guide for ARM64 (online)
+p-s manuals/connect_arm64.pdf           	Target Connection Users Guide for ARM64 (pdf)
+G-s asarm64                             	ARM64 assembler
+G-s simarm64                            	ARM64 instruction set simulator
+G-s simarm64_compat                     	ARM64 instruction set simulator (ease-jit)
+b+g-s arm64.sim                           	ARM64 JIT data file
+g-3-s 64_cpu_arm64.so                     	ARM64 disassembler shared object
+g-6-s cpu_arm64.so                        	ARM64 disassembler shared object
+G   trace_sim                           	Simulator trace decoder plugin
+a   defaults/trace/plugins/trace_sim.udb	trace_sim plugin description file
+a   defaults/services/trace_sim.gsv     	trace_sim service description file
+a-s defaults/target_server/simarm64.npw 	SimARM64 New Project Wizard descriptor
+b+g-s defaults/target_server/simarm64.plc 	SimARM64 Target Connection GUI
+a   src/libstartup/libstartup.gpj
+a   src/libstartup/_readme.txt
+a   src/libstartup/cksum.c
+a   src/libstartup/crt0.gpj
+a   src/libstartup/ind_crt0.c
+a   src/libstartup/ind_mcpy.gpj
+a   src/libstartup/ind_mcpy.c
+a   src/libstartup/ind_mset.gpj
+a   src/libstartup/ind_mset.c
+a   src/libstartup/ind_reset.gpj
+a   src/libstartup/ind_reset.c
+a   src/libstartup/ind_startup.h
+a   src/libstartup/ind_uzip.c
+a   src/libstartup/ind_initmem.c
+a   src/libstartup/ind_initmem.gpj
+a-s src/libstartup/crt0.a64             	ARM initialization code
+a-s src/libstartup/ind_mcpy.a64         	Optimized memcpy() routine
+a-s src/libstartup/ind_mset.a64         	Optimized memset() routine
+a   src/libsys/libsys.gpj
+a   src/libsys/_readme.txt
+a   src/libsys/ind_alloc.c
+a   src/libsys/ind_annex_k.c
+a   src/libsys/ind_bcnt.c
+a   src/libsys/ind_call.gpj
+a   src/libsys/ind_call.c
+a   src/libsys/ind_crt1.c
+a   src/libsys/ind_crt1.h
+a   src/libsys/ind_dots.gpj
+a   src/libsys/ind_dots.c
+a   src/libsys/ind_errn.c
+a   src/libsys/ind_exit.c
+a   src/libsys/ind_exit.h
+a   src/libsys/ind_gcnt.gpj
+a   src/libsys/ind_gcnt.c
+a   src/libsys/ind_gmtm.c
+a   src/libsys/ind_gprf.c
+a   src/libsys/ind_heap.c
+a   src/libsys/ind_heap.h
+a   src/libsys/ind_io.c
+a   src/libsys/ind_io.h
+a   src/libsys/ind_iob.c
+a   src/libsys/ind_io_arrays.c
+a   src/libsys/ind_loctm.c
+a   src/libsys/ind_manprf.c
+a   src/libsys/arm_manprf.h
+a   src/libsys/bf_manprf.h
+a   src/libsys/mip_manprf.h
+a   src/libsys/ppc_manprf.h
+a   src/libsys/coldfire_manprf.h
+a   src/libsys/ind_mcnt.gpj
+a   src/libsys/ind_mcnt.c
+a   src/libsys/ind_mprf.c
+a   src/libsys/ind_renm.c
+a   src/libsys/ind_retaddr.h
+a   src/libsys/ind_sgnl.c
+a   src/libsys/ind_stat.c
+a   src/libsys/ind_stackcheck.c
+a   src/libsys/ind_syst.c
+a   src/libsys/ind_thrd.c
+a   src/libsys/ind_thrd11.c
+a   src/libsys/ind_condvar.c
+a   src/libsys/ind_except.c
+a   src/libsys/ind_time.c
+a   src/libsys/ind_tmzn.c
+a   src/libsys/ind_trnc.c
+a   src/libsys/inddef.h
+a   src/libsys/inderrno.h
+a   src/libsys/indos.h
+a   src/libsys/indsyscl.h
+a   src/libsys/ind_gpid.c
+a   src/libsys/ind_thrd.h
+a   src/libsys/ind_thrd11.h
+a   src/libsys/indlibvariant.h
+a   src/libsys/ind_lockcpp.c
+a   src/libsys/ind_lock.c
+a   src/libsys/ind_main.cc
+a   src/libsys/ind_targ1.gpj
+a   src/libsys/indsecinfo.h
+a   src/libsys/ind_stackcanary.c
+a   src/libsys/ind_stackcanary2.c
+a   src/libsys/ind_cov.c
+a-s src/libsys/ind_call.a64             	Host I/O calls, part I
+a-s src/libsys/ind_dots.a64             	Host I/O calls, part II
+T-s target/arm64.bld                    	Builder settings for ARM64 (default)
+a-s include/arm64/arm64_ghs.h           	Generic ARM64 intrinsics header file
+a-s include/arm64/arm64_ghs_sprs.h      	ARM64 System Register header file
+a-s include/arm64/arm64_neon.h          	ARM64 NEON intrinsics header file
+a-s include/arm64/arm_neon.h            	ARM64 NEON intrinsics header alias
+a-s defaults/bld_rules/standalone.bod   	Generic standalone options
+a-s defaults/bld_rules/arm64_standalone.tgt	ARM64 standalone target
+a-s defaults/bld_rules/arm64.bod        	ARM64 options
+a-s lib/arm64/arm64lib.gpj              	Shared library project file
+a-s lib/arm64{{,sf}{,b},v1}/default.ld  	Default Absolute linker directive file
+a-s lib/arm64{{,sf}{,b},v1}/default.gpj 	Project file for building libraries
+b+d-s lib/arm64{{,sf}{,b},v1}/crt0.o      	Startup module object
+b+d-s lib/arm64{{,sf}{,b},v1}/libansi.a   	ANSI C library
+b+d-s lib/arm64{{,sf}{,b},v1}/libc11.a    	C11 library
+b+d-s lib/arm64{{,sf}{,b},v1}/libfmalloc.a	Fast malloc library
+b+d-s lib/arm64{{,sf}{,b},v1}/librtmalloc.a	Real-time malloc library
+b+d-s lib/arm64{{,sf}{,b},v1}/libarena_malloc.a	Arena malloc library
+b+d-s lib/arm64{{,sf}{,b},v1}/libwchar_u16.a	wchar_t(16-bit) C library
+b+d-s lib/arm64{{,sf}{,b},v1}/libwchar_s32.a	wchar_t(32-bit) C library
+b+d-s lib/arm64{{,sf}{,b},v1}/libwc_u16.a 	wchar_t(16-bit) support library
+b+d-s lib/arm64{{,sf}{,b},v1}/libwc_s32.a 	wchar_t(32-bit) support library
+b+d-s lib/arm64{{,sf}{,b},v1}/libutf8_u16.a	UTF-8 compatible wchar_t (16-bit) functions
+b+d-s lib/arm64{{,sf}{,b},v1}/libutf8_s32.a	UTF-8 compatible wchar_t (32-bit) functions
+b+d-s lib/arm64{{,sf}{,b},v1}/lib8bit_u16.a	8-bit only wchar_t (16-bit) functions
+b+d-s lib/arm64{{,sf}{,b},v1}/lib8bit_s32.a	8-bit only wchar_t (32-bit) functions
+b+d-s lib/arm64{{,sf}{,b},v1}/libarch.a   	Architecture-specific support routines
+b+d-s lib/arm64{{,sf}{,b},v1}/libdbmem.a  	Library for memory allocation checking
+b+d-s lib/arm64{{,sf}{,b},v1}/libmath.a   	Math library
+b+d-s lib/arm64{{,sf}{,b},v1}/libind.a    	Language independent library
+b+d-s lib/arm64{{,sf}{,b},v1}/libmulti.a  	MULTI debugging support library
+b+d-s lib/arm64{{,sf}{,b},v1}/libsys.a    	Low level system call library
+b+d-s lib/arm64{{,sf}{,b},v1}/libstartup.a	Low level initialization library
+a-s target/arm64/bld_rules/cpus_armv8_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa35_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa53_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa55_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa57_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa72_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa73_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa75_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa76_core.bod
+a-s target/arm64/bld_rules/cpus_cortexa76ae_core.bod
+a-s target/arm64/bld_rules/cpus_kryo_core.bod
+a-s target/arm64/bld_rules/cpus_kryo280g_core.bod
+a-s target/arm64/bld_rules/cpus_kryo280s_core.bod
+a-s target/arm64/bld_rules/cpus_kryo250g_core.bod
+a-s target/arm64/bld_rules/cpus_kryo250s_core.bod
+a-s target/arm64/bld_rules/cpus_kryo260g_core.bod
+a-s target/arm64/bld_rules/cpus_kryo260s_core.bod
+a-s target/arm64/bld_rules/cpus_kryo360g_core.bod
+a-s target/arm64/bld_rules/cpus_kryo360s_core.bod
+a-s target/arm64/bld_rules/cpus_kryo385g_core.bod
+a-s target/arm64/bld_rules/cpus_kryo385s_core.bod
+a-s target/arm64/bld_rules/cpus_kryo460g_core.bod
+a-s target/arm64/bld_rules/cpus_kryo460s_core.bod
+a   lib/buildconfigs/release.gpc        	Release build configuation.
+a   defaults/coding_standards/ghstd2010.csp
+a   defaults/coding_standards/ghstdmode.csp
+a   defaults/coding_standards/misra1998.csp
+h   manuals/c_error_ref                 	C/C++ Error Code Listing (online)
+p   manuals/c_error_ref.pdf             	C/C++ Error Code Listing (pdf)
+g   cxxmunch                            	C++ Constructor/Destructor utility
+g   decode                              	C++ demangler
+a   ansi/stdalign.h
+a   scxx/algorithm
+a   scxx/any
+a   scxx/array
+a   scxx/atomic
+a   scxx/atomic_ghs.h
+a   scxx/bitset
+a   scxx/cassert
+a   scxx/ccomplex
+a   scxx/cctype
+a   scxx/cerrno
+a   scxx/cfenv
+a   scxx/cfloat
+a   scxx/charconv
+a   scxx/chrono
+a   scxx/cinttypes
+a   scxx/ciso646
+a   scxx/climits
+a   scxx/clocale
+a   scxx/cmath
+a   scxx/cmath0
+a   scxx/codecvt
+a   scxx/complex
+a   scxx/complex.h
+a   scxx/condition_variable
+a   scxx/csetjmp
+a   scxx/csignal
+a   scxx/cstdalign
+a   scxx/cstdarg
+a   scxx/cstdbool
+a   scxx/cstddef
+a   scxx/cstdint
+a   scxx/cstdio
+a   scxx/cstdlib
+a   scxx/cstring
+a   scxx/ctgmath
+a   scxx/ctime
+a   scxx/cuchar
+a   scxx/cwchar
+a   scxx/cwctype
+a   scxx/deque
+a   scxx/exception
+a   scxx/execution
+a   scxx/forward_list
+a   scxx/fstream
+a   scxx/fstream.h
+a   scxx/functional
+a   scxx/future
+a   scxx/ghs_atomic_impl.h
+a   scxx/hash_map
+a   scxx/hash_set
+a   scxx/initializer_list
+a   scxx/iomanip
+a   scxx/iomanip.h
+a   scxx/ios
+a   scxx/iosfwd
+a   scxx/iostream
+a   scxx/iostream.h
+a   scxx/istream
+a   scxx/iterator
+a   scxx/limits
+a   scxx/list
+a   scxx/locale
+a   scxx/map
+a   scxx/memory
+a   scxx/memory_resource
+a   scxx/mutex
+a   scxx/new
+a   scxx/new.h
+a   scxx/numeric
+a   scxx/optional
+a   scxx/ostream
+a   scxx/queue
+a   scxx/random
+a   scxx/ratio
+a   scxx/regex
+a   scxx/rope
+a   scxx/scoped_allocator
+a   scxx/set
+a   scxx/shared_mutex
+a   scxx/slist
+a   scxx/sstream
+a   scxx/stack
+a   scxx/stdexcept
+a   scxx/stdiostream.h
+a   scxx/stl.h
+a   scxx/streambuf
+a   scxx/string
+a   scxx/string_view
+a   scxx/strstream
+a   scxx/strstream.h
+a   scxx/system_error
+a   scxx/tgmath.h
+a   scxx/thread
+a   scxx/tuple
+a   scxx/typeindex
+a   scxx/typeinfo
+a   scxx/type_traits
+a   scxx/unordered_map
+a   scxx/unordered_set
+a   scxx/utility
+a   scxx/valarray
+a   scxx/variant
+a   scxx/vector
+a   scxx/xatomic0.h
+a   scxx/xatomic.h
+a   scxx/xcomplex
+a   scxx/xdebug
+a   scxx/xfunctional
+a   scxx/xfunctional2
+a   scxx/xhash
+a   scxx/xheap
+a   scxx/xiosbase
+a   scxx/xkeycheck.h
+a   scxx/xlocale
+a   scxx/xlocbuf
+a   scxx/xlocinfo
+a   scxx/xlocinfo.h
+a   scxx/xlocmes
+a   scxx/xlocmon
+a   scxx/xlocnum
+a   scxx/xloctime
+a   scxx/xmath.h
+a   scxx/xmemory
+a   scxx/xmemory0
+a   scxx/xmemory1
+a   scxx/xmtloc.h
+a   scxx/xmtx.h
+a   scxx/xparallel.h
+a   scxx/xstate.h
+a   scxx/xstddef
+a   scxx/xstring
+a   scxx/xstring_view
+a   scxx/xtgmath.h
+a   scxx/xthreadpool.h
+a   scxx/xtinfo.h
+a   scxx/xtls.h
+a   scxx/xtr1common
+a   scxx/xtree
+a   scxx/xutility
+a   scxx/xiter
+a   scxx/xscan
+a   scxx/xwstr.h
+a   scxx/xxatomic
+a   scxx/xxatomic0
+a   scxx/xxatomic1
+a   scxx/xxatomic2
+a   scxx/xxexception
+a   scxx/ymath.h
+a   scxx/yvals.h
+a   scxx/Dinkum/allocators
+a   scxx/Dinkum/threads/xthreads.h
+a   scxx/Dinkum/threads/xthrcommon.h
+a   scxx/Dinkum/threads/xtimec.h
+a   scxx/Dinkum/threads/once
+a   scxx/Dinkum/threads/threads.h
+a   scxx/Dinkum/threads/exceptions
+a   scxx/Dinkum/threads/condition
+a   scxx/Dinkum/threads/mutex
+a   scxx/Dinkum/threads/xtime
+a   scxx/Dinkum/threads/recursive_mutex
+a   scxx/Dinkum/threads/xthread
+a   scxx/Dinkum/threads/tss
+a   scxx/Dinkum/threads/thread
+a   scxx/Dinkum/threads/xmutex
+a   scxx/html/algorith.html
+a   scxx/html/allocators.html
+a   scxx/html/array.html
+a   scxx/html/assert.html
+b   scxx/html/assoc_laguerre.gif
+b   scxx/html/assoc_legendre.gif
+a   scxx/html/atomic.html
+b   scxx/html/beta.gif
+b   scxx/html/binomial_distribution.gif
+a   scxx/html/bitset.html
+a   scxx/html/cassert.html
+b   scxx/html/cauchy_distribution.gif
+a   scxx/html/ccomplex.html
+a   scxx/html/cctype.html
+a   scxx/html/cerrno.html
+a   scxx/html/cfenv.html
+a   scxx/html/cfloat.html
+a   scxx/html/charset.html
+b   scxx/html/chi_squared_distribution.gif
+a   scxx/html/chrono.html
+a   scxx/html/cinttype.html
+a   scxx/html/ciso646.html
+a   scxx/html/climits.html
+a   scxx/html/clocale.html
+a   scxx/html/cmath.html
+a   scxx/html/codecvt.html
+b   scxx/html/comp_ellint_1.gif
+b   scxx/html/comp_ellint_2.gif
+b   scxx/html/comp_ellint_3.gif
+a   scxx/html/complex2.html
+a   scxx/html/complex.html
+a   scxx/html/condition.html
+a   scxx/html/condition_variable.html
+a   scxx/html/cppsample.txt
+a   scxx/html/cppthrd_over.html
+a   scxx/html/crit_pjp.html
+a   scxx/html/crit_wek.html
+a   scxx/html/csample.txt
+a   scxx/html/csetjmp.html
+a   scxx/html/csignal.html
+a   scxx/html/cstdalign.html
+a   scxx/html/cstdarg.html
+a   scxx/html/cstdbool.html
+a   scxx/html/cstddef.html
+a   scxx/html/cstdint.html
+a   scxx/html/cstdio.html
+a   scxx/html/cstdlib.html
+a   scxx/html/cstring.html
+a   scxx/html/ctgmath.html
+a   scxx/html/cthrd_over.html
+a   scxx/html/ctime.html
+b   scxx/html/ctype.gif
+a   scxx/html/ctype.html
+a   scxx/html/cuchar.html
+a   scxx/html/cwchar.html
+a   scxx/html/cwctype.html
+b   scxx/html/cyl_bessel_i.gif
+b   scxx/html/cyl_bessel_j.gif
+b   scxx/html/cyl_bessel_k_0.gif
+b   scxx/html/cyl_bessel_k_1.gif
+b   scxx/html/cyl_neumann.gif
+a   scxx/html/deque.html
+b   scxx/html/ellint_1.gif
+b   scxx/html/ellint_2.gif
+b   scxx/html/ellint_3.gif
+a   scxx/html/errno.html
+b   scxx/html/escape.gif
+a   scxx/html/exceptio.html
+a   scxx/html/exceptions.html
+b   scxx/html/expint.gif
+b   scxx/html/exponential_distribution.gif
+a   scxx/html/express.html
+b   scxx/html/extreme_value_distribution.gif
+a   scxx/html/fenv.html
+a   scxx/html/filesystem.html
+b   scxx/html/fisher_f_distribution.gif
+a   scxx/html/float.html
+b   scxx/html/format.gif
+a   scxx/html/forward_list.html
+a   scxx/html/fstream.html
+a   scxx/html/functio2.html
+a   scxx/html/function.html
+a   scxx/html/future.html
+p   scxx/html/futures.pdf
+b   scxx/html/gamma_distribution.gif
+b   scxx/html/geometric_distribution.gif
+a   scxx/html/hash_map.html
+a   scxx/html/hash_set.html
+b   scxx/html/hermite.gif
+a   scxx/html/index_alloc.html
+a   scxx/html/index_ext1.html
+a   scxx/html/_index.html
+a   scxx/html/index.html
+a   scxx/html/index_thr.html
+a   scxx/html/initializer_list.html
+a   scxx/html/inttypes.html
+a   scxx/html/iomanip.html
+a   scxx/html/iosfwd.html
+a   scxx/html/ios.html
+a   scxx/html/iostream.html
+a   scxx/html/iso646.html
+a   scxx/html/istream.html
+a   scxx/html/iterator.html
+b   scxx/html/laguerre.gif
+b   scxx/html/legendre.gif
+a   scxx/html/lib_cont.html
+a   scxx/html/lib_cpp.html
+a   scxx/html/lib_file.html
+a   scxx/html/lib_over.html
+a   scxx/html/lib_prin.html
+a   scxx/html/lib_rand.html
+a   scxx/html/lib_regex.html
+a   scxx/html/lib_scan.html
+a   scxx/html/lib_stl.html
+a   scxx/html/license.txt
+a   scxx/html/limits2.html
+a   scxx/html/limits.html
+a   scxx/html/list.html
+a   scxx/html/locale2.html
+a   scxx/html/locale.html
+b   scxx/html/lognormal_distribution.gif
+a   scxx/html/map.html
+a   scxx/html/math.html
+a   scxx/html/memory.html
+a   scxx/html/mutex2.html
+a   scxx/html/mutex.html
+b   scxx/html/negative_binomial_distribution.gif
+a   scxx/html/new.html
+b   scxx/html/normal_distribution.gif
+a   scxx/html/numeric.html
+a   scxx/html/once.html
+a   scxx/html/ostream.html
+b   scxx/html/poisson_distribution.gif
+a   scxx/html/preproc.html
+b   scxx/html/print.gif
+a   scxx/html/queue.html
+a   scxx/html/random.html
+a   scxx/html/ratio.html
+a   scxx/html/readme.txt
+a   scxx/html/regex.html
+b   scxx/html/riemann_zeta.gif
+a   scxx/html/rmutex.html
+b   scxx/html/scan.gif
+a   scxx/html/scoped_allocator.html
+a   scxx/html/set.html
+a   scxx/html/setjmp.html
+a   scxx/html/signal.html
+a   scxx/html/slist.html
+b   scxx/html/sph_bessel.gif
+b   scxx/html/sph_legendre_0.gif
+b   scxx/html/sph_legendre_1.gif
+b   scxx/html/sph_neumann.gif
+a   scxx/html/sstream.html
+a   scxx/html/stack.html
+a   scxx/html/stdalign.html
+a   scxx/html/stdarg.html
+a   scxx/html/stdbool.html
+a   scxx/html/stddef.html
+a   scxx/html/stdexcep.html
+a   scxx/html/stdint.html
+a   scxx/html/stdio.html
+a   scxx/html/stdlib.html
+a   scxx/html/streambu.html
+b   scxx/html/stream.gif
+a   scxx/html/string2.html
+a   scxx/html/string.html
+a   scxx/html/strstrea.html
+b   scxx/html/strtod0.gif
+b   scxx/html/strtod.gif
+b   scxx/html/strtodx.gif
+b   scxx/html/strtol.gif
+b   scxx/html/student_t_distribution.gif
+a   scxx/html/system_error.html
+a   scxx/html/tgmath.html
+a   scxx/html/thread2.html
+a   scxx/html/thread.html
+a   scxx/html/thread_safety.html
+a   scxx/html/threads.html
+b   scxx/html/time.gif
+a   scxx/html/time.html
+a   scxx/html/tss.html
+a   scxx/html/tuple.html
+a   scxx/html/typeindex.html
+a   scxx/html/typeinfo.html
+a   scxx/html/typetrait.html
+a   scxx/html/uchar.html
+a   scxx/html/unordered_map.html
+a   scxx/html/unordered_set.html
+a   scxx/html/utility.html
+a   scxx/html/valarray.html
+a   scxx/html/vector.html
+a   scxx/html/wbuffer.html
+a   scxx/html/wchar.html
+a   scxx/html/wctype.html
+b   scxx/html/weibull_distribution.gif
+a   scxx/html/wstring.html
+a   scxx/html/xtimec.html
+a   scxx/html/xtime.html
+a   ecxx/cassert
+a   ecxx/cctype
+a   ecxx/cerrno
+a   ecxx/cfloat
+a   ecxx/ciso646
+a   ecxx/climits
+a   ecxx/clocale
+a   ecxx/cmath
+a   ecxx/complex
+a   ecxx/csetjmp
+a   ecxx/csignal
+a   ecxx/cstdarg
+a   ecxx/cstddef
+a   ecxx/cstdio
+a   ecxx/cstdlib
+a   ecxx/cstring
+a   ecxx/ctime
+a   ecxx/cwchar
+a   ecxx/cwctype
+a   ecxx/exception
+a   ecxx/fstream
+a   ecxx/fstream.h
+a   ecxx/iomanip
+a   ecxx/iomanip.h
+a   ecxx/ios
+a   ecxx/iosfwd
+a   ecxx/iostream
+a   ecxx/iostream.h
+a   ecxx/istream
+a   ecxx/limits
+a   ecxx/locale
+a   ecxx/new
+a   ecxx/new.h
+a   ecxx/ostream
+a   ecxx/sstream
+a   ecxx/stdexcept
+a   ecxx/streambuf
+a   ecxx/string
+a   ecxx/strstream
+a   ecxx/strstream.h
+a   ecxx/xcomplex
+a   ecxx/xdebug
+a   ecxx/xiosbase
+a   ecxx/xlocnum
+a   ecxx/xstddef
+a   ecxx/xstring
+a   ecxx/ymath.h
+a   ecxx/yvals.h
+a   ecxx/html/_index.html
+a   ecxx/html/assert.html
+a   ecxx/html/cassert.html
+a   ecxx/html/cctype.html
+a   ecxx/html/cerrno.html
+a   ecxx/html/cfloat.html
+a   ecxx/html/charset.html
+a   ecxx/html/climits.html
+a   ecxx/html/clocale.html
+a   ecxx/html/cmath.html
+a   ecxx/html/complex.html
+a   ecxx/html/crit_pb.html
+a   ecxx/html/crit_pjp.html
+a   ecxx/html/csetjmp.html
+a   ecxx/html/csignal.html
+a   ecxx/html/cstdarg.html
+a   ecxx/html/cstddef.html
+a   ecxx/html/cstdio.html
+a   ecxx/html/cstdlib.html
+a   ecxx/html/cstring.html
+a   ecxx/html/ctime.html
+b   ecxx/html/ctype.gif
+a   ecxx/html/ctype.html
+a   ecxx/html/cwchar.html
+a   ecxx/html/cwctype.html
+a   ecxx/html/errno.html
+b   ecxx/html/escape.gif
+a   ecxx/html/exceptio.html
+a   ecxx/html/express.html
+a   ecxx/html/float.html
+b   ecxx/html/format.gif
+a   ecxx/html/fstream.html
+a   ecxx/html/fstream2.html
+a   ecxx/html/function.html
+a   ecxx/html/index.html
+a   ecxx/html/iomanip.html
+a   ecxx/html/iomanip2.html
+a   ecxx/html/ios.html
+a   ecxx/html/iosfwd.html
+a   ecxx/html/iostrea2.html
+a   ecxx/html/iostream.html
+a   ecxx/html/istream.html
+a   ecxx/html/lib_cpp.html
+a   ecxx/html/lib_file.html
+a   ecxx/html/lib_over.html
+a   ecxx/html/lib_prin.html
+a   ecxx/html/lib_scan.html
+a   ecxx/html/limits.html
+a   ecxx/html/locale.html
+a   ecxx/html/math.html
+a   ecxx/html/new.html
+a   ecxx/html/new2.html
+a   ecxx/html/ostream.html
+a   ecxx/html/preproc.html
+b   ecxx/html/print.gif
+a   ecxx/html/readme.txt
+b   ecxx/html/scan.gif
+a   ecxx/html/setjmp.html
+a   ecxx/html/signal.html
+a   ecxx/html/sstream.html
+a   ecxx/html/stdarg.html
+a   ecxx/html/stddef.html
+a   ecxx/html/stdexcep.html
+a   ecxx/html/stdio.html
+a   ecxx/html/stdlib.html
+b   ecxx/html/stream.gif
+a   ecxx/html/streambu.html
+a   ecxx/html/string.html
+a   ecxx/html/string2.html
+a   ecxx/html/strstrea.html
+b   ecxx/html/strtod.gif
+b   ecxx/html/strtod0.gif
+b   ecxx/html/strtodx.gif
+b   ecxx/html/strtol.gif
+b   ecxx/html/time.gif
+a   ecxx/html/time.html
+a   eecxx/algorithm
+a   eecxx/bitset
+a   eecxx/cassert
+a   eecxx/cctype
+a   eecxx/cerrno
+a   eecxx/cfloat
+a   eecxx/ciso646
+a   eecxx/climits
+a   eecxx/clocale
+a   eecxx/cmath
+a   eecxx/complex
+a   eecxx/csetjmp
+a   eecxx/csignal
+a   eecxx/cstdarg
+a   eecxx/cstddef
+a   eecxx/cstdio
+a   eecxx/cstdlib
+a   eecxx/cstring
+a   eecxx/ctime
+a   eecxx/cwchar
+a   eecxx/cwctype
+a   eecxx/deque
+a   eecxx/exception
+a   eecxx/fstream
+a   eecxx/fstream.h
+a   eecxx/functional
+a   eecxx/hash_map
+a   eecxx/hash_set
+a   eecxx/iomanip
+a   eecxx/iomanip.h
+a   eecxx/ios
+a   eecxx/iosfwd
+a   eecxx/iostream
+a   eecxx/iostream.h
+a   eecxx/istream
+a   eecxx/iterator
+a   eecxx/limits
+a   eecxx/list
+a   eecxx/locale
+a   eecxx/map
+a   eecxx/memory
+a   eecxx/new
+a   eecxx/new.h
+a   eecxx/numeric
+a   eecxx/ostream
+a   eecxx/queue
+a   eecxx/set
+a   eecxx/slist
+a   eecxx/sstream
+a   eecxx/stack
+a   eecxx/stdexcept
+a   eecxx/streambuf
+a   eecxx/string
+a   eecxx/strstream
+a   eecxx/strstream.h
+a   eecxx/utility
+a   eecxx/vector
+a   eecxx/xcomplex
+a   eecxx/xdebug
+a   eecxx/xhash
+a   eecxx/xiosbase
+a   eecxx/xlocnum
+a   eecxx/xmemory
+a   eecxx/xstddef
+a   eecxx/xstring
+a   eecxx/xtree
+a   eecxx/xutility
+a   eecxx/ymath.h
+a   eecxx/yvals.h
+a   eecxx/html/_index.html
+a   eecxx/html/algorith.html
+a   eecxx/html/assert.html
+a   eecxx/html/bitset.html
+a   eecxx/html/cassert.html
+a   eecxx/html/cctype.html
+a   eecxx/html/cerrno.html
+a   eecxx/html/cfloat.html
+a   eecxx/html/charset.html
+a   eecxx/html/climits.html
+a   eecxx/html/clocale.html
+a   eecxx/html/cmath.html
+a   eecxx/html/complex.html
+a   eecxx/html/crit_pb.html
+a   eecxx/html/crit_pjp.html
+a   eecxx/html/csetjmp.html
+a   eecxx/html/csignal.html
+a   eecxx/html/cstdarg.html
+a   eecxx/html/cstddef.html
+a   eecxx/html/cstdio.html
+a   eecxx/html/cstdlib.html
+a   eecxx/html/cstring.html
+a   eecxx/html/ctime.html
+b   eecxx/html/ctype.gif
+a   eecxx/html/ctype.html
+a   eecxx/html/cwchar.html
+a   eecxx/html/cwctype.html
+a   eecxx/html/deque.html
+a   eecxx/html/errno.html
+b   eecxx/html/escape.gif
+a   eecxx/html/exceptio.html
+a   eecxx/html/express.html
+a   eecxx/html/float.html
+b   eecxx/html/format.gif
+a   eecxx/html/fstream.html
+a   eecxx/html/fstream2.html
+a   eecxx/html/functio2.html
+a   eecxx/html/function.html
+a   eecxx/html/hash_map.html
+a   eecxx/html/hash_set.html
+a   eecxx/html/index.html
+a   eecxx/html/iomanip.html
+a   eecxx/html/iomanip2.html
+a   eecxx/html/ios.html
+a   eecxx/html/iosfwd.html
+a   eecxx/html/iostrea2.html
+a   eecxx/html/iostream.html
+a   eecxx/html/istream.html
+a   eecxx/html/iterator.html
+a   eecxx/html/lib_cont.html
+a   eecxx/html/lib_cpp.html
+a   eecxx/html/lib_file.html
+a   eecxx/html/lib_over.html
+a   eecxx/html/lib_prin.html
+a   eecxx/html/lib_scan.html
+a   eecxx/html/lib_stl.html
+a   eecxx/html/limits.html
+a   eecxx/html/list.html
+a   eecxx/html/locale.html
+a   eecxx/html/map.html
+a   eecxx/html/math.html
+a   eecxx/html/memory.html
+a   eecxx/html/new.html
+a   eecxx/html/new2.html
+a   eecxx/html/numeric.html
+a   eecxx/html/ostream.html
+a   eecxx/html/preproc.html
+b   eecxx/html/print.gif
+a   eecxx/html/queue.html
+a   eecxx/html/readme.txt
+b   eecxx/html/scan.gif
+a   eecxx/html/set.html
+a   eecxx/html/setjmp.html
+a   eecxx/html/signal.html
+a   eecxx/html/slist.html
+a   eecxx/html/sstream.html
+a   eecxx/html/stack.html
+a   eecxx/html/stdarg.html
+a   eecxx/html/stddef.html
+a   eecxx/html/stdexcep.html
+a   eecxx/html/stdio.html
+a   eecxx/html/stdlib.html
+a   eecxx/html/stl.html
+b   eecxx/html/stream.gif
+a   eecxx/html/streambu.html
+a   eecxx/html/string.html
+a   eecxx/html/string2.html
+a   eecxx/html/strstrea.html
+b   eecxx/html/strtod.gif
+b   eecxx/html/strtod0.gif
+b   eecxx/html/strtodx.gif
+b   eecxx/html/strtol.gif
+b   eecxx/html/time.gif
+a   eecxx/html/time.html
+a   eecxx/html/utility.html
+a   eecxx/html/vector.html
+g-s cxarm64                             	C++ compiler command for ARM64
+b+d-s lib/arm64{{,sf}{,b},v1}/libedge.a   	C++ runtime, with exception handling
+b+d-s lib/arm64{{,sf}{,b},v1}/libedgnoe.a 	C++ runtime, no EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libsedge.a  	C++ runtime, with EH, in std:: namespace
+b+d-s lib/arm64{{,sf}{,b},v1}/libsedgnoe.a	C++ runtime, no EH, in std:: namespace
+b+d-s lib/arm64{{,sf}{,b},v1}/libecnoe.a  	EC++ library, no EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libeecnoe.a 	ESTL library, no EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libsce.a    	Standard (ANSI) C++ library, with EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libsce_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libsce_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libscnoe.a  	Standard (ANSI) C++ library, no EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libscnoe_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libscnoe_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libcpp11the.a	C++11 library, w/ EH
+b+d-s lib/arm64{{,sf}{,b},v1}/libcpp11thnoe.a	C++11 library, no EH
+G-s ecomarm64                           	C compiler (do not invoke directly)
+g-s ccarm64                             	C compiler command for ARM64
+b-h eclipse/features/ghs.multi.arm64_2.5.5.jar
+b-h eclipse/plugins/ghs.managedmake.arm64_2.5.5.jar
+b-h eclipse/plugins/ghs.error.parser_2.5.5.jar
+b-h eclipse/plugins/ghs.launch.multi_2.5.5.jar
+b-h eclipse/artifacts.jar
+b-h eclipse/content.jar
+a-h eclipse/site.xml
+a   defaults/new_project/components/os_standalone/target_data.npw
+a   defaults/new_project/components/os_standalone/debug.gpc
+a   defaults/new_project/components/os_standalone/release.gpc
+a   defaults/new_project/components/os_standalone/templates.npw
+a   defaults/new_project/components/os_standalone/resource_readme.txt
+a   defaults/new_project/components/os_standalone/standalone_docs.gpd
+a   defaults/new_project/components/shared/std_libraries.npw
+a   defaults/new_project/components/shared/std_libraries.py
+a   defaults/new_project/components/shared/std_libraries_docs.gpd
+a   defaults/new_project/components/shared/stver.npw
+a   defaults/new_project/components/shared/stver.py
+a   defaults/new_project/components/shared/shared_demos_updates.npw
+a   defaults/new_project/components/shared/shared_demos_updates.py
+a   defaults/new_project/components/shared/demo_ddv_cxx/data_descriptions_upd.mdv
+g   lslog
+G   intosafilt
+g   elfloader
+a   include/integrity/time.h
+a   include/integrity/signal.h
+a   include/integrity/limits.h
+a   include/integrity/setjmp.h
+a   target/tools_specific_options_for_integrity.bld	INTEGRITY options file
+g   cchtml                              	GHS embedded HTML compiler
+G   intex
+g   bsdgrep                             	BSD grep
+a   copyright/bsdgrep.txt               	Copyright notices for BSD grep.
+g+l+w ipval_client
+a   include/integrity/sigsetjmp_5.h
+G   gbtable
+G   gshadow
+G   gintconvert
+G   gcover
+G   g653xint
+a   defaults/bld_rules/ghs_g653xint_options.bod
+g-s ccintarm64                          	C compiler command for INTEGRITY ARM64
+g-s cxintarm64                          	C++ compiler command for INTEGRITY ARM64
+g-s ccvelarm64                          	C compiler command for velOSity ARM64
+g-s cxvelarm64                          	C++ compiler command for velOSity ARM64
+g   dtrace_arm64                        	DTrace Engine (PowerPC)
+g-s isimarm64                           	ISIM for ARM64
+b+g-s arm64fsim.sim                       	ARM64 JIT data file for ISIM
+a-s defaults/target_server/isimarm64.npw	SimINTEGRITY New Project Wizard Descriptor
+b+g-s defaults/target_server/isimarm64.plc	SimINTEGRITY Target Connection GUI
+a-s defaults/bld_rules/integrity.bod    	Generic INTEGRITY options
+a-s defaults/bld_rules/velosity.bod     	Generic velOSity options
+a-s defaults/bld_rules/arm64_integrity.tgt	ARM64 INTEGRITY target
+a-s defaults/bld_rules/arm64_velosity.tgt	ARM64 velOSity target
+a-s target/arm64/integrity.bld          	Builder settings for INTEGRITY ARM64
+a-s lib/intarm64/intarm64lib.gpj        	Project file for building libraries
+a-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/default.gpj	Project file for building libraries
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libansi.a	ANSI C library 
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libc11.a	C11 library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libmem.a	Block memory library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libfmalloc.a	Fast malloc library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/librtmalloc.a	Real-time malloc library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libarena_malloc.a	Arena malloc library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libutf8.a	UTF-8 compatible wchar_t functions
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/lib8bit.a	8-bit only wchar_t functions
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libarch.a	Architecture-specific support routines
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libdbmem.a	Library for memory allocation checking
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libmath.a	Math library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libind.a	Language independent library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libmulti.a	MULTI debugging support library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libsys.a	Low level system call library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libflash.a	Flash library
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/ind_main.o	extracted
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/munch_ctors.o	extracted
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/munch_dtors.o	extracted
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libedge.a	C++ runtime, with exception handling
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libedgnoe.a	C++ runtime, no EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libsedge.a	C++ runtime, with EH, in std:: namespace
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libsedgnoe.a	C++ runtime, no EH, in std:: namespace
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libece.a	EC++ library, with EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libecnoe.a	EC++ library, no EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libeece.a	ESTL library, with EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libeecnoe.a	ESTL library, no EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libsce.a	Standard (ANSI) C++ library, with EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libscnoe.a	Standard (ANSI) C++ library, no EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libcpp11the.a	C++11 library, w/ EH
+b+d-s lib/intarm64{{,sf,v1}{,_dt},_rpl}/libcpp11thnoe.a	C++11 library, no EH
+b+d lib/intarm64{,sf,v1}_dt/libarch_nodt.a	Architecture specific no Dtrace library
+g+l+w cadiserv                            	CADI debug server
+a   defaults/registers/arm_xscale.grd   	ARM register definition file
+a   defaults/registers/arm_720.grd      	ARM register definition file
+a   defaults/registers/arm_920.grd      	ARM register definition file
+a   defaults/registers/arm_925.grd      	ARM register definition file
+a   defaults/registers/arm_926.grd      	ARM register definition file
+a   defaults/registers/arm_940.grd      	ARM register definition file
+a   defaults/registers/arm_946.grd      	ARM register definition file
+a   defaults/registers/arm_966.grd      	ARM register definition file
+a   defaults/registers/arm_1136.grd     	ARM register definition file
+a   defaults/registers/arm_1176.grd     	ARM register definition file
+a   defaults/registers/arm_integrator.grd	ARM register definition file
+a   defaults/registers/arm_cortexr4.grd 	ARM register definition file
+a   defaults/registers/arm_v7m_mpu.grd  	ARM register definition file
+a   defaults/registers/arm_cortexa8.grd 	ARM register definition file
+a   defaults/registers/arm_omap3.grd    	ARM register definition file
+a   defaults/registers/arm_pj4.grd      	ARM register definition file
+a   defaults/registers/arm_11mpcore.grd 	ARM register definition file
+a   defaults/registers/arm_am335x.grd   	ARM register definition file
+a   defaults/registers/arm_v7_types.grd 	ARM register definition file
+a   defaults/registers/arm_v7_cpuid.grd 	ARM register definition file
+a   defaults/registers/arm_hyp.grd      	ARM register definition file
+a   defaults/registers/arm_monitor.grd  	ARM register definition file
+a   defaults/registers/arm_ccn504.grd   	ARM register definition file
+a   defaults/registers/arm_mac57d54h.grd	ARM register definition file
+a   target/arm/registers/registers_cortexr5.grd	ARM register definition file
+a   target/arm/registers/registers_cortexr5f.grd	ARM register definition file
+a   target/arm/registers/registers_cortexa5.grd	ARM register definition file
+a   target/arm/registers/registers_cortexa7.grd	ARM register definition file
+a   target/arm/registers/registers_cortexa15.grd	ARM register definition file
+a   target/arm/registers/registers_cortexr7.grd	ARM register definition file
+a   target/arm/standalone.bld           	Builder settings for ARM
+a   target/arm/standalone_config.ld     	Standalone config file
+a   target/arm/standalone_{ram,romcopy,romrun,romdebug}.ld	Standalone layout files
+a   target/arm/standalone_{pic,pid,picpid}.ld	Standalone position independent layout files
+a   target/arm/description.npw          	New Project Wizard info
+a   target/arm/standalone.npw           	New Project Wizard info
+a   target/arm/{generic,adi80200evb,at91eb40a,at91rm9200,at91rm3400,ep80219,dbpxa250,imx27,imx31,integrator,iq80310,iq80321,iq80331,ixdp425,ixdp2351,m88f5181,davinci,sa1100,sa1110,sam7sek,lpce2214,ns9750,str91xeval,omap3430,monahans,imx31LiteKit,davincitms355,BeagleBoard,ebm3,mistral_omap3430,stm32,tms570,kinetisk{20,40,53,60,70},PandaBoard,lpc1114,stm3240g_eval,zc702,am335x,sk_mb9ef120,sk_mb9df125,imx6,rm4xhdk,at91sama5d3xek,twr_vf65gs10,kinetiskl25z,omap5432_uevm,mac57d54h,rcar,S32V234_EVB,traveo,rcar_gen3,stm32f7}/standalone.bld	Builder settings for ARM Board
+a   target/arm/{generic,adi80200evb,at91eb40a,at91rm9200,at91rm3400,ep80219,dbpxa250,imx27,imx31,integrator,iq80310,iq80321,iq80331,ixdp425,ixdp2351,m88f5181,davinci,sa1100,sa1110,sam7sek,lpce2214,ns9750,str91xeval,omap3430,monahans,imx31LiteKit,davincitms355,BeagleBoard,ebm3,mistral_omap3430,stm32,tms570,kinetisk{20,40,53,60,70},PandaBoard,lpc1114,stm3240g_eval,zc702,am335x,sk_mb9ef120,sk_mb9df125,imx6,rm4xhdk,at91sama5d3xek,twr_vf65gs10,kinetiskl25z,omap5432_uevm,mac57d54h,rcar,S32V234_EVB,traveo,rcar_gen3,stm32f7}/memory.ld	Board Specific layout Files
+a   target/arm/{generic,adi80200evb,at91eb40a,at91rm9200,at91rm3400,ep80219,dbpxa250,imx27,imx31,integrator,iq80310,iq80321,iq80331,ixdp425,ixdp2351,m88f5181,davinci,sa1100,sa1110,sam7sek,lpce2214,ns9750,str91xeval,omap3430,monahans,imx31LiteKit,davincitms355,BeagleBoard,ebm3,mistral_omap3430,stm32,tms570,kinetisk{20,40,53,60,70},PandaBoard,lpc1114,stm3240g_eval,zc702,am335x,sk_mb9ef120,sk_mb9df125,imx6,rm4xhdk,at91sama5d3xek,twr_vf65gs10,kinetiskl25z,omap5432_uevm,mac57d54h,rcar,S32V234_EVB,traveo,rcar_gen3,stm32f7}/description.npw	New Project Wizard info
+a   target/arm/{generic,adi80200evb,at91eb40a,at91rm9200,at91rm3400,ep80219,dbpxa250,imx27,imx31,integrator,iq80310,iq80321,iq80331,ixdp425,ixdp2351,m88f5181,davinci,sa1100,sa1110,sam7sek,lpce2214,ns9750,str91xeval,omap3430,monahans,imx31LiteKit,davincitms355,BeagleBoard,ebm3,mistral_omap3430,stm32,tms570,kinetisk{20,40,53,60,70},PandaBoard,lpc1114,stm3240g_eval,zc702,am335x,sk_mb9ef120,sk_mb9df125,imx6,rm4xhdk,at91sama5d3xek,twr_vf65gs10,kinetiskl25z,omap5432_uevm,mac57d54h,rcar,S32V234_EVB,traveo,rcar_gen3,stm32f7}/standalone.npw	New Project Wizard info
+a   target/arm/kinetiskl25z/kinetiskl25z.arm
+a   target/arm/kinetiskl25z/libboardinit.gpj
+a   target/arm/kinetiskl25z/standalone_config.ld
+a   target/arm/kinetiskl25z/standalone_pic.ld
+a   target/arm/kinetiskl25z/standalone_pid.ld
+a   target/arm/kinetiskl25z/standalone_ram.ld
+a   target/arm/kinetiskl25z/standalone_romcopy.ld
+a   target/arm/kinetiskl25z/standalone_romdebug.ld
+a   target/arm/kinetiskl25z/standalone_romrun.ld
+a   target/arm/imx6/board_arm2.bld      	Builder settings for ARM Board
+a   target/arm/imx6/board_nitrogen6x.bld	Builder settings for ARM Board
+a   target/arm/imx6/memory_arm2.ld      	Board Specific layout Files
+a   target/arm/imx6/standalone_config.ld	Board Specific layout Files
+a   target/arm/stm3240g_eval/board_psram.bld	Builder settings for ARM Board
+a   target/arm/stm3240g_eval/board_trace.bld	Builder settings for ARM Board
+a   target/arm/stm3240g_eval/memory_psram.ld	Board Specific layout Files
+a   target/arm/stm3240g_eval/memory_trace.ld	Board Specific layout Files
+a   target/arm/stm3240g_eval/standalone_config.ld	Board Specific layout Files
+a   target/arm/stm3240g_eval/standalone_psram_config.ld	Board Specific layout Files
+a   target/arm/stm3240g_eval/standalone_trace_config.ld	Board Specific layout Files
+a   target/arm/integrator/board_7tdmi.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_926ej-s.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_940t.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_946e-s.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_966e-s.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_1136jf-s.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_1156t2f-s.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_1176jzf-s.bld	Builder settings for ARM Board
+a   target/arm/integrator/board_CortexR4.bld	Builder settings for ARM Board
+a   target/arm/integrator/memory_1156t2f-s.ld	Board Specific layout Files
+a   target/arm/integrator/memory_1176jzf-s.ld	Board Specific layout Files
+a   target/arm/integrator/memory_CortexR4.ld	Board Specific layout Files
+a   target/arm/integrator/libboardinit.gpj	Board Initialization Library
+a   target/arm/integrator/integrator_spd.arm	Board Specific SDRAM initialization
+a   target/arm/integrator/standalone_romcopy.ld	Board Specific layout Files
+a   target/arm/integrator/standalone_romrun.ld	Board Specific layout Files
+a   target/arm/integrator/standalone_romdebug.ld	Board Specific layout Files
+a   target/arm/integrator/standalone_ram.ld	Board Specific layout Files
+a   target/arm/{generic}/mpserv_standard.mbs	Server Init Scripts
+a   target/arm/{at91eb40a,integrator,sam7sek,at91rm3400,lpce2214,str91xeval,imx31LiteKit,davincitms355,BeagleBoard,ebm3,mistral_omap3430,omap3430,stm32,tms570,kinetisk{20,40,53,60,70},PandaBoard,lpc1114,zc702,am335x,sk_mb9ef120,sk_mb9df125,at91sama5d3xek,twr_vf65gs10,omap5432_uevm,mac57d54h,stm32f7}/standalone_config.ld	Board specific Standalone config file
+a   target/arm/integrator/standalone_1156t2f-s_config.ld	Board specific Standalone config file
+a   target/arm/integrator/standalone_1176jzf-s_config.ld	Board specific Standalone config file
+a   target/arm/integrator/standalone_CortexR4_config.ld	Board specific Standalone config file
+a   target/arm/iq80310/parts_leds.c     	LED Blinking Demo File
+a   target/arm/iq80310/parts_timer.c    	LED Blinking Demo File
+a   target/arm/iq80310/parts_switch.c   	LED Blinking Demo File
+a   target/arm/{at91rm9200,integrator,iq80310,sam7sek,ns9750,lpc1114,imx31,stm32,BeagleBoard,ebm3,omap3430,mistral_omap3430,stm3240g_eval,sk_mb9df125,twr_vf65gs10}/board_info.txt	Board specific readme file
+a   target/arm/at91rm9200/standalone_{ram,romcopy,romrun,romdebug}.ld	Standalone layout files
+a   target/arm/at91rm9200/at91rm9200{.c,.h,_io.c,_asm.arm}
+a   target/arm/at91rm9200/libboardinit.gpj
+a   target/arm/stm32/crt_stm32.arm
+a   target/arm/stm32/libboardinit.gpj
+a   target/arm/stm32/standalone_romcopy.ld
+a   target/arm/stm32/standalone_romrun.ld
+a   target/arm/stm32/standalone_romdebug.ld
+a   target/arm/stm32/standalone_ram.ld
+a   target/arm/stm3240g_eval/libboardinit.gpj
+a   target/arm/stm3240g_eval/stm3240g_eval.arm
+a   target/arm/stm3240g_eval/standalone_romcopy.ld
+a   target/arm/stm3240g_eval/standalone_romrun.ld
+a   target/arm/stm3240g_eval/standalone_romdebug.ld
+a   target/arm/stm3240g_eval/standalone_ram.ld
+a   target/arm/rm4xhdk/board_rm42.bld
+a   target/arm/rm4xhdk/board_rm46.bld
+a   target/arm/rm4xhdk/board_rm48.bld
+a   target/arm/rm4xhdk/libboardinit.gpj
+a   target/arm/rm4xhdk/memory_rm42.ld
+a   target/arm/rm4xhdk/memory_rm46.ld
+a   target/arm/rm4xhdk/memory_rm48.ld
+a   target/arm/rm4xhdk/rm4xhdk.arm
+a   target/arm/rm4xhdk/standalone_config.ld
+a   target/arm/rm4xhdk/standalone_ram.ld
+a   target/arm/rm4xhdk/standalone_rm42_config.ld
+a   target/arm/rm4xhdk/standalone_romcopy.ld
+a   target/arm/rm4xhdk/standalone_romdebug.ld
+a   target/arm/rm4xhdk/standalone_romrun.ld
+a   target/arm/at91eb40a/targets/cstartup.arm
+a   defaults/bld_rules/arm_standalone.tgt	ARM standalone target
+a   defaults/bld_rules/arm.bod          	ARM options
+a   target/arm/at91rm9200/wow_at91rm9200.gmb	Workspace for wow demo
+a   defaults/registers/arm_at91rm3400.grd	Board specific registers
+a   defaults/registers/arm_at91sam7s.grd	Board specific registers
+a   defaults/registers/arm_lpc221x.grd  	Olimex LPC-E2214 registers
+a   defaults/registers/arm_str710.grd   	ST Micro STR710 ARM7TDMI board registers
+a   defaults/registers/arm_kinetisk10.grd	CPU variant specific registers
+a   defaults/registers/arm_kinetisk20.grd	CPU variant specific registers
+a   defaults/registers/arm_kinetisk60.grd	CPU variant specific registers
+a   defaults/registers/arm_kinetisk61.grd	CPU variant specific registers
+a   defaults/registers/arm_kinetisk70.grd	CPU variant specific registers
+a   target/arm/tms570/memory_ls31xhdk.ld
+a   target/arm/tms570/memory_ls12xhdk.ld
+a   target/arm/tms570/memory_ls04xhdk.ld
+a   target/arm/tms570/standalone_ls04xhdk_config.ld
+a   target/arm/tms570/board_ls31xhdk.bld
+a   target/arm/tms570/board_ls12xhdk.bld
+a   target/arm/tms570/board_ls04xhdk.bld
+a   target/arm/tms570/board_mcb.bld
+a   target/arm/twr_vf65gs10/board_a5.bld
+a   target/arm/twr_vf65gs10/board_m4.bld
+a   target/arm/mac57d54h/board_a5.bld
+a   target/arm/mac57d54h/board_m0.bld
+a   target/arm/mac57d54h/board_m4.bld
+a   target/arm/mac57d54h/memory_m0.ld
+a   target/arm/mac57d54h/standalone_m0_config.ld
+a   target/arm/rcar/board_e2.bld
+a   target/arm/rcar/board_h2_a15.bld
+a   target/arm/rcar/board_h2_a7.bld
+a   target/arm/rcar/board_info.txt
+a   target/arm/S32V234_EVB/board_info.txt
+a   target/arm/S32V234_EVB/board_m0.bld
+a   target/arm/S32V234_EVB/board_m4.bld
+a   target/arm/S32V234_EVB/memory_m0.ld
+a   target/arm/S32V234_EVB/standalone_config.ld
+a   target/arm/S32V234_EVB/standalone_m0_config.ld
+a   target/arm/traveo/board_amberp.bld
+a   target/arm/traveo/board_aries.bld
+a   target/arm/traveo/board_info.txt
+a   target/arm/traveo/board_leo.bld
+a   target/arm/traveo/memory_amberp.ld
+a   target/arm/traveo/memory_aries.ld
+a   target/arm/traveo/memory_leo.ld
+a   target/arm/traveo/standalone_amberp_config.ld
+a   target/arm/traveo/standalone_aries_config.ld
+a   target/arm/traveo/standalone_config.ld
+a   target/arm/traveo/standalone_leo_config.ld
+a   target/arm/rcar_gen3/board_h3_r7.bld
+a   defaults/registers/arm.grd          	ARM register definition file
+a   defaults/registers/arm_default.grd  	ARM register definition file
+a   defaults/registers/arm_fpa10.grd    	ARM register definition file
+a   defaults/registers/arm_banked.grd   	ARM register definition file
+a   defaults/registers/arm_status.grd   	ARM register definition file
+a   defaults/registers/armve.grd        	ARM register definition file
+a   defaults/registers/arm_vfp.grd      	ARM register definition file
+a   defaults/registers/arm_system_coprocessor.grd	ARM register definition file
+a   defaults/registers/arm_v7m.grd      	ARM register definition file
+a   defaults/registers/arm_v7m_nvic.grd 	ARM register definition file
+G-6 svc_cpu_arm_so.so                   	ARM Service (Shared Object)
+G-3 64_svc_cpu_arm_so.so                	ARM Service (Shared Object)
+a   defaults/arm_cpus.txt               	MULTI ARM CPU name list
+G-6 trace_cpu_arm.so                    	ARM Trace CPU Plugin
+G-3 64_trace_cpu_arm.so                 	64-bit host ARM Trace CPU Plugin
+a   defaults/trace/plugins/arm_cpu_plugin.udb	ARM Trace CPU Plugin description file
+h   manuals/build_arm                   	Arm dev guide (online)
+p   manuals/build_arm.pdf               	Arm dev guide (pdf)
+h   manuals/release_notes_arm           	ARM release notes (online)
+p   manuals/release_notes_arm.pdf       	ARM release notes (pdf)
+h   manuals/connect_arm                 	Target Connection User's Guide for ARM (online)
+p   manuals/connect_arm.pdf             	Target Connection User's Guide for ARM (pdf)
+G   asarm                               	ARM assembler, new version (default)
+G   simarm                              	ARM instruction set simulator (New)
+G   simarm_compat                       	ARM instruction set simulator (Old)
+g-6 cpu_arm.so                          	ARM disassembler shared object
+g-3 64_cpu_arm.so                       	ARM disassembler shared object
+G-h-6 fsim_ext_flash.so                   	Flash simulation plugin
+G-h-3 64_fsim_ext_flash.so                	Flash simulation plugin
+G-h-6 fsim_ext_siminfo.so                 	Simulator host process info plugin
+G-h-3 64_fsim_ext_siminfo.so              	Simulator host process info plugin
+a   defaults/target_server/simarm.npw   	SimARM New Project Wizard descriptor
+b+g defaults/target_server/simarm.plc   	SimARM Target Connection GUI
+a   src/libstartup/crt0.arm             	ARM initialization code
+a   src/libstartup/ind_reset.arm        	ARM reset handler
+a   src/libstartup/ind_mcpy.arm         	Optimized memcpy() routine
+a   src/libstartup/ind_mset.arm         	Optimized memset() routine
+a   src/libstartup/ind_mcpy.thm         	Optimized memcpy() routine
+a   src/libstartup/ind_mset.thm         	Optimized memset() routine
+a   src/libsys/ind_call.arm             	Host I/O calls, part I
+a   src/libsys/ind_dots.arm             	Host I/O calls, part II
+a   src/libsys/ind_call.thm             	Host I/O calls, part I
+a   src/libsys/ind_dots.thm             	Host I/O calls, part II
+a   src/libsys/arm_dt.arm               	ARM Dtrace assembler macro header
+a   src/libsys/arm_itm.arm              	ARM Dtrace assembler macro implementation
+T   target/arm.bld                      	Builder settings for ARM (default)
+a   target/thumb.bld                    	Builder settings for THUMB
+a   target/armoas.bld                   	Builder settings with old assembler
+a   target/thumboas.bld                 	Builder settings with old assembler
+a   include/arm/arm_ghs.h               	Generic ARM intrinsics header file
+a   include/arm/arm9e_ghs.h             	ARM9E intrinsics header file
+a   include/arm/xscale_ghs.h            	XScale intrinsics header file
+a   include/arm/arm11_ghs.h             	ARM11 intrinsics header file
+a   include/arm/armv7_ghs.h             	ARMv7 intrinsics header file
+a   include/arm/armv7m_ghs.h            	ARMv7M intrinsics header file
+a   include/arm/vfp_ghs.h               	VFPv3 intrinsics header file
+a   include/arm/arm_neon.h              	NEON intrinsics header file
+a   include/arm/arm_atomic.h            	ARM atomic configuration header file
+a   lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b},thumba_ndit}/default.ld	Default Absolute linker directive file
+a   lib/{arm{,a}{4,5,7},thumb{,a}{,2}}{p,pb}/pic.ld	Pic Absolute linker directive file
+a   lib/{arm{,a}{4,5,7},thumb{,a}{,2}}{p,pb}/pid.ld	Pid Absolute linker directive file
+a   lib/{arm{,a}{4,5,7},thumb{,a}{,2}}{p,pb}/picpid.ld	Pic/Pid Absolute linker directive file
+a   lib/{arm{4,5,7},thumb{,2},thumba_ndit}/armlib.gpj	Shared library project file
+a   lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/default.gpj	Project file for building libraries
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/crt0.o	Startup module object
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libansi.a	ANSI C library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libc11.a	C11 library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libfmalloc.a	Fast malloc library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/librtmalloc.a	Real-time malloc library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libarena_malloc.a	Arena malloc library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libwchar_u16.a	wchar_t(16-bit) C library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libwchar_s32.a	wchar_t(32-bit) C library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libwc_u16.a	wchar_t(16-bit) support library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libwc_s32.a	wchar_t(32-bit) support library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libutf8_u16.a	UTF-8 compatible wchar_t (16-bit) functions
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libutf8_s32.a	UTF-8 compatible wchar_t (32-bit) functions
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/lib8bit_u16.a	8-bit only wchar_t (16-bit) functions
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/lib8bit_s32.a	8-bit only wchar_t (32-bit) functions
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libarch.a	Architecture-specific support routines
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libdbmem.a	Library for memory allocation checking
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libmulti.a	MULTI debugging support library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsys.a	Low level system call library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libstartup.a	Low level initialization library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/flashload	Flash burning utility
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libflash.a	Flash burning library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libmath_sf.a	Math library
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libind_sf.a	Language independent library
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libmath_fp.a	Math library
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libmath_sd.a	Math library
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libmath_sngl.a	Math library
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libind_fp.a	Language independent library
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libind_sd.a	Language independent library
+b+d lib/{arma{5,7},thumba2}{,p}/libmath_fp_v2.a	Math library (-arm_aapcs=v2)
+b+d lib/{arma{5,7},thumba2}{,p}/libmath_sd_v2.a	Math library (-arm_aapcs=v2)
+b+d lib/{arma{5,7},thumba2}{,p}/libmath_sngl_v2.a	Math library (-arm_aapcs=v2)
+b+d lib/{arma7,thumba2}{,b,p,pb}/libdbmem32.a	Library for memory checking (-align32)
+b+d lib/{arma7,thumba2}{,b,p,pb}/libfmalloc32.a	Fast malloc library (-align32)
+b+d lib/{arma7,thumba2}{,b,p,pb}/librtmalloc32.a	Real-time malloc library (-align32)
+b+d lib/{arma7,thumba2}{,b,p,pb}/libarena_malloc32.a	Arena malloc library (-align32)
+b+d lib/{arm{,a}{4,5,7},thumb{,2}}{p,pb}/memtest	Memtest target agent
+a   target/arm/bld_rules/cpus_arm10_core.bod
+a   target/arm/bld_rules/cpus_arm11_core.bod
+a   target/arm/bld_rules/cpus_arm11t2_core.bod
+a   target/arm/bld_rules/cpus_arm7tm_core.bod
+a   target/arm/bld_rules/cpus_arm8_core.bod
+a   target/arm/bld_rules/cpus_arm9_core.bod
+a   target/arm/bld_rules/cpus_arm9e_core.bod
+a   target/arm/bld_rules/cpus_cortexa15_core.bod
+a   target/arm/bld_rules/cpus_cortexa5_core.bod
+a   target/arm/bld_rules/cpus_cortexa7_core.bod
+a   target/arm/bld_rules/cpus_cortexa8_core.bod
+a   target/arm/bld_rules/cpus_cortexa9_core.bod
+a   target/arm/bld_rules/cpus_cortexa12_core.bod
+a   target/arm/bld_rules/cpus_cortexa17_core.bod
+a   target/arm/bld_rules/cpus_cortexm0_core.bod
+a   target/arm/bld_rules/cpus_cortexm0plus_core.bod
+a   target/arm/bld_rules/cpus_cortexm1_core.bod
+a   target/arm/bld_rules/cpus_cortexm3_core.bod
+a   target/arm/bld_rules/cpus_cortexm4_core.bod
+a   target/arm/bld_rules/cpus_cortexm4f_core.bod
+a   target/arm/bld_rules/cpus_cortexm7_core.bod
+a   target/arm/bld_rules/cpus_cortexm23_core.bod
+a   target/arm/bld_rules/cpus_cortexm33_core.bod
+a   target/arm/bld_rules/cpus_cortexm35p_core.bod
+a   target/arm/bld_rules/cpus_cortexr_core.bod
+a   target/arm/bld_rules/cpus_cortexr4_core.bod
+a   target/arm/bld_rules/cpus_cortexr4f_core.bod
+a   target/arm/bld_rules/cpus_cortexr5_core.bod
+a   target/arm/bld_rules/cpus_cortexr5f_core.bod
+a   target/arm/bld_rules/cpus_cortexr7_core.bod
+a   target/arm/bld_rules/cpus_cortexr8_core.bod
+a   target/arm/bld_rules/cpus_feroceon_core.bod
+a   target/arm/bld_rules/cpus_pj4_core.bod
+a   target/arm/bld_rules/cpus_pj4v6_core.bod
+a   target/arm/bld_rules/cpus_strongarm2_core.bod
+a   target/arm/bld_rules/cpus_strongarm_core.bod
+a   target/arm/bld_rules/cpus_xscale_core.bod
+a   target/arm/bld_rules/cpus_armv4t_core.bod
+a   target/arm/bld_rules/cpus_armv4_core.bod
+a   target/arm/bld_rules/cpus_armv5_core.bod
+a   target/arm/bld_rules/cpus_cortexa_core.bod
+a   target/arm/bld_rules/cpus_armv6m_core.bod
+a   target/arm/bld_rules/cpus_cortexav8_core.bod
+a   target/arm/bld_rules/cpus_cortexa32_core.bod
+a   target/arm/bld_rules/cpus_cortexa35_core.bod
+a   target/arm/bld_rules/cpus_cortexa53_core.bod
+a   target/arm/bld_rules/cpus_cortexa55_core.bod
+a   target/arm/bld_rules/cpus_cortexa57_core.bod
+a   target/arm/bld_rules/cpus_cortexa72_core.bod
+a   target/arm/bld_rules/cpus_cortexa73_core.bod
+a   target/arm/bld_rules/cpus_cortexa75_core.bod
+a   target/arm/bld_rules/cpus_cortexa76_core.bod
+a   target/arm/bld_rules/cpus_cortexa76ae_core.bod
+a   target/arm/bld_rules/cpus_kryo_core.bod
+a   target/arm/bld_rules/cpus_kryo280g_core.bod
+a   target/arm/bld_rules/cpus_kryo280s_core.bod
+a   target/arm/bld_rules/cpus_kryo250g_core.bod
+a   target/arm/bld_rules/cpus_kryo250s_core.bod
+a   target/arm/bld_rules/cpus_kryo260g_core.bod
+a   target/arm/bld_rules/cpus_kryo260s_core.bod
+a   target/arm/bld_rules/cpus_kryo360g_core.bod
+a   target/arm/bld_rules/cpus_kryo360s_core.bod
+a   target/arm/bld_rules/cpus_kryo385g_core.bod
+a   target/arm/bld_rules/cpus_kryo385s_core.bod
+a   target/arm/bld_rules/cpus_kryo460g_core.bod
+a   target/arm/bld_rules/cpus_kryo460s_core.bod
+a   target/arm/bld_rules/cpus_cortexrv8_core.bod
+a   target/arm/bld_rules/cpus_cortexr52_core.bod
+g   cxarm                               	C++ compiler command for ARM
+g   cxthumb                             	C++ compiler command for THUMB
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libedge.a	C++ runtime, with exception handling
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libedgnoe.a	C++ runtime, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsedge.a	C++ runtime, with EH, in std:: namespace
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsedgnoe.a	C++ runtime, no EH, in std:: namespace
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libecnoe.a	EC++ library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libeecnoe.a	ESTL library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce.a	Standard (ANSI) C++ library, with EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_sf_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_sf_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe.a	Standard (ANSI) C++ library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_sf_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_sf_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libedge_svtbl.a	C++ runtime, with exception handling
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libedgnoe_svtbl.a	C++ runtime, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsedge_svtbl.a	C++ runtime, with EH, in std:: namespace
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsedgnoe_svtbl.a	C++ runtime, no EH, in std:: namespace
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libece_svtbl.a	EC++ library, with EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libecnoe_svtbl.a	EC++ library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libeece_svtbl.a	ESTL library, with EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libeecnoe_svtbl.a	ESTL library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_svtbl.a	Standard (ANSI) C++ library, with EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_svtbl_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_svtbl_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_svtbl_sf_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libsce_svtbl_sf_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_svtbl.a	Standard (ANSI) C++ library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_svtbl_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_svtbl_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_svtbl_sf_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libscnoe_svtbl_sf_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libcpp11the.a	C++11 library, w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libcpp11thnoe.a	C++11 library, no EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libcpp11the_svtbl.a	C++11 library, w/ EH
+b+d lib/{{arm{,a}{4,5,7},thumb{,a}{,2}}{,b,p,pb},thumba_ndit}/libcpp11thnoe_svtbl.a	C++11 library, no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_fp_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_fp_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_fp_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_fp_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_svtbl_fp_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_svtbl_fp_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_svtbl_fp_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_svtbl_fp_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_sd_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_sd_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_sd_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_sd_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_svtbl_sd_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_svtbl_sd_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_svtbl_sd_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_svtbl_sd_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_sngl_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_sngl_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_sngl_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_sngl_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_svtbl_sngl_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libsce_svtbl_sngl_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), w/ EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_svtbl_sngl_u16.a	Standard (ANSI) C++ wchar_t support (16-bit), no EH
+b+d lib/{arm{,a}{5,7},thumb{,a}2}{,b,p,pb}/libscnoe_svtbl_sngl_s32.a	Standard (ANSI) C++ wchar_t support (32-bit), no EH
+G   ecomarm                             	C compiler (do not invoke directly)
+g   ccarm                               	C compiler command for ARM
+g   ccthumb                             	C compiler command for THUMB
+b-h eclipse/features/ghs.multi.arm_2.5.5.jar
+b-h eclipse/plugins/ghs.managedmake.arm_2.5.5.jar
+g   ccintarm                            	C compiler command for INTEGRITY ARM
+g   cxintarm                            	C++ compiler command for INTEGRITY ARM
+g   ccvelarm                            	C compiler command for velOSity ARM
+g   cxvelarm                            	C++ compiler command for velOSity ARM
+G   isimarm                             	SimINTEGRITY ARM simulator (New)
+g   dtrace_arm                          	DTrace Engine (ARM)
+a   defaults/target_server/isimarm.npw  	SimINTEGRITY New Project Wizard Descriptor
+b+g defaults/target_server/isimarm.plc  	SimINTEGRITY Target Connection GUI
+a   defaults/bld_rules/arm_integrity.tgt	ARM INTEGRITY target
+a   defaults/bld_rules/arm_velosity.tgt 	ARM velOSity target
+a   target/arm/integrity.bld            	Builder settings for INTEGRITY ARM
+a   target/arm/velosity.bld             	Builder settings for velOSity ARM
+a   lib/int{arm{4,5,7,vfp,vfp7},thumb}/intarmlib.gpj	Shared library project file
+a   lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/default.gpj	Project file for building libraries
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/crt0.o	Startup module object
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libansi.a	ANSI C library 
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libc11.a	C11 library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libmem.a	Block memory library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libfmalloc.a	Fast malloc library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/librtmalloc.a	Real-time malloc library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libarena_malloc.a	Arena malloc library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libutf8.a	UTF-8 compatible wchar_t functions
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/lib8bit.a	8-bit only wchar_t functions
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libarch.a	Architecture-specific support routines
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libdbmem.a	Library for memory allocation checking
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libmath.a	Math library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libind.a	Language independent library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libmulti.a	MULTI debugging support library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsys.a	Low level system call library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libstartup.a	Low level initialization library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libflash.a	Flash library
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/flashload	Flash burning utility
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/ind_main.o	extracted
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/munch_ctors.o	extracted
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/munch_dtors.o	extracted
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libedge.a	C++ runtime, with exception handling
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libedgnoe.a	C++ runtime, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsedge.a	C++ runtime, with EH, in std:: namespace
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsedgnoe.a	C++ runtime, no EH, in std:: namespace
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libece.a	EC++ library, with EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libecnoe.a	EC++ library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libeece.a	ESTL library, with EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libeecnoe.a	ESTL library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsce.a	Standard (ANSI) C++ library, with EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libscnoe.a	Standard (ANSI) C++ library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libedge_svtbl.a	C++ runtime, with exception handling
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libedgnoe_svtbl.a	C++ runtime, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsedge_svtbl.a	C++ runtime, with EH, in std:: namespace
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsedgnoe_svtbl.a	C++ runtime, no EH, in std:: namespace
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libece_svtbl.a	EC++ library, with EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libecnoe_svtbl.a	EC++ library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libeece_svtbl.a	ESTL library, with EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libeecnoe_svtbl.a	ESTL library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libsce_svtbl.a	Standard (ANSI) C++ library, with EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libscnoe_svtbl.a	Standard (ANSI) C++ library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libcpp11the.a	C++11 library, w/ EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libcpp11thnoe.a	C++11 library, no EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libcpp11the_svtbl.a	C++11 library, w/ EH
+b+d lib/int{arm{,a}{4,5,7,vfp,vfp7}{,b}{,_dt},thumb{,a}{,b}}/libcpp11thnoe_svtbl.a	C++11 library, no EH
+b+d lib/int{arma{4,5,7,vfp,vfp7}{,_dt},thumba}/libmath_v2.a	Math library (-arm_aapcs=v2)
+b+d lib/intarm{,a}{4,5,7,vfp,vfp7}{,b}_dt/libarch_nodt.a	Architecture specific no Dtrace library
+a   defaults/bld_rules/arm_uvelosity.tgt	ARM uvelOSity target
+a   defaults/bld_rules/uvelosity.bod    	Generic uvelOSity options
+t   target/arm/uvelosity.bld            	Builder settings for uvelOSity ARM
+g-h-6 osa_uvelosity.so                    	OSA module for uvelOSity
+g-h-3 64_osa_uvelosity.so                 	OSA module for uvelOSity
+g   osa_uvelosity_plugin                	OSA plugin program for uvelOSity
+a   defaults/os_aware/uvelosity.ghsosi  	uvelOSity information file for OSA
+a   defaults/os_aware/uvelosity.osa     	OSA config file
+a   defaults/os_aware/uvelosity_freezemode_autoload.rc	Resource file to customize MULTI for uvelOSity
+a   defaults/trace/uvelosity.tsc        	MULTI trace EventAnalyzer description
+a   defaults/new_project/components/os_uvelosity/target_data.npw
+a   defaults/new_project/components/os_uvelosity/resource_readme.txt
+a   defaults/event_analyzer/uvelosity.mc	EventAnalyzer config file
+p   manuals/threadx.pdf                 	PDF	- Developing for ThreadX
+h   manuals/threadx                     	Online	- Developing for ThreadX
+b   defaults/os_aware/tx.plc            	MULTI for ThreadX dialogs file for ThreadX V4
+b   defaults/os_aware/tx5.plc           	MULTI for ThreadX dialogs file for ThreadX V5
+b   defaults/os_aware/tx5_smp.plc       	MULTI for ThreadX dialogs file for ThreadX_SMP V5
+a   defaults/os_aware/threadx.ghsosi    	ThreadX information file for OSA
+a   defaults/os_aware/threadx.osa       	Freeze-mode thread-aware debugging support file
+a   defaults/os_aware/threadx_freezemode_autoload.rc	Resource file to customize MULTI for ThreadX in freeze-mode
+a   defaults/os_aware/threadx_fm.odb    	ThreadX stack frame register layout file
+a   defaults/trace/threadx.tsc          	MULTI trace EventAnalyzer description
+g   txundump                            	creates threadx output file for mevgui
+g   osa_threadx_plugin                  	ThreadX OSA plugin program
+a   defaults/new_project/components/os_threadx/target_data.npw
+a   defaults/new_project/components/os_threadx/resource_readme.txt
+a   defaults/syntax_coloring/threadx_ac.gsc	ThreadX API and data types for auto-completion
+a   defaults/syntax_coloring/threadx_cust.gsc	ThreadX API and data types for coloring as customized items
+a   defaults/event_analyzer/threadx.mc  	EventAnalyzer config file
+g   cctxarm                             	C compiler command for ThreadX ARM
+g   cxtxarm                             	C++ compiler command for ThreadX ARM
+a   target/txarm.bld                    	Builder settings for ThreadX ARM (default)
+b   defaults/os_aware/txarm.plc         	MULTI for ThreadX dialogs file
+b   defaults/os_aware/tx5arm.plc        	MULTI for ThreadX v5 dialogs file
+a   defaults/os_aware/txarm.rc          	MULTI for ThreadX run file
+a   defaults/bld_rules/arm_threadx.tgt  	ARM ThreadX target
+a   defaults/bld_rules/threadx.bod      	Generic ThreadX target
+a   target/arm/threadx.bld              	Builder settings for ThreadX ARM
+a   target/arm/threadx_config.ld        	ThreadX config file
+a   target/arm/threadx_{ram,romcopy,romrun}.ld	ThreadX layout files
+a   target/arm/threadx.npw              	New Project Wizard info
+a   target/arm/{generic,at91eb40a,integrator,sa1110,iq80310}/threadx.bld	Builder settings for ARM ThreadX Board
+a   target/arm/{generic,at91eb40a,integrator,sa1110,iq80310}/threadx.npw	New Project Wizard info
+a   target/arm/{at91eb40a,integrator}/threadx_config.ld	Board specific Standalone config file
+a   target/arm/integrator/threadx_ram.ld	ThreadX layout file
+G-6 osa_orti.so                         	ORTI OSA
+G-3 64_osa_orti.so                      	ORTI OSA
+G   ccorti                              	ORTI OSA
+g   servecode                           	display server codes
+g   lic_diag                            	License problem diagnosis tool
+g   lic_find_licenses                   	List available GHS licenses
+a   defaults/licensing/agreemnt.txt     	Eval license agreement
+a+w sntlconfig.xml                      	SuperPro config file to avoid network
+a   bugform.txt                         	Blank form for reporting bugs
+g   gversion                            	Software version utility
+b+S+w ghspipe.dll                         	Asynchronous debug server communication
+L+w j32dv10.dll                         	ADaC dongle library 
+a   readme.txt                          	Release Notes
+g   gpatch                              	Allows users to install patches
+a   copyright/des.txt                   	Copyright notice for des
+a   copyright/zlib.txt                  	Copyright notice for zlib

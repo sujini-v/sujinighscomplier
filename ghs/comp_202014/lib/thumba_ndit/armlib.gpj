@@ -1,0 +1,9 @@
+#!gbuild
+macro CHOOSE_THUMB=true
+macro CHOOSE_ONLY_THUMB=true
+[Project]
+	# Currently the only CPU that supports -no_data_in_text in Thumb1 mode.
+	-cpu=cortexm23
+	-thumb
+	-no_data_in_text
+../arm4/armlib.gpj	[Project]

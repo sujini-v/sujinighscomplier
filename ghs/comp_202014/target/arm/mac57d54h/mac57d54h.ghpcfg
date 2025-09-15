@@ -1,0 +1,127 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    2, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "global" : { 
+          "adapter" : "auto", 
+          "clock" : "30 MHz", 
+          "etm_arch_version" : "3.0", 
+          "use_rtck" : "off", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "3.3", 
+          "target" : "mac57d54h", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "verify_download" : "sparse", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "200 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 0" : { 
+          "coresight_timeout" : "50 ms", 
+          "ignore_csyspwrupack" : "off"
+        }, 
+        "core 1" : { 
+          "catch_abort" : "off", 
+          "catch_fiq" : "off", 
+          "catch_irq" : "off", 
+          "catch_prefetch" : "off", 
+          "catch_svc" : "off", 
+          "catch_undef" : "off", 
+          "endianness" : "little", 
+          "etm_config" : "auto", 
+          "etm_config_ext" : "auto", 
+          "etm_control" : "auto", 
+          "etm_fifolev" : "auto", 
+          "etm_id" : "auto", 
+          "etm_syscfg" : "auto", 
+          "l2_cache_present" : "off", 
+          "tpiu_supp_port_size" : "auto", 
+          "vfp_type" : "vfp_d16"
+        }, 
+        "core 2" : { 
+          "ahb_index" : "0x3", 
+          "catch_buserr" : "off", 
+          "catch_chkerr" : "off", 
+          "catch_harderr" : "off", 
+          "catch_interr" : "off", 
+          "catch_mmerr" : "off", 
+          "catch_nocperr" : "off", 
+          "catch_reset" : "off", 
+          "catch_staterr" : "off", 
+          "endianness" : "little", 
+          "has_etm" : "on", 
+          "has_tpiu" : "on", 
+          "num_dwt" : "0x2", 
+          "reset_detection" : "standard", 
+          "step_ints" : "off"
+        }, 
+        "core 3" : { 
+          "ahb_index" : "0x5", 
+          "catch_harderr" : "off", 
+          "catch_reset" : "off", 
+          "endianness" : "little", 
+          "num_dwt" : "0x2", 
+          "reset_detection" : "standard", 
+          "step_ints" : "off"
+        }, 
+        "core 4" : { 
+          "ramdepth" : "auto"
+        }, 
+        "core 5" : { 
+          "ramdepth" : "auto"
+        }, 
+        "core 6" : { 
+
+        }, 
+        "core 7" : { 
+
+        }, 
+        "core 8" : { 
+
+        }, 
+        "core 9" : { 
+
+        }, 
+        "core 10" : { 
+
+        }, 
+        "core 11" : { 
+
+        }, 
+        "core 12" : { 
+
+        }, 
+        "core 13" : { 
+          "tpiu_supp_port_size" : "auto"
+        }
+      }
+    },
+    { "probe_hardware" : [
+        "STPv3"
+      ],
+      "options" : {
+        "global" : {
+          "trace_clock_source" : "normal"
+        }
+      }
+    },
+    { 
+      "adapter" : [ "tp410" ],
+      "options" : {
+        "global" : {
+          "trace_term_enable" : "on"
+        }
+      }
+    }
+  ]
+}
+

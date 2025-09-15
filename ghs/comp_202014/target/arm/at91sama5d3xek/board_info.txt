@@ -1,0 +1,22 @@
+Information about the SAMA5 ROM Monitor
+=======================================
+
+The ROM Monitor on the SAMA5 (as documented in section 11.6.4 of the
+SAMA5D3 Datasheet) asserts its own TAP Reset signal as the first operation,
+and this understandably breaks JTAG Debugging.  This means that if you
+simply reset and run the CPU (either "tr r" or "tr" followed by "tc") the
+probe will lose JTAG sync with the target and a "jr" command will be
+necessary to regain control.
+
+To work around this, the shipping setup script for this board jumps over
+these first instructions and continues with the rest of the ROM Monitor
+to set up SDRAM and such.
+
+Additionally, it appears that the NAND flash parts on these boards wear out
+very quickly and the board does not boot normally when this starts to
+happen.  Thus, the default setup script also stops at a breakpoint when
+the ROM Monitor is first copying from Flash to SDRAM to avoid this error
+case.  If you desire to have more of the ROM Monitor run (on a board with
+working NAND flash) you can remove the "target bs" and "target bc" lines
+from the setup script.
+

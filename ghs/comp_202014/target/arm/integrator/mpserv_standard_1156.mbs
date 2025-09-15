@@ -1,0 +1,94 @@
+// Based on
+// ./Versatile/Firmware/4.0-/Release/Misc/EB_DDR_Init_rvd.li on the
+// 1156 Core Tile CD.
+//
+
+//"reset" reads a bunch of memory, and this board goes out to lunch if you
+//read from SDRAM before the memory controller is set up.  We need to
+//disallow access to the memory until then.
+target ma 0 0x10000000 -
+target tr
+
+// set U bit
+target rw control 0x450078
+
+// cmd set config mode
+memwrite 4 0x10018004 0x00000004
+
+//  -pl340 ID config
+memwrite 4 0x10018100 0x00000003
+
+// ddr setup 
+//  -pl340 init 
+memwrite 4 0x10018010 0x00000353
+
+// cas latency 
+memwrite 4 0x10018014 0x00000005
+// t_dqss
+memwrite 4 0x10018018 0x00000001
+// t_mrd
+memwrite 4 0x1001801c 0x00000002
+// t_ras
+memwrite 4 0x10018020 0x00000005
+// t_rc
+memwrite 4 0x10018024 0x00000008
+// t_rcd
+memwrite 4 0x10018028 0x00000003
+// t_rfc
+memwrite 4 0x1001802c 0x0000018f
+// t_rp
+memwrite 4 0x10018030 0x00000003
+// t_rrd
+memwrite 4 0x10018034 0x00000002
+// t_wr
+memwrite 4 0x10018038 0x00000002
+// t_wtr
+memwrite 4 0x1001803c 0x00000002
+// t_xp
+memwrite 4 0x10018040 0x00000001
+// t_xsr
+memwrite 4 0x10018044 0x00000018
+// t_esr
+memwrite 4 0x10018048 0x00000018
+
+//  -pl340 config 
+//  1 chip //0x6c8009
+
+// burst of 8
+memwrite 4 0x1001800c 0x006d802A
+
+// chip_cfg0
+memwrite 4 0x10018200 0x000000f0 
+
+//  -pl340 initmem 
+// nop
+memwrite 4 0x10018008 0x000c0000
+// pre
+memwrite 4 0x10018008 0x00000000
+// emr	was 0x90000 (DLL enable)   , 0x90001 (DLL disable)
+memwrite 4 0x10018008 0x00090001
+// mr
+memwrite 4 0x10018008 0x00080123
+// pa
+memwrite 4 0x10018008 0x00000000
+// ar
+memwrite 4 0x10018008 0x00040000
+// ar
+memwrite 4 0x10018008 0x00040000
+// mr
+memwrite 4 0x10018008 0x00080023
+
+// delay start 
+wait -time 100
+// delay end 
+
+// cmd
+memwrite 4 0x10018004 0x00000000
+
+//  ddr setup complete 
+
+// Remap
+memwrite 4 0x10001000 0x00000309
+
+// Restore memory access
+target mca

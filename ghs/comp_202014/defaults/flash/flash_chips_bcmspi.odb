@@ -1,0 +1,11 @@
+bcmspi_chips {
+  { jedec_mid=0xc2; mem_type=0x20; mem_density=0x17
+    cpu_name="Macronix MX25L6433F"; supports_sfdp=true; read_addr_bytes=3
+    geometry {
+      { count=128; size="64 KB" }
+    }
+  }
+  { jedec_mid=0x01; mem_type=0x02; mem_density=0x20
+    cpu_name="Spansion S25FL512S"; supports_sfdp=true
+  }
+}

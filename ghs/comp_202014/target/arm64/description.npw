@@ -1,0 +1,2 @@
+display_name="ARM64"
+cpu_type_scope_var_name="arm64_cputype"

@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/iq80321/standalone
+        :defines=__ghs_board_is_arm_iq80321
+        :arm_cputype=xscale

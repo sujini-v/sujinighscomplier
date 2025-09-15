@@ -1,0 +1,55 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 1": {
+                    "catch_abort": "off", 
+                    "catch_fiq": "off", 
+                    "catch_irq": "off", 
+                    "catch_prefetch": "off", 
+                    "catch_reset": "off", 
+                    "catch_swi": "off", 
+                    "catch_undef": "off", 
+                    "cortex_addr": "0xe0008000", 
+                    "endianness": "little", 
+                    "etm_addr": "0xe0002000", 
+                    "tpiu_addr": "0xe0003000", 
+                    "tpiu_type": "full"
+                }, 
+                "global": {
+                    "checker": "on", 
+                    "clock": "10 MHz", 
+                    "etm_arch_version": "3.3", 
+                    "jrst_pulse": "300 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "1.8", 
+                    "power_detect": "on", 
+                    "rst_pulse": "300 ms", 
+                    "rst_settle": "300 ms", 
+                    "target": "other(9,0x1ff,2) imx51_t02", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "off"
+                }
+            }
+	},
+	{
+            "options": {
+                "global": {
+                    "trace_clock_phase": "-61", 
+                    "trace_clock_source": "pll"
+                }
+            }, 
+            "probe_hardware": [
+                "STPv3"
+            ],
+            "adapter": [
+                "tp400"
+            ]
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

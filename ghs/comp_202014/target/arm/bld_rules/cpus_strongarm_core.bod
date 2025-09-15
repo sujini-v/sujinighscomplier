@@ -1,0 +1,5 @@
+{
+	name="-cpu=strongarm"
+	enumLabel="ARM StrongARM"
+	primarySort="0008000"
+}

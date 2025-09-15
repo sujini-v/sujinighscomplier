@@ -1,0 +1,59 @@
+// Setup script for Intel IXDP425 board
+target tr d
+
+// Change to big-endian mode
+target rw control 0xf8
+
+// Memory initialization
+
+// Configure SDRAM controller. Assume CL3 ram until I can check
+target mw 0xcc000000 0x1d
+
+target sleep 1
+
+// Disable refresh
+target mw 0xcc000004 0
+
+// Deselect time (1 ms)
+target sleep 1
+
+// Issue a NOP
+target mw 0xcc000008 0x3
+
+// Wait 200 us (just read the SDR_CONFIG register)
+target mr 0xcc000000
+
+// Re-enable refresh with default counter (which will do >8192 rows in 64 ms)
+target mw 0xcc000004 0x384
+
+// Issue precharge-all
+target mw 0xcc000008 0x2
+
+// Issue 8 auto-refreshes with at least 67.5 ns (T_rc) between them
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+target mw 0xcc000008 0x4
+target mr 0xcc000000
+
+// Issue an MRS command appropriate for CL3
+target mw 0xcc000008 0x1

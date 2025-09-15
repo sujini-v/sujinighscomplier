@@ -1,0 +1,24 @@
+// cassert standard header
+// NOTE: no include guard
+
+ #if defined(__ghs)
+  #ifndef assert
+extern "C" void assert(int);
+
+  #if defined(__NAMESPACES) && !defined(__EMBEDDED_CXX_HEADERS)
+namespace std { using ::assert; }
+  #endif /* defined(__NAMESPACES), etc. */
+
+ #endif /* assert */
+
+  #include <assert.h>
+
+ #else /* defined(__ghs) */
+#include <yvals.h>
+#include <assert.h>
+ #endif /* defined(__ghs) */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

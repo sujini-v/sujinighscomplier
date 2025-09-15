@@ -1,0 +1,6 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/generic/standalone
+        :defines=__ghs_board_is_arm_generic

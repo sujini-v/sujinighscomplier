@@ -1,0 +1,7 @@
+#!build
+default:
+	nobuild
+	:processor=arm
+	:buildrevision=c2000
+	:assembler.name=oasarm
+	:xswitches=-Zghsnewasm

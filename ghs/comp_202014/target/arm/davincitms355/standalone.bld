@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/davincitms355/standalone
+	:defines=__ghs_board_is_ti_davinci
+	:register_definition_file=ti_davinci.grd
+	:arm_cputype=arm9e

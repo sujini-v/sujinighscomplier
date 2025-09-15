@@ -1,0 +1,70 @@
+target tr
+target th
+target rw cpsr 0xd3
+target rw control 0
+target rw fpexc 0x40000000
+target rw cp_access 0xffffffff
+target rr etm_pdsr
+
+// trace setup
+substitute if(%EVAL{__tracearchid} >= 0) {
+
+    // Set the TPIU MAX DATA Size
+    target mw 0x73FA8000 0x7800
+
+    // Enable TR_CTL and TRCLK (EIM_EB[2-3])
+    target mw 0x73FA80d4 0x2
+    target mw 0x73FA80d8 0x2
+
+    // Enable TR_DATA[0-15]
+    target mw 0x73FA805c 0x6
+    target mw 0x73FA8060 0x6
+    target mw 0x73FA8064 0x6
+    target mw 0x73FA8068 0x6
+    target mw 0x73FA806c 0x6
+    target mw 0x73FA8070 0x6
+    target mw 0x73FA8074 0x6
+    target mw 0x73FA8078 0x6
+    target mw 0x73FA807c 0x6
+    target mw 0x73FA8080 0x6
+    target mw 0x73FA8084 0x6
+    target mw 0x73FA8088 0x6
+    target mw 0x73FA808c 0x6
+    target mw 0x73FA8090 0x6
+    target mw 0x73FA8094 0x6
+    target mw 0x73FA8098 0x6
+    
+    // Set the drive strength for TRCTL, TRCLK
+
+    target mw 0x73FA8468 0x7
+    target mw 0x73FA846c 0x7
+    // Drive strength for TRDATA[0-15]
+    // IOMUXC_SW_PAD_CTL_PAD_EIM_D[16-31]
+    target mw 0x73FA83f0 0x7
+    target mw 0x73FA83f4 0x7
+    target mw 0x73FA83f8 0x7
+    target mw 0x73FA83fc 0x7
+    target mw 0x73FA8400 0x7
+    target mw 0x73FA8404 0x7
+    target mw 0x73FA8408 0x7
+    target mw 0x73FA840c 0x7
+    target mw 0x73FA8410 0x7
+    target mw 0x73FA8414 0x7
+    target mw 0x73FA8418 0x7
+    target mw 0x73FA841c 0x7
+    target mw 0x73FA8420 0x7
+    target mw 0x73FA8424 0x7
+    target mw 0x73FA8428 0x7
+    target mw 0x73FA842c 0x7
+    
+
+    // ... and slow down the trace clock
+    target mw 0x73fd4018 0x20ce // switch to AHB clock for APB
+    target mw 0x73fd4014 0x59239d00 // and increase clock divider for AHB
+
+    // Enable the CTIs to route ETM triggers to the TPIU
+    target t 2 rw cti_control 0x1 // Enable CTI0
+    target t 2 rw cti_inen6 0x1 // ETM trigger out on channel 0
+    target t 4 rw cti_control 0x1 // Enable CTI2
+    target t 4 rw cti_outen3 0x1 // Channel 0 trigger out on TPIU TRIGIN
+}

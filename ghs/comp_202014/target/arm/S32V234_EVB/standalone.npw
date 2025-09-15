@@ -1,0 +1,24 @@
+%include "../standalone.npw"
+
+%if file_exists("${__DIR__}/board_info.txt")
+board_readme_file="${__DIR__}/board_info.txt"
+%endif
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.enabled=true
+%endif
+}
+
+%if defined(__BSP_VARIANT_NAME__) && streq(__BSP_VARIANT_NAME__, "m0")
+exports.TOO_SMALL_FOR_CXX="1"
+%endif
+# HyperFlash is not accessible after reset and board
+# initialization not supported.
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"
+component.demo_pathanalyzer_advanced.disabled = true

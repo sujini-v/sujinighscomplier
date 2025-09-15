@@ -1,0 +1,37 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+    "config": [
+        {
+            "options": {
+                "core 0": {
+                    "catch_buserr": "off", 
+                    "catch_chkerr": "off", 
+                    "catch_harderr": "off", 
+                    "catch_interr": "off", 
+                    "catch_mmerr": "off", 
+                    "catch_nocperr": "off", 
+                    "catch_reset": "off", 
+                    "catch_staterr": "off", 
+                    "endianness": "little"
+                }, 
+                "global": {
+                    "checker": "on", 
+                    "etm_arch_version": "none", 
+                    "jrst_pulse": "300 ms", 
+                    "jrst_settle": "300 ms", 
+                    "logic_high": "3.3", 
+                    "power_detect": "on", 
+                    "rst_pulse": "300 ms", 
+                    "rst_settle": "300 ms", 
+                    "target": "cortexm3", 
+                    "target_reset_pin": "independent", 
+                    "use_rtck": "normal"
+                }
+            }
+        }
+    ], 
+    "version": [
+        2, 
+        0
+    ]
+}

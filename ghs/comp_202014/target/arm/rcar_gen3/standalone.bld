@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/rcar_gen3/standalone
+        :defines=__ghs_board_is_rcar_gen3
+	:arm_cputype=cortexr7
+	:fputype=hard

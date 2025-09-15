@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/omap4430/standalone
+        :defines=__ghs_board_is_omap4430_panda
+	:arm_cputype=cortexa9
+	:config_setting=nomisalign_pack

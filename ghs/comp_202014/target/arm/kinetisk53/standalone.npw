@@ -1,0 +1,21 @@
+%include "../standalone.npw"
+
+exports {
+    TOO_SMALL_FOR_CXX="1"
+}
+
+target_connection {
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.enabled=true
+%endif
+    ocdarm.enabled = false
+    rdiserv_adp.enabled=false
+    rdiserv_multiice.enabled=false
+    rdiserv_armulator.enabled=false
+    rdiserv.enabled=false
+}
+
+component.demo_pathanalyzer_advanced.disabled = true

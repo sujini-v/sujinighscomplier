@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/threadx
+	:target=arm/sa1110/threadx
+	:defines=__ghs_board_is_arm_sa1110
+        :arm_cputype=strongarm

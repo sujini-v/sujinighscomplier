@@ -1,0 +1,17 @@
+Services.svc_flash_s6jspi_so {
+    ExecName="${__TOOLS_DIR__}/svc_flash_s6jspi_so"
+    PluginName="Spansion Traveo SPI Flash Driver"
+    Persistent=0
+    SharedObject=1
+    PluginData {
+	Description="Spansion Traveo SPI flash driver so."
+    }
+    ServicesProvided {
+	{
+	    ServiceName="s6jspiFlash_so"
+	    ServiceData {
+		Description="Spansion Traveo SPI flash driver."
+	    }
+	}
+    }
+}

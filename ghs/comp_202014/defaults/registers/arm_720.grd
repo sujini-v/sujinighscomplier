@@ -1,0 +1,79 @@
+# ARM720T Coprocessor 15 (system coprocessor) registers
+
+# Register definitions
+register {
+    id {
+	sn="id"
+	ln="ID Code Register c0"
+	address=301
+	type="id_bitfield"
+    }
+    control {
+	sn="control"
+	ln="Control Register c1"
+	address=302
+	type="control_bitfield"
+    }
+    ttbase {
+	sn="ttbase"
+	ln="Translation Table Base Register c2"
+	address=303
+	type="ttbase_bitfield"
+    }
+    dactl {
+	sn="dactl"
+	ln="Domain Access Control Register c3"
+	address=304
+	type="dactl_bitfield"
+    }
+    fsr {
+	sn="fsr"
+	ln="Fault Status Register c5"
+	address=305
+	type="faultstatus_bitfield"
+    }
+    far {
+	sn="far"
+	ln="Fault Address Register c6"
+	desc="Contains the Modified Virtual Address of the access being attempted when a Data Abort occurred."
+	address=306
+    }
+    pid {
+	sn="pid"
+	ln="Fast Context Switch Extension (FCSE) Process Identifier (PID) Register c13"
+	address=307
+	type="pid_bitfield"
+    }
+    tp_id {
+	sn="tp_id"
+	ln="Trace Process ID Register"
+	address=469
+    }
+    inv_cache {
+	sn="inv_cache"
+	ln="Invalidate Cache"
+	address=470
+	type="sbz_bitfield"
+    }
+    inv_tlb {
+	sn="inv_tlb"
+	ln="Invalidate TLB"
+	address=471
+	type="sbz_bitfield"
+    }
+    inv_tlb_entry {
+	sn="inv_tlb"
+	ln="Invalidate TLB"
+	address=471
+	type="mva_bitfield"
+    }
+}
+
+# Group definitions
+group {
+    arm720_CP15 {
+        sn = "CP15"
+        top_level_index = 200
+	register += {"id", "control", "ttbase", "dactl", "fsr", "far", "pid", "tp_id", "inv_cache", "inv_tlb", "inv_tlb_entry"}
+    }
+}

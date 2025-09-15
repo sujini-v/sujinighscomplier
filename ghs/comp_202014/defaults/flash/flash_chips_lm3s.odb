@@ -1,0 +1,75 @@
+# LM3S/TM4C flash modules
+#
+# Options:
+#  dev_id          Required 8-bit family code, used for chip selection
+#  did0_class      Optional DID0 class code, used for chip selection
+#  flash_reg_base  Optional address of flash control registers
+#  erase_model     Optional "block" or "bank", to switch erase commands
+#  eeprom_reg_base Optional address of EEPROM control registers
+#  eep_count       Optional number of EEPROM blocks
+#  eep_size        Optional size of EEPROM block
+# Geometry (required):
+#  Must be a list of erase block regions
+# Erase block region:
+#  count     Number of blocks in region
+#  size      Size of each block in the region
+#
+# If BOOTCFG:KEY is cleared, the program/erase key must be passed in to the
+# driver by appending it to the flash base address in hexadecimal format, for
+# example "0&pekey=0xa442" instead of the default "0".
+#
+# The EEPROM on the TM4C cannot be accessed from the main address space. Reads
+# are only done through memory mapped registers. The flash programmer requires
+# that input files map to a global address space. To work around this
+# limitation, the flash driver maps EEPROM to address 0. To enable EEPROM
+# programming append the parameter program_eeprom=1 to the base address, for
+# example "0&program_eeprom=1" instead of the default "0".
+
+lm3s_chips {
+  { did0_class=0xa; dev_id=0x32; cpu_name="TI TM4C129X"
+    erase_model="bank"; eep_count=96; eep_size=64
+    geometry {
+      { count=1; size="1024 KB" }
+    }
+  }
+  { dev_id=0x6a; cpu_name="Luminary LM3S9B92"
+    geometry {
+      { count=256; size="1 KB" }
+    }
+  }
+  { dev_id=0xb8; cpu_name="Luminary LM3S1968"
+    geometry {
+      { count=256; size="1 KB" }
+    }
+  }
+  { dev_id=0x33; cpu_name="Luminary LM3S812"
+    geometry {
+      { count=64; size="1 KB" }
+    }
+  }
+  { dev_id=0x73; cpu_name="Luminary LM3S6965"
+    geometry {
+      { count=256; size="1 KB" }
+    }
+  }
+  { dev_id=0x6f; cpu_name="Luminary LM3S9B96"
+    geometry {
+      { count=256; size="1 KB" }
+    }
+  }
+  { dev_id=0x49; cpu_name="Luminary LM3S3748"
+    geometry {
+      { count=128; size="1 KB" }
+    }
+  }
+  { dev_id=0x55; cpu_name="Luminary LM3S2965"
+    geometry {
+      { count=256; size="1 KB" }
+    }
+  }
+  { dev_id=0x6c; cpu_name="Luminary LM3S2B93"
+    geometry {
+      { count=256; size="1 KB" }
+    }
+  }
+}

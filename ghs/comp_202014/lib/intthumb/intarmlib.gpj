@@ -1,0 +1,6 @@
+#!gbuild
+macro CHOOSE_THUMB=true
+macro CHOOSE_ONLY_THUMB=true
+[Project]
+	-thumb
+../intarm4/intarmlib.gpj [Project]

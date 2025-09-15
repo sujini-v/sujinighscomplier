@@ -1,0 +1,5 @@
+reset
+target clop inval d * *
+target clop inval i * *
+target rw epsr 0x01000000
+target rw ccr  0x00070200

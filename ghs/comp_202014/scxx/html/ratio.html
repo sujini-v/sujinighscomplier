@@ -1,0 +1,301 @@
+<HTML><HEAD><TITLE>&lt;ratio&gt;</TITLE></HEAD><BODY>
+
+<H1><A NAME="&lt;ratio&gt;"><CODE>&lt;ratio&gt;</CODE></A></H1>
+
+<P>[added with C++11]</P><HR>
+
+<P>Include the standard header <B><CODE>&lt;ratio&gt;</CODE></B>
+to define several templates to store and manipulate rational numbers
+at compile time, as well as several useful constants.</P>
+
+<HR>
+<P><B><CODE><A HREF="#constants">atto</A>
+&#183; <A HREF="#constants">centi</A>
+&#183; <A HREF="#constants">deca</A>
+&#183; <A HREF="#constants">deci</A>
+&#183; <A HREF="#constants">exa</A>
+&#183; <A HREF="#constants">femto</A>
+&#183; <A HREF="#constants">giga</A>
+&#183; <A HREF="#constants">hecto</A>
+&#183; <A HREF="#constants">kilo</A>
+&#183; <A HREF="#constants">mega</A>
+&#183; <A HREF="#constants">micro</A>
+&#183; <A HREF="#constants">milli</A>
+&#183; <A HREF="#constants">nano</A>
+&#183; <A HREF="#constants">peta</A>
+&#183; <A HREF="#constants">pico</A>
+&#183; <A HREF="#ratio">ratio</A>
+&#183; <A HREF="#ratio_add">ratio_add</A>
+&#183; <A HREF="#ratio_divide">ratio_divide</A>
+&#183; <A HREF="#ratio_equal">ratio_equal</A>
+&#183; <A HREF="#ratio_greater">ratio_greater</A>
+&#183; <A HREF="#ratio_greater_equal">ratio_greater_equal</A>
+&#183; <A HREF="#ratio_less">ratio_less</A>
+&#183; <A HREF="#ratio_less_equal">ratio_less_equal</A>
+&#183; <A HREF="#ratio_multiply">ratio_multiply</A>
+&#183; <A HREF="#ratio_not_equal">ratio_not_equal</A>
+&#183; <A HREF="#ratio_subtract">ratio_subtract</A>
+&#183; <A HREF="#constants">tera</A>
+&#183; <A HREF="#constants">yocto</A>
+&#183; <A HREF="#constants">yotta</A>
+&#183; <A HREF="#constants">zepto</A>
+&#183; <A HREF="#constants">zetta</A>
+</CODE></B></P>
+<HR>
+
+<PRE>namespace std {
+    // TEMPLATE CLASS ratio
+    template &lt;intmax_t N, intmax_t D = 1&gt;
+        struct <B><A HREF="#ratio">ratio</A></B>;
+
+    // ratio ARITHMETIC
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_add">ratio_add</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_subtract">ratio_subtract</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_multiply">ratio_multiply</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_divide">ratio_divide</A></B>;
+
+    // ratio COMPARISON
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_equal">ratio_equal</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_not_equal">ratio_not_equal</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_less">ratio_less</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_less_equal">ratio_less_equal</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_greater">ratio_greater</A></B>;
+    template &lt;class R1, class R2&gt; struct <B><A HREF="#ratio_greater_equal">ratio_greater_equal</A></B>;
+
+    // ratio CONSTANTS
+    typedef ratio&lt;1,  1000000000000000000000000&gt; <B><A HREF="#constants">yocto</A></B>;
+    typedef ratio&lt;1,     1000000000000000000000&gt; <B><A HREF="#constants">zepto</A></B>;
+    typedef ratio&lt;1,        1000000000000000000&gt; <B><A HREF="#constants">atto</A></B>;
+    typedef ratio&lt;1,           1000000000000000&gt; <B><A HREF="#constants">femto</A></B>;
+    typedef ratio&lt;1,              1000000000000&gt; <B><A HREF="#constants">pico</A></B>;
+    typedef ratio&lt;1,                 1000000000&gt; <B><A HREF="#constants">nano</A></B>;
+    typedef ratio&lt;1,                    1000000&gt; <B><A HREF="#constants">micro</A></B>;
+    typedef ratio&lt;1,                       1000&gt; <B><A HREF="#constants">milli</A></B>;
+    typedef ratio&lt;1,                        100&gt; <B><A HREF="#constants">centi</A></B>;
+    typedef ratio&lt;1,                         10&gt; <B><A HREF="#constants">deci</A></B>;
+    typedef ratio&lt;                        10, 1&gt; <B><A HREF="#constants">deca</A></B>;
+    typedef ratio&lt;                       100, 1&gt; <B><A HREF="#constants">hecto</A></B>;
+    typedef ratio&lt;                      1000, 1&gt; <B><A HREF="#constants">kilo</A></B>;
+    typedef ratio&lt;                   1000000, 1&gt; <B><A HREF="#constants">mega</A></B>;
+    typedef ratio&lt;                1000000000, 1&gt; <B><A HREF="#constants">giga</A></B>;
+    typedef ratio&lt;             1000000000000, 1&gt; <B><A HREF="#constants">tera</A></B>;
+    typedef ratio&lt;          1000000000000000, 1&gt; <B><A HREF="#constants">peta</A></B>;
+    typedef ratio&lt;       1000000000000000000, 1&gt; <B><A HREF="#constants">exa</A></B>;
+    typedef ratio&lt;   10000000000000000000000, 1&gt; <B><A HREF="#constants">zetta</A></B>;
+    typedef ratio&lt;10000000000000000000000000, 1&gt; <B><A HREF="#constants">yotta</A></B>;
+}   // namespace std</PRE>
+
+<H2><CODE><A NAME="constants">constants</A></CODE></H2>
+
+<PRE>typedef ratio&lt;1,  1000000000000000000000000&gt; <B>yocto</B>; <B>[optional]</B>
+typedef ratio&lt;1,     1000000000000000000000&gt; <B>zepto</B>; <B>[optional]</B>
+typedef ratio&lt;1,        1000000000000000000&gt; <B>atto</B>;
+typedef ratio&lt;1,           1000000000000000&gt; <B>femto</B>;
+typedef ratio&lt;1,              1000000000000&gt; <B>pico</B>;
+typedef ratio&lt;1,                 1000000000&gt; <B>nano</B>;
+typedef ratio&lt;1,                    1000000&gt; <B>micro</B>;
+typedef ratio&lt;1,                       1000&gt; <B>milli</B>;
+typedef ratio&lt;1,                        100&gt; <B>centi</B>;
+typedef ratio&lt;1,                         10&gt; <B>deci</B>;
+typedef ratio&lt;                        10, 1&gt; <B>deca</B>;
+typedef ratio&lt;                       100, 1&gt; <B>hecto</B>;
+typedef ratio&lt;                      1000, 1&gt; <B>kilo</B>;
+typedef ratio&lt;                   1000000, 1&gt; <B>mega</B>;
+typedef ratio&lt;                1000000000, 1&gt; <B>giga</B>;
+typedef ratio&lt;             1000000000000, 1&gt; <B>tera</B>;
+typedef ratio&lt;          1000000000000000, 1&gt; <B>peta</B>;
+typedef ratio&lt;       1000000000000000000, 1&gt; <B>exa</B>;
+typedef ratio&lt;   10000000000000000000000, 1&gt; <B>zetta</B>; <B>[optional]</B>
+typedef ratio&lt;10000000000000000000000000, 1&gt; <B>yotta</B>; <B>[optional]</B></PRE>
+
+<H2><CODE><A NAME="ratio">ratio</A></CODE></H2>
+
+<PRE>template &lt;intmax_t N, intmax_t D = 1&gt;
+    struct <B>ratio</B>
+    {
+    static constexpr intmax_t <B>num</B>;
+    static constexpr intmax_t <B>den</B>;
+    typedef ratio&lt;num, den&gt; type;
+    };</PRE>
+
+<P>The template class defines the static constants
+<CODE>num</CODE> and <CODE>den</CODE> such that
+<CODE>num / den == N / D</CODE> and <CODE>num</CODE>
+and <CODE>den</CODE> have no common factors.
+<CODE>num / den</CODE> is the
+<B><A NAME="ratio value">value</A></B> represented by
+the template class.
+Thus, <CODE>type</CODE> designates the instantiation
+<CODE>ratio&lt;N0, D0&gt;</CODE> for which <CODE>num == N0</CODE>
+and <CODE>den == D0</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_add">ratio_add</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_add</B>
+    {
+    typedef <I>see below</I> <B>type</B>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as a specialization
+of <CODE>ratio</CODE> whose <A HREF="#ratio value">value</A>
+is the value of <CODE>R1</CODE> plus
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<P>If an implementation supports template aliases,
+<CODE>ratio_add&lt;R1, R2&gt;</CODE> is a synonym for
+<CODE>ratio_add&lt;R1, R2&gt;::type</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_divide">ratio_divide</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_divide</B>
+    {
+    typedef <I>see below</I> <B>type</B>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as a specialization
+of <CODE>ratio</CODE> whose <A HREF="#ratio value">value</A>
+is the value of <CODE>R1</CODE> divided by
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<P>If an implementation supports template aliases,
+<CODE>ratio_divide&lt;R1, R2&gt;</CODE> is a synonym for
+<CODE>ratio_divide&lt;R1, R2&gt;::type</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_equal">ratio_equal</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_equal</B>
+    {
+    typedef bool <B>type</B>;
+	static const bool value = <I>see below</I>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as <CODE>bool</CODE>
+and <CODE>value</CODE> as true only if
+the value of <CODE>R1</CODE> is equal to
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_greater">ratio_greater</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_greater</B>
+    {
+    typedef bool <B>type</B>;
+	static const bool value = <I>see below</I>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as <CODE>bool</CODE>
+and <CODE>value</CODE> as true only if
+the value of <CODE>R1</CODE> is greater than
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_greater_equal">ratio_greater_equal</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_greater_equal</B>
+    {
+    typedef bool <B>type</B>;
+	static const bool value = <I>see below</I>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as <CODE>bool</CODE>
+and <CODE>value</CODE> as true only if
+the value of <CODE>R1</CODE> is greater than or equal to
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_less">ratio_less</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_less</B>
+    {
+    typedef bool <B>type</B>;
+	static const bool value = <I>see below</I>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as <CODE>bool</CODE>
+and <CODE>value</CODE> as true only if
+the value of <CODE>R1</CODE> is less than
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_less_equal">ratio_less_equal</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_less_equal</B>
+    {
+    typedef bool <B>type</B>;
+	static const bool value = <I>see below</I>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as <CODE>bool</CODE>
+and <CODE>value</CODE> as true only if
+the value of <CODE>R1</CODE> is less than or equal to
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_multiply">ratio_multiply</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_multiply</B>
+    {
+    typedef <I>see below</I> <B>type</B>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as a specialization
+of <CODE>ratio</CODE> whose <A HREF="#ratio value">value</A>
+is the value of <CODE>R1</CODE> times
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<P>If an implementation supports template aliases,
+<CODE>ratio_multiply&lt;R1, R2&gt;</CODE> is a synonym for
+<CODE>ratio_multiply&lt;R1, R2&gt;::type</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_not_equal">ratio_not_equal</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_not_equal</B>
+    {
+    typedef bool <B>type</B>;
+	static const bool value = <I>see below</I>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as <CODE>bool</CODE>
+and <CODE>value</CODE> as true only if
+the value of <CODE>R1</CODE> is not equal to
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<H2><CODE><A NAME="ratio_subtract">ratio_subtract</A></CODE></H2>
+
+<PRE>template &lt;class R1, class R2&gt; struct <B>ratio_subtract</B>
+    {
+    typedef <I>see below</I> <B>type</B>;
+    };</PRE>
+
+<P>The template class defines <CODE>type</CODE> as a specialization
+of <CODE>ratio</CODE> whose <A HREF="#ratio value">value</A>
+is the value of <CODE>R1</CODE> minus
+the value of <CODE>R2</CODE>.
+<CODE>R1</CODE> and <CODE>R2</CODE> must both be specializations
+of template class <CODE>ratio</CODE>.</P>
+
+<P>If an implementation supports template aliases,
+<CODE>ratio_subtract&lt;R1, R2&gt;</CODE> is a synonym for
+<CODE>ratio_subtract&lt;R1, R2&gt;::type</CODE>.</P>
+
+<HR>
+<P>See also the
+<B><A HREF="index.html#Table of Contents">Table of Contents</A></B> and the
+<B><A HREF="_index.html">Index</A></B>.</P>
+
+<P><I>
+<A HREF="crit_pjp.html">Copyright</A> (c) by P.J. Plauger. All rights reserved.</I></P>
+<!--V6.40:0009--></BODY></HTML>

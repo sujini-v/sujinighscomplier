@@ -1,0 +1,46 @@
+// cstdarg standard header
+#ifndef _CSTDARG_
+#define _CSTDARG_
+
+ #if defined(__ghs)
+#include <stdarg.h>
+
+ #if defined(__ghs)
+  #pragma ghs start_cxx_lib_header
+  #pragma ghs startdata
+  #if defined(__ghs_max_pack_value)
+   #pragma pack (push, __ghs_max_pack_value)
+  #endif /* defined(__ghs_max_pack_value) */
+ #endif /* defined(__ghs) */
+
+ #if defined(__NAMESPACES) && !defined(__EMBEDDED_CXX_HEADERS)
+namespace std {
+using ::va_list;
+}	// namespace std
+ #endif /* defined(__NAMESPACES), etc. */
+
+ #if defined(__ghs)
+  #if defined(__ghs_max_pack_value)
+   #pragma pack(pop)
+  #endif /* defined(__ghs_max_pack_value) */
+  #pragma ghs enddata
+  #pragma ghs end_cxx_lib_header
+ #endif /* defined(__ghs) */
+
+ #else /* defined(__ghs) */
+#include <yvals.h>
+#include <stdarg.h>
+
+ #ifdef _GLOBAL_USING
+_STD_BEGIN
+using ::va_list;
+_STD_END
+ #endif /* _GLOBAL_USING */
+
+ #endif /* defined(__ghs) */
+#endif /* _CSTDARG_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

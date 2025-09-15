@@ -1,0 +1,29 @@
+//MBS_OPT="early"
+clearhooks
+addhook -before reset { 
+    target set clock 1 MHz
+}
+addhook -before download -core 0 {
+    target set clock 1 MHz
+    target tr
+    target rw epsr 0x01000000
+
+    /////// Clock Setup
+
+    // PLL setup
+    memwrite 4 0x40023804 0x05403c19
+    wait -time 100
+    // Turn on the PLL, and give it a moment to lock
+    memwrite 4 0x40023800 0x0101a483
+    wait -time 100
+    // Use the PLL
+    memwrite 4 0x40023808 0x0000940a
+    wait -time 100
+
+    target tset clock 22 MHz
+
+    // 3 flash wait states
+    target mw 0x40023c00 3
+
+    echo "Neither external PSRAM nor Trace has been setup.  Please use one of the BSP sub-entries."
+}

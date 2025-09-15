@@ -1,0 +1,18 @@
+// ccomplex standard header
+#ifndef _CCOMPLEX_
+#define _CCOMPLEX_
+
+ #if defined(__ghs)
+#include <complex>
+
+ #else /* defined(__ghs) */
+// ccomplex standard header -- dummy for no C99 library
+// NOTE: no include guard
+ #endif /* defined(__ghs) */
+
+#endif /* _CCOMPLEX_ */
+
+/*
+ * Copyright (c) by P.J. Plauger. All rights reserved.
+ * Consult your license regarding permissions and restrictions.
+V8.03b/17:0063 */

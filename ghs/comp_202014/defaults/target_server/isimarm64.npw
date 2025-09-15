@@ -1,0 +1,11 @@
+target_server.isimarm64 {
+    display_name="INTEGRITY Simulator for ARM64 (isimarm64)"
+    placer_file_name="${__DIR__}/isimarm64.plc"
+    editor_dialog_name="ISimConnectionEditor"
+#    status_dialog_name="ISimConnectionStatus"
+    command_prefix=""
+    is_run_mode=0
+    is_simulator=1
+    init_script_command_prefix="error_no_init_scripts_supported"
+    supported_modes={"download"}
+}

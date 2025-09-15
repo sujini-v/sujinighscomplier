@@ -1,0 +1,5 @@
+{
+	name="-cpu=cortexa"
+	enumLabel="ARM Cortex-A"
+	hidden=true
+}

@@ -1,0 +1,71 @@
+# TI/ARM 925T Coprocessor 15 (system coprocessor) registers
+
+# Register definitions
+register {
+    id {
+	sn="id"
+	ln="ID Code Register c0"
+	address=316
+	type="id_bitfield"
+    }
+    cachetype {
+	sn="cachetype"
+	ln="Cache Type Register c0"
+	address=317
+	type="cachetype_bitfield"
+    }
+    control {
+	sn="control"
+	ln="Control Register c1"
+	address=318
+	type="control_bitfield"
+    }
+    ttbase {
+	sn="ttbase"
+	ln="Translation Table Base Register c2"
+	address=319
+	type="ttbase_bitfield"
+    }
+    dactl {
+	sn="dactl"
+	ln="Domain Access Control Register c3"
+	address=320
+	type="dactl_bitfield"
+    }
+    fsr {
+	sn="fsr"
+	ln="Fault Status Register c5"
+	address=321
+	type="faultstatus_bitfield"
+    }
+    far {
+	sn="far"
+	ln="Fault Address Register c6"
+	desc="Contains the Modified Virtual Address of the access being attempted when a Data Abort occurred."
+	address=322
+    }
+    itlb_lock {sn="itlb_lock"; address=323}
+    dtlb_lock {sn="dtlb_lock"; address=324}
+    pid {
+	sn="pid"
+	ln="Fast Context Switch Extension (FCSE) Process Identifier (PID) Register c13"
+	address=325
+	type="pid_bitfield"
+    }
+    config {sn="config"; address=326}
+    i_min {sn="i_min"; address=327}
+    i_max {sn="i_max"; address=328}
+    threadid {sn="threadid"; address=329}
+    status {sn="status"; address=330}
+}
+
+# Group definitions
+group {
+    arm925_CP15 {
+        sn = "CP15"
+        top_level_index = 200
+        register += {"id", "cachetype", "control", "ttbase", "dactl"}
+	register += {"fsr", "far", "itlb_lock", "dtlb_lock", "pid"}
+	register += {"config", "i_min", "i_max", "threadid", "status"}
+    }
+}

@@ -1,0 +1,20 @@
+#!gbuild
+macro USE_ALIGN32=true
+
+
+createconfig ( "RELEASE" "RELEASE" "../buildconfigs/release.gpc" )
+createconfig ( "DEBUG" "DEBUG" "../buildconfigs/debug.gpc" ) {optional}
+createconfig ( "COVERAGE" "COVERAGE" "../buildconfigs/coverage.gpc" ) {optional}
+createconfig ( "CHECKED" "CHECKED" "../buildconfigs/checked.gpc" ) {optional}
+createconfig ( "MCDC" "MCDC" "../buildconfigs/mcdc.gpc" ) {optional}
+
+primaryTarget=arm_standalone.tgt
+[Project]
+#wbuild autoconvert:silent
+	-bigendian
+	-align32
+	# Even though we build with -align32, don't generate NEON instructions which may assume
+	# that objects are 32-bit aligned (as the user may be building with -align8).
+	-Xonly_explicit_reg_use
+	-Onovector
+../arm7/armlib.gpj	[Project]

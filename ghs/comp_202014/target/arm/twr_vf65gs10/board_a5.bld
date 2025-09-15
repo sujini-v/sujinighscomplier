@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_board_is_twr_vf65gs10
+        :arm_cputype=cortexa5
+	:fputype=hard

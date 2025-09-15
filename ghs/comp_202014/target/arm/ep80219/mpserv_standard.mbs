@@ -1,0 +1,121 @@
+// don't have the debug server intercept syscalls
+// target syscalls off
+
+// reset
+target rst
+
+// disable IRQs and FIQs
+eval $cpsr = 0xdf
+
+//
+// PBIU chip selects
+//
+
+// PB_FLASH
+memwrite 4 0xffffe688 0x000003dd
+memwrite 4 0xffffe68c 0xff800000
+
+// PB_UART1
+memwrite 4 0xffffe690 0xfe8003dc
+memwrite 4 0xffffe694 0xfffff000
+
+// PB_CPLD
+memwrite 4 0xffffe6a8 0xfe8d03dc
+memwrite 4 0xffffe6ac 0xfffff000
+
+// PB_COMPACTFLASH
+memwrite 4 0xffffe6b0 0xfe8f03dd
+memwrite 4 0xffffe6b4 0xfffff000
+
+//
+// SDRAM configuration
+// 	for 128MB CL2 DDR SDRAM unbuffered, single bank
+// The EP80219 is actually shipped with 16 bit width memory
+
+// Drive strengths
+
+memwrite 4 0xffffe554 13
+memwrite 4 0xffffe558 13
+memwrite 4 0xffffe55c 34
+memwrite 4 0xffffe560 32
+memwrite 4 0xffffe564 48
+memwrite 4 0xffffe568 48
+memwrite 4 0xffffe56c 24
+memwrite 4 0xffffe570 24
+memwrite 4 0xffffe574 13
+memwrite 4 0xffffe578 13
+memwrite 4 0xffffe57c 24
+memwrite 4 0xffffe580 24
+
+// SDCR
+memwrite 4 0xffffe504 0x18
+
+// SDRAM Base, Bank0, Bank1 (see page 7-336)
+memwrite 4 0xffffe508 0xa0000000
+memwrite 4 0xffffe50c 0x80000014
+memwrite 4 0xffffe510 0x80000014
+
+// Disable Refresh
+memwrite 4 0xffffe550 0
+
+// Issue a NOP
+memwrite 4 0xffffe500 5
+
+// Issue a precharge-all
+memwrite 4 0xffffe500 4
+
+// Sleep at least a little
+wait -time 10
+
+// Issue an extended-mode-register-set
+memwrite 4 0xffffe500 6
+
+// Sleep at least a little
+wait -time 10
+
+// Issue a mode-register-set for CL2
+memwrite 4 0xffffe500 2
+
+// Sleep at least a little
+wait -time 10
+
+// Issue a precharge-all
+memwrite 4 0xffffe500 4
+
+// Sleep at least a little
+wait -time 10
+
+// Issue an auto-refresh
+memwrite 4 0xffffe500 7
+
+// Sleep at least a little
+wait -time 10
+
+// Issue an auto-refresh
+memwrite 4 0xffffe500 7
+
+// Sleep at least a little
+wait -time 10
+
+// Issue a mode-register-set for CL2 (no DLL reset)
+memwrite 4 0xffffe500 0
+
+// Sleep at least a little
+wait -time 10
+
+// Issue DDR normal operation
+memwrite 4 0xffffe500 0xf
+
+// Re-enable refresh (15.6 us)
+memwrite 4 0xffffe550 0xc00
+
+// Set DSDR
+memwrite 4 0xffffe584 0x231
+
+// Set REDR
+memwrite 4 0xffffe588 0x000
+
+
+// Set ECCR - single bit error correction
+memwrite 4 0xffffe534 0x0
+

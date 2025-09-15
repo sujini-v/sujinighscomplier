@@ -1,0 +1,18 @@
+// MULTI Server Script
+// This is an empty place holder Setup Script for setting up an ARM board
+// for running programs.
+
+target rst
+
+target mw 0x5400000c 0x0
+target mw 0x54000000 0x4
+target mw 0x54000010 0x20000
+target mw 0x54000004 0x2
+	    
+target mw 0x54000018 0x18 // Enable both flash banks
+target mw 0x5c002034 0x197
+// Enable all pins in GPIO set 2 to be output type 3 for ETM
+target mw 4 0x5c00204c 0xffff
+// Enable GPIO pins 6.6 to be output 3, 6.7 to be input for ETM	  
+target mw 4 0x5c00205c 0x3000 
+trace set etm_bits 4

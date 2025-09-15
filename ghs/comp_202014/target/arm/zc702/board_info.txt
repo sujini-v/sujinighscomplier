@@ -1,0 +1,44 @@
+Trace Support on the Xilinx ZYNQ-7000 ZC702 Evaluation Kit
+==========================================================
+
+This document describes the setup required to collect trace from the Zynq with
+a Green Hills SuperTrace Probe.
+
+FPGA Image
+----------
+
+While ZYNQ-7000 trace signals can be routed to dedicated processor-side pins,
+the necessary pins are used for other purposes on the ZC702 and are not
+available for trace.  You must therefore create and load an FPGA image that
+routes the trace signals through the FPGA fabric to specific pins on the FMC1
+header.  See Xilinx Answer Record 46915 at
+http://www.xilinx.com/support/answers/46915.htm for more information.  If you
+require assistance creating such an image, please contact Green Hills Software
+support.
+
+HW_FMC-105-DEBUG
+----------------
+
+An FMC105 board is required to bring the signals to a Mictor.  The board is
+available from Xilinx.  A jumper must be placed to bridge TDI and TDO on the
+FMC105 board.
+
+Trace/Debug Mux
+---------------
+
+The Mictor connector on the FMC105 board has the trace signals, but not the
+debug signals.  The ARM-20 JTAG header, J58, on the main board has the debug
+signals but not the trace signals.  Contact Green Hills Software for an adapter
+to multiplex the trace and debug signals to a single connector.
+
+Trace Errors due to Signal Integrity
+------------------------------------
+
+Due to poor signal integrity, you may get infrequent errors while decompressing
+trace.  This is a limitation of the ZC702 Evaluation Kit hardware.
+
+More Information
+----------------
+
+For more information, see Xilinx AR# 46915, available from:
+http://www.xilinx.com/support/answers/46915.htm or contact Green Hills Support

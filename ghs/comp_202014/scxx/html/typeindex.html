@@ -1,0 +1,119 @@
+<HTML><HEAD><TITLE>&lt;typeindex&gt;</TITLE></HEAD><BODY>
+
+<H1><A NAME="&lt;typeindex&gt;"><CODE>&lt;typeindex&gt;</CODE></A></H1>
+
+<P>[added with C++11]</P><HR>
+
+<P>Include the standard header <B><CODE>&lt;typeindex&gt;</CODE></B>
+to define a class and function that support indexing of objects of class
+<CODE><A HREF="typeinfo.html#type_info">type_info</A></CODE>.</P>
+
+<PRE>namespace std {
+class <B><A HREF="#type_index">type_index</A></B>;
+class <B><A HREF="#hash">hash</A></B>;
+}  // namespace std</PRE>
+
+<H2><A NAME="hash"><CODE>hash</CODE></A></H2>
+
+<PRE>template&lt;&gt;
+    struct <B>hash</B>&lt;type_index&gt;
+        : public <A HREF="functio2.html#unary_function">unary_function</A>&lt;type_index, size_t&gt;
+    { // hashes a typeinfo object
+    size_t <B>operator()</B>(type_index val) const;
+    };</PRE>
+
+<P>The template class defines its member function as returning
+<CODE>val.<A HREF="#type_index::hash_code">hash_code</A>()</CODE>. The member function defines a
+<A HREF="functio2.html#hash function">hash function</A>, suitable for mapping values of type
+<CODE><A HREF="#type_index">type_index</A></CODE>
+to a distribution of index values.</P>
+
+<H2><A NAME="type_index"><CODE>type_index</CODE></A></H2>
+
+<PRE>class <B>type_index</B>
+    { // indexes a typeinfo object
+public:
+    <B><A HREF="#type_index::type_index">type_index</A></B>(const type_info&amp; tinfo) noexcept;
+
+    const char *<B><A HREF="#type_index::name">name</A></B>() const noexcept;
+    size_t <B><A HREF="#type_index::hash_code">hash_code</A></B>() const noexcept;
+
+    bool <B><A HREF="#type_index::operator==">operator==</A></B>(const type_info&amp; right) const noexcept;
+    bool <B><A HREF="#type_index::operator!=">operator!=</A></B>(const type_info&amp; right) const noexcept;
+    bool <B><A HREF="#type_index::operator&lt;">operator&lt;</A></B>(const type_info&amp; right) const noexcept;
+    bool <B><A HREF="#type_index::operator&gt;=">operator&gt;=</A></B>(const type_info&amp; right) const noexcept;
+    bool <B><A HREF="#type_index::operator&gt;">operator&gt;</A></B>(const type_info&amp; right) const noexcept;
+    bool <B><A HREF="#type_index::operator&lt;=">operator&lt;=</A></B>(const type_info&amp; right) const noexcept;
+
+private:
+    type_info *ptr; // <I>exposition only</I>
+    };</PRE>
+
+<P>The class wraps a pointer to
+<CODE><A HREF="typeinfo.html#type_info">type_info</A></CODE> to assist in indexing by
+such objects.</P>
+
+<H3><A NAME="type_index::hash_code"><CODE>type_index::hash_code</CODE></A></H3>
+
+<PRE>size_t <B>hash_code</B>() const noexcept;</PRE>
+
+<P>The member function returns
+<CODE>ptr-&gt;<A HREF="typeinfo.html#type_info::hash_code">hash_code</A>()</CODE>.</P>
+
+<H3><A NAME="type_index::name"><CODE>type_index::name</CODE></A></H3>
+
+<PRE>const char *<B>name</B>() const noexcept;</PRE>
+
+<P>The member function returns
+<CODE>ptr-&gt;<A HREF="typeinfo.html#type_info::name">name</A>()</CODE>.</P>
+
+<H3><A NAME="type_index::operator&lt;"><CODE>type_index::operator&lt;</CODE></A></H3>
+
+<PRE>bool <B>operator&lt;</B>(const type_index&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>*ptr-&gt;before(*right.ptr)</CODE>.</P>
+
+<H3><A NAME="type_index::operator&lt;="><CODE>type_index::operator&lt;=</CODE></A></H3>
+
+<PRE>bool <B>operator&lt;=</B>(const type_index&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>!(right &lt; *this)</CODE>.</P>
+
+<H3><A NAME="type_index::operator!="><CODE>type_index::operator!=</CODE></A></H3>
+
+<PRE>bool <B>operator!=</B>(const type_index&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>!(*this == right)</CODE>.</P>
+
+<H3><A NAME="type_index::operator=="><CODE>type_index::operator==</CODE></A></H3>
+
+<PRE>bool <B>operator==</B>(const type_index&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>*ptr == right.ptr</CODE>.</P>
+
+<H3><A NAME="type_index::operator&gt;"><CODE>type_index::operator&gt;</CODE></A></H3>
+
+<PRE>bool <B>operator&gt;</B>(const type_index&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>right &lt; *this</CODE>.</P>
+
+<H3><A NAME="type_index::operator&gt;="><CODE>type_index::operator&gt;=</CODE></A></H3>
+
+<PRE>bool <B>operator&gt;=</B>(const type_index&amp; right) const noexcept;</PRE>
+
+<P>The member operator returns <CODE>!(*this &lt; right)</CODE>.</P>
+
+<H3><A NAME="type_index::type_index"><CODE>type_index::type_index</CODE></A></H3>
+
+<PRE><B>type_index</B>(const type_info&amp; tinfo) noexcept;</PRE>
+
+<P>The constructor initializes <CODE>ptr</CODE> to <CODE>&amp;tinfo</CODE>.</P>
+
+<HR>
+<P>See also the
+<B><A HREF="index.html#Table of Contents">Table of Contents</A></B> and the
+<B><A HREF="_index.html">Index</A></B>.</P>
+
+<P><I>
+<A HREF="crit_pjp.html">Copyright</A> (c) by P.J. Plauger. All rights reserved.</I></P>
+<!--V6.40:0009--></BODY></HTML>

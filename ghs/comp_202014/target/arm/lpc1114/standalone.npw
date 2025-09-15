@@ -1,0 +1,40 @@
+%include "../standalone.npw"
+
+board_readme_file="${__DIR__}/board_info.txt" 
+
+target_connection {
+    ocdarm.disabled_for_current_project=true;
+    rdiserv_armulator.disabled_for_current_project=true;
+    rdiserv_adp.disabled_for_current_project=true;
+    rdiserv_multiice.disabled_for_current_project=true;
+
+%if !file_exists("${__DIR__}/mpserv_standard.mbs")
+	mpserv.enabled=false
+%else
+	mpserv.setup_script="${__DIR__}/mpserv_standard.mbs"
+	mpserv.enabled=true
+%endif
+
+}
+
+exports {
+    TOO_SMALL_FOR_STD_CXX="1"
+    TOO_SMALL_TO_HOLD_CATALOG_DEMO="1"
+    TOO_SMALL_FOR_GFLASH="1"
+    NO_INSTRUMENTED_CODE="1"
+    TOO_SMALL_FOR_CXX="1"
+    TOO_SMALL_FOR_RTEC="1"
+    TOO_SMALL_FOR_CXX_PROFILE="1"
+    NO_TIMING_PROFILING="1"
+    NO_MEMCHECKING="1"
+}
+
+component.ddv_demo.disabled = true
+component.ddv_tree_demo.disabled = true
+component.basic_debug_demo.disabled = true
+component.demo_pathanalyzer.disabled = true
+component.demo_pathanalyzer_advanced.disabled = true
+
+exports.NO_ROM_LAYOUT="1"
+exports.NO_ROMCOPY_LAYOUT="1"
+exports.NO_ROMDEBUG_LAYOUT="1"

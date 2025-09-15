@@ -1,0 +1,8 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/twr_vf65gs10/standalone
+        :defines=__ghs_board_is_twr_vf65gs10
+        :arm_cputype=cortexa5
+	:fputype=hard

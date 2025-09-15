@@ -1,0 +1,202 @@
+//MBS_OPT="early"
+clearhooks
+addhook -before reset {
+    target ma 0 0xh -
+}
+addhook -after reset {
+    // Point the PC, SP and LR to SRAM so MULTI doesn't try to read from the
+    // (now unconfigured) DRAM controller. (only if we're halted)
+    if ($_STATE == 2) {
+        eval $PC = $SP = $LR = 0x1fff2000
+    }
+    target mca
+}
+
+addhook -before download {
+    if ($_MULTI_MAJOR_VERSION >= 6) {
+	// Begining in MULTI 6, the hooks are sufficient for a simple reset to
+	// work.
+	reset
+    } else {
+	// Protect against Multi updating something after doing the reset 
+	// but before halting. These commands are atomic to Multi.
+	target do
+	  target tr r
+	  target sleep 1
+	  target jr
+	  target th
+	  target rw cpsr 0xd3
+	  target rw pc 0x1fff2000
+	  target rw sp 0x1fff2000
+	  target rw lr 0x1fff2000
+	target dowhile 0
+    }
+    
+    // set CPSR into SVC mode (left in System mode by monitor)
+    eval $cpsr=0xd3
+
+    target rw cp15_control 0x00450078
+    // configuring CP15 for enabling the pripheral bus
+    target rw cp15_periph_remap 0x40000015
+
+    // Turn on FPU
+    target rw cp_access 0x0fffffff
+    target rw fpexc 0x40000000
+    target rw fpscr 0x03000000
+
+    //*=====================================================
+    // init_ccm
+    //*=====================================================
+
+    target mw 4 0x53FC0000 0x040
+    target mw 4 0x53F80000 0x074B0B7D
+
+    //532-133-66.5
+    //target mw 4 0x53F80004 0xFF871D58
+    //target mw 4 0x53F80010 0x0033280C
+
+    // 399MHz - 26MHz input, PD=1,MFI=7, MFN=27, MFD=40
+    //target mw 4 0x53F80004 0xFF871D50
+    //target mw 4 0x53F80010 0x00271C1B
+
+    // 208-104-52
+    target mw 4 0x53F80004 0xFF871D48
+    target mw 4 0x53F80010 0x04002000
+
+
+    // 
+    //*======================================================
+    // Configure PSRAM on CS5 
+    //*======================================================
+    //target mw 4 0xb8002050 0x0000dcf6
+    //target mw 4 0xb8002054 0x444a4541
+    //target mw 4 0xb8002058 0x44443302
+    //target mw 4 0xB6000000 0xCAFECAFE 
+
+    //  =====================================================
+    //        Start 16 bit NorFlash Initialization on CS0
+    //  =====================================================
+    target mw 4 0xb8002000 0x0000CC03
+    target mw 4 0xb8002004 0xa0330D01
+    target mw 4 0xb8002008 0x00220800
+
+    //*=======================================================
+    // Configure CPLD on CS4 
+    //*=======================================================
+    target mw 4 0xb8002040 0x0000DCF6
+    target mw 4 0xb8002044 0x444A4541
+    target mw 4 0xb8002048 0x44443302
+
+    // Disable maximum drive strength for SDRAM/DDR lines by clearing DSE1 bits
+    // in SW_PAD_CTL registers
+
+    // SDCLK
+    target mw 4 0x43FAC26C 0
+     
+    // CAS
+    target mw 4 0x43FAC270 0
+     
+    // RAS
+    target mw 4 0x43FAC274 0
+     
+    // CS2 (CSD0)
+    target mw 4 0x43FAC27C 0x1000
+	
+    // DQM3
+    target mw 4 0x43FAC284 0
+     
+    // DQM2, DQM1, DQM0, SD31-SD0, A25-A0, MA10 (0x288..0x2DC)
+    target mw 4 0x43FAC288 0
+    target mw 4 0x43FAC28C 0
+    target mw 4 0x43FAC290 0
+    target mw 4 0x43FAC294 0
+    target mw 4 0x43FAC298 0
+    target mw 4 0x43FAC29C 0
+    target mw 4 0x43FAC2A0 0
+    target mw 4 0x43FAC2A4 0
+    target mw 4 0x43FAC2A8 0
+    target mw 4 0x43FAC2AC 0
+    target mw 4 0x43FAC2B0 0
+    target mw 4 0x43FAC2B4 0
+    target mw 4 0x43FAC2B8 0
+    target mw 4 0x43FAC2BC 0
+    target mw 4 0x43FAC2C0 0
+    target mw 4 0x43FAC2C4 0
+    target mw 4 0x43FAC2C8 0
+    target mw 4 0x43FAC2CC 0
+    target mw 4 0x43FAC2D0 0
+    target mw 4 0x43FAC2D4 0
+    target mw 4 0x43FAC2D8 0
+    target mw 4 0x43FAC2DC 0
+
+    //*====================================================================
+    // Initialization script for 32 bit DDR on MX31 ADS 
+    //*====================================================================
+    target mw 4 0xB8001010 0x00000004
+    target mw 4 0xB8001004 0x006ac73a
+    target mw 4 0xB8001000 0x92100000
+    target mw 4 0x80000f00 0x12344321
+    target mw 4 0xB8001000 0xa2100000
+    target mw 4 0x80000000 0x12344321
+    target mw 4 0x80000000 0x12344321
+    target mw 4 0xB8001000 0xb2100000
+    target mw 1 0x80000033 0xda
+    target mw 1 0x81000000 0xff
+    target mw 4 0xB8001000 0x82226080
+    target mw 4 0x80000000 0xDEADBEEF
+    target mw 4 0xB8001010 0x0000000c
+
+
+    //*================
+    // enable primary trace port by repurposing the keypad signals
+    //
+    // Note: According to Freescale documentation, the section below
+    // enables the primary trace port. On our test board, it enables
+    // the alternate trace port.
+    //*================
+    target mw 4 0x43fac060 0x50505050
+    target mw 4 0x43fac064 0x50505050
+    target mw 4 0x43fac068 0x50505050
+    target mw 4 0x43fac06c 0x50505050
+
+    // adjust keypad drive parameters for trace
+    target mw 0x43fac1c4 0x20720d90
+    target mw 0x43fac1c8 0x20781e07
+    target mw 0x43fac1cc 0x20781e07
+    target mw 0x43fac1d0 0x20781e07
+    target mw 0x43fac1d4 0x20781e07
+    target mw 0x43fac1d8 0x20781e07
+
+    // The following commands tell the trace tools to configure the ETM to use an
+    // 8 bit ETM port size and run the trace clock at 1/4 of the core clock.
+    // This target reports that it supports a 16 bit port size and running the
+    // trace clock at 1/2 of the core clock, but in practice the board can't
+    // handle that.
+
+    if(_MULTI_MAJOR_VERSION>4){
+    trace set etm_bits 8
+    trace set etm_port_mode 7
+    }
+
+
+    //*==========
+    // L2 cache
+    //*==========
+    // invalidate and enable the L2 cache
+    //target mw 4 0x3z104 0x3001b
+    //target mw 4 0x3z77c 0xff // invalidate
+    // fixme: poll for completion?
+    //target sleep 1
+    // and enable it
+    //target mw 4 0x3z100 0x1
+
+    //target rw pc 0x87F00000
+    //readfile,raw,gui "r:\tftp\mx31ads_redboot.bin"=0x87F00000
+
+    //go
+
+
+    //bexec 0xc00086b4
+    //bexec 0xc00182b0
+    //bexec 0xc0018400
+}

@@ -1,0 +1,58 @@
+// uncomment for INTEGRITY: don't have the debug server intercept syscalls
+// target syscalls off
+
+// reset
+target rst
+
+configure implicitevalecho off
+
+target rw control 0x450078
+
+if ($CM_status.ID != 0xff) {	// perform motherboard init only if present
+    // enable flash writes
+    $EBI_LOCK = 0x0000a05f	// unlock EBI registers
+    $EBI_CSR1.WREN = 1	// enable WREN (CRS1 |= 4)
+    $EBI_LOCK = 0x00000000	// lock EBI registers
+    $SC_CTRLS.FLASHWP = 1	// enable FLASHWP | FLASHVPP
+    $SC_CTRLS.FLASHVPP = 1
+}
+
+// set the REMAP bit. If connected to an Integrator AP/CP motherboard,
+// this maps the region starting at 0 to the SSRAM on the core module
+$cm_control.REMAP = 1	// REMAP SSRAM to 0
+
+if (!$cm_sdram.SPDOK) {
+    echo "Error: SPD failed to load"
+}
+
+$MEMORY_SIZE = $SPD_DENSITY * 4 * $SPD_NBANKS
+
+if ($MEMORY_SIZE == 16) {
+    $SPD_TEMP = 0
+} else {
+    if ($MEMORY_SIZE == 32) {
+	$SPD_TEMP = 1
+    } else {
+	if ($MEMORY_SIZE == 64) {
+	    $SPD_TEMP = 2
+	} else {
+	    if ($MEMORY_SIZE == 128) {
+		$SPD_TEMP = 3
+	    } else {
+		$SPD_TEMP = 4
+}}}}
+
+$SPD_TEMP = ($SPD_TEMP<<2) | 2
+$SPD_TEMP |= $SPD_NROWS<<8
+$SPD_TEMP |= $SPD_NCOLS<<12
+$SPD_TEMP |= $SPD_NBANKS<<16
+
+$cm_sdram = $SPD_TEMP
+
+//if ($SC_ID.FPGA < 4) {
+// AP
+//} else {
+// CP
+//}
+
+configure implicitevalecho on

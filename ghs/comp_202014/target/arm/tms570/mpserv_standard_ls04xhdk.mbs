@@ -1,0 +1,20 @@
+target tr
+target th
+target rw cpsr 0x3d3
+
+// Tell the flash programmer the clock speed
+if ($PROGRAMMING_FLASH) { eval $HCLK = 80 }
+
+// Set the flash for 4 wait states
+target mw 0xfff87288 0x00000005 
+target mw 0xfff872b8 0x00040002
+target mw 0xfff87288 0x00000002 
+
+// Once FIQs are enabled on the TMS570, they cannot be disabled in
+// the CPSR.  Instead disable all interrupts at the interrupt controller.
+target mw 0xfffffe40 0xffffffff
+target mw 0xfffffe44 0xffffffff
+
+// Prevent the DMA and HTU controllers from causing entry to debug.
+target mw 0xfffff180 0x00010000
+target mw 0xfff7a454 0x00010000

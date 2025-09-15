@@ -1,0 +1,55 @@
+{
+  "fw_version_min" : [ 4, 2 ],
+  "config": [
+    {
+      "options": {
+        "core 1": {
+          "catch_abort": "off", 
+          "catch_fiq": "off", 
+          "catch_irq": "off", 
+          "catch_prefetch": "off", 
+          "catch_reset": "off", 
+          "catch_undef": "off", 
+          "cortex_addr": "0xe0008000", 
+          "endianness": "little", 
+          "etm_addr": "0xe0002000", 
+          "tpiu_addr": "0xe0003000", 
+          "tpiu_type": "full"
+        }, 
+        "global": {
+          "adapter": "auto", 
+          "checker": "on", 
+          "clock": "10 MHz", 
+          "etm_arch_version": "3.3", 
+          "jrst_pulse": "300 ms", 
+          "jrst_settle": "300 ms", 
+          "logic_high": "3.3", 
+          "power_detect": "on", 
+          "rst_pulse": "300 ms", 
+          "rst_settle": "300 ms", 
+          "target": "other(9,0x1ff,2) cortexa8", 
+          "target_reset_pin": "independent", 
+          "use_rtck": "off"
+        }
+      }
+    }, 
+    {
+      "fw_version_min": [
+        5, 
+        1
+      ], 
+      "options": {
+        "core 1": {
+          "apb_index": "0x1", 
+          "memap_index": "0x0", 
+          "memap_type": "ahb", 
+          "vfp_type": "vfp_d32"
+        }
+      }
+    }
+  ], 
+  "version": [
+    2, 
+    0
+  ]
+}

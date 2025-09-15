@@ -1,0 +1,27 @@
+// MULTI Server Script
+// Setup script for the Atmel AT91RM3400 board
+
+target set logic_high 3
+
+target tr
+target sleep 3
+target tc
+target sleep 3
+target th
+
+// Disable all interrupts by writing all-ones to interrupt-disable
+// register (to protect against user-code that enable interrupts
+// post-reset, pre-halt)
+target m 0xfffff124=0xffffffff
+
+// REMAP Done by writing the MC_RCR (Remap Control Register)
+// Remap Control Bit (RCB) (bit 0) field to one. Toggling this
+// by writing a 1 cancels and restores remapping.
+target m 0xffffff00=0x00000001
+
+// Write to Memory Controller Remap Control Register to toggle
+target m 0xffffff00=0x00000001
+
+// Disable interrupts
+target reg cpsr 0xd3
+target sleep 1

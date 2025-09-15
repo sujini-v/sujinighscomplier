@@ -1,0 +1,62 @@
+#!gbuild
+macro DO_FSOFT=true
+macro DO_FSPLIT=true
+macro NO_FP_SUBNORM=true
+macro USE_LARGE_VTBL_OFFSETS=true
+[Project]
+	:outputDir=${%expand_path(./objs)}
+	-object_dir=${%expand_path(./objs)}
+	-dbg_source_root ../..
+	-DEMBEDDED
+	-DSUPPORTS_PACKED_STRUCTURES
+	-codefactor
+	${DEBUG_LEVEL}
+	-need_ga_to_walk_stack
+	-gtws
+	-no_misalign_pack
+	-I../../src/libsys
+	:sourceDir=../../src/libsys
+	-OM
+	-Ospace
+	-ffunctions
+	-startfile_dir=${%expand_path(.)}
+	:noSelfDepend
+	{isdefined(CHOOSE_THUMB)} :select=thm
+	{!isdefined(CHOOSE_ONLY_THUMB)} :select=arm
+	:select=cxx
+	:select=cc
+	:select=c
+	{isdefined(CHOOSE_ONLY_THUMB)} :select=arm
+	:debug_option=ghs_library
+	:deflibdirs=${%expand_path(.)}
+	{isdefined(USE_PICPID)} -pic
+	{isdefined(USE_PICPID)} -pid
+	{isdefined(GHS_DATATRACE)} -dtrace_supported_ghs_internal_only
+	{isdefined(GHS_DATATRACE)} -gen_dtrace
+	{isdefined(GHS_DATATRACE)} --option=226 # Non-sideeffect volatiles
+	{!isdefined(GHS_DATATRACE)} -globalreg=1
+	-argcheck=full
+	# The ARM libraries need to be compatible with both settings of
+	# -arm_aapcs (v1 and v2). v2 libraries are compatible with code
+	# built with -arm_aapcs=v1, but if we built the libraries with
+	# that setting, they would not be compliant with the v2 ABI.
+	# Therefore, we build all of our libraries with v2 (when the
+	# configuration supports it).
+	#
+	# The exception to this rule is most of the libmath* variants,
+	# which need to be built as separate libraries for v1 and v2.
+	{!isdefined(ARM_ALLOWS_ABI_V2)} -arm_aapcs=v1
+	{isdefined(ARM_ALLOWS_ABI_V2)} -arm_aapcs=v2
+libsys.gpj		[Library]
+	:sourceDir=../../src/libsys
+libstartup.gpj		[Library]
+	:sourceDir=../../src/libstartup
+crt0.gpj		[Select One]
+	:sourceDir=../../src/libstartup
+	{isdefined(DO_FHARD)} -D__GHS_VFP_SPLIT
+	{isdefined(DO_FHARD)} -fhard
+{isdefined(GHS_DATATRACE)} lib_dtrace_standalone.gpj		[Project]
+	{isdefined(GHS_DATATRACE)} :sourceDir=../../src/lib
+# Since -arm_aapcs=v1 is the default, we include the libmath libraries
+# built with -arm_aapcs=v2 here. These libraries have the naming
+# convention libmath*_v2.a.

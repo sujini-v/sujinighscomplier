@@ -1,0 +1,47 @@
+Atmel AT91RM9200 Evaluation Board
+=================================
+
+Board Initialization Library
+----------------------------
+The Board Initialization library (libboardinit.a) allows your program
+to initialize the AT91RM9200's clock, memory, interrupt controller,
+debug UART, and, optionally, a timer to use for profiling.
+
+Programs built with the Board Initialization library will, by default,
+use the debug UART at 9,600bps N81 for stdin, stdout, and stderr, unless
+Target-based timer profiling is enabled in which case debug UART can not be used.
+
+The Board Initialization library is not compatible with
+position-independent code or data (PIC or PID).
+
+Target-Based Timing Profiling
+-----------------------------
+Stand-alone programs for this board can use the -timer_profile to
+perform stochastic target-based timing profiling and display the
+results in MULTI's profiler to locate program hotspots.
+
+Search your documentation for "Target-Based Timing Profiling"
+for further information.
+
+Flashing INTEGRITY 5 on AT91RM9200 Boards
+-----------------------------------------
+When flashing an INTEGRITY 5 kernel on the at91rm9200 board, we
+recommend using the setup script (.mbs) file distributed with
+MULTI instead of the script distributed with INTEGRITY 5.
+
+The script provided with MULTI automatically handles at91rm9200
+clock speed changes that happen upon reset.
+
+If you cannot use the setup script provided with MULTI, you may
+be able to work around the clock rate problem by reducing the
+clock rate using a command like this:
+	MULTI> target set clock 30 kHz
+after flashing and before running the flashed kernel.
+
+Trace on CSB637/937
+-------------------
+These projects can also be run on the Cogent CSB337 and Cogent
+CSB637/937.  If trace is enabled on the CSB637/937 and you
+encounter run control stability problems (can't halt after extended
+run times), try configuring the trace interface to an 8-bit port width to
+improve signal integrity on the run control interface.

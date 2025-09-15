@@ -1,0 +1,193 @@
+%define ASSEMBLY_EXTENSIONS	"arm","thm"
+
+Select {
+    extensions={"arm","c"}
+}
+
+%include "ghs_compiler_options.bod"
+%include "special_options.bod"
+
+CommandOptions {
+    GhsCompilerOptions {
+
+	ProgramLayout.disabled=false;
+
+	FPCoprocessor.fhard.disabled=false;
+	FPCoprocessor.fsingle.disabled=false;
+	FPCoprocessor.f.disabled=false;
+	FPCoprocessor.mhardfloat.disabled=false;
+	FPCoprocessor.mfpu.disabled=false;
+	FPCoprocessor.fpuvfp.disabled=false;
+	ARM_FPCoprocessor.disabled=false;
+	FloatingPointBuiltIns.disabled=false;
+	FloatSingle.disabled=false;
+	Arm_Neon.disabled=false;
+	Arm_VectorizeFP.disabled=false;
+	VectorOptimizations.disabled=false;
+
+	LongLong.disabled=false;
+	BigSwitch.disabled=false;
+	StackCheck.disabled=false;
+	StackProtector.disabled=false;	
+	InlineVolatileStructCopy.disabled=false;
+
+	Endianness.disabled=false;
+	Endianness.be8.disabled=false;
+	Endianness.be32.disabled=false;
+
+	Pic.disabled=false;
+	Pid.disabled=false;
+	FarCalls.disabled=false;
+	FarCallPatch.disabled=false;
+	GlobalReg.disabled=false;
+	CondOptimizations.disabled=false;
+	DelayedFrame.disabled=false;
+	ConvertCMemsetToMemclr.hidden=false;
+	NaNCompareUnordered.disabled=false;
+
+        SplitDataSectionsByAlignment.disabled=false;
+        IndividualDataSections.disabled=false;
+        IndividualPragmaDataSections.disabled=false;
+        IndividualAttrDataSections.disabled=false;
+        IndividualFunctionSections.disabled=false;
+        IndividualPragmaFunctionSections.disabled=false;
+        IndividualAttrFunctionSections.disabled=false;
+ 	IndividualSecnameExtraDot.disabled=false;
+	IndividualLinkonceSections.disabled=false;
+	IndividualDataSectionsForNamelessVars.disabled=false;
+
+	Arm_Thumb.disabled=false;
+	Arm_ThumbLib.disabled=false;
+	Arm_AutoInterruptTable.disabled=false;
+	Arm_BreakupMultiple.disabled=false;
+	Arm_BreakupMultiple.hidden=true;
+	Arm_BreakupMultipleStores.disabled=false;
+	Arm_BreakupMultipleStores.hidden=true;
+	Arm_InterruptibleLoadMultiple.disabled=false;
+	Arm_VolatileLoadBarrier.disabled=false;
+	Arm_BranchSelfErrata.disabled=false;
+	Arm_StoreDMBLoopErrata.disabled=false;
+	Arm_CortexA9AllErrataWorkarounds.disabled=false;
+	Arm_DisableCortexmDSP.disabled=false;
+	Arm_AsmPredefines.disabled=false;
+        Arm_FixCoreBit.disabled=false;
+	Arm_HardwareDivide.disabled=false;
+	Arm_Aapcs.disabled=false;
+	Target_Alignment.align4.disabled=false;
+	Target_Alignment.align8.disabled=false;
+	Target_Alignment.align16.disabled=false;
+	Target_Alignment.align32.disabled=false;
+	MisalignPack.disabled=false;
+	OInitializers.disabled=false;
+
+	ExternalSymbols.disabled=false;
+	ExternalSymbolFiles.disabled=false;
+	GnuAsm.disabled=false;
+	InterproceduralOptimizations.disabled=false;
+	IPOnesiteInliningOptimizations.disabled=false;
+	IPDeleteFunctionsOptimizations.disabled=false;
+	IPDeleteGlobalsOptimizations.disabled=false;
+	IPLocalizeGlobalsOptimizations.disabled=false;
+	IPConstantGlobalsOptimizations.disabled=false;
+	IPSmallInliningOptimizations.disabled=false;
+	IPConstPropOptimizations.disabled=false;
+	IPRemoveParamsOptimizations.disabled=false;
+	IPLimitInliningOptimizations.disabled=false;
+	IPConstReturnsOptimizations.disabled=false;
+	IPRemoveReturnsOptimizations.disabled=false;
+	IPAliasReadsOptimizations.disabled=false;
+	IPAliasWritesOptimizations.disabled=false;
+	IPAliasLibFuncsOptimizations.disabled=false;
+	IPAllocVariablesOptimizations.disabled=false;
+
+	TargetWalkableStack.hidden=false;
+	GhtwsLinking.disabled = false;
+	NeedGaToWalkStack.disabled = false;
+
+	LargeVirtualTableOffsets.disabled=false;
+
+	EntryExitLinking.disabled=false;
+	EntryExitLogging.disabled=false;
+    	EagleLinking.disabled=false;
+    	EagleEventLogging.disabled=false;
+        RecordEagleTag.disabled=false;
+        MuteEagleTag.disabled=false;
+        StripEagleTag.disabled=false;
+
+	DTrace.disabled=false;
+	DTrace.hidden=true;
+	DataTrace.disabled=false;
+	DataTrace.hidden=true;
+	DataTraceEnabled.disabled=false;
+	DataTraceEnabled.hidden=true;
+	DataTraceSupported.disabled=false;
+	DataTraceSupported.hidden=true;
+
+	DataInText.disabled=false;
+	MallocNumArenas.disabled=false;
+
+#### Toolchain Options - as/ease, and elxr with codefactor
+
+	Asm3gSupport.disabled=false;
+	AsmCommandFile.disabled=false;
+	AsmDiagError.disabled=false;
+	AsmDiagWarning.disabled=false;
+	AsmDiagSuppress.disabled=false;
+	LinkerOutput.disabled=false;
+	KeepMap.disabled=false;
+	MapLines.disabled=false;
+	MapFileSorting.disabled=false;
+	Mx.disabled=false;
+	Ms.disabled=false;
+	MapUndefined.disabled=false;
+	MapLocals.disabled=false;
+	MapEofnSymbols.disabled=false;
+	MapfileType.disabled=false;
+	LinkerWarnings.disabled=false;
+	Elxr_CallGraph.disabled=false;
+	Overlap.disabled=false;
+	Checksum.disabled=false;
+	Elxr_Delete.disabled=false;
+	Elxr_DataDelete.disabled=false;
+	Elxr_VirtualDelete.disabled=false;
+	Elxr_ForceVirtualDelete.disabled=false;	
+	LinkerConstants.disabled=false;
+	LinkerUndefineds.disabled=false;
+	Elxr_Multiple.disabled=false;
+	Elxr_ExtractAll.disabled=false;
+	Elxr_CheckTKSA.disabled=false;
+	LnkCommandFile.disabled=false;
+	DefaultLnk.disabled=false;
+	TData.disabled=false;
+	TText.disabled=false;
+	Undefined.disabled=false;
+	Linker_Qyn.disabled=false;
+	InlineTrivial.disabled=false;
+	LinkIgnoreDebugReferences.disabled=false;
+	Arm_DeletePools.disabled=false;
+	Arm_ForceIntercallErrors.disabled=false;
+
+	CodeFactor.disabled=false;
+	LinkConstProp.disabled=false;
+	Arm_SimilarPools.disabled=false;
+	Arm_ArmUkAsm.disabled=false;
+	Arm_Apcs.disabled=false;
+	Host64.disabled=false;
+
+	TargetProcessor {
+		# -cpu	
+%if file_exists("${__TARGET_DIR__}/arm/bld_rules")
+%include_many "${__TARGET_DIR__}/arm/bld_rules/*.bod"
+%endif
+		delimiter="NoArg"
+		merge="Replace"
+		optionType="Enum"
+		pass={"All"}
+		disabled=false
+		guiLabel="Target Processor"
+		guiCategory="Target"
+		sortKey="primarySort"
+		autoIncrementValue=true
+	}
+    }
+}

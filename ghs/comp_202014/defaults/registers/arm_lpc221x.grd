@@ -1,0 +1,121 @@
+general {
+    version = 1
+}
+
+%include "arm_lpc210x.grd"
+
+register {
+    T0CR3 {
+	ln = "TIMER0 Capture Register 3";
+	width=32; access="memorymapped"; address="0xe0004038"; permission="write/none";
+    }
+}
+
+group {
+    T0 {
+	register += { "T0CR3" }
+    }
+}
+
+register {
+    T1CR3 {
+	ln = "TIMER1 Capture Register 3";
+	width=32; access="memorymapped"; address="0xe0008038"; permission="write/none";
+    }
+}
+
+group {
+    T1 {
+    	register += { "T1CR3" }
+    }
+}
+
+# GPIO
+register {
+    IO1PIN {
+	ln = "GPIO PORT1 Pin Value";
+	width=32; access="memorymapped"; address="0xe0028010"
+    }
+    IO1SET {
+	ln = "GPIO PORT1 Output Set";
+	width=32; access="memorymapped"; address="0xe0028014"
+    }
+    IO1DIR {
+	ln = "GPIO PORT1 Direction Control";
+	width=32; access="memorymapped"; address="0xe0028018"
+    }
+    IO1CLR {
+	ln = "GPIO PORT1 Output Clear";
+	width=32; access="memorymapped"; address="0xe002801c"; permission="read/none"
+    }
+    IO2PIN {
+	ln = "GPIO PORT2 Pin Value";
+	width=32; access="memorymapped"; address="0xe0028020"
+    }
+    IO2SET {
+	ln = "GPIO PORT2 Output Set";
+	width=32; access="memorymapped"; address="0xe0028024"
+    }
+    IO2DIR {
+	ln = "GPIO PORT2 Direction Control";
+	width=32; access="memorymapped"; address="0xe0028028"
+    }
+    IO2CLR {
+	ln = "GPIO PORT2 Output Clear";
+	width=32; access="memorymapped"; address="0xe002802c"; permission="read/none"
+    }
+    IO3PIN {
+	ln = "GPIO PORT3 Pin Value";
+	width=32; access="memorymapped"; address="0xe0028030"
+    }
+    IO3SET {
+	ln = "GPIO PORT3 Output Set";
+	width=32; access="memorymapped"; address="0xe0028034"
+    }
+    IO3DIR {
+	ln = "GPIO PORT3 Direction Control";
+	width=32; access="memorymapped"; address="0xe0028038"
+    }
+    IO3CLR {
+	ln = "GPIO PORT3 Output Clear";
+	width=32; access="memorymapped"; address="0xe002803c"; permission="read/none"
+    }
+}
+
+group {
+    GPIO {
+    	register += { "IO1PIN", "IO1SET", "IO1DIR", "IO1CLR" }
+    	register += { "IO2PIN", "IO2SET", "IO2DIR", "IO2CLR" }
+    	register += { "IO3PIN", "IO3SET", "IO3DIR", "IO3CLR" }
+    }
+}
+
+register {
+    PINSEL2 {
+	ln = "Pin Function Select 2";
+	width=32; access="memorymapped"; address="0xe002c014";
+    }
+}
+
+group {
+    PIN {
+    	register += { "PINSEL2" }
+    }
+}
+
+register {
+    EXTMODE {
+	ln = "External Interrupt Mode";
+	width=8; access="memorymapped"; address="0xe01fc148";
+    }
+    EXTPOLAR {
+	ln = "External Interrupt Polarity";
+	width=8; access="memorymapped"; address="0xe01fc14c";
+    }
+}
+
+group {
+    SCB {
+	register += { "EXTMODE", "EXTPOLAR" }
+    }
+}

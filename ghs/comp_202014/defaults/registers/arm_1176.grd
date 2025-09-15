@@ -1,0 +1,446 @@
+# ARM1176 Coprocessor 15 (system coprocessor) registers
+
+# Register definitions
+register {
+    id {
+	sn="id"
+	address=556
+	type="id_bitfield"
+    }
+    cache_type {
+	sn="cache_type"
+	address=557
+	type="cachetype_bitfield"
+    }
+    tcm_status {
+	sn="tcm_status"
+	address=558
+	type="tcmstatus_bitfield"
+    }
+    tlb_type {
+	sn="tlb_type"
+	address=559
+	type="tlbtype_bitfield"
+    }
+    proc_feat0 {
+	sn="proc_feat0"
+	address=560
+    }
+    proc_feat1 {
+	sn="proc_feat1"
+	address=561
+    }
+    debug_feat0 {
+	sn="debug_feat0"
+	address=562
+    }
+    aux_feat0 {
+	sn="aux_feat0"
+	address=563
+    }
+    mm_feat0 {
+	sn="mm_feat0"
+	address=564
+    }
+    mm_feat1 {
+	sn="mm_feat1"
+	address=565
+    }
+    mm_feat2 {
+	sn="mm_feat2"
+	address=566
+    }
+    mm_feat3 {
+	sn="mm_feat3"
+	address=567
+    }
+    inst_set_feat0 {
+	sn="inst_set_feat0"
+	address=568
+    }
+    inst_set_feat1 {
+	sn="inst_set_feat1"
+	address=569
+    }
+    inst_set_feat2 {
+	sn="inst_set_feat2"
+	address=570
+    }
+    inst_set_feat3 {
+	sn="inst_set_feat3"
+	address=571
+    }
+    inst_set_feat4 {
+	sn="inst_set_feat4"
+	address=572
+    }
+    inst_set_feat5 {
+	sn="inst_set_feat5"
+	address=573
+    }
+    secure_config {
+	sn="secure_config"
+	address=574
+    }
+    count0 {
+	sn="count0"
+	address=575
+    }
+    reset_fiq_count_stop {
+	sn="reset_fiq_count_stop"
+	address=576
+    }
+    reset_irq_count_start {
+	sn="reset_irq_count_start"
+	address=577
+    }
+    secure_debug_enable {
+	sn="secure_debug_enable"
+	address=578
+    }
+    sys_val_cache_size_mask {
+	sn="sys_val_cache_size_mask"
+	address=579
+    }
+    reset_irq_count_stop {
+	sn="reset_irq_count_stop"
+	address=580
+    }
+    reset_irq_fiq_count_start {
+	sn="reset_irq_fiq_count_start"
+	address=581
+    }
+    reset_irq_fiq_count_stop {
+	sn="reset_irq_fiq_count_stop"
+	address=582
+    }
+    primary_region_remap {
+	sn="primary_region_remap"
+	address=583
+    }
+    reset_count_start {
+	sn="reset_count_start"
+	address=584
+    }
+    icache_mvr {
+	sn="icache_mvr"
+	address=585
+    }
+    peripheral_mem_remap {
+	sn="peripheral_mem_remap"
+	address=586
+    }
+    pid {
+	sn="pid"
+	address=587
+	type="pid_bitfield"
+    }
+    reset_count_stop {
+	sn="reset_count_stop"
+	address=588
+    }
+    reset_fiq_count_start {
+	sn="reset_fiq_count_start"
+	address=589
+    }
+    priv_threadid {
+	sn="priv_threadid"
+	address=590
+    }
+    control {
+	sn="control"
+	address=591
+	type="control_bitfield"
+    }
+    reset_count {
+	sn="reset_count"
+	address=592
+    }
+    dma_iend {
+	sn="dma_iend"
+	address=593
+    }
+    ttbase0 {
+	sn="ttbase0"
+	address=594
+	type="ttbase_bitfield"
+    }
+    aux_control {
+	sn="aux_control"
+	address=595
+    }
+    ttbase_ctrl {
+	sn="ttbase_ctrl"
+	address=596
+    }
+    cache_behavior_override {
+	sn="cache_behavior_override"
+	address=597
+    }
+    ttbase1 {
+	sn="ttbase1"
+	address=598
+	type="ttbase_bitfield"
+    }
+    vector_base_address {
+	sn="vector_base_address"
+	address=599
+    }
+    access_val_ctrl {
+	sn="access_val_ctrl"
+	address=600
+    }
+    user_ro_threadid {
+	sn="user_ro_threadid"
+	address=601
+    }
+    user_rw_threadid {
+	sn="user_rw_threadid"
+	address=602
+    }
+    tcm_sel {
+	sn="tcm_sel"
+	address=603
+    }
+    tlb_lock {
+	sn="tlb_lock"
+	address=604
+	type="tlblock_bitfield"
+    }
+    dma_id_st_running {
+	sn="dma_id_st_running"
+	address=605
+    }
+    dma_id_st_queued {
+	sn="dma_id_st_queued"
+	address=606
+    }
+    contextid {
+	sn="contextid"
+	address=607
+    }
+    tlb_lock_attrib {
+	sn="tlb_lock_attrib"
+	address=608
+    }
+    tlb_lock_va {
+	sn="tlb_lock_va"
+	address=609
+    }
+    dma_istart {
+	sn="dma_istart"
+	address=610
+    }
+    tlb_lock_index {
+	sn="tlb_lock_index"
+	address=611
+    }
+    tlb_lock_pa {
+	sn="tlb_lock_pa"
+	address=612
+    }
+    debug_count_start {
+	sn="debug_count_start"
+	address=613
+    }
+    ifar {
+	sn="ifar"
+	address=614
+    }
+    dfsr {
+	sn="dfsr"
+	address=615
+	type="faultstatus_bitfield"
+    }
+    debug_count_stop {
+	sn="debug_count_stop"
+	address=616
+    }
+    debug_count {
+	sn="debug_count"
+	address=617
+    }
+    dcache_lock {
+	sn="dcache_lock"
+	address=618
+	type="cachelock_bitfield"
+    }
+    dma_user_access {
+	sn="dma_user_access"
+	address=619
+    }
+    ifsr {
+	sn="ifsr"
+	address=620
+	type="faultstatus_bitfield"
+    }
+    dcache_mvr {
+	sn="dcache_mvr"
+	address=621
+    }
+    dma_contextid {
+	sn="dma_contextid"
+	address=622
+    }
+    dtcm_region {
+	sn="dtcm_region"
+	address=623
+	type="tcmregion_bitfield"
+    }
+    far {
+	sn="far"
+	address=624
+    }
+    dtcm_ns_ctrl_access {
+	sn="dtcm_ns_ctrl_access"
+	address=625
+    }
+    dma_ch_number {
+	sn="dma_ch_number"
+	address=626
+    }
+    fiq_count {
+	sn="fiq_count"
+	address=627
+    }
+    dma_control {
+	sn="dma_control"
+	address=628
+    }
+    icache_lock {
+	sn="icache_lock"
+	address=629	
+	type="cachelock_bitfield"
+    }
+    fiq_count_start {
+	sn="fiq_count_start"
+	address=630
+    }
+    fiq_count_stop {
+	sn="fiq_count_stop"
+	address=631
+    }
+    cycle_count {
+	sn="cycle_count"
+	address=632
+    }
+    dma_id_st_interrupting {
+	sn="dma_id_st_interrupting"
+	address=633
+    }
+    monitor_vector_base_address {
+	sn="monitor_vector_base_address"
+	address=634
+    }
+    dma_status {
+	sn="dma_status"
+	address=635
+    }
+    cp_access {
+	sn="cp_access"
+	address=636
+    }
+    non_secure_access_ctrl {
+	sn="non_secure_access_ctrl"
+	address=637
+    }
+    perfmon_ctrl {
+	sn="perfmon_ctrl"
+	address=638
+    }
+    dma_id_st_present {
+	sn="dma_id_st_present"
+	address=639
+    }
+    normal_memory_remap {
+	sn="normal_memory_remap"
+	address=640
+    }
+    count1 {
+	sn="count1"
+	address=641
+    }
+    interrupt_status {
+	sn="interrupt_status"
+	address=642
+    }
+    irq_count_stop {
+	sn="irq_count_stop"
+	address=643
+    }
+    irq_fiq_count_start {
+	sn="irq_fiq_count_start"
+	address=644
+    }
+    irq_count {
+	sn="irq_count"
+	address=645
+    }
+    irq_count_start {
+	sn="irq_count_start"
+	address=646
+    }
+    irq_fiq_count_stop {
+	sn="irq_fiq_count_stop"
+	address=647
+    }
+    itcm_ns_ctrl_access {
+	sn="itcm_ns_ctrl_access"
+	address=648
+    }
+    itcm_region {
+	sn="itcm_region"
+	address=649
+	type="tcmregion_bitfield"
+    }
+    dma_estart {
+	sn="dma_estart"
+	address=650
+    }
+    dactl {
+	sn="dactl"
+	address=651
+	type="dactl_bitfield"
+    }
+}
+
+# Group definitions
+group {
+    arm1176_CP15_DMA {
+	sn = "CP15_DMA"
+	register += { "dma_iend", "dma_id_st_running", "dma_id_st_queued", "dma_istart" }
+	register += { "dma_user_access", "dma_contextid", "dma_ch_number", "dma_control" }
+	register += { "dma_id_st_interrupting", "dma_status", "dma_id_st_present", "dma_estart" }
+    }
+    arm1176_CP15_C15 {
+	sn = "CP15_C15"
+	register += { "count0", "reset_fiq_count_stop", "reset_irq_count_start", "sys_val_cache_size_mask" }
+	register += { "reset_irq_count_stop", "reset_irq_fiq_count_start", "reset_irq_fiq_count_stop", "reset_count_start" }
+	register += { "icache_mvr", "peripheral_mem_remap", "reset_count_stop", "reset_fiq_count_start" }
+	register += { "reset_count", "access_val_ctrl", "tlb_lock_attrib", "tlb_lock_va" }
+	register += { "tlb_lock_index", "tlb_lock_pa", "debug_count_start", "debug_count_stop" }
+	register += { "debug_count", "dcache_mvr", "fiq_count", "fiq_count_start" }
+	register += { "fiq_count_stop", "cycle_count", "perfmon_ctrl", "count1" }
+	register += { "irq_count_stop", "irq_fiq_count_start", "irq_count", "irq_count_start" }
+	register += { "irq_fiq_count_stop" }
+    }
+    arm1176_CP15 {
+	sn = "CP15"
+	register += { "id", "cache_type", "tcm_status", "tlb_type" }
+	register += { "proc_feat0", "proc_feat1", "debug_feat0", "aux_feat0" }
+	register += { "mm_feat0", "mm_feat1", "mm_feat2", "mm_feat3" }
+	register += { "inst_set_feat0", "inst_set_feat1", "inst_set_feat2", "inst_set_feat3" }
+	register += { "inst_set_feat4", "inst_set_feat5", "control", "aux_control", "cp_access" }
+	register += { "secure_config", "secure_debug_enable", "non_secure_access_ctrl" }
+	register += { "ttbase0", "ttbase1", "ttbase_ctrl", "dactl" }
+	register += { "dfsr", "ifsr", "far", "ifar" }
+	register += { "primary_region_remap", "pid", "priv_threadid" }
+	register += { "vector_base_address", "user_ro_threadid", "user_rw_threadid" }
+	register += { "tcm_sel", "tlb_lock", "contextid" }
+	register += { "dcache_lock", "dtcm_region", "cache_behavior_override" }
+	register += { "dtcm_ns_ctrl_access", "icache_lock", "monitor_vector_base_address" }
+	register += { "normal_memory_remap", "interrupt_status" }
+	register += { "itcm_ns_ctrl_access", "itcm_region" }
+	group += { "arm1176_CP15_DMA", "arm1176_CP15_C15" }
+    }
+}

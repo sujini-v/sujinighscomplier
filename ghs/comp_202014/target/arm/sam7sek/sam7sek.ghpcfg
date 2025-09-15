@@ -1,0 +1,39 @@
+{ 
+  "what" : "This is a config file for a Green Hills Probe or SuperTrace Probe. Load it with mpadmin -cfgload -usb <filename>.ghpcfg", 
+  "version" : [ 
+    3, 
+    0
+  ], 
+  "config" : [ 
+    { 
+      "options" : { 
+        "global" : { 
+          "clock" : "10 MHz", 
+          "etm_arch_version" : "none", 
+          "use_rtck" : "off", 
+          "debug_type" : "JTAG", 
+          "logic_high" : "3.3", 
+          "target" : "arm7tdmi", 
+          "checker" : "on", 
+          "power_detect" : "on", 
+          "rst_pulse" : "10 ms", 
+          "rst_settle" : "10 ms", 
+          "power_on_settle" : "0 ms", 
+          "jrst_pulse" : "10 ms", 
+          "jrst_settle" : "10 ms", 
+          "target_reset_pin" : "independent"
+        }, 
+        "core 0" : { 
+          "abort_check" : "on", 
+          "dbgrq_halt" : "off", 
+          "disable_swbp" : "off", 
+          "endianness" : "little", 
+          "fast_dl" : "off", 
+          "halt_settle" : "0x0", 
+          "reset_fixup" : "off"
+        }
+      }
+    }
+  ]
+}
+

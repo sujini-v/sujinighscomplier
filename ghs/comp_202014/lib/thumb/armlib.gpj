@@ -1,0 +1,7 @@
+#!gbuild
+macro CHOOSE_THUMB=true
+macro CHOOSE_ONLY_THUMB=true
+[Project]
+	-cpu=arm7tm
+	-thumb
+../arm4/armlib.gpj	[Project]

@@ -1,0 +1,8 @@
+display_name="Renesas R-Car evaluation board"
+sub_tree {
+    "rcar,h2_a15".display_name="H2 LAGER Cortex-A15 Cores"
+    "rcar,h2_a7".display_name="H2 LAGER Cortex-A7 Cores"
+%if file_exists("${__DIR__}/board_e2.bld")
+    "rcar,e2".display_name="E2 SILK Cortex-A7 Cores"
+%endif
+}

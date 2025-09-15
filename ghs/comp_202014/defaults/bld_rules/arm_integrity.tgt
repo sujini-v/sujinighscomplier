@@ -1,0 +1,23 @@
+%define C_DRIVER		ccintarm
+%define CXX_DRIVER		cxintarm
+%define ADA_DRIVER		acintarm
+
+%define USES_GHTWS
+
+%include "arm.bod"
+%include "integrity.bod"
+%include "ghs_filetypes.bod"
+
+Description {
+    target_cpu="arm"
+    target_os="integrity"
+    cpu_display_name="ARM"
+    os_display_name="INTEGRITY"
+    docs="build_arm"
+}
+
+CommandOptions {
+    GhsCompilerOptions {
+    	Integrity_Kernel.MMU.disabled=false
+    }
+}

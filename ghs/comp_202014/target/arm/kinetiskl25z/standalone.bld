@@ -1,0 +1,11 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/kinetiskl25z/standalone
+	:arm_cputype=cortexm0
+	:defines=__ghs_board_is_arm_kinetiskl25z
+#	:e_option=nofast_malloc
+#	:optimizestrategy=space
+#	:elxr_option=delete
+#	:register_definition_file=arm_kinetiskl25z.grd

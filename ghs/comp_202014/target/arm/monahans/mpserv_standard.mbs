@@ -1,0 +1,89 @@
+// Allow the boot monitor to run.
+target tr r
+target sleep 2
+target th
+
+// Set the CPSR and CONTROL registers to their power-on state.
+target rw cpsr 0xd3
+target rw control 0x78
+
+// Set up SDRAM controller...
+target mw 4 0x48100000 0x00000000
+target mw 4 0x48100090 0xc0000000
+target mw 4 0x48100ffc 0x02000000
+target mw 4 0x48100000 0x80000728
+target mw 4 0x48100000 0x80000729
+target mw 4 0x48100100 0x04013d62
+target mw 4 0x48100040 0x60000033
+target mw 4 0x48100004 0x00000023
+target mw 4 0x48100000 0xc0000729
+target mw 4 0x48100060 0x90001102
+target mw 4 0x48100070 0x00000000
+
+// Set up NAND controller...
+// GPIO2: RDY
+target mw 4 0x40e1012c 0x00000001
+// GPIO4: CS3
+target mw 4 0x40e10134 0x00000001
+// PAD_DF_nADV1_ALE
+target mw 4 0x40e10208 0x00001801
+// PAD_nXCVREN
+target mw 4 0x40e10138 0x00001900
+// PAD_nBE0
+target mw 4 0x40e10214 0x00001800
+// PAD_nBE1
+target mw 4 0x40e10218 0x00001800
+// PAD_nLUA
+target mw 4 0x40e10234 0x00001900
+// PAD_DF_NCS0 for NAND flash
+target mw 4 0x40e10224 0x00000001
+// PAD_DF_nWE for NAND flash
+target mw 4 0x40e1022c 0x00000001
+// PAD_DF_nRE_nOE for NAND flash
+target mw 4 0x40e10230 0x00000001
+// PAD_nLLA
+target mw 4 0x40e10238 0x00001900
+// PAD_DF_ADDR0
+target mw 4 0x40e1023c 0x00001800
+// PAD_DF_ADDR1
+target mw 4 0x40e10240 0x00001800
+// PAD_DF_ADDR2
+target mw 4 0x40e10244 0x00001800
+// PAD_DF_ADDR3
+target mw 4 0x40e10248 0x00001800
+// PAD_DF_CLE
+target mw 4 0x40e10204 0x00001800
+// PAD_DF_nADV1_ALE
+target mw 4 0x40e10208 0x00001801
+// PAD_DF_IO0
+target mw 4 0x40e1024c 0x00001401
+// PAD_DF_IO1
+target mw 4 0x40e10254 0x00001401
+// PAD_DF_IO2
+target mw 4 0x40e1025c 0x00001401
+// PAD_DF_IO3
+target mw 4 0x40e10264 0x00001401
+// PAD_DF_IO4
+target mw 4 0x40e1026c 0x00001401
+// PAD_DF_IO5
+target mw 4 0x40e10274 0x00001401
+// PAD_DF_IO6
+target mw 4 0x40e1027c 0x00001401
+// PAD_DF_IO7
+target mw 4 0x40e10284 0x00001401
+// PAD_DF_IO8
+target mw 4 0x40e10250 0x00001401
+// PAD_DF_IO9
+target mw 4 0x40e10258 0x00001401
+// PAD_DF_IO10
+target mw 4 0x40e10260 0x00001401
+// PAD_DF_IO11
+target mw 4 0x40e10268 0x00001401
+// PAD_DF_IO12
+target mw 4 0x40e10270 0x00001401
+// PAD_DF_IO13
+target mw 4 0x40e10278 0x00001401
+// PAD_DF_IO14
+target mw 4 0x40e10280 0x00001401
+// PAD_DF_IO15
+target mw 4 0x40e10288 0x00001401

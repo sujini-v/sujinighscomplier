@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_board_is_rcar_h3a53
+        :arm64_cputype=cortexa53
+	:fputype=hard

@@ -1,0 +1,489 @@
+/*
+ * G R E E N    H I L L S    S O F T W A R E
+ * Copyright (C) 2016 by Green Hills Software, Inc.
+ *
+ * This software is proprietary and is the property of Green Hills
+ * Software, Inc.  Software is furnished under a license agreement and
+ * is not to be disclosed to others except by the written permission
+ * of the President of Green Hills Software, Inc.
+ * -------------------------------------------------------------------
+ */
+
+// xxatomic1 internal header
+// NOTE: no include guard
+
+// Defines specializations of _Atomic_base_arith using macro-specified
+// sizes of bytes.
+
+template <typename _Ty>
+struct _Atomic_base_arith_align_helper<_Ty, _SPEC_SIZE> {
+  // Helper class for ensuring that _Atomic_base_arith<T, S> has the proper
+  // alignment.  It must be at least as aligned as _ATOMIC_UNDERLYING_TYPE, but
+  // a simple alignas(_ATOMIC_UNDERLYING_TYPE) is incorrect because that may
+  // be less than the default alignment on certain targets.  For example, under
+  // the Tricore EABI all structs with a size greater than one byte have a
+  // minimum alignment of two, even if the members only have one-byte alignment.
+  _ATOMIC_UNDERLYING_TYPE _Dummy1;
+
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE))
+  // Keep this in sync with _Atomic_base_arith<T>::_My_flag
+  _Atomic_flag_t _Dummy2;
+#endif  
+};
+
+template <typename _Ty>
+struct alignas(_Atomic_base_arith_align_helper<_Ty, _SPEC_SIZE>) _Atomic_base_arith<_Ty, _SPEC_SIZE>
+{
+        typedef _ATOMIC_UNDERLYING_TYPE _UnderlyingType;
+
+	static_assert(sizeof(_Ty) == _SPEC_SIZE, "Size mismatch");
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+	static_assert(sizeof(_Ty) + _ATOMIC_PADDING_BYTES_TO_4 == sizeof(_UnderlyingType), "Size mismatch");
+#else
+	static_assert(sizeof(_Ty) == sizeof(_UnderlyingType), "Size mismatch");
+#endif
+
+#if _HAS_CPP17
+	typedef _Ty value_type;
+	static constexpr bool is_always_lock_free =
+	                                  _SIZE_LOCK_FREE_MINBYTES(sizeof(_Ty));
+#endif /* _HAS_CPP17 */
+
+#if defined(_ATOMIC_PADDING_BYTES_TO_4)
+	// The following union casts between _Ty and _UnderlyingType for aliasing
+        typedef union _Union {
+	        _Union() _NOEXCEPT = default;
+		_Union(const _Union &) = delete;
+		constexpr _Union(_Ty _v) _NOEXCEPT
+		    : _Val(_v)
+		        { /* Empty */ }
+	  
+	        _UnderlyingType _My_ut_val;
+		struct _S {
+		    // _padded bytes can be uninitialized, which is ok because
+		    // _ATOMIC_PADDED_FUNC picks a compare-exchange with the
+		    // appropriate masking
+# ifdef __BIG_ENDIAN__
+		        _UnderlyingType :_ATOMIC_PADDING_BYTES_TO_4*8;
+			union _U {
+			    _Ty             		_Val;
+			    _ATOMIC_UNDERLYING_VAL_TYPE _My_aut_val;
+			    
+			    _U() _NOEXCEPT = default;
+			    _U(const _U &) = delete;
+			    constexpr _U(_Ty _v) _NOEXCEPT
+				: _Val(_v)
+				    { /* Empty */ }
+			} _Val;
+# else
+			union _U {
+			    _Ty             		_Val;
+			    _ATOMIC_UNDERLYING_VAL_TYPE _My_aut_val;
+
+			    _U() _NOEXCEPT = default;
+			    _U(const _U &) = delete;
+			    constexpr _U(_Ty _v) _NOEXCEPT
+				: _Val(_v)
+				    { /* Empty */ }
+			} _Val;
+			_UnderlyingType :_ATOMIC_PADDING_BYTES_TO_4*8;
+# endif
+			_S() _NOEXCEPT = default;
+			_S(const _S &) = delete;
+			constexpr _S(_Ty _v) _NOEXCEPT
+			    : _Val(_v)
+				{ /* Empty */ }
+		      
+		} _Val;
+	} _TmpType;
+
+# define _My_val	_u._My_ut_val
+# define _Tmp2Ty(x)	x._Val._Val._Val
+# define _Tmp2Ut(x)	x._My_ut_val
+# define _Tmp2Aut(x)	x._Val._Val._My_aut_val
+# define _ATOMIC_FUNC_N _ATOMIC_PADDED_FUNC
+#if defined(_ATOMIC_OPS_ARE_CAS)
+# define _ATOMIC_OP_FUNC _ATOMIC_FUNC_N
+#else
+# define _ATOMIC_OP_FUNC _ATOMIC_FUNC
+#endif
+#else
+	typedef union _Union {
+	        _Union()  _NOEXCEPT = default;
+		_Union(const _Union &) = delete;
+		constexpr _Union(_Ty _v) _NOEXCEPT
+		    : _Val(_v)
+		        { /* Empty */ }
+
+		_Ty		_Val;
+		_UnderlyingType	_My_ut_val;
+	} _TmpType;
+
+# define _My_val	_u._My_ut_val
+# define _Tmp2Ty(x)	x._Val
+# define _Tmp2Ut(x)	x._My_ut_val
+# define _Tmp2Aut(x)	x._My_ut_val
+# define _ATOMIC_FUNC_N _ATOMIC_FUNC
+# define _ATOMIC_OP_FUNC _ATOMIC_FUNC
+#endif
+
+	// Constructors
+	_Atomic_base_arith() = default;
+	_Atomic_base_arith(const _Atomic_base_arith &other) = delete;
+	_CONST_FUN _Atomic_base_arith(_Ty _Val) : _u(_Val)
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE))
+						    , _My_flag(0) 
+#endif
+	        { /* Empty */ }
+
+	_Inline void _Init(_Ty _Value) volatile _NOEXCEPT
+	        {
+	        _My_val = (_UnderlyingType)_Value;
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE))
+		_My_flag = 0;
+#endif    
+	        }
+
+	_Inline void _Init(_Ty _Value) _NOEXCEPT
+		{
+		_My_val = (_UnderlyingType)_Value;
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE))
+		_My_flag = 0;
+#endif    
+		}
+
+
+	// Assignment operators
+	_Atomic_base_arith& operator=(const _Atomic_base_arith&) volatile = delete;
+	_Atomic_base_arith& operator=(const _Atomic_base_arith&) = delete;
+  
+	_Inline _Ty operator=(_Ty _Value) volatile _NOEXCEPT
+	        {
+		this->store(_Value);
+		return (_Value);
+		}
+
+	_Inline _Ty operator=(_Ty _Value) _NOEXCEPT
+		{
+		this->store(_Value);
+		return (_Value);
+		}
+
+	// Misc
+	_Inline bool is_lock_free() const volatile _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	_Inline bool is_lock_free() const _NOEXCEPT
+		{
+		return _IS_ATOMIC_LOCK_FREE();
+		}
+
+	// Load, store, etc..
+	_Inline _Ty load(memory_order _Order = memory_order_seq_cst) const volatile _NOEXCEPT
+		{       // return value held in *this
+		return ((_Ty)(_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order)));
+		}
+
+	_Inline _Ty load(memory_order _Order = memory_order_seq_cst) const _NOEXCEPT
+		{       // return value held in *this
+		return ((_Ty)(_ATOMIC_FUNC(_Atomic_load, (_UnderlyingType*)&this->_My_val, _Order)));
+		}
+
+	_Inline void store(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline void store(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		_ATOMIC_FUNC(_Atomic_store, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	// Exchange
+	_Inline _Ty exchange(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+		return (_Ty)_ATOMIC_FUNC(_Atomic_exchange,
+				    (_UnderlyingType*)&this->_My_val, _Value, _Order);  
+		}
+
+	_Inline _Ty exchange(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // exchange value stored in *this with _Value
+		return (_Ty)_ATOMIC_FUNC(_Atomic_exchange,
+				    (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	// 4-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired, memory_order _Order1,
+					   memory_order _Order2) volatile _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_weak,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired, memory_order _Order1,
+					   memory_order _Order2) _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_weak,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	// 3-arg compare_exchange_weak
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired,
+					   memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_weak(_Ty& _Exp, _Ty _Desired,
+					   memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_weak(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// 4-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order1, memory_order _Order2) volatile _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_strong,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order1, memory_order _Order2) _NOEXCEPT
+		{
+		bool _Ret;
+	        _TmpType _tmp;
+		_Tmp2Ty(_tmp) = _Desired;
+	        _TmpType _exptmp;
+		_Tmp2Ty(_exptmp) = _Exp;
+		_Ret = _ATOMIC_FUNC_N(_Atomic_compare_exchange_strong,
+					   (_UnderlyingType*)&this->_My_val,
+					   &_Tmp2Aut(_exptmp), _Tmp2Ut(_tmp), _Order1, _Order2);
+		_Exp = _Tmp2Ty(_exptmp);
+		return _Ret;
+		}
+
+	// 3-arg compare_exchange_strong
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	_Inline bool compare_exchange_strong(_Ty& _Exp, _Ty _Desired,
+					     memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{
+		return this->compare_exchange_strong(_Exp, _Desired, _Order, _Get_memory_order(_Order));
+		}
+
+	// Conversion operators
+	_Inline operator _Ty() const volatile _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+	_Inline operator _Ty() const _NOEXCEPT
+		{       // return value held in *this
+		return this->load();
+		}
+
+	// Post-fix operators
+	_Inline _Ty operator++(int) volatile _NOEXCEPT
+		{       // increment value stored in *this
+		return this->fetch_add(1);
+		}
+
+	_Inline _Ty operator++(int) _NOEXCEPT
+		{       // increment value stored in *this
+		return this->fetch_add(1);
+		}
+
+	_Inline _Ty operator--(int) volatile _NOEXCEPT
+		{       // decrement value stored in *this
+		return this->fetch_sub(1);
+		}
+
+	_Inline _Ty operator--(int) _NOEXCEPT
+		{       // decrement value stored in *this
+		return this->fetch_sub(1);
+		}
+
+	// Pre-fix operators
+	_Inline _Ty operator++() volatile _NOEXCEPT
+		{       // increment value stored in *this
+		return (this->fetch_add(1) + 1);
+		}
+
+	_Inline _Ty operator++() _NOEXCEPT
+		{       // increment value stored in *this
+		return (this->fetch_add(1) + 1);
+		}
+
+	_Inline _Ty operator--() volatile _NOEXCEPT
+		{       // decrement value stored in *this
+		return (this->fetch_sub(1) - 1);
+		}
+
+	_Inline _Ty operator--() _NOEXCEPT
+		{       // decrement value stored in *this
+		return (this->fetch_sub(1) - 1);    
+		}
+
+	// Arithmetic
+	_Inline _Ty fetch_add(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // add _Value to value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_add, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_add(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // add _Value to value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_add, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_sub(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // subtract _Value from value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_sub, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_sub(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // subtract _Value from value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_sub, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_and(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // and _Value with value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_and, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_and(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // and _Value with value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_and, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_or(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // or _Value with value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_or, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_or(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // or _Value with value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_or, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_xor(_Ty _Value, memory_order _Order = memory_order_seq_cst) volatile _NOEXCEPT
+		{       // xor _Value with value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_xor, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty fetch_xor(_Ty _Value, memory_order _Order = memory_order_seq_cst) _NOEXCEPT
+		{       // xor _Value with value stored in *this
+		return (_Ty)_ATOMIC_OP_FUNC(_Atomic_fetch_xor, (_UnderlyingType*)&this->_My_val, _Value, _Order);
+		}
+
+	_Inline _Ty operator+=(_Ty _Right) volatile _NOEXCEPT
+		{       // add _Right to value stored in *this
+		return (this->fetch_add(_Right) + _Right);
+		}
+
+	_Inline _Ty operator+=(_Ty _Right) _NOEXCEPT
+		{       // add _Right to value stored in *this
+		return (this->fetch_add(_Right) + _Right);
+		}
+
+	_Inline _Ty operator-=(_Ty _Right) volatile _NOEXCEPT
+		{       // subtract _Right from value stored in *this
+		return (this->fetch_sub(_Right) - _Right);
+		}
+
+	_Inline _Ty operator-=(_Ty _Right) _NOEXCEPT
+		{       // subtract _Right from value stored in *this
+		return (this->fetch_sub(_Right) - _Right);
+		}
+
+	_Inline _Ty operator&=(_Ty _Right) volatile _NOEXCEPT
+		{       // and _Right with value stored in *this
+		return (this->fetch_and(_Right) & _Right);
+		}
+
+	_Inline _Ty operator&=(_Ty _Right) _NOEXCEPT
+		{       // and _Right with value stored in *this
+		return (this->fetch_and(_Right) & _Right);
+		}
+
+	_Inline _Ty operator|=(_Ty _Right) volatile _NOEXCEPT
+		{       // or _Right with value stored in *this
+		return (this->fetch_or(_Right) | _Right);
+		}
+
+	_Inline _Ty operator|=(_Ty _Right) _NOEXCEPT
+		{       // or _Right with value stored in *this
+		return (this->fetch_or(_Right) | _Right);
+		}
+
+	_Inline _Ty operator^=(_Ty _Right) volatile _NOEXCEPT
+		{       // xor _Right with value stored in *this
+		return (this->fetch_xor(_Right) ^ _Right);
+		}
+
+	_Inline _Ty operator^=(_Ty _Right) _NOEXCEPT
+		{       // xor _Right with value stored in *this
+		return (this->fetch_xor(_Right) ^ _Right);
+		}
+
+#undef _Tmp2Aut
+#undef _ATOMIC_FUNC_N
+#undef _My_val
+#undef _Tmp2Ty
+#undef _Tmp2Ut
+	
+private:  
+	// Member variables
+	_Union _u;
+			
+#if !defined(_ATOMIC_PADDING_BYTES_TO_4) &&  \
+    ((_ATOMIC_MAXBYTES_LOCK_FREE) < _SPEC_SIZE || (_ATOMIC_MINBYTES_LOCK_FREE > _SPEC_SIZE))
+        // Keep this in sync with _Atomic_base_arith_align_helper
+	mutable _Atomic_flag_t _My_flag;
+#endif
+};
+
+
+/* ----- */
+#undef _SPEC_SIZE
+#undef _ATOMIC_UNDERLYING_TYPE
+#undef _ATOMIC_UNDERLYING_VAL_TYPE
+#undef _IS_ATOMIC_LOCK_FREE
+#undef _ATOMIC_FUNC
+#undef _ATOMIC_PADDING_BYTES_TO_4
+#undef _ATOMIC_PADDED_FUNC
+#undef _ATOMIC_OP_FUNC

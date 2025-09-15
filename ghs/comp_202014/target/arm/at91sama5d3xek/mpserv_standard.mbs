@@ -1,0 +1,70 @@
+target tr
+// This target's ROM Monitor internally asserts its own TAP Reset as the
+// first operation.  This breaks JTAG debug.  Skip over that part, but
+// continue running the rest of the ROM monitor to setup SDRAM, PLLs, etc.
+target rw pc 0x100030
+
+target do
+// Additionally, the NAND flash on the board seems to go bad which makes
+// the ROM Monitor unhappy and leaves SDRAM nonfunctional. Instead, only
+// run to where we start writing to SDRAM.
+target   bp_id = bs w 0x26fz
+
+target   tc
+target   sleep 1
+target   th
+
+target   bc $bp_id
+target dowhile 0
+
+eval $CPSR = 0x1d3
+target rw sctlr 0
+// Build a page table at 0x00300000
+target mf 0x00300000 0x4000 0
+// Map 512 MiB at 0x20000000
+target mf 0x00300800 64 0x20040c0e
+target mf 0x00300840 64 0x21040c0e
+target mf 0x00300880 64 0x22040c0e
+target mf 0x003008c0 64 0x23040c0e
+target mf 0x00300900 64 0x24040c0e
+target mf 0x00300940 64 0x25040c0e
+target mf 0x00300980 64 0x26040c0e
+target mf 0x003009c0 64 0x27040c0e
+target mf 0x00300a00 64 0x28040c0e
+target mf 0x00300a40 64 0x29040c0e
+target mf 0x00300a80 64 0x2a040c0e
+target mf 0x00300ac0 64 0x2b040c0e
+target mf 0x00300b00 64 0x2c040c0e
+target mf 0x00300b40 64 0x2d040c0e
+target mf 0x00300b80 64 0x2e040c0e
+target mf 0x00300bc0 64 0x2f040c0e
+target mf 0x00300c00 64 0x30040c0e
+target mf 0x00300c40 64 0x31040c0e
+target mf 0x00300c80 64 0x32040c0e
+target mf 0x00300cc0 64 0x33040c0e
+target mf 0x00300d00 64 0x34040c0e
+target mf 0x00300d40 64 0x35040c0e
+target mf 0x00300d80 64 0x36040c0e
+target mf 0x00300dc0 64 0x37040c0e
+target mf 0x00300e00 64 0x38040c0e
+target mf 0x00300e40 64 0x39040c0e
+target mf 0x00300e80 64 0x3a040c0e
+target mf 0x00300ec0 64 0x3b040c0e
+target mf 0x00300f00 64 0x3c040c0e
+target mf 0x00300f40 64 0x3d040c0e
+target mf 0x00300f80 64 0x3e040c0e
+target mf 0x00300fc0 64 0x3f040c0e
+// Map 1 MiB at 0x00300000
+target mw 0x0030000c 0x00300c0e
+// Set up a dummy exception vector
+target rw vbar 0x00304000
+target mf 0x00304000 0x20 0xeafffffe
+// Turn on the MMU and caches
+target rw ttbr0 0x00300009
+target rw ttbcr 0x20
+target rw dacr 0x55555555
+target clop invalidate i * *
+target clop invalidate d * *
+target rw tlbiallis 0
+target rw sctlr 0x0005187d
+

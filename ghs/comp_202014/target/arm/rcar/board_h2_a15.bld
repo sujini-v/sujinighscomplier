@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_board_is_rcar_h2a15
+        :arm_cputype=cortexa15
+	:fputype=hard

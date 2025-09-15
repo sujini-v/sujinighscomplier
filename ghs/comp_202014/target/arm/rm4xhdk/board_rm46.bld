@@ -1,0 +1,6 @@
+#!build
+default:
+	options_file
+        :defines=__ghs_board_is_rm46hdk
+        :arm_cputype=cortexr4
+	:fputype=hard

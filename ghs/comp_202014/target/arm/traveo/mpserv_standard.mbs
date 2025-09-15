@@ -1,0 +1,298 @@
+//MBS_OPT="early"
+
+clearhooks
+
+// STP detection
+eval $trace_probe = 0;
+substitute if (%EVAL{__tracearchid} == 32) {
+    eval $trace_probe = 1;
+}
+
+define setup_trace() {
+    // Clear I/O reset bits
+    target mw 0xb0600000 0x5cacce55
+    target mw 0xb0600680 0x000000e0
+
+    /* Set PPC_PCFGR403 (TRACEDATA0) */
+    /* Set Port output function selection bit to Resource E output */
+
+    target mw 0xb4740400 0x20000104
+    target mw 0xb4740400 0x60000104
+    target mw 0xb4740400 0xa0000104
+    target mw 0xb4740400 0xe0000104
+    target mw 0xb4740104 0x80048004
+    target mr 0xb4740104
+
+    /* Set PPC_PCFGR404,405 (TRACEDATA1,2) */
+    /* Set Port output function selection bit to Resource E output */
+
+    target mw 0xb4740400 0x20000108 
+    target mw 0xb4740400 0x60000108 
+    target mw 0xb4740400 0xa0000108 
+    target mw 0xb4740400 0xe0000108 
+    target mw 0xb4740108 0x80048004
+    target mr 0xb4740108 
+
+    /* Set PPC_PCFGR406,407 (TRACEDATA3,4) */
+    /* Set Port output function selection bit to Resource E output */
+
+    target mw 0xb4740400 0x2000010c
+    target mw 0xb4740400 0x6000010c
+    target mw 0xb4740400 0xa000010c
+    target mw 0xb4740400 0xe000010c
+    target mw 0xb474010c 0x80048004
+    target mr 0xb474010c
+
+    /* Set PPC_PCFGR408,409 (TRACEDATA5,6) */
+    /* Set Port output function selection bit to Resource E output */
+
+    target mw 0xb4740400 0x20000110
+    target mw 0xb4740400 0x60000110
+    target mw 0xb4740400 0xa0000110
+    target mw 0xb4740400 0xe0000110
+    target mw 0xb4740110 0x80048004
+    target mr 0xb4740110
+
+    /* Set PPC_PCFGR411 (TRACEDATA7) */
+    /* Set Port output function selection bit to Resource E output */
+
+    target mw 0xb4740400 0x20000114
+    target mw 0xb4740400 0x60000114
+    target mw 0xb4740400 0xa0000114
+    target mw 0xb4740400 0xe0000114
+    target mw 0xb4740114 0x80048004
+    target mr 0xb4740114
+
+    /* Set PPC_PCFGR420,421 (TRACECLK, TRACECTR) */
+    /* Set Port output function selection bit to Resource E output */
+
+    target mw 0xb4740400 0x20000128
+    target mw 0xb4740400 0x60000128
+    target mw 0xb4740400 0xa0000128
+    target mw 0xb4740400 0xe0000128
+    target mw 0xb4740128 0x80048004
+    target mr 0xb4740128
+
+    /* Set TPIU(Trace Port Interface Unit) */
+
+    target mw 0xB0503fb0 0xc5acce55
+    target mw 0xb0503004 0xf0
+    target mw 0xb0503204 0x00020004
+    target trace_registers on
+
+    // Set up funnel
+    target t 3 rw ctrl_reg 0x301
+
+    // Enable triggers
+    target t 7 rw cti_control 1
+    target t 7 rw cti_inen6   1
+    target t 6 rw cti_control 1
+    target t 6 rw cti_outen1  1
+    target t 6 rw cti_outen3  1
+
+    if ($trace_probe) {
+	// Not enough bandwidth to capture data trace without FIFO overflows
+	trace set "Prevent Overflow by" "Suppressing Data Trace"
+	trace set "Overflow Threshold" "0x30"
+    }
+}
+
+define enable_flash() {
+    // SCLK
+    target mw 0xB4740400 0x1000003a
+    target mw 0xB4740400 0x5000003a
+    target mw 0xB4740400 0x9000003a
+    target mw 0xB4740400 0xd000003a
+    //PCFGR029 0xB474003A 0x0041
+    target mw 2 0xB474003A 0x0041
+
+    // SSEL
+    target mw 0xB4740400 0x10000040
+    target mw 0xB4740400 0x50000040
+    target mw 0xB4740400 0x90000040
+    target mw 0xB4740400 0xd0000040
+    //PCFGR032 0xB4740040 0x0041
+    target mw 2 0xB4740040 0x0041
+
+    // SDATA3
+    target mw 0xB4740400 0x10000042
+    target mw 0xB4740400 0x50000042
+    target mw 0xB4740400 0x90000042
+    target mw 0xB4740400 0xd0000042
+    //PCFGR033 0xB4740042 0x1241
+    target mw 2 0xB4740042 0x1241
+
+    // SDATA2
+    target mw 0xB4740400 0x1000003e
+    target mw 0xB4740400 0x5000003e
+    target mw 0xB4740400 0x9000003e
+    target mw 0xB4740400 0xd000003e
+    //PCFGR031 0xB474003E 0x1041
+    target mw 2 0xB474003E 0x1041
+
+    // SDATA1
+    target mw 0xB4740400 0x1000003c
+    target mw 0xB4740400 0x5000003c
+    target mw 0xB4740400 0x9000003c
+    target mw 0xB4740400 0xd000003c
+    //PCFGR030 0xB474003C 0x1241
+    target mw 2 0xB474003C 0x1241
+
+    // SDATA0
+    target mw 0xB4740400 0x10000044
+    target mw 0xB4740400 0x50000044
+    target mw 0xB4740400 0x90000044
+    target mw 0xB4740400 0xd0000044
+    //PCFGR034 0xB4740044 0x1241
+    target mw 2 0xB4740044 0x1241
+
+    target mw 0xB0101000 0x00000000
+    target mw 1 0xb0101035 0
+    target mw 1 0xB0101034 0x02
+    target mw 2 0xB010103c 0
+    //target mw 0xB0101044 0x07
+    target mw 0xB0101150 0x03e8
+
+    // Flush FIFOs
+    target mw 0xB0101044 0x00180000
+    target mw 0xB0101028 0x00000020
+
+    // Set clock divider
+    //target mw 0xb0101004 0x00000800
+
+    target mw 0xB010114c 0x000f0104
+    target mw 0xb0101004 0x00000204
+
+    target mw 1 0xB010103a 0x00
+    target mw 1 0xB010103b 0x00
+
+    target mw 0xB0101000 0x00000001
+
+    // Test Read Id
+    target mw 0xB0101044 0x00180007
+    target mw 2 0xB010103c 0x0004
+    // RDID command
+    target mw 0xB0101048 0x0000009f
+    target mw 0xB0101048 0
+    target mw 0xB0101048 0
+    target mw 0xB0101048 0
+    // Start txfer
+    target mw 1 0xB0101038 0x01
+    // Clear TFEC
+    target mw 0xB010101c 0x00000002
+    // RX fill level
+    target mr 0xB0101040
+    // Empty RX buffer
+    target mr 0xB01010a8
+    target mr 0xB01010a8
+    target mr 0xB01010a8
+    target mr 0xB01010a8
+}
+
+define before_reset() {
+    // Disable access to AppS #0 and AppS #1, which are disconnected external
+    // busses.
+    target ma 0xb5000000 0xb6ffffff -
+
+    target trace_registers off
+
+    target tset clock 1MHz
+
+    target jr
+    target nofail th
+    target nofail th
+    target th
+    target bp_id = bs x 0xFFFF12F8
+
+    target rw ahb[0xb0600000] 0x5cacce55
+    target rw ahb[0xb0600380] 0xdaa50000
+}
+
+define after_reset() {
+    // Pulse CDBGRSTREQ
+    target do
+    target   t 1 rw dpacc_ctrl 0xf4z20
+    target   t 1 rw dpacc_ctrl 0xfz20
+    target dowhile(0)
+    target ti
+    // Should be at HWBP now
+    target bc $bp_id
+    setup_trace()
+    enable_flash()
+}
+
+define mpu_setup() {
+    // Default everything as device
+    eval $DRBAR0 = 0x00000000
+    eval $DRACR0 = 0x00000200
+    eval $DRSR0  = 0x0000003f
+
+    // 64 KiB write-back/write-allocate at 0x00000000
+    eval $DRBAR1 = 0x00000000
+    eval $DRACR1 = 0x0000030b
+    eval $DRSR1  = 0x0000001f
+
+    // 256 KiB write-back/write-allocate at 0x02000000
+    eval $DRBAR2 = 0x02000000
+    eval $DRACR2 = 0x0000030b
+    eval $DRSR2  = 0x00000023
+
+    // 4 MiB read-only flash, cacheable [write-back/allocate], at 0x00a00000
+    eval $DRBAR3 = 0x00a00000
+    eval $DRACR3 = 0x0000060b
+    eval $DRSR3  = 0x0000002b
+
+    target clop invalidate i * *
+    target clop invalidate d * *
+    target rw sctlr 0x09e5387d
+}
+
+addhook -before reset {
+    print "-- Begin 'before-reset' hook --"
+    before_reset()
+    print "-- End 'before-reset' hook --"
+}
+
+
+addhook -after reset {
+    print "-- Begin 'after-reset' hook --"
+    after_reset()
+    print "-- End 'after-reset' hook --"
+}
+
+addhook -after connect {
+    print "-- Begin 'connect' hook --"
+    target tset clock 1MHz
+    target th
+    setup_trace()
+    print "-- End 'connect' hook --"
+}
+
+addhook -before download {
+    print "-- Begin 'before-download' hook --"
+    reset
+
+    // Enable the MPU if we're not programming flash
+    if (!$PROGRAMMING_FLASH) {
+	mpu_setup()
+    }
+
+    // Disable interrupts and switch to SVC mode.
+    eval $CPSR = 0x1d3
+
+    // Mask watchdog reset
+    target rw apb[0x000C01A4] 0x5ECACCE5
+    target rw apb[0x000C01B4] 0x00000100
+    target rw apb[0x000C01A4] 0xA135331A
+
+    target tset clock 10MHz
+
+    target mf 0 0x10000 0
+    target mf 0x02z 0x40000 0
+
+    // Set up dummy exception vectors
+    $SCTLR.V = 0
+    target mf 0i 0x20 0xeafffffe
+
+    print "-- End 'before-download' hook --"
+}

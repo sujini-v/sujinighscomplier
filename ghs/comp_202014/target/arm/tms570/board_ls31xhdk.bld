@@ -1,0 +1,4 @@
+#!build
+default:
+	options_file
+	:defines=__ghs_board_is_tms570ls31xhdk

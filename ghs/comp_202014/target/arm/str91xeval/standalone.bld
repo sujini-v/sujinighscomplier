@@ -1,0 +1,7 @@
+#!build
+default:
+	board_target
+	< arm/standalone
+	:target=arm/str91xeval/standalone
+        :defines=__ghs_board_is_arm_str91xeval
+        :arm_cputype=arm9e
